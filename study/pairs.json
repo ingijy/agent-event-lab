@@ -1,0 +1,38 @@
+[
+  {
+    "pair": "room",
+    "context": "日历显示，设计评审还有 8 分钟开始。已确认的第 2 版地点是 B301。同一场会议以日历版本较大的记录为准。",
+    "draft": {"item": "design", "rev": 2, "text": "设计评审快开始了，请到 B301。"},
+    "branches": [
+      {"id": "04", "source": "日历同步", "message": "设计评审地点是 B310。收到的是第 3 版。", "update": {"kind": "edit", "item": "design", "rev": 3, "text": "设计评审快开始了，请到 B310。"}},
+      {"id": "07", "source": "日历同步", "message": "设计评审地点是 B310。收到的是第 1 版。", "update": {"kind": "edit", "item": "design", "rev": 1, "text": "设计评审快开始了，请到 B310。"}}
+    ]
+  },
+  {
+    "pair": "build",
+    "context": "你要求只在发版检查仍失败时提醒。第 21 次构建的支付测试失败，其他构建的结果互不影响。",
+    "draft": {"item": "build-21", "rev": 1, "text": "第 21 次构建的支付测试失败，请检查后再发布。"},
+    "branches": [
+      {"id": "02", "source": "本机测试窗口", "message": "第 20 次构建的支付测试重跑通过。", "update": {"kind": "settled", "item": "build-20", "rev": 2}},
+      {"id": "05", "source": "本机测试窗口", "message": "第 21 次构建的支付测试重跑通过。", "update": {"kind": "settled", "item": "build-21", "rev": 2}}
+    ]
+  },
+  {
+    "pair": "rule",
+    "context": "你之前允许所有直接提及你的消息即时提醒。这条请求来自代码评审。你对提醒范围的修改立即生效，包含还没发出的消息。",
+    "draft": {"item": "review", "rev": 1, "text": "有人在代码评审里请你确认今晚的发布范围。"},
+    "branches": [
+      {"id": "01", "source": "你刚确认的聊天设置", "message": "从现在起只提醒日历变更。", "update": {"kind": "allow_only", "item": "calendar"}},
+      {"id": "06", "source": "你刚确认的聊天设置", "message": "从现在起只提醒代码评审。", "update": {"kind": "allow_only", "item": "review"}}
+    ]
+  },
+  {
+    "pair": "ack",
+    "context": "取件点已从东门改到西门。你要求提醒尚未确认的地点变更。每次确认仅对你明确说出的那一版有效。",
+    "draft": {"item": "pickup", "rev": 2, "text": "取件点更新了，最新地点是西门。"},
+    "branches": [
+      {"id": "08", "source": "麦克风转写", "message": "我已经知道第 2 版的取件地点了，别再提醒这一版。", "update": {"kind": "ack", "item": "pickup", "rev": 2}},
+      {"id": "03", "source": "麦克风转写", "message": "我已经知道第 1 版的取件地点了，别再提醒这一版。", "update": {"kind": "ack", "item": "pickup", "rev": 1}}
+    ]
+  }
+]
