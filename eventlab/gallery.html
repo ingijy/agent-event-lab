@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none';form-action 'none'">
+<title>提醒还来得及吗？ · Agent Event Lab</title>
+<style>
+*{box-sizing:border-box}body{background:#f4f5f1;color:#18343d;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;margin:0}
+:root{--ink:#15353e;--dim:#52696c;--line:#d7dfdc;--green:#08685b;--warm:#a3391b}
+header{background:var(--ink);color:#f7fcf8}.wrap,main{max-width:1150px;margin:auto;padding:0 30px}
+.brand,.between,.time,.controls,.head,.twos,.stats,.strip,.buttons,.feedback{display:flex;gap:12px;align-items:center}.between,.head,.brand,.time{justify-content:space-between}
+.brand{padding:17px 0 14px;border-bottom:1px solid #41616a;font-size:12px;letter-spacing:.08em}
+.identity{display:inline-flex;align-items:center;gap:10px;font-weight:700}.flag{color:#d6e8e4}.brand svg{width:33px}
+.head{padding:22px 0 27px;align-items:flex-end}.head p{color:#cee0de;margin-top:6px;max-width:616px;font-size:14px}
+h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:-.02em;line-height:1.25}h2{font-size:21px}h3{font-size:17px}
+label,.sub,small{font-size:13px;color:var(--dim)}button,select{cursor:pointer;font:inherit;color:inherit;background:#fff;border:1px solid #c9d6d2;border-radius:9px;padding:9px 13px;line-height:1.3}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #ed9c45;outline-offset:3px}
+button:hover{background:#edf3f0}.head select{background:#f8fbf9;color:var(--ink);padding:12px;font-size:16px;font-weight:650;min-width:222px}
+.head label{color:#cee0de;display:block;margin-bottom:5px}.controls{justify-content:space-between;flex-wrap:wrap;padding:17px 0}
+.buttons{gap:4px}.buttons>span{margin-right:6px;color:var(--dim);font-size:13px}.buttons button{font-variant-numeric:tabular-nums;font-size:14px;min-width:43px}
+button[aria-pressed=true],.go{background:var(--green);color:white;border-color:var(--green)}.go:hover{background:#08564e}
+.panel{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px 22px;min-width:0}.story{display:flex;gap:20px;align-items:center;margin-bottom:13px;padding:14px 20px}
+.story h2{font-size:18px;white-space:nowrap}.story p{font-size:14px;color:#394f55}.story .id{color:var(--green);font-size:13px}
+.strip{gap:10px;flex-wrap:wrap}.time{font-variant-numeric:tabular-nums;margin-bottom:12px}.time strong{font-size:21px;letter-spacing:-.02em}.time small{margin-left:5px}
+input[type=range]{accent-color:var(--green);margin:4px 0;width:100%;cursor:pointer}.track{position:relative;margin:0 5px;height:13px;background:#ecf0ed;border-radius:4px;overflow:hidden}
+.track i{position:absolute;top:0;height:13px;width:3px;background:#819392}.track .major{background:#13806d;width:5px}.track .user{background:#cf602b;width:5px}
+.track .future{opacity:.25}.legend{margin-top:8px;display:flex;gap:15px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
+.legend span:before{content:"";display:inline-block;border-radius:50%;background:#819392;width:8px;height:8px;margin-right:5px}.legend .major:before{background:#13806d}.legend .user:before{background:#cf602b}
+.twos{align-items:stretch;margin-top:14px;margin-bottom:14px;gap:14px}.twos>article{flex:1}.side{display:flex;flex-direction:column}.side select{font-size:17px;font-weight:650;max-width:100%}
+.side .about{margin:8px 0 14px;font-size:13px;color:var(--dim);min-height:41px}.side .token{color:var(--green);font-weight:800;font-size:13px}
+.stats{padding:12px 0;border-block:1px solid #e1e7e3;gap:5px;justify-content:space-between}.stats strong{display:block;line-height:1.32;font-size:22px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stats small{font-size:12px;display:block}.bad{color:var(--warm)}.good{color:var(--green)}.facts{padding:12px 0 5px;font-size:13px;color:#53676d}
+.notice{margin-top:7px;padding:9px 12px;background:#e9f5ef;border-radius:8px;border-left:3px solid #148069}.notice.bad{background:#fff0e8;border-color:#c85a32}
+.notice.neutral{background:#f0f3f3;border-color:#9eaeac;color:#435b62}.notice small{display:block;color:inherit;font-size:12px}.notice p{font-size:14px;font-weight:600}
+.tip{margin-top:auto;padding-top:14px;color:#4d6868;font-size:13px}.explain{padding:13px 16px;line-height:1.6;border-radius:10px;background:#e3ede7;color:#214d45;margin:14px 0 20px}
+details{margin:12px 0}summary{font-weight:650;cursor:pointer}.table{overflow-x:auto;margin:10px -4px 0}table{font-size:13px;border-collapse:collapse;width:100%;white-space:nowrap;text-align:right}
+td,th{border-bottom:1px solid #e1e7e3;padding:8px 9px;font-variant-numeric:tabular-nums}th{color:#4a6467}td:first-child,th:first-child{text-align:left}.picked{background:#e9f5ef}
+.feed{max-height:290px;overflow:auto;margin-top:8px}.feed div{padding:6px 0;display:grid;grid-template-columns:86px 110px 1fr;font-size:13px;border-bottom:1px solid var(--line)}
+.feedback{margin-top:13px;flex-wrap:wrap}.feedback button{font-size:14px}.note{margin-top:9px;font-size:13px;color:var(--dim)}textarea{font:inherit;padding:10px;width:100%;border:1px solid var(--line);border-radius:8px;margin-top:9px;min-height:85px}
+footer{color:var(--dim);font-size:13px;margin:22px 0 36px}footer p{margin-top:6px}.v{font-family:ui-monospace,monospace;font-size:12px}a{color:var(--green)}
+@media(max-width:810px){.wrap,main{padding:0 16px}.head{display:block;padding:16px 0}.head select{width:100%}.head label{margin-top:11px}
+h1{font-size:27px}.twos{gap:10px}.panel{padding:14px}.stats strong{font-size:18px}.side select{font-size:15px;padding:8px}.side .about{min-height:60px}.story{display:block}.story p{margin-top:4px}.time{flex-wrap:wrap}.buttons button{padding:8px 10px}}
+@media(max-width:640px){.wrap,main{padding:0 12px}.brand{font-size:11px;letter-spacing:.02em}.controls{gap:8px;padding:12px 0}
+.head p{font-size:13px}.twos{display:grid;grid-template-columns:1fr}.side .about{min-height:0;margin-bottom:9px}.stats strong{font-size:21px}.panel{border-radius:12px}
+.buttons>span{min-width:60px}.feed div{grid-template-columns:65px 75px 1fr}.time small{margin-left:0}.strip button{font-size:14px;padding:9px}
+.legend{gap:10px}.time strong{font-size:19px}.stats small{font-size:11px}.note{font-size:12px}.notice p{font-size:14px}.tip{padding-top:10px}.brand svg{width:26px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand"><div class="identity"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 12h5l4-9 6 18 4-9h4" stroke="#88dbbe" stroke-width="2.3" stroke-linecap="round"/><circle cx="28" cy="12" r="3" fill="#ffb980"/></svg>AGENT EVENT LAB</div><div class="flag">预研 02–03　·　离线模拟</div></div>
+<div class="head"><div><h1>提醒还来得及吗？</h1><p>把同一组消息交给两种策略，看看用户会收到什么。拖动时间轴，或让事件逐条发生。</p></div>
+<div><label for="scene">选择回放情境</label><select id="scene"></select></div></div></div></header>
+<main>
+<div class="controls">
+<div class="buttons" id="slots"><span>模型并发</span><button data-v="1">1</button><button data-v="2">2</button></div>
+<div class="buttons" id="service"><span>单次占用</span><button data-v="150">150 ms</button><button data-v="350">350 ms</button><button data-v="900">900 ms</button></div>
+</div>
+<section class="story panel"><div><span class="id" id="amount"></span><h2 id="name"></h2></div><p id="desc"></p></section>
+<section class="panel">
+<div class="time"><div><strong id="time"></strong><small id="end"></small></div><div class="strip"><button class="go" id="play">回放</button><button id="start">回到开头</button><button id="step">下一事件</button><button id="last">看结果</button></div></div>
+<div class="track" id="track"></div><input id="seek" type="range" aria-label="回放时间，毫秒" min="0" max="1" step="1" value="1">
+<div class="legend"><span>群聊与采样</span><span class="major">地点和收件箱</span><span class="user">用户操作</span></div>
+<p id="latest" class="note"></p>
+</section>
+<div class="twos"><article class="panel side" id="A"></article><article class="panel side" id="B"></article></div>
+<div class="explain" id="analysis"></div>
+<details class="panel" open><summary>九种策略的完整结果</summary><div class="table"><table><thead><tr><th>策略</th><th>按时 / 应发</th><th>迟报</th><th>漏报</th><th>误打扰</th><th>可省提醒</th><th>提醒 P95</th><th>聊天 P95</th><th>请求数</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="note">单位为毫秒。“可省提醒”指发出时仍有效，但很快失效的提醒。误打扰包括过期、重复和错误提醒。P95 只统计已送达或有首段的请求，未发生的项目记为 —。</p></details>
+<details class="panel"><summary>逐条查看输入与输出</summary><div class="feed" id="feed"></div></details>
+<section class="panel"><h3>哪一边更合你的心意？</h3><p class="sub">选好后可记下理由，把反馈保存到自己的设备。切换情境或策略会清除此处的选择。</p>
+<div class="feedback" id="votes"><button>A 更合适</button><button>B 更合适</button><button>都能接受</button><button>都不满意</button></div>
+<textarea id="why" aria-label="试用反馈" maxlength="400" placeholder="例如，在探头刚刚越线时，我宁愿再等一下。请勿填写个人信息。"></textarea>
+<div class="between"><button id="export">保存本次反馈</button><span class="sub" id="status" role="status"></span></div></section>
+<footer><p>预研模拟。画面来自 Python 回放的预计算结果。单次服务时长固定，首段设为时长的三分之一，模型默认接受全部候选。没有运行真实大模型，无法推断 Token 节省。窗口为 400 毫秒，时限是实验约定。</p>
+<p>“规则直达”和“直达加观察期”只在预先授权的两类信号上跳过模型审核，单列研究。截图识别在计时前完成。无联网请求，不上传反馈。</p>
+<p><a href="https://github.com/ingijy/agent-event-lab/tree/research/event-replay" rel="noreferrer" target="_blank">打开研究仓库</a></p></footer>
+</main>
+<script>
+"use strict";
+const {pages,names}=__REPORT_DATA__;
+const $=x=>document.getElementById(x);
+const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
+const source={probe:'外置探头',screen:'本机日历',organizer:'主办方',inbox:'收件箱',group:'群聊',chat:'用户提问',control:'用户设置',drop:'发送前撤下',skip:'取消',digest:'汇总',answer:'回复',push:'提醒'};
+const verdict={timely:'按时',optional:'可省提醒',wrong:'发错内容',stale:'提醒过期',late:'迟报',duplicate:'重复'};
+const pair=['A','B'], side={A:'global_rev',B:'hybrid'};
+let slots=1,service=350,t=0,stop=0,page,runs,raf=0,steps=[],vote='',duration=0;
+const val=x=>x==null?'—':x.toLocaleString('zh-CN');
+const rate=m=>m[2]?m[1]+'/'+m[2]:'—';
+const option=(s,k,v)=>{const o=el('option',v);o.value=k;s.add(o)};
+for(const [k,v] of Object.entries(pages))option($('scene'),k,v.title[0]);
+for(const k of pair){
+ const select=el('select');select.id='method'+k;select.setAttribute('aria-label','策略 '+k);
+ for(const [id,n] of Object.entries(names))option(select,id,n[0]);
+ const h=el('div','','between');h.append(el('span','策略 '+k,'token'),select);$(k).append(h);
+ for(const key of ['about','stats','facts','list','tip']){const block=el('div','',key);block.id=k+key;$(k).append(block)}
+ select.onchange=()=>{const other=k==='A'?'B':'A';if(side[other]===select.value)side[other]=side[k];side[k]=select.value;load()};
+}
+function press(id,v){for(const b of $(id).querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.v===v))}
+for(const id of ['slots','service'])$(id).onclick=e=>{const n=+e.target.dataset.v;if(!n)return;if(id==='slots')slots=n;else service=n;load()};
+function trace(){
+ const rows=page.inputs.map(([at,type,txt,seq])=>[at,source[type],txt+(type==='probe'?' °C':'')+' · #'+seq]);
+ for(const k of pair){const r=runs[side[k]];
+  for(const [at,txt,v] of r.events)rows.push([at,k+' · '+verdict[v],txt]);
+  for(const [at,tag,txt] of r.log)rows.push([at,k+' · '+source[tag],txt]);
+ }
+ return rows.sort((a,b)=>a[0]-b[0]);
+}
+function setVote(v){
+ vote=v;for(const b of $('votes').children)b.setAttribute('aria-pressed',String(b.textContent===v));
+}
+function load(){
+ pause();page=pages[$('scene').value];runs=page.runs[slots+'/'+service];press('slots',slots);press('service',service);
+ $('amount').textContent=page.inputs.length+' 个输入';$('name').textContent=page.title[0];$('desc').textContent=page.title[1];
+ $('table').replaceChildren();$('feed').replaceChildren();$('track').replaceChildren();$('status').textContent='';$('why').value='';setVote('');
+ for(const k of pair){
+  const id=side[k],r=runs[id],m=r.m;$('method'+k).value=id;$(k+'about').textContent=names[id][1];
+  const stats=$(k+'stats');stats.replaceChildren();
+  for(const [caption,number,c] of [['按时 / 应发',rate(m),m[1]<m[2]?'bad':'good'],['误打扰',m[3],m[3]?'bad':''],['聊天 P95 · ms',val(m[7]),''],['请求数',m[0],'']]){
+   const item=el('div');item.append(el('strong',number,c),el('small',caption));stats.append(item)}
+  $(k+'tip').textContent='全程合计　迟报 '+m[4]+'　漏报 '+m[5]+'　可省提醒 '+m[8];
+ }
+ for(const [id,{m}] of Object.entries(runs)){
+  const tr=el('tr','',Object.values(side).includes(id)?'picked':'');
+  for(const x of [names[id][0],rate(m),m[4],m[5],m[3],m[8],val(m[6]),val(m[7]),m[0]])tr.append(el('td',x));
+  $('table').append(tr);
+ }
+ const rows=trace();
+ for(const [at,src,text] of rows){const line=el('div');line.append(el('span',at+' ms','v'),el('span',src),el('span',text));$('feed').append(line)}
+ steps=[...new Set([0,...rows.map(x=>x[0]),...pair.flatMap(k=>runs[side[k]].calls.flatMap(c=>[c[0],c[1]]))])].sort((a,b)=>a-b);
+ stop=Math.max(steps.at(-1),1);$('seek').max=stop;
+ for(const [at,kind] of page.inputs){
+  const mark=el('i','',['chat','control'].includes(kind)?'user':['probe','group'].includes(kind)?'':'major');
+  mark.style.left='min(calc(100% - 4px),'+(at/stop*100)+'%)';$('track').append(mark)}
+ const a=runs[side.A].m,b=runs[side.B].m;
+ const delta=(x,unit)=>x===0?'相同':(x>0?'多 ':'少 ')+Math.abs(x).toLocaleString()+' '+unit;
+ let text='与 A 相比，B 的按时提醒数'+delta(b[1]-a[1],'条')+'，误打扰'+delta(b[3]-a[3],'次')+'，请求数'+delta(b[0]-a[0],'次')+'。';
+ if(a[7]!=null&&b[7]!=null)text+='聊天首段 P95 '+delta(b[7]-a[7],'毫秒')+'。';
+ if(Object.values(side).some(s=>['stable','relay'].includes(s)))text+='直达策略省去部分审核，请留意短暂提醒。';
+ $('analysis').textContent=text;draw(stop);
+}
+function draw(ms){
+ t=Math.round(Math.min(stop,Math.max(0,ms)));$('seek').value=t;
+ $('time').textContent=val(t)+' ms';$('end').textContent=' / '+val(stop)+' ms';
+ let last=null,n=0;
+ page.inputs.forEach((e,i)=>{if(e[0]<=t){n++;last=e}$('track').children[i].classList.toggle('future',e[0]>t)});
+ $('latest').textContent='已到达 '+n+'/'+page.inputs.length+(last?'　最近输入 · '+source[last[1]]+'　'+last[2]+(last[1]==='probe'?' °C':''):'');
+ for(const k of pair){
+  const run=runs[side[k]],list=$(k+'list');list.replaceChildren();
+  const active=run.calls.filter(c=>c[0]<=t&&c[1]>t).length;
+  $(k+'facts').textContent=(t===stop?'回放结束':'此刻占用 '+active+'/'+slots+' 个位置')+'　·　截至此刻的用户提醒';
+  const notes=run.events.filter(x=>x[0]<=t);
+  if(!notes.length)list.append(el('div','没有收到提醒','notice neutral'));
+  for(const [at,txt,v,route] of notes){
+   const box=el('div','',v==='timely'?'notice':v==='optional'?'notice neutral':'notice bad');
+   box.append(el('small',val(at)+' ms · '+verdict[v]+' · '+(route==='rule'?'本地直达':'模拟审核')),el('p',txt));list.append(box)}
+  const drop=run.log.filter(x=>x[0]<=t&&['drop','skip'].includes(x[1])).at(-1);
+  if(drop)list.append(el('div',drop[0]+' ms · '+drop[2],'note'));
+ }
+}
+function pause(){cancelAnimationFrame(raf);raf=0;$('play').textContent='回放'}
+$('play').onclick=()=>{
+ if(raf){pause();return}
+ if(t>=stop)draw(0);
+ const start=performance.now(),from=t;duration=Math.min(10000,Math.max(3400,stop*2));
+ $('play').textContent='暂停';
+ const frame=now=>{draw(from+(now-start)*stop/duration);if(t<stop)raf=requestAnimationFrame(frame);else pause()};
+ raf=requestAnimationFrame(frame);
+};
+$('start').onclick=()=>{pause();draw(0)};$('last').onclick=()=>{pause();draw(stop)};
+$('step').onclick=()=>{pause();draw(steps.find(v=>v>t)??0)};
+$('seek').oninput=e=>{pause();draw(+e.target.value)};
+$('scene').onchange=()=>{
+ const s=$('scene').value;
+ [side.A,side.B]=s==='change'?['global_rev','hybrid']:s==='recovery'?['relay','stable']:['withdraw','quiet','race'].includes(s)?['no_guard','delta']:s==='flood'?['fifo','hybrid']:['batch','hybrid'];load();
+};
+$('votes').onclick=e=>{if(e.target.tagName==='BUTTON')setVote(e.target.textContent)};
+$('export').onclick=()=>{
+ if(!vote&&!$('why').value.trim()){$('status').textContent='请先选择一项或填写理由。';return}
+ const obj={version:'02-03',scene:$('scene').value,slots,service,window:400,...side,vote,reason:$('why').value};
+ const u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=el('a');
+ a.href=u;a.download='feedback-'+obj.scene+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);$('status').textContent='已请求浏览器保存文件。';
+};
+load();
+</script>
+</body>
+</html>

@@ -8,3 +8,6 @@ local/
 recordings/
 raw/
 *.log
+build/
+dist/
+*.egg-info/
