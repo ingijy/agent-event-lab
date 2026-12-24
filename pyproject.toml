@@ -13,7 +13,8 @@ dependencies = []
 eventlab = "eventlab.cli:main"
 
 [tool.setuptools]
-packages = ["eventlab"]
+packages = ["eventlab", "eventlab.samples"]
 
 [tool.setuptools.package-data]
-eventlab = ["samples/*", "*.html"]
+eventlab = ["*.html"]
+"eventlab.samples" = ["*.json", "*.jsonl", "*.csv", "*.html", "*.txt", "*.png"]

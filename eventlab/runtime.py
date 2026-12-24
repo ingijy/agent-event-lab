@@ -5,7 +5,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from dataclasses import replace
 from itertools import count
 
-from .domain import State
+from .domain import State, VERIFY
 from .model import Job, fake, selected
 
 METHODS = ("fifo", "direct", "batch", "delta", "hybrid", "relay", "stable", "no_guard", "global_rev")
@@ -58,7 +58,7 @@ class Engine:
         elif card and self.method in ("relay", "stable") and event.source in {"organizer", "probe"}:
             if self.method == "stable" and event.source == "probe":
                 self.probe_pending, self.probe_due = card, at + 250
-            elif reason == "提醒":
+            elif card.text != VERIFY:
                 self.inline.append(card)
             else:
                 self.queue(Job("event", at, (event,), (card,)))
@@ -72,7 +72,8 @@ class Engine:
             self.queue(Job("event", at, (event,), (card,)))
 
     def timer(self):
-        return min((x for x in (self.flush_at, self.digest_at, self.probe_due, self.state.expiry) if x is not None), default=None)
+        deadlines = self.flush_at, self.digest_at, self.probe_due, self.state.expiry
+        return min((x for x in deadlines if x is not None), default=None)
 
     def flush(self, at):
         self.state.expire(at)
@@ -83,7 +84,9 @@ class Engine:
         if not self.state.digest:
             self.digest_at = None
         if self.probe_due is not None and at >= self.probe_due:
-            if self.state.current(self.probe_pending):
+            if not self.state.fresh_sample(at):
+                self.log(at, "skip", "观察期缺少近期读数，探头状态未知")
+            elif self.state.current(self.probe_pending):
                 self.publish(self.probe_pending, at, "rule")
             else:
                 self.log(at, "skip", "观察期内状态变化，撤下探头提醒")
@@ -106,7 +109,7 @@ class Engine:
         while self.pending:
             _, _, job = heapq.heappop(self.pending)
             if job.kind == "chat":
-                job = replace(job, context=self.state.context())
+                job = replace(job, context=self.state.context(job.events[0].value, at))
             elif job.kind == "digest":
                 if job.epoch != self.state.digest_epoch or "digest" not in self.state.allowed:
                     continue
@@ -131,10 +134,16 @@ class Engine:
         })
         if job.kind == "chat":
             first = None if reply.first_ms is None else start - job.ready + reply.first_ms
-            r["chats"].append({"at": job.ready, "wait": start - job.ready, "first": first,
-                               "done": end - job.ready, "question": job.events[0].value,
-                               "answer": reply.text})
-            self.log(end, "answer", reply.text)
+            question = job.events[0].value
+            current = self.state.context(question, end)
+            changed = current != job.context
+            answer = ("生成期间状态有变化。最新记录：" + current) if changed else reply.text
+            r["chats"].append({
+                "at": job.ready, "wait": start - job.ready, "first": first,
+                "done": end - job.ready, "question": question, "answer": answer,
+                "substituted": changed, "at_start": job.context,
+            })
+            self.log(end, "answer", answer)
             return
         if job.kind == "digest":
             if job.epoch == self.state.digest_epoch and "digest" in self.state.allowed:
@@ -158,10 +167,13 @@ class Engine:
         if card.generation in self.seen:
             return
         self.seen.add(card.generation)
+        display = card.text
+        if card.key == "case" and not self.state.fresh_sample(at):
+            display = f"{card.start} ms 时曾记录「{card.text}」，当前读数已过期。"
         self.out["notifications"].append(
-            {"at": at, "key": card.key, "text": card.text, "route": route}
+            {"at": at, "key": card.key, "text": card.text, "display": display, "route": route}
         )
-        self.log(at, "push", card.text)
+        self.log(at, "push", display)
 
 
 def validate(events):
@@ -212,10 +224,8 @@ def realtime(events, model, *, max_calls=500, **options):
         while i < len(events) or active or engine.timer() is not None or engine.pending:
             now = clock()
             while i < len(events) and events[i].at <= now:
-                timer = engine.timer()
-                while timer is not None and timer < events[i].at:
-                    engine.flush(timer)
-                    timer = engine.timer()
+                # If the OS woke us late, process all arrivals before publishing.
+                # Never backdate a rule-based notice to its scheduled wake-up.
                 engine.arrive(events[i])
                 i += 1
             engine.flush(now)

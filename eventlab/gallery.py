@@ -4,6 +4,8 @@ from pathlib import Path
 
 from .feeds import SCENES, stream
 from .runtime import METHODS, simulate
+from .probes import crossing
+from .pressure import pressure, compare
 from .scoring import measure
 
 SCENE_NAMES = {
@@ -35,11 +37,11 @@ TITLES = {
 
 def compact(run, scene):
     m = measure(run, scene)
-    events = [[n["at"], n["text"], v, n["route"]] for n, v in
+    events = [[n["at"], n["display"], v, n["route"]] for n, v in
               zip(run["notifications"], m["verdicts"])]
     log = [line for line in run["log"] if line[1] in {"answer", "drop", "skip", "digest"}]
     summary = [m[k] for k in ("requests", "timely", "expected", "bad", "late", "missed",
-                               "alert_p95", "chat_p95", "optional")]
+                               "alert_p95", "chat_p95", "optional", "response_p95")]
     return {"m": summary, "events": events, "log": log, "calls": [
         [c["start"], c["end"], c["kind"]] for c in run["calls"]
     ]}
@@ -59,5 +61,9 @@ def render():
         signals = [[e.at, e.source, e.value, e.seq] for e in inputs]
         pages[scene] = {"title": SCENE_NAMES[scene], "inputs": signals, "runs": runs}
     template = Path(__file__).with_name("gallery.html").read_text(encoding="utf-8")
-    data = json.dumps({"pages": pages, "names": TITLES}, ensure_ascii=False, separators=(",", ":"))
+    dataset = {
+        "pages": pages, "names": TITLES, "cross": crossing(detail=True),
+        "stress": {"without": pressure(), "with": pressure(with_topic=True), "volume": compare()},
+    }
+    data = json.dumps(dataset, ensure_ascii=False, separators=(",", ":"))
     return template.replace("__REPORT_DATA__", data.replace("<", "\\u003c"))

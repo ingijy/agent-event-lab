@@ -11,9 +11,10 @@ RULES = {
     "只提醒设备异常": {"case"},
     "只提醒直接提到我的消息": {"inbox"},
     "暂停所有提醒": set(),
-    "恢复全部提醒": {"gate", "case", "inbox", "digest"},
+    "恢复全部提醒": {"gate", "case", "inbox", "digest", "watch"},
 }
 VERIFY = "集合地点有冲突，请核实"
+MAX_GAP_MS = 100  # Fixture cadence is 40 ms. Not a hardware specification.
 HOT = "样品箱温度持续高于演示阈值"
 
 
@@ -59,6 +60,22 @@ class Card:
     start: int
 
 
+def watch_command(text):
+    text = text.strip().rstrip("。！!")
+    if text == "取消群聊关注":
+        return ""
+    match = re.fullmatch(r"请?关注群里关于([^，。！？\n]{1,24})的请求", text)
+    return match[1] if match else None
+
+
+def asks_for_action(text, topic):
+    if not topic or topic.casefold() not in text.casefold():
+        return False
+    if re.search(r"无需|不用|不必|已完成|请忽略|取消请求", text):
+        return False
+    return bool(re.search(r"麻烦|请(?!假)|能否|能不能|帮忙|能帮|可以帮|谁能", text))
+
+
 def parse_rule(text):
     """A deliberately closed grammar, applied only on the user's control channel."""
     text = text.strip().rstrip("。！!")
@@ -78,6 +95,7 @@ class State:
 
     def __init__(self, global_revision=False):
         self.global_revision = global_revision
+        self.watch = ""
         self.allowed = RULES["恢复全部提醒"]
         self.persistent = self.allowed
         self.expiry = None
@@ -91,8 +109,8 @@ class State:
         self.digest = []
         self.digest_epoch = 0
 
-    def _set(self, event, text, category):
-        key = event.key if category == "inbox" else category
+    def _set(self, event, text, category, *, subject=None):
+        key = subject or (event.key if category == "inbox" else category)
         if not text or category not in self.allowed:
             self.cards.pop(key, None)
             return None, "撤下" if not text else "按偏好静默"
@@ -139,7 +157,8 @@ class State:
         self.expire(e.at)
         if e.source == "chat":
             return None, "对话"
-        if e.source == "control" and not parse_rule(e.value):
+        watch = watch_command(e.value) if e.source == "control" else None
+        if e.source == "control" and watch is None and not parse_rule(e.value):
             return None, "规则未识别，保留原设置"
         channel = e.source, e.key
         prev = self.latest.get(channel)
@@ -154,6 +173,11 @@ class State:
             return None, "同版本冲突，保留原记录"
         self.latest[channel] = e
         if e.source == "control":
+            if watch is not None:
+                self.watch = watch
+                self.cards = {k: c for k, c in self.cards.items()
+                              if c.category != "watch" or asks_for_action(c.text, self.watch)}
+                return None, "关注词已更新" if watch else "关注词已取消"
             name, duration = parse_rule(e.value)
             self._allow(RULES[name])
             self.expiry = None if duration is None else e.at + duration
@@ -166,6 +190,12 @@ class State:
         if e.source in {"screen", "organizer"}:
             return self._gate(e)
         if e.source == "group":
+            subject = "group/" + e.key
+            if e.value.startswith("@我 "):
+                return self._set(e, e.value, "inbox", subject=subject)
+            if asks_for_action(e.value, self.watch):
+                return self._set(e, e.value, "watch", subject=subject)
+            self.cards.pop(subject, None)
             if e.key == "gate" and e.value in LOCATIONS:
                 if self.place and e.issued < self.place.issued:
                     return None, "过时转述"
@@ -182,6 +212,12 @@ class State:
             return self._set(e, text, "inbox")
         if e.source == "probe":
             reading = float(e.value)
+            if prev and (e.at - prev.at > MAX_GAP_MS or e.issued - prev.issued > MAX_GAP_MS):
+                self.run, self.hot = 0, False
+                self.cards.pop("case", None)
+            if e.at - e.issued > MAX_GAP_MS:
+                self.run = 0
+                return None, "探头样本过旧"
             self.run = self.run + 1 if reading >= 32 else 0
             if self.run >= 3 and not self.hot:
                 self.hot = True
@@ -195,8 +231,12 @@ class State:
     def current(self, card):
         return self.cards.get(card.key) == card
 
-    def context(self):
-        place = self.cards.get("gate")
+    def fresh_sample(self, at):
+        last = self.latest.get(("probe", "case"))
+        return last is not None and 0 <= at - last.issued <= MAX_GAP_MS
+
+    def context(self, question="", at=None):
+        """Use only relevant fields for the two structured status questions."""
         if self.conflict_at is not None:
             location = VERIFY
         elif self.place and self.place.value != "取消":
@@ -207,4 +247,12 @@ class State:
         temperature = "未收到探头数据" if not probe else (
             HOT if self.hot else "样品箱尚无持续异常"
         )
-        return (place.text if place else location) + "。" + temperature + "。"
+        if at is not None and probe and not self.fresh_sample(at):
+            temperature = "探头数据已过期，当前温度未知"
+        gate_only = any(word in question for word in ("门", "地点", "集合"))
+        case_only = any(word in question for word in ("探头", "样品箱", "温度"))
+        if gate_only and not case_only:
+            return location + "。"
+        if case_only and not gate_only:
+            return temperature + "。"
+        return location + "。" + temperature + "。"

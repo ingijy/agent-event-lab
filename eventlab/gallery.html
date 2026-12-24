@@ -49,9 +49,9 @@ h1{font-size:27px}.twos{gap:10px}.panel{padding:14px}.stats strong{font-size:18p
 </head>
 <body>
 <header><div class="wrap">
-<div class="brand"><div class="identity"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 12h5l4-9 6 18 4-9h4" stroke="#88dbbe" stroke-width="2.3" stroke-linecap="round"/><circle cx="28" cy="12" r="3" fill="#ffb980"/></svg>AGENT EVENT LAB</div><div class="flag">预研 02–03　·　离线模拟</div></div>
+<div class="brand"><div class="identity"><svg viewBox="0 0 32 24" fill="none" aria-hidden="true"><path d="M2 12h5l4-9 6 18 4-9h4" stroke="#88dbbe" stroke-width="2.3" stroke-linecap="round"/><circle cx="28" cy="12" r="3" fill="#ffb980"/></svg>AGENT EVENT LAB</div><div class="flag">预研 02–04　·　离线模拟</div></div>
 <div class="head"><div><h1>提醒还来得及吗？</h1><p>把同一组消息交给两种策略，看看用户会收到什么。拖动时间轴，或让事件逐条发生。</p></div>
-<div><label for="scene">选择回放情境</label><select id="scene"></select></div></div></div></header>
+<div><label for="scene">选择回放情境（共 12 组）</label><select id="scene"></select></div></div></div></header>
 <main>
 <div class="controls">
 <div class="buttons" id="slots"><span>模型并发</span><button data-v="1">1</button><button data-v="2">2</button></div>
@@ -66,9 +66,25 @@ h1{font-size:27px}.twos{gap:10px}.panel{padding:14px}.stats strong{font-size:18p
 </section>
 <div class="twos"><article class="panel side" id="A"></article><article class="panel side" id="B"></article></div>
 <div class="explain" id="analysis"></div>
-<details class="panel" open><summary>九种策略的完整结果</summary><div class="table"><table><thead><tr><th>策略</th><th>按时 / 应发</th><th>迟报</th><th>漏报</th><th>误打扰</th><th>可省提醒</th><th>提醒 P95</th><th>聊天 P95</th><th>请求数</th></tr></thead><tbody id="table"></tbody></table></div>
-<p class="note">单位为毫秒。“可省提醒”指发出时仍有效，但很快失效的提醒。误打扰包括过期、重复和错误提醒。P95 只统计已送达或有首段的请求，未发生的项目记为 —。</p></details>
+<section class="panel">
+<div class="between"><h3>试一试　话说到一半，地点改了</h3></div>
+<p class="note">独立实验，固定采用混合调度。第 0 毫秒日历写着南门，第 30 毫秒用户问路。拖动滑块，改变主办方更正为北门的时刻。上方并发数和单次占用同样生效。</p>
+<label for="when" id="whenlabel"></label>
+<input type="range" id="when" value="100" min="0" max="1000" step="10">
+<div class="twos" style="margin:0"><article class="notice neutral"><small>开始生成时的状态</small><p id="prior"></p></article>
+<article class="notice"><small>真正交付的答复</small><p id="current"></p></article></div>
+<p class="note" id="boundary"></p></section>
+<details class="panel" open><summary>九种策略的完整结果</summary><div class="table"><table><thead><tr><th>策略</th><th>按时 / 应发</th><th>迟报</th><th>漏报</th><th>误打扰</th><th>可省提醒</th><th>提醒 P95</th><th>模型首段 P95</th><th>完整回复 P95</th><th>请求数</th></tr></thead><tbody id="table"></tbody></table></div>
+<p class="note">单位为毫秒。“可省提醒”指发出时仍有效，但很快失效的提醒。误打扰包括过期、重复和错误提醒。首段是模型首次返回内容的时间。系统等回复生成并复查后才交付。P95 只统计有相应记录的请求。缺失记为 —，小样本时 P95 往往就是最大值。</p></details>
 <details class="panel"><summary>逐条查看输入与输出</summary><div class="feed" id="feed"></div></details>
+<details open class="panel">
+<summary>把请求藏进 5,000 条群消息里</summary>
+<p class="note">假设你负责演示。分别把下列消息放在开头、中间、结尾，观察混合调度会提醒几次。这组实验固定单并发、350 毫秒，不随上方参数改变。</p>
+<div class="feedback"><select id="wording" aria-label="群聊措辞">
+<option value="implicit">只提到职责</option><option value="explicit">明确提到我</option><option value="ordinary">普通进度</option>
+</select><label><input id="watch" type="checkbox"> 我已说过“关注群里关于演示的请求”</label></div>
+<div class="draft"><div id="sample" class="notice neutral"></div><p id="effect" class="note" aria-live="polite"></p></div>
+<p class="note" id="pressurefoot"></p></details>
 <section class="panel"><h3>哪一边更合你的心意？</h3><p class="sub">选好后可记下理由，把反馈保存到自己的设备。切换情境或策略会清除此处的选择。</p>
 <div class="feedback" id="votes"><button>A 更合适</button><button>B 更合适</button><button>都能接受</button><button>都不满意</button></div>
 <textarea id="why" aria-label="试用反馈" maxlength="400" placeholder="例如，在探头刚刚越线时，我宁愿再等一下。请勿填写个人信息。"></textarea>
@@ -79,7 +95,7 @@ h1{font-size:27px}.twos{gap:10px}.panel{padding:14px}.stats strong{font-size:18p
 </main>
 <script>
 "use strict";
-const {pages,names}=__REPORT_DATA__;
+const {pages,names,cross,stress}=__REPORT_DATA__;
 const $=x=>document.getElementById(x);
 const el=(tag,text='',cls='')=>{const n=document.createElement(tag);n.textContent=text;n.className=cls;return n};
 const source={probe:'外置探头',screen:'本机日历',organizer:'主办方',inbox:'收件箱',group:'群聊',chat:'用户提问',control:'用户设置',drop:'发送前撤下',skip:'取消',digest:'汇总',answer:'回复',push:'提醒'};
@@ -110,20 +126,39 @@ function trace(){
 function setVote(v){
  vote=v;for(const b of $('votes').children)b.setAttribute('aria-pressed',String(b.textContent===v));
 }
+function interest(){
+ const key=$('wording').value, focus=$('watch').checked;
+ const note={implicit:'今天负责演示的同学，麻烦马上确认会场变更',explicit:'@我 请马上确认会场变更',ordinary:'今天负责演示的同学已经确认会场变更'};
+ const row=stress[focus?'with':'without'][key];
+ $('sample').textContent=note[key];
+ const miss=row.expected_push-row.observed_push;
+ $('effect').textContent='3 次回放，预期提醒 '+row.expected_push+' 次，实际提醒 '+row.observed_push+' 次。'+(miss?'没有直接提及，也没有职责信息。试着勾选关注规则。':'这里按短语匹配。换成不同措辞时仍可能漏报或误报。');
+ $('effect').className='note '+(miss?'bad':'good');
+ const v=stress.volume;
+ $('pressurefoot').textContent='将直接提及放在中间时，固定窗口和混合策略都用了 '+v.hybrid.requests+' 次请求，但送入的文本分别为 '+val(v.batch.content_bytes)+' 和 '+val(v.hybrid.content_bytes)+' 字节。后者只抽取最后 8 条普通群聊做汇总。';
+}
+$('wording').onchange=interest;$('watch').onchange=interest;interest();
+function crossing(){
+ const when=+$('when').value, [before,after,end]=cross[slots+'/'+service][when/10];
+ $('whenlabel').textContent='更正时刻 '+when+' ms　·　回复交付 '+end+' ms';
+ $('prior').textContent=before;$('current').textContent=after;
+ $('boundary').textContent=when===0?'同一时刻，两条可靠消息互相矛盾，提示核实。':when<=30?'提问时已收到更正。':when<=end?'回复生成期间发生变化，交付前换成最新状态。':'更正抵达时回复已经送出。下一步要靠主动提醒补救。';
+}
+$('when').oninput=crossing;
 function load(){
- pause();page=pages[$('scene').value];runs=page.runs[slots+'/'+service];press('slots',slots);press('service',service);
+ pause();crossing();page=pages[$('scene').value];runs=page.runs[slots+'/'+service];press('slots',slots);press('service',service);
  $('amount').textContent=page.inputs.length+' 个输入';$('name').textContent=page.title[0];$('desc').textContent=page.title[1];
  $('table').replaceChildren();$('feed').replaceChildren();$('track').replaceChildren();$('status').textContent='';$('why').value='';setVote('');
  for(const k of pair){
   const id=side[k],r=runs[id],m=r.m;$('method'+k).value=id;$(k+'about').textContent=names[id][1];
   const stats=$(k+'stats');stats.replaceChildren();
-  for(const [caption,number,c] of [['按时 / 应发',rate(m),m[1]<m[2]?'bad':'good'],['误打扰',m[3],m[3]?'bad':''],['聊天 P95 · ms',val(m[7]),''],['请求数',m[0],'']]){
+  for(const [caption,number,c] of [['按时 / 应发',rate(m),m[1]<m[2]?'bad':'good'],['误打扰',m[3],m[3]?'bad':''],['模型首段 P95 · ms',val(m[7]),''],['请求数',m[0],'']]){
    const item=el('div');item.append(el('strong',number,c),el('small',caption));stats.append(item)}
   $(k+'tip').textContent='全程合计　迟报 '+m[4]+'　漏报 '+m[5]+'　可省提醒 '+m[8];
  }
  for(const [id,{m}] of Object.entries(runs)){
   const tr=el('tr','',Object.values(side).includes(id)?'picked':'');
-  for(const x of [names[id][0],rate(m),m[4],m[5],m[3],m[8],val(m[6]),val(m[7]),m[0]])tr.append(el('td',x));
+  for(const x of [names[id][0],rate(m),m[4],m[5],m[3],m[8],val(m[6]),val(m[7]),val(m[9]),m[0]])tr.append(el('td',x));
   $('table').append(tr);
  }
  const rows=trace();
@@ -136,7 +171,7 @@ function load(){
  const a=runs[side.A].m,b=runs[side.B].m;
  const delta=(x,unit)=>x===0?'相同':(x>0?'多 ':'少 ')+Math.abs(x).toLocaleString()+' '+unit;
  let text='与 A 相比，B 的按时提醒数'+delta(b[1]-a[1],'条')+'，误打扰'+delta(b[3]-a[3],'次')+'，请求数'+delta(b[0]-a[0],'次')+'。';
- if(a[7]!=null&&b[7]!=null)text+='聊天首段 P95 '+delta(b[7]-a[7],'毫秒')+'。';
+ if(a[7]!=null&&b[7]!=null)text+='聊天的模型首段 P95 '+delta(b[7]-a[7],'毫秒')+'。';
  if(Object.values(side).some(s=>['stable','relay'].includes(s)))text+='直达策略省去部分审核，请留意短暂提醒。';
  $('analysis').textContent=text;draw(stop);
 }
@@ -155,6 +190,8 @@ function draw(ms){
   for(const [at,txt,v,route] of notes){
    const box=el('div','',v==='timely'?'notice':v==='optional'?'notice neutral':'notice bad');
    box.append(el('small',val(at)+' ms · '+verdict[v]+' · '+(route==='rule'?'本地直达':'模拟审核')),el('p',txt));list.append(box)}
+  const lastAnswer=run.log.filter(x=>x[0]<=t&&x[1]==='answer').at(-1);
+  if(lastAnswer)list.append(el('div',lastAnswer[0]+' ms · 最近回复　'+lastAnswer[2],'note'));
   const drop=run.log.filter(x=>x[0]<=t&&['drop','skip'].includes(x[1])).at(-1);
   if(drop)list.append(el('div',drop[0]+' ms · '+drop[2],'note'));
  }
@@ -178,7 +215,7 @@ $('scene').onchange=()=>{
 $('votes').onclick=e=>{if(e.target.tagName==='BUTTON')setVote(e.target.textContent)};
 $('export').onclick=()=>{
  if(!vote&&!$('why').value.trim()){$('status').textContent='请先选择一项或填写理由。';return}
- const obj={version:'02-03',scene:$('scene').value,slots,service,window:400,...side,vote,reason:$('why').value};
+ const obj={version:'02-04',scene:$('scene').value,slots,service,window:400,...side,correctionMs:+$('when').value,watch:$('watch').checked,variant:$('wording').value,vote,reason:$('why').value};
  const u=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'})),a=el('a');
  a.href=u;a.download='feedback-'+obj.scene+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);$('status').textContent='已请求浏览器保存文件。';
 };

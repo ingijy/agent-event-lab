@@ -3,6 +3,8 @@ import argparse
 import hashlib
 import json
 import sys
+import subprocess
+import http.client
 from dataclasses import asdict
 from pathlib import Path
 
@@ -65,11 +67,11 @@ def parse(argv=None):
 
 
 def additional(specs, events):
-    from .domain import parse_rule
+    from .domain import parse_rule, watch_command
     sequence = max((e.seq for e in events if e.source == "control"), default=0)
-    for i, spec in enumerate(specs, 1):
+    for i, spec in enumerate(sorted(specs, key=lambda s: int(s.partition(":")[0])), 1):
         time, _, text = spec.partition(":")
-        rule = parse_rule(text)
+        rule = parse_rule(text) or watch_command(text) is not None
         yield Event(int(time), "control" if rule else "chat",
                     "manual", sequence+i, text)
 
@@ -126,8 +128,9 @@ def main(argv=None):
         if a.action == "gallery":
             from .gallery import render
             path = a.out or Path("eventlab.html")
-            with path.open("x", encoding="utf-8") as f:
-                f.write(render())
+            html = render()
+            with path.open("x", encoding="utf-8", newline="") as f:
+                f.write(html)
             print(path)
             return
         if a.action == "sweep":
@@ -142,5 +145,5 @@ def main(argv=None):
             with a.out.open("x", encoding="utf-8") as out:
                 json.dump(rows, out, ensure_ascii=False, indent=2, allow_nan=False)
                 out.write("\n")
-    except (ValueError, RuntimeError, OSError) as err:
+    except (ValueError, RuntimeError, OSError, subprocess.SubprocessError, http.client.HTTPException) as err:
         raise SystemExit(f"Replay stopped: {err}") from err

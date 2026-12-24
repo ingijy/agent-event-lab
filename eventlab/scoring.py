@@ -69,7 +69,10 @@ def measure(run, scene=None):
         requests=len(calls), total_tokens=total, missing_usage=sum(c["usage"] is None for c in calls),
         content_bytes=sum(c["bytes"] for c in calls), peak=run["max_pending"],
         chat_count=len(chats), first_count=len(first), chat_p50=percentile(first, .5),
-        chat_p95=percentile(first, .95), last_ms=max((c["end"] for c in calls), default=0),
+        chat_p95=percentile(first, .95),
+        response_p95=percentile([c["done"] for c in chats], .95),
+        substituted=sum(c["substituted"] for c in chats),
+        last_ms=max((c["end"] for c in calls), default=0),
         invalid=run["invalid"], suppressed=run["dropped"],
     )
     if scene is not None:
