@@ -28,8 +28,21 @@ class TestReview(unittest.TestCase):
     def test_one_wrong_order_can_have_two_extra_recipients(self):
         runs = [trial("B0", r) for r in (0, 1)] + [trial("R", r, 100) for r in (0, 1)]
         result = recount(runs, [[[]]])
-        self.assertEqual((result.wrong_orders, result.extra["push"]), (1, 2))
+        self.assertEqual((result.wrong_orders, len(result.paired("push")[2])), (1, 2))
         self.assertEqual(result.costs["R"], {"group": 22, "event": 6, "chat": 8})
+
+    def test_wrong_recipient_changes_on_the_same_order(self):
+        runs = [trial("B0", 0, 10), trial("B0", 1), trial("R", 0), trial("R", 1, 10)]
+        result = recount(runs, [[[]]])
+        self.assertEqual(result.paired("push"), (set(), {(0, 0, 4)}, {(0, 1, 4)}))
+        self.assertEqual(result.paired("digest"), (set(), set(), set()))
+
+    def test_same_delivery_in_different_channels_is_not_shared(self):
+        original = trial("B0", 0, 10)
+        original["receipts"][0]["channel"] = "digest"
+        result = recount([original, trial("R", 0, 10)], [[[]]])
+        self.assertEqual(result.paired("push"), (set(), set(), {(0, 0, 4)}))
+        self.assertEqual(result.paired("digest"), (set(), {(0, 0, 4)}, set()))
 
     def test_due_time_and_recipient_identity_are_separate(self):
         runs = [trial("B0", r) for r in (0, 1)]

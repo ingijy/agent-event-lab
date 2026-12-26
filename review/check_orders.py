@@ -34,17 +34,23 @@ class Counts(NamedTuple):
     costs: dict
     scenes: dict
     writes: Counter
-    extra: Counter
+    incorrect: dict
     wrong_orders: int
     required: int
     on_time: int
     passed_streams: int
 
+    def paired(self, channel):
+        baseline = self.incorrect.get(("B0", channel), set())
+        candidate = self.incorrect.get(("R", channel), set())
+        return baseline & candidate, baseline - candidate, candidate - baseline
+
 
 def recount(trials, targets):
     costs = defaultdict(Counter)
     scenes = defaultdict(Counter)
-    writes, extra = Counter(), Counter()
+    writes = Counter()
+    incorrect = defaultdict(set)
     wrong = set()
     required = on_time = passed = 0
     per_run = {}
@@ -58,24 +64,28 @@ def recount(trials, targets):
             costs[arm][kind] += tokens
             scenes[arm][scene] += tokens
             per_run[arm, scene, role] += tokens
-        if arm != "R":
+        if arm not in ("B0", "R"):
             continue
         received = {row["event"]: row for row in run["receipts"]}
         for index, (event, order) in enumerate(orders.items()):
             wanted = role in targets[scene][index]
+            if not wanted and event in received:
+                channel = received[event]["channel"]
+                incorrect[arm, channel].add((scene, role, event))
+            if arm != "R":
+                continue
             required += wanted
             if wanted != (event in received):
                 wrong.add((scene, index))
             if event in received:
                 row = received[event]
                 writes[row["channel"]] += 1
-                extra[row["channel"]] += not wanted
                 on_time += wanted and row["end"] - order["sent"] <= 3000
 
     for (arm, scene, role), cost in per_run.items():
         if arm == "R":
             passed += 5 * cost <= per_run["B0", scene, role]
-    return Counts(costs, scenes, writes, extra, len(wrong), required, on_time, passed)
+    return Counts(costs, scenes, writes, dict(incorrect), len(wrong), required, on_time, passed)
 
 
 def savings_without(scenes, count):
@@ -96,7 +106,7 @@ def report(root):
     trials = [json.loads(line, parse_float=Decimal)
               for line in evidence(root, "runs.jsonl").splitlines()]
     result = recount(trials, targets)
-    costs, writes, extra = result.costs, result.writes, result.extra
+    costs = result.costs
     for arm in ("B0", "B1", "R"):
         bill = costs[arm]
         print(f"{arm}  群工单 {bill['group']:,}  其他事件 {bill['event']:,}  "
@@ -107,8 +117,12 @@ def report(root):
           f"整场对 B1 节省 {1-r/costs['B1'].total():.2%}")
     print(f"其他事件占总节省的 {(costs['B0']['event']-costs['R']['event'])/(b-r):.2%}")
     total = sum(map(len, targets))
-    print(f"R 按时应收 {result.on_time}/{result.required}，整单全对 {total-result.wrong_orders}/{total}，"
-          f"多余弹窗 {extra['push']}/{writes['push']}，清单错项 {extra['digest']}/{writes['digest']}")
+    print(f"R 按时应收 {result.on_time}/{result.required}，整单全对 {total-result.wrong_orders}/{total}")
+    for channel, name in (("push", "弹窗"), ("digest", "清单")):
+        both, removed, added = result.paired(channel)
+        print(f"R {name}错收 {len(both)+len(added)}/{result.writes[channel]}，"
+              f"共同 {len(both)}，仅 B0 {len(removed)}，仅 R {len(added)}")
+        print("  仅 R 错收 (scene, role, event)", sorted(added))
     streams = sum(t["arm"] == "R" for t in trials)
     print(f"逐流节省至少八成 {result.passed_streams}/{streams}")
     for k in (1, 2):
