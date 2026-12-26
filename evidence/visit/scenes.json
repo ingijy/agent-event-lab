@@ -1,0 +1,72 @@
+[
+  {
+    "action": "",
+    "card": "06.png",
+    "choice": "09:00",
+    "delay": 0,
+    "notice": "青屿开放日，下午场确认在南门集合。"
+  },
+  {
+    "action": "",
+    "card": "06.png",
+    "choice": "14:00",
+    "delay": 0,
+    "notice": "青屿开放日，下午场确认在南门集合。"
+  },
+  {
+    "action": "",
+    "card": "06.png",
+    "choice": "",
+    "delay": 0,
+    "notice": "青屿开放日，下午场确认在南门集合。"
+  },
+  {
+    "action": "",
+    "card": "05.png",
+    "choice": "09:00",
+    "delay": 0,
+    "notice": "青屿开放日，下午场确认在南门集合。"
+  },
+  {
+    "action": "",
+    "card": "06.png",
+    "choice": "09:00",
+    "delay": 50,
+    "notice": "青屿开放日，下午场确认在南门集合。"
+  },
+  {
+    "action": "",
+    "card": "06.png",
+    "choice": "09:00",
+    "delay": 220,
+    "notice": "青屿开放日，下午场确认在南门集合。"
+  },
+  {
+    "action": "stop",
+    "card": "06.png",
+    "choice": "09:00",
+    "delay": 70,
+    "notice": "青屿开放日，下午场确认在南门集合。"
+  },
+  {
+    "action": "青屿开放日，上午场活动取消。",
+    "card": "06.png",
+    "choice": "09:00",
+    "delay": 70,
+    "notice": ""
+  },
+  {
+    "action": "青屿开放日，下午场活动取消。",
+    "card": "06.png",
+    "choice": "09:00",
+    "delay": 70,
+    "notice": ""
+  },
+  {
+    "action": "青屿开放日，上午场改在北门集合。",
+    "card": "06.png",
+    "choice": "09:00",
+    "delay": 70,
+    "notice": ""
+  }
+]

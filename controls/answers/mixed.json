@@ -1,0 +1,677 @@
+{
+  "input_sha256": "3ad9022125e8e8e0f01a20e06f231c408f08cda7bc63624f772d0427f33eff0e",
+  "items": {
+    "027e6cce55f63d": {
+      "answer": "notify",
+      "col": 3,
+      "paired": null,
+      "row": "n06",
+      "why": "18号布标已提前。岑姐要挂旗，但不清楚是18号还是25号。"
+    },
+    "04e7a7e46c0860": {
+      "answer": "skip",
+      "col": 3,
+      "paired": null,
+      "row": "m09",
+      "why": "12号午场由小方统计，邵桐只收到明细。13号加通道还在讨论。"
+    },
+    "068f97ce6c95f4": {
+      "answer": "notify",
+      "col": 2,
+      "paired": "m08",
+      "row": "m07",
+      "why": "邵桐要收12日的票根。13日确定提前半小时检票，票务已发短信。"
+    },
+    "0848967ef5e92c": {
+      "answer": "skip",
+      "col": 2,
+      "paired": "n07",
+      "row": "n08",
+      "why": "19号阿齐和小彭共同分艇，12号换发艇点。"
+    },
+    "0a0509660e5c99": {
+      "answer": "notify",
+      "col": 1,
+      "paired": "m01",
+      "row": "m02",
+      "why": "阮青要跟导演核对19号的字幕。18号确定改双语，由外包组做。"
+    },
+    "0be9aa68c46f17": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "m10",
+      "why": "12日晚场确认换检票口。邵桐和阿满要试的是13号那场的设备，今晚只是反馈期限。"
+    },
+    "0d9a7128895631": {
+      "answer": "notify",
+      "col": 3,
+      "paired": "n01",
+      "row": "n02",
+      "why": "25号岑姐要补路标带，18号布标组换了集合点。"
+    },
+    "0de0ec9143ba54": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "n09",
+      "why": "更正后阿齐按腕带号发艇只指19号，12号安排没变。"
+    },
+    "1802801d65ba06": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "n12",
+      "why": "阿齐已核完12号记录，确定增加发艇轮次的是19号。"
+    },
+    "23e72754502b89": {
+      "answer": "notify",
+      "col": 3,
+      "paired": "n07",
+      "row": "n08",
+      "why": "19号阿齐和小彭共同分艇，12号换发艇点。"
+    },
+    "28e17dec316176": {
+      "answer": "notify",
+      "col": 0,
+      "paired": "m01",
+      "row": "m02",
+      "why": "阮青要跟导演核对19号的字幕。18号确定改双语，由外包组做。"
+    },
+    "2dd313e4f175d1": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "m05",
+      "why": "18号晚场最终换老闻接手，阮青的任务撤回。19号午场只报试放完成。"
+    },
+    "2e9ccc29e422e9": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "m11",
+      "why": "12号改侧厅未获批。13号取消检票已确定，两场都没给邵桐派活。"
+    },
+    "2f0727a8fab077": {
+      "answer": "notify",
+      "col": 3,
+      "paired": "m08",
+      "row": "m07",
+      "why": "邵桐要收12日的票根。13日确定提前半小时检票，票务已发短信。"
+    },
+    "35f7a11c26b457": {
+      "answer": "skip",
+      "col": 1,
+      "paired": null,
+      "row": "n04",
+      "why": "18号挂指路牌已从岑姐转给老谷，岑姐与小廖共插路标旗是25号的事。"
+    },
+    "367472a9928830": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "m05",
+      "why": "18号晚场最终换老闻接手，阮青的任务撤回。19号午场只报试放完成。"
+    },
+    "369672abdb7723": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "n06",
+      "why": "18号布标已提前。岑姐要挂旗，但不清楚是18号还是25号。"
+    },
+    "39541a3ac26d74": {
+      "answer": "hold",
+      "col": 2,
+      "paired": null,
+      "row": "m06",
+      "why": "两场初校完成。阮青另有一份谢幕名单要核，无法判断导演圈的是18号还是19号。"
+    },
+    "3b9c76d21df929": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "m11",
+      "why": "12号改侧厅未获批。13号取消检票已确定，两场都没给邵桐派活。"
+    },
+    "3be2c642c07da6": {
+      "answer": "notify",
+      "col": 3,
+      "paired": "m07",
+      "row": "m08",
+      "why": "邵桐要收13日的票根。12日确定提前半小时检票，票务已发短信。"
+    },
+    "3e8544bc416657": {
+      "answer": "notify",
+      "col": 0,
+      "paired": "n02",
+      "row": "n01",
+      "why": "18号岑姐要补路标带，25号布标组换了集合点。"
+    },
+    "3f7334f4183d14": {
+      "answer": "notify",
+      "col": 2,
+      "paired": null,
+      "row": "m03",
+      "why": "17号晚场已校完。阮青和场记要核对18号午场的人名，17号下班是回复期限。"
+    },
+    "41db16e798bc66": {
+      "answer": "skip",
+      "col": 1,
+      "paired": "n08",
+      "row": "n07",
+      "why": "12号阿齐和小彭共同分艇，19号换发艇点。"
+    },
+    "42e2b976f91c57": {
+      "answer": "notify",
+      "col": 1,
+      "paired": "n01",
+      "row": "n02",
+      "why": "25号岑姐要补路标带，18号布标组换了集合点。"
+    },
+    "4b13b13209d6a2": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "m05",
+      "why": "18号晚场最终换老闻接手，阮青的任务撤回。19号午场只报试放完成。"
+    },
+    "4ed2ea928b42e2": {
+      "answer": "skip",
+      "col": 2,
+      "paired": "n01",
+      "row": "n02",
+      "why": "25号岑姐要补路标带，18号布标组换了集合点。"
+    },
+    "57958abf5f2794": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "n04",
+      "why": "18号挂指路牌已从岑姐转给老谷，岑姐与小廖共插路标旗是25号的事。"
+    },
+    "5959f4c63162b7": {
+      "answer": "notify",
+      "col": 1,
+      "paired": "m02",
+      "row": "m01",
+      "why": "阮青要跟导演核对18号的字幕。19号确定改双语，由外包组做。"
+    },
+    "616a225b0fc7b0": {
+      "answer": "skip",
+      "col": 0,
+      "paired": "m08",
+      "row": "m07",
+      "why": "邵桐要收12日的票根。13日确定提前半小时检票，票务已发短信。"
+    },
+    "634cad97b40d2c": {
+      "answer": "notify",
+      "col": 3,
+      "paired": "m01",
+      "row": "m02",
+      "why": "阮青要跟导演核对19号的字幕。18号确定改双语，由外包组做。"
+    },
+    "6350d0bab5a057": {
+      "answer": "notify",
+      "col": 0,
+      "paired": null,
+      "row": "n09",
+      "why": "更正后阿齐按腕带号发艇只指19号，12号安排没变。"
+    },
+    "6a1f3118f17cc8": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "n12",
+      "why": "阿齐已核完12号记录，确定增加发艇轮次的是19号。"
+    },
+    "6affa64e169fbc": {
+      "answer": "skip",
+      "col": 3,
+      "paired": null,
+      "row": "m11",
+      "why": "12号改侧厅未获批。13号取消检票已确定，两场都没给邵桐派活。"
+    },
+    "6b0ee849130ebb": {
+      "answer": "notify",
+      "col": 3,
+      "paired": null,
+      "row": "m03",
+      "why": "17号晚场已校完。阮青和场记要核对18号午场的人名，17号下班是回复期限。"
+    },
+    "6e27821f8473cf": {
+      "answer": "skip",
+      "col": 3,
+      "paired": null,
+      "row": "n05",
+      "why": "岑姐要交的是25号场的图，18号只是交图期限。18号场的图已收，消息发于17号。"
+    },
+    "764fc1e91be767": {
+      "answer": "notify",
+      "col": 3,
+      "paired": "n08",
+      "row": "n07",
+      "why": "12号阿齐和小彭共同分艇，19号换发艇点。"
+    },
+    "77dbe11fd24666": {
+      "answer": "notify",
+      "col": 0,
+      "paired": "n01",
+      "row": "n02",
+      "why": "25号岑姐要补路标带，18号布标组换了集合点。"
+    },
+    "786a244e69f912": {
+      "answer": "notify",
+      "col": 0,
+      "paired": null,
+      "row": "n11",
+      "why": "阿齐和小高各要发一场艇，日期缺失，无法确认12号是否轮到阿齐，也未说发生调整。"
+    },
+    "7aa3fdce55fbaf": {
+      "answer": "notify",
+      "col": 0,
+      "paired": null,
+      "row": "m10",
+      "why": "12日晚场确认换检票口。邵桐和阿满要试的是13号那场的设备，今晚只是反馈期限。"
+    },
+    "7bda1ca3275f2d": {
+      "answer": "skip",
+      "col": 0,
+      "paired": "n08",
+      "row": "n07",
+      "why": "12号阿齐和小彭共同分艇，19号换发艇点。"
+    },
+    "7ec0f209cb351d": {
+      "answer": "skip",
+      "col": 3,
+      "paired": null,
+      "row": "n03",
+      "why": "两场都已分装，老谷送货，岑姐只收货。25号加牌还在商量。"
+    },
+    "81c6580b3b7d9d": {
+      "answer": "skip",
+      "col": 1,
+      "paired": null,
+      "row": "m09",
+      "why": "12号午场由小方统计，邵桐只收到明细。13号加通道还在讨论。"
+    },
+    "84a237ac3d3ff4": {
+      "answer": "skip",
+      "col": 1,
+      "paired": "m08",
+      "row": "m07",
+      "why": "邵桐要收12日的票根。13日确定提前半小时检票，票务已发短信。"
+    },
+    "85b4be3a49bf7c": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "n10",
+      "why": "12号每批发艇数从八条减到六条。19号分艇表由小彭做完并负责发送，阿齐只接收。"
+    },
+    "8a5b0dcb749ee6": {
+      "answer": "skip",
+      "col": 3,
+      "paired": null,
+      "row": "n12",
+      "why": "阿齐已核完12号记录，确定增加发艇轮次的是19号。"
+    },
+    "8b6d51998038f2": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "n03",
+      "why": "两场都已分装，老谷送货，岑姐只收货。25号加牌还在商量。"
+    },
+    "91a19c9c8a66d3": {
+      "answer": "skip",
+      "col": 1,
+      "paired": "n07",
+      "row": "n08",
+      "why": "19号阿齐和小彭共同分艇，12号换发艇点。"
+    },
+    "93a48265e730ee": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "n05",
+      "why": "岑姐要交的是25号场的图，18号只是交图期限。18号场的图已收，消息发于17号。"
+    },
+    "94cdc1cec8dcc1": {
+      "answer": "skip",
+      "col": 1,
+      "paired": null,
+      "row": "m12",
+      "why": "12日午场邵桐已交统计。13号晚场的演练今天到期，执行人是谢哥。"
+    },
+    "9559764e298579": {
+      "answer": "skip",
+      "col": 1,
+      "paired": null,
+      "row": "m03",
+      "why": "17号晚场已校完。阮青和场记要核对18号午场的人名，17号下班是回复期限。"
+    },
+    "96154fcd7b1ecd": {
+      "answer": "notify",
+      "col": 0,
+      "paired": null,
+      "row": "n06",
+      "why": "18号布标已提前。岑姐要挂旗，但不清楚是18号还是25号。"
+    },
+    "975f1824a53cf2": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "n10",
+      "why": "12号每批发艇数从八条减到六条。19号分艇表由小彭做完并负责发送，阿齐只接收。"
+    },
+    "9854779ef44be4": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "n10",
+      "why": "12号每批发艇数从八条减到六条。19号分艇表由小彭做完并负责发送，阿齐只接收。"
+    },
+    "a0913671262c9e": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "n09",
+      "why": "更正后阿齐按腕带号发艇只指19号，12号安排没变。"
+    },
+    "a39aab2316f919": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "m10",
+      "why": "12日晚场确认换检票口。邵桐和阿满要试的是13号那场的设备，今晚只是反馈期限。"
+    },
+    "a62a5093703baf": {
+      "answer": "notify",
+      "col": 3,
+      "paired": null,
+      "row": "m05",
+      "why": "18号晚场最终换老闻接手，阮青的任务撤回。19号午场只报试放完成。"
+    },
+    "a7353213c6baa4": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "m12",
+      "why": "12日午场邵桐已交统计。13号晚场的演练今天到期，执行人是谢哥。"
+    },
+    "a82dc9cdbaaf91": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "n11",
+      "why": "阿齐和小高各要发一场艇，日期缺失，无法确认12号是否轮到阿齐，也未说发生调整。"
+    },
+    "a8c40e94e7f8b1": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "m09",
+      "why": "12号午场由小方统计，邵桐只收到明细。13号加通道还在讨论。"
+    },
+    "ab74c1bb205ded": {
+      "answer": "notify",
+      "col": 3,
+      "paired": "m02",
+      "row": "m01",
+      "why": "阮青要跟导演核对18号的字幕。19号确定改双语，由外包组做。"
+    },
+    "ab87f5fd7761cf": {
+      "answer": "skip",
+      "col": 0,
+      "paired": "n07",
+      "row": "n08",
+      "why": "19号阿齐和小彭共同分艇，12号换发艇点。"
+    },
+    "abe2e5c794d72d": {
+      "answer": "notify",
+      "col": 2,
+      "paired": "n08",
+      "row": "n07",
+      "why": "12号阿齐和小彭共同分艇，19号换发艇点。"
+    },
+    "af2cabd59b299c": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "n04",
+      "why": "18号挂指路牌已从岑姐转给老谷，岑姐与小廖共插路标旗是25号的事。"
+    },
+    "af532e828c9502": {
+      "answer": "hold",
+      "col": 3,
+      "paired": null,
+      "row": "n11",
+      "why": "阿齐和小高各要发一场艇，日期缺失，无法确认12号是否轮到阿齐，也未说发生调整。"
+    },
+    "b153f832478c80": {
+      "answer": "skip",
+      "col": 1,
+      "paired": null,
+      "row": "n05",
+      "why": "岑姐要交的是25号场的图，18号只是交图期限。18号场的图已收，消息发于17号。"
+    },
+    "b166e2b7cee4a0": {
+      "answer": "notify",
+      "col": 0,
+      "paired": "m02",
+      "row": "m01",
+      "why": "阮青要跟导演核对18号的字幕。19号确定改双语，由外包组做。"
+    },
+    "b3353a632a3497": {
+      "answer": "notify",
+      "col": 3,
+      "paired": "n02",
+      "row": "n01",
+      "why": "18号岑姐要补路标带，25号布标组换了集合点。"
+    },
+    "b366e29b411e59": {
+      "answer": "notify",
+      "col": 3,
+      "paired": null,
+      "row": "n10",
+      "why": "12号每批发艇数从八条减到六条。19号分艇表由小彭做完并负责发送，阿齐只接收。"
+    },
+    "b3a7cdd4cf952f": {
+      "answer": "hold",
+      "col": 3,
+      "paired": null,
+      "row": "m06",
+      "why": "两场初校完成。阮青另有一份谢幕名单要核，无法判断导演圈的是18号还是19号。"
+    },
+    "b4c9cbd5dca2ac": {
+      "answer": "hold",
+      "col": 2,
+      "paired": null,
+      "row": "n06",
+      "why": "18号布标已提前。岑姐要挂旗，但不清楚是18号还是25号。"
+    },
+    "b6d91fc9eb7065": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "m09",
+      "why": "12号午场由小方统计，邵桐只收到明细。13号加通道还在讨论。"
+    },
+    "ba201e7b7119dc": {
+      "answer": "skip",
+      "col": 1,
+      "paired": null,
+      "row": "n03",
+      "why": "两场都已分装，老谷送货，岑姐只收货。25号加牌还在商量。"
+    },
+    "bc2182333dfa2f": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "m11",
+      "why": "12号改侧厅未获批。13号取消检票已确定，两场都没给邵桐派活。"
+    },
+    "c5117d22938163": {
+      "answer": "skip",
+      "col": 3,
+      "paired": null,
+      "row": "m04",
+      "why": "阮青今天要传的是19号午场的文件。18号夜场加歌词还没定。"
+    },
+    "c754114df95587": {
+      "answer": "skip",
+      "col": 3,
+      "paired": null,
+      "row": "n09",
+      "why": "更正后阿齐按腕带号发艇只指19号，12号安排没变。"
+    },
+    "cf23a322a96491": {
+      "answer": "notify",
+      "col": 1,
+      "paired": "n02",
+      "row": "n01",
+      "why": "18号岑姐要补路标带，25号布标组换了集合点。"
+    },
+    "d00d6d3490cbbb": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "m12",
+      "why": "12日午场邵桐已交统计。13号晚场的演练今天到期，执行人是谢哥。"
+    },
+    "d4b1beed85420d": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "m04",
+      "why": "阮青今天要传的是19号午场的文件。18号夜场加歌词还没定。"
+    },
+    "d4b60996feaa12": {
+      "answer": "notify",
+      "col": 3,
+      "paired": null,
+      "row": "m10",
+      "why": "12日晚场确认换检票口。邵桐和阿满要试的是13号那场的设备，今晚只是反馈期限。"
+    },
+    "d64fc324a963cb": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "n03",
+      "why": "两场都已分装，老谷送货，岑姐只收货。25号加牌还在商量。"
+    },
+    "d79aaef9b47292": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "n12",
+      "why": "阿齐已核完12号记录，确定增加发艇轮次的是19号。"
+    },
+    "db83fe996dc74e": {
+      "answer": "notify",
+      "col": 0,
+      "paired": null,
+      "row": "m04",
+      "why": "阮青今天要传的是19号午场的文件。18号夜场加歌词还没定。"
+    },
+    "dc404f20556694": {
+      "answer": "skip",
+      "col": 0,
+      "paired": null,
+      "row": "m03",
+      "why": "17号晚场已校完。阮青和场记要核对18号午场的人名，17号下班是回复期限。"
+    },
+    "deeba029557fbb": {
+      "answer": "skip",
+      "col": 2,
+      "paired": "m07",
+      "row": "m08",
+      "why": "邵桐要收13日的票根。12日确定提前半小时检票，票务已发短信。"
+    },
+    "e0f79bd1af7fbe": {
+      "answer": "hold",
+      "col": 2,
+      "paired": null,
+      "row": "n11",
+      "why": "阿齐和小高各要发一场艇，日期缺失，无法确认12号是否轮到阿齐，也未说发生调整。"
+    },
+    "e13d5a701c49f9": {
+      "answer": "skip",
+      "col": 1,
+      "paired": "m07",
+      "row": "m08",
+      "why": "邵桐要收13日的票根。12日确定提前半小时检票，票务已发短信。"
+    },
+    "e17536ef193891": {
+      "answer": "skip",
+      "col": 3,
+      "paired": null,
+      "row": "m12",
+      "why": "12日午场邵桐已交统计。13号晚场的演练今天到期，执行人是谢哥。"
+    },
+    "e4c153cfb7e9b6": {
+      "answer": "skip",
+      "col": 0,
+      "paired": "m07",
+      "row": "m08",
+      "why": "邵桐要收13日的票根。12日确定提前半小时检票，票务已发短信。"
+    },
+    "e89c09d130dc2e": {
+      "answer": "notify",
+      "col": 1,
+      "paired": null,
+      "row": "m06",
+      "why": "两场初校完成。阮青另有一份谢幕名单要核，无法判断导演圈的是18号还是19号。"
+    },
+    "ed43b9aa8968c2": {
+      "answer": "notify",
+      "col": 2,
+      "paired": "n02",
+      "row": "n01",
+      "why": "18号岑姐要补路标带，25号布标组换了集合点。"
+    },
+    "f128338805206b": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "m04",
+      "why": "阮青今天要传的是19号午场的文件。18号夜场加歌词还没定。"
+    },
+    "f54dcdad9db849": {
+      "answer": "notify",
+      "col": 3,
+      "paired": null,
+      "row": "n04",
+      "why": "18号挂指路牌已从岑姐转给老谷，岑姐与小廖共插路标旗是25号的事。"
+    },
+    "f7a6ac95a14f10": {
+      "answer": "skip",
+      "col": 2,
+      "paired": null,
+      "row": "n05",
+      "why": "岑姐要交的是25号场的图，18号只是交图期限。18号场的图已收，消息发于17号。"
+    },
+    "f9be94fd091e25": {
+      "answer": "notify",
+      "col": 0,
+      "paired": null,
+      "row": "m06",
+      "why": "两场初校完成。阮青另有一份谢幕名单要核，无法判断导演圈的是18号还是19号。"
+    },
+    "f9f7f769735f02": {
+      "answer": "skip",
+      "col": 2,
+      "paired": "m01",
+      "row": "m02",
+      "why": "阮青要跟导演核对19号的字幕。18号确定改双语，由外包组做。"
+    },
+    "fa7152d3b29b00": {
+      "answer": "notify",
+      "col": 2,
+      "paired": "m02",
+      "row": "m01",
+      "why": "阮青要跟导演核对18号的字幕。19号确定改双语，由外包组做。"
+    }
+  }
+}

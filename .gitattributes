@@ -1,0 +1,2 @@
+# Preserve the bytes used by the offline checks on every platform.
+* -text

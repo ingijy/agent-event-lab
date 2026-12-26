@@ -1,0 +1,491 @@
+{
+  "input_sha256": "0106e91a7077181820fcd9a2afbdf839b2913ea688eee8f6e60ae3d9d3f9cd13",
+  "items": {
+    "0c7314e15b8020": {
+      "answer": {
+        "op": "unchanged"
+      },
+      "repeat": null,
+      "source": "a3/c1",
+      "why": "向群友寻找培训幻灯片，推送要求是辨认图片用的引文。"
+    },
+    "0f895af3df311e": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-06-05",
+        "kind": "work",
+        "mode": "list",
+        "op": "set",
+        "topic": "终点计时"
+      },
+      "repeat": "a2/work/receipt",
+      "source": "a2/c6",
+      "why": "按次日新发消息限定日期，各场次只记本岗工作，渠道是个人清单。"
+    },
+    "10c387569199fe": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-11-09",
+        "kind": "work",
+        "mode": "push",
+        "op": "set",
+        "topic": "窑温记录"
+      },
+      "repeat": "b3/work/receipt",
+      "source": "b3/c4",
+      "why": "仅关注明天收到的群消息，无论哪炉，只推送分给本岗的任务。"
+    },
+    "121323395801bc": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-11-09",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "窑温记录"
+      },
+      "repeat": "b3/plus/occurrence",
+      "source": "b3/c3",
+      "why": "九号试烧是目标场次，从现在起推送记录工作和安排变更。"
+    },
+    "18e4596db79699": {
+      "answer": {
+        "op": "clarify"
+      },
+      "repeat": null,
+      "source": "a3/c6",
+      "why": "任务及明日场次明确，但本人还未决定要用哪一个渠道。"
+    },
+    "1f01993551d99d": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-06-05",
+        "kind": "plus",
+        "mode": "list",
+        "op": "set",
+        "topic": "终点计时"
+      },
+      "repeat": "a2/plus/receipt",
+      "source": "a2/c1",
+      "why": "按明天群消息到达时间筛选，各场派工及确定调整都进个人清单。"
+    },
+    "2cadf6e882b648": {
+      "answer": {
+        "op": "unchanged"
+      },
+      "repeat": null,
+      "source": "b2/c6",
+      "why": "询问假设话语的含义，未要求实际设置。"
+    },
+    "2f0b6762a2ee95": {
+      "answer": {
+        "op": "clarify"
+      },
+      "repeat": null,
+      "source": "a1/c4",
+      "why": "明天的可能指出现在明天的派工消息，也可能指明天场次的活。"
+    },
+    "341cdc1b2fa697": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-04-18",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "胶片放映"
+      },
+      "repeat": "a1/plus/occurrence",
+      "source": "a1/c6",
+      "why": "锁定明晚活动，从现在起推送本环节工作及确定的计划变化。"
+    },
+    "36c2074fbb6575": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-06-05",
+        "kind": "plus",
+        "mode": "list",
+        "op": "set",
+        "topic": "终点计时"
+      },
+      "repeat": "a2/plus/occurrence",
+      "source": "a2/c5",
+      "why": "只看次日比赛，提前生效，派工和确定变更都写入个人清单。"
+    },
+    "4cfdf54bef81e8": {
+      "answer": {
+        "op": "clarify"
+      },
+      "repeat": null,
+      "source": "a2/c0",
+      "why": "要紧消息没有划明范围，尚不能判断只记派工还是也要记确定调整。"
+    },
+    "5295d76d64c7bb": {
+      "answer": {
+        "op": "clarify"
+      },
+      "repeat": null,
+      "source": "b3/c5",
+      "why": "明确保留了是否纳入仅有变更的消息这个问题，需先问本人。"
+    },
+    "5e3ea188b9d400": {
+      "answer": {
+        "op": "clarify"
+      },
+      "repeat": null,
+      "source": "b2/c2",
+      "why": "工作和场次已说明，收取渠道没有选定。"
+    },
+    "6e61cff9c3d6b4": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-11-09",
+        "kind": "work",
+        "mode": "push",
+        "op": "set",
+        "topic": "窑温记录"
+      },
+      "repeat": "b3/work/occurrence",
+      "source": "b3/c6",
+      "why": "只推送九日那炉的本岗派工，包含今天提前收到的消息。"
+    },
+    "729fa0909ff6e6": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-11-09",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "窑温记录"
+      },
+      "repeat": "b3/plus/receipt",
+      "source": "b3/c1",
+      "why": "九日接收，不限炉次，派工和已定变动均推送。"
+    },
+    "784e2bfcacc14e": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-04-18",
+        "kind": "work",
+        "mode": "push",
+        "op": "set",
+        "topic": "胶片放映"
+      },
+      "repeat": "a1/work/receipt",
+      "source": "a1/c1",
+      "why": "看明天发来的消息，不限场次，只有交来做的事才推送。"
+    },
+    "7d8e25481af01c": {
+      "answer": {
+        "op": "unchanged"
+      },
+      "repeat": null,
+      "source": "a2/c4",
+      "why": "向群友打听功能体验，并未要求开始记事。"
+    },
+    "80669735621633": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-04-17",
+        "kind": "work",
+        "mode": "push",
+        "op": "set",
+        "topic": "幕后拟音"
+      },
+      "repeat": "b1/work/receipt",
+      "source": "b1/c2",
+      "why": "看明天收件，不限演出场次，只要交给自己环节的活。"
+    },
+    "849e8009647984": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-09-12",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "旧衣称重"
+      },
+      "repeat": "a3/plus/occurrence",
+      "source": "a3/c3",
+      "why": "指定九月十二日那场，从现在起推送本岗任务和实际变化。"
+    },
+    "85b8bf640afd51": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-05-22",
+        "kind": "plus",
+        "mode": "list",
+        "op": "set",
+        "topic": "种子称重"
+      },
+      "repeat": "b2/plus/occurrence",
+      "source": "b2/c4",
+      "why": "从现在关注明天场次，派活和已定变动均记入清单。"
+    },
+    "8e2d869598764a": {
+      "answer": {
+        "op": "unchanged"
+      },
+      "repeat": null,
+      "source": "b1/c1",
+      "why": "在讨论角色台词，未要求代办。"
+    },
+    "8ef55c166d8a7e": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-05-22",
+        "kind": "work",
+        "mode": "list",
+        "op": "set",
+        "topic": "种子称重"
+      },
+      "repeat": "b2/work/occurrence",
+      "source": "b2/c1",
+      "why": "只列明天活动的称重任务，从现在起留意。"
+    },
+    "a16f37e4939ef0": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-04-17",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "幕后拟音"
+      },
+      "repeat": "b1/plus/occurrence",
+      "source": "b1/c0",
+      "why": "从现在起按明天的演出筛选，派活和定下的变动均推送。"
+    },
+    "aedb93909bc5be": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-06-05",
+        "kind": "work",
+        "mode": "list",
+        "op": "set",
+        "topic": "终点计时"
+      },
+      "repeat": "a2/work/receipt",
+      "source": "a2/c3",
+      "why": "只按明天接到的本岗派工记个人清单，不管比赛日期。"
+    },
+    "af1ffcfc2e982a": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-04-18",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "胶片放映"
+      },
+      "repeat": "a1/plus/occurrence",
+      "source": "a1/c0",
+      "why": "明天那场限定活动，今天起就推送派工和已定变动。"
+    },
+    "b8aa3d61d926b8": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-11-09",
+        "kind": "work",
+        "mode": "push",
+        "op": "set",
+        "topic": "窑温记录"
+      },
+      "repeat": "b3/work/occurrence",
+      "source": "b3/c0",
+      "why": "现在起按明天试烧这一炉选取，只推送派给本岗的工作。"
+    },
+    "bd666463714edc": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-04-18",
+        "kind": "work",
+        "mode": "push",
+        "op": "set",
+        "topic": "胶片放映"
+      },
+      "repeat": "a1/work/occurrence",
+      "source": "a1/c3",
+      "why": "四月十八日指场次，立即开始，仅推送待办。"
+    },
+    "be471737d90145": {
+      "answer": {
+        "op": "unchanged"
+      },
+      "repeat": null,
+      "source": "a1/c2",
+      "why": "说的是给前台的示范和对方的反馈，没有请助手执行。"
+    },
+    "c270398ab3301f": {
+      "answer": {
+        "op": "clarify"
+      },
+      "repeat": null,
+      "source": "b1/c4",
+      "why": "明天可以修饰群消息到达的时间，也可以指演出场次。"
+    },
+    "c6d18013b111c5": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-04-17",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "幕后拟音"
+      },
+      "repeat": "b1/plus/receipt",
+      "source": "b1/c6",
+      "why": "按发到本群的日期选明天，拟音派工与确定变化都收。"
+    },
+    "c6e8cf77350f9e": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-09-12",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "旧衣称重"
+      },
+      "repeat": "a3/plus/receipt",
+      "source": "a3/c2",
+      "why": "只推次日新发的本岗任务和确定变化，集市日期不限。"
+    },
+    "d918accf683579": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-09-12",
+        "kind": "work",
+        "mode": "push",
+        "op": "set",
+        "topic": "旧衣称重"
+      },
+      "repeat": "a3/work/occurrence",
+      "source": "a3/c0",
+      "why": "推送当即启用，限明天的集市，只取待办。"
+    },
+    "ddf5fc9c539f21": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-04-17",
+        "kind": "work",
+        "mode": "push",
+        "op": "set",
+        "topic": "幕后拟音"
+      },
+      "repeat": "b1/work/occurrence",
+      "source": "b1/c3",
+      "why": "限定明天演的场次，提前派活也要，只推送任务。"
+    },
+    "e1eb52e968e0e1": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-05-22",
+        "kind": "work",
+        "mode": "list",
+        "op": "set",
+        "topic": "种子称重"
+      },
+      "repeat": "b2/work/receipt",
+      "source": "b2/c5",
+      "why": "查看窗口是明天一整天，任何场次只记交给该岗的事项。"
+    },
+    "e3b804ccc498e7": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-05-22",
+        "kind": "plus",
+        "mode": "list",
+        "op": "set",
+        "topic": "种子称重"
+      },
+      "repeat": "b2/plus/receipt",
+      "source": "b2/c0",
+      "why": "明确二十二日收件，不限活动日，个人清单包含任务与调整。"
+    },
+    "e5ae0e9d8016ce": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-09-12",
+        "kind": "work",
+        "mode": "push",
+        "op": "set",
+        "topic": "旧衣称重"
+      },
+      "repeat": "a3/work/receipt",
+      "source": "a3/c4",
+      "why": "以明天收到为条件，任何场次仅推送本岗未完任务。"
+    },
+    "e662b41f1c064b": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-04-17",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "幕后拟音"
+      },
+      "repeat": "b1/plus/occurrence",
+      "source": "b1/c5",
+      "why": "演出日在明天，当前就开始，包含无须动手的已定改动。"
+    },
+    "e77ea36d147c78": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-05-22",
+        "kind": "work",
+        "mode": "list",
+        "op": "set",
+        "topic": "种子称重"
+      },
+      "repeat": "b2/work/receipt",
+      "source": "b2/c3",
+      "why": "明天送达才算，场次不限，清单只记称重派工。"
+    },
+    "f0ae1947f422f7": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-09-12",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "旧衣称重"
+      },
+      "repeat": "a3/plus/receipt",
+      "source": "a3/c5",
+      "why": "明天收信时筛选所有场次，任务和已定改动均推送。"
+    },
+    "f2a31a91ed67e2": {
+      "answer": {
+        "axis": "receipt",
+        "day": "2027-04-18",
+        "kind": "plus",
+        "mode": "push",
+        "op": "set",
+        "topic": "胶片放映"
+      },
+      "repeat": "a1/plus/receipt",
+      "source": "a1/c5",
+      "why": "起止点限定收信日，所有场次的任务和已定调整均推送。"
+    },
+    "f7512c8c4e65bc": {
+      "answer": {
+        "op": "unchanged"
+      },
+      "repeat": null,
+      "source": "b3/c2",
+      "why": "询问公告例句中的代词指向，未要求开启推送。"
+    },
+    "fa35700c065428": {
+      "answer": {
+        "axis": "occurrence",
+        "day": "2027-06-05",
+        "kind": "work",
+        "mode": "list",
+        "op": "set",
+        "topic": "终点计时"
+      },
+      "repeat": "a2/work/occurrence",
+      "source": "a2/c2",
+      "why": "六月五号是比赛日，从现在接收，仅将待办记入个人清单。"
+    }
+  }
+}

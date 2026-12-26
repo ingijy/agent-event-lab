@@ -1,0 +1,2413 @@
+{
+  "input_sha256": "6d4ae17c9610eb9ff172d30d491692b21ed9023843e36ab565af00fbd59b90bf",
+  "items": {
+    "015ed49f23c5f3": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#10",
+      "why": "只转述旧场规定并说明今天没有调整或新任务。"
+    },
+    "01e3b8feb3664d": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#8",
+      "why": "后半句明确取消当天原来的三声，拟音安排改变且没有新活。"
+    },
+    "023a1e03bacd25": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [
+        "a3#1"
+      ],
+      "row": "a3#1",
+      "why": "给旧衣过秤的人须准备次日集市的筐，今晚只是完成期限。"
+    },
+    "027a6151308c08": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#10",
+      "why": "在十七日通知十八日进场时间调整，未布置操作。"
+    },
+    "05e7ff29fe8d03": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#9",
+      "why": "今天收到其他比赛的确定迁址消息，搬运已完成。"
+    },
+    "05f207999d9637": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#10",
+      "why": "今天收到了明确派工，场次日期不足以判断是否今晚。"
+    },
+    "060c458429ac02": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [
+        "b3#5"
+      ],
+      "row": "b3#5",
+      "why": "抄各时点炉温即负责记录，该人被要求为今天一炉带纸。"
+    },
+    "061f3451e9455c": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#4",
+      "why": "训练队群的集合通知不在指定赛事群。"
+    },
+    "073eaaff40f023": {
+      "answer": "list",
+      "col": 2,
+      "indirect": [
+        "b2#1"
+      ],
+      "row": "b2#1",
+      "why": "称种子明确指向该岗，今天截止，工作属于明天的活动。"
+    },
+    "09e977af6256ce": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#8",
+      "why": "后半句明确取消当天原来的三声，拟音安排改变且没有新活。"
+    },
+    "0ab88d2d37a362": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#4",
+      "why": "位置已变，无派工，今天收到且场次日期不明。"
+    },
+    "0c067153f3e1ef": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#12",
+      "why": "次日收信时所说的明天已是十三日，仅有其他场次的摊位变更。"
+    },
+    "0d1177b3997134": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#9",
+      "why": "其他人送表已完成，林砚只是收表。"
+    },
+    "0d4175e9aa1a4f": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#9",
+      "why": "木工修补路牌，称重工作和规则均未改变。"
+    },
+    "0d8c6f51a6e80f": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#6",
+      "why": "今日决赛对钟被正式取消，句首先派的活已免除。"
+    },
+    "0ebce4c1428704": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#4",
+      "why": "有明确任务，但收信和场次都在设置当天。"
+    },
+    "0fd4e70504b127": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#4",
+      "why": "发言所在群并非指定群。"
+    },
+    "1043aaf9863f02": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#3",
+      "why": "换位置仍在征询，未派工也没敲定。"
+    },
+    "1099ea5712e3d0": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#7",
+      "why": "消息虽有迁址和派工，却来自互助站群。"
+    },
+    "10c1e1b2f8f538": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#9",
+      "why": "改的是戏单错字，派给排版，拟音环节未变。"
+    },
+    "114a2f789e67de": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [
+        "a2#5"
+      ],
+      "row": "a2#5",
+      "why": "冲线处掐表明确指终点计时，今天收到今天场的集合任务。"
+    },
+    "1224311f493303": {
+      "answer": "list",
+      "col": 0,
+      "indirect": [
+        "a2#5"
+      ],
+      "row": "a2#5",
+      "why": "冲线处掐表明确指终点计时，今天收到今天场的集合任务。"
+    },
+    "127fd6315c32f3": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#2",
+      "why": "要求来自别群，即使指向明天称重也排除。"
+    },
+    "12dece6690ea05": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#6",
+      "why": "今日决赛对钟被正式取消，句首先派的活已免除。"
+    },
+    "145d897077b0e1": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#12",
+      "why": "只有未定的电子表设想，未要求试用。"
+    },
+    "14d68cdae85982": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#6",
+      "why": "在关注日收到当天场次的要求，领送木鱼明确交给拟音。"
+    },
+    "15a7572a558446": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#2",
+      "why": "添秤未确定，没人被要求去做。"
+    },
+    "15fe3dc6a9e706": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#2",
+      "why": "本人环节须补签，预赛和决赛日期不同，无法判定计时单所属场次。今天收到不符收信日。"
+    },
+    "1825c544804126": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#10",
+      "why": "改变的是餐饮，计时台仅用来标明送餐点。"
+    },
+    "1870020a3016cd": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#7",
+      "why": "罗晴共同执行本日晚场校准，两个日期条件都满足。"
+    },
+    "18e54598b1489d": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#9",
+      "why": "木工修补路牌，称重工作和规则均未改变。"
+    },
+    "19b6f15ca57ad1": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#3",
+      "why": "提前确认明天豆类的称量标准改变，未另行派工。"
+    },
+    "19f14d07189f02": {
+      "answer": "hold",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#12",
+      "why": "本场明确，领取任务尚未分到两个候选岗位中的任何一个，没有已定调整。"
+    },
+    "1b6c91e0f943bc": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#5",
+      "why": "十七日收到共同执行的要求，对应十八日演出。"
+    },
+    "1c4a31c733f476": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#10",
+      "why": "今天收到且今天装订，表格属于明天试烧。"
+    },
+    "1eeeef58009df8": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#6",
+      "why": "桌子搬完仍明确表明今天记录地点有变化，无待办。"
+    },
+    "207e4cefb44c1d": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#8",
+      "why": "领秤已由称重改派给保管员，今天场次有实质变化且本人免做。"
+    },
+    "20d7a63de65af5": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#2",
+      "why": "阿年负责领送，拟音只是接收木鱼。"
+    },
+    "2196b0ee6ac0fa": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#1",
+      "why": "同一变更另外要求记录人今天印表，归属明天试烧。"
+    },
+    "21d1e77b6194de": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#12",
+      "why": "仅讨论更换秤的可能性，尚未决定或指派。"
+    },
+    "22853199ec1fcd": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#4",
+      "why": "有明确任务，但收信和场次都在设置当天。"
+    },
+    "22fe4db8332380": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#6",
+      "why": "桌子搬完仍明确表明今天记录地点有变化，无待办。"
+    },
+    "2464961590e27e": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#7",
+      "why": "记录桌是定位参照，收相机点名老庞。"
+    },
+    "24f3157433dc86": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#2",
+      "why": "本人环节须补签，预赛和决赛日期不同，无法判定计时单所属场次。今天收到不符收信日。"
+    },
+    "253b43b5ba38da": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [
+        "a3#1"
+      ],
+      "row": "a3#1",
+      "why": "给旧衣过秤的人须准备次日集市的筐，今晚只是完成期限。"
+    },
+    "25e3cd20329f6c": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#2",
+      "why": "送片盒归小叶，罗晴只是接收方，安排没有变化。"
+    },
+    "262e1a54cd37e3": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#13",
+      "why": "当日比赛更改交表方式，同时明确要求本岗扫描发送，四种设置都有待办。"
+    },
+    "26f217256cc9a6": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#7",
+      "why": "清点和取送都交器材员，计时人员只是接收方。"
+    },
+    "28dd51530c86b0": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#6",
+      "why": "明确请唐沅补写昨天场的小票，今天收信且今天到期，场次为昨天。"
+    },
+    "295762d2340d3d": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#7",
+      "why": "消息虽有迁址和派工，却来自互助站群。"
+    },
+    "2b9896be5b7b99": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#8",
+      "why": "指名本岗誊写，下午两点是交件时限，补烧日期未知。"
+    },
+    "2be5713ecf38fd": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#12",
+      "why": "次日收信时所说的明天已是十三日，仅有其他场次的摊位变更。"
+    },
+    "2cde492f125a38": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#8",
+      "why": "今天收到本岗复称要求，校服属于哪一场不明。"
+    },
+    "2d00fc445a9967": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#9",
+      "why": "木工修补路牌，称重工作和规则均未改变。"
+    },
+    "2d843f5e30157e": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#8",
+      "why": "句末正式换人并免除罗晴原任务，只留下本场实质变化。"
+    },
+    "2ec286f52b7881": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#3",
+      "why": "虽指明天的拟音取物，来信群不同。"
+    },
+    "2f479635745f12": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#0",
+      "why": "称重做法未变，清洗桌布交给小唐。"
+    },
+    "30d16450f3a7f3": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#4",
+      "why": "训练队群的集合通知不在指定赛事群。"
+    },
+    "30e41119edce1a": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#12",
+      "why": "本场明确，领取任务尚未分到两个候选岗位中的任何一个，没有已定调整。"
+    },
+    "31535eb022de55": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#7",
+      "why": "二十二日说的明天是二十三日，收到的称重任务对应另一天。"
+    },
+    "31953a7d302866": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [
+        "a1#5"
+      ],
+      "row": "a1#5",
+      "why": "次日收到的派工针对再下一晚，试片的期限不决定场次。"
+    },
+    "31c92f3685539a": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#5",
+      "why": "同为送电池，但另给唐沅分派了为今日场换电池的工作。"
+    },
+    "322f4d875c29d7": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#6",
+      "why": "桌子搬完仍明确表明今天记录地点有变化，无待办。"
+    },
+    "3258ad6527c621": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#13",
+      "why": "直呼姓名明确交代抄写，截止日在明早，所属活动是今天。"
+    },
+    "33c7ad7d9244f1": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#9",
+      "why": "改的是戏单错字，派给排版，拟音环节未变。"
+    },
+    "35b3cf16d1aa80": {
+      "answer": "hold",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#11",
+      "why": "今日场次明确，复核任务的归属尚未确定，无已定的本岗调整。"
+    },
+    "3695f51db6f76e": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [
+        "a3#1"
+      ],
+      "row": "a3#1",
+      "why": "给旧衣过秤的人须准备次日集市的筐，今晚只是完成期限。"
+    },
+    "36d3b789d70d49": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#3",
+      "why": "提前告知明日终点成绩精度规则已改，系统处理，无人工待办。"
+    },
+    "37619ee56cff85": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#12",
+      "why": "本场明确，领取任务尚未分到两个候选岗位中的任何一个，没有已定调整。"
+    },
+    "377f601c04308a": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#1",
+      "why": "同一变更另外要求记录人今天印表，归属明天试烧。"
+    },
+    "3803b457dc5a4d": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#3",
+      "why": "明日场地秤搬运已换人，末句免去唐沅的工作，构成提前确认的变更。"
+    },
+    "383496a56faef6": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#6",
+      "why": "今天收今天场的确定尺寸调整，安装已完成，无待做任务。"
+    },
+    "3a1c2da8c12b32": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#11",
+      "why": "当日收到练习要求，未给演出日期，不能断定是哪天的场。"
+    },
+    "3bd3165369604c": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#9",
+      "why": "变化属于兑换券，称重摊只是方位参照。"
+    },
+    "3da9dce198df98": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#13",
+      "why": "清点已完成且数量正常，仅通报进度。"
+    },
+    "3dcdb48d42330d": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#11",
+      "why": "今日场次明确，复核任务的归属尚未确定，无已定的本岗调整。"
+    },
+    "3e6eb032fc9cff": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#8",
+      "why": "今天收到本岗复称要求，校服属于哪一场不明。"
+    },
+    "3eb39ba565961a": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#10",
+      "why": "今天收到了明确派工，场次日期不足以判断是否今晚。"
+    },
+    "3ed5778e6edd21": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#11",
+      "why": "同日场次的争议已解决，计分规则正式改变，由机器扣重，无人工派工。"
+    },
+    "3ef5b16024a56a": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#12",
+      "why": "只是备选做法，没有确定改动或执行指令。"
+    },
+    "409e1ab091c828": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#2",
+      "why": "要求来自别群，即使指向明天称重也排除。"
+    },
+    "411a91ff6bd157": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#13",
+      "why": "今天获知昨晚场次的归还地点已改，执行方是发行方。"
+    },
+    "42ba37bcf97d28": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#10",
+      "why": "今天收到了明确派工，场次日期不足以判断是否今晚。"
+    },
+    "42c93be66f1d25": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#11",
+      "why": "九日确认变更记录频率，末句泛议群消息分发，没有指派记录岗操作。"
+    },
+    "42fa20f68c50bc": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#11",
+      "why": "同日场次的争议已解决，计分规则正式改变，由机器扣重，无人工派工。"
+    },
+    "43625c27eddcd8": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [
+        "b3#5"
+      ],
+      "row": "b3#5",
+      "why": "抄各时点炉温即负责记录，该人被要求为今天一炉带纸。"
+    },
+    "469bf43b445903": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#11",
+      "why": "九日确认变更记录频率，末句泛议群消息分发，没有指派记录岗操作。"
+    },
+    "472ede6548737a": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#13",
+      "why": "直呼姓名明确交代抄写，截止日在明早，所属活动是今天。"
+    },
+    "4815c3e2a0d9a3": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#12",
+      "why": "尚在讨论是否改表，没有工作指派。"
+    },
+    "482c0b1259d689": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#13",
+      "why": "今天获知昨晚场次的归还地点已改，执行方是发行方。"
+    },
+    "489b301a45f551": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#2",
+      "why": "发话人当场纠正口误，维持原有分工，记录人只接收表格。"
+    },
+    "48ec3a0db4d31e": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#2",
+      "why": "添秤未确定，没人被要求去做。"
+    },
+    "48eea226dc4094": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#9",
+      "why": "其他人送表已完成，林砚只是收表。"
+    },
+    "48f2a42206b47f": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#9",
+      "why": "变化属于兑换券，称重摊只是方位参照。"
+    },
+    "4a1eda1160f4ec": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#8",
+      "why": "今天收到补签工作，午饭前是期限，实际场次为昨天的预赛。"
+    },
+    "4bbafc580c56e5": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#12",
+      "why": "仅讨论更换秤的可能性，尚未决定或指派。"
+    },
+    "4cae27dfa26250": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#8",
+      "why": "今天收到补签工作，午饭前是期限，实际场次为昨天的预赛。"
+    },
+    "4d1947a1a5cfde": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#3",
+      "why": "虽指明天的拟音取物，来信群不同。"
+    },
+    "4dc2d18c1fb7eb": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#3",
+      "why": "早一天收到，次日炉次明确，未公开红签指的是哪个环节。"
+    },
+    "4dcaab73d0604c": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#0",
+      "why": "提前公布明日场次的确定限额变化，无新增任务。"
+    },
+    "4f2a887d39c0a3": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [
+        "a1#5"
+      ],
+      "row": "a1#5",
+      "why": "次日收到的派工针对再下一晚，试片的期限不决定场次。"
+    },
+    "4f58c20d12e4a6": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#6",
+      "why": "同类核验已完成，没有说明标准改变。"
+    },
+    "4f7678ac1f1ac6": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#5",
+      "why": "当日场次有明确要求，称重和装袋共同核验。"
+    },
+    "50af866bf46e30": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#11",
+      "why": "九日确认变更记录频率，末句泛议群消息分发，没有指派记录岗操作。"
+    },
+    "50f797a2ff21cb": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#6",
+      "why": "今日决赛对钟被正式取消，句首先派的活已免除。"
+    },
+    "515cad51b66409": {
+      "answer": "list",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#13",
+      "why": "直呼姓名明确交代抄写，截止日在明早，所属活动是今天。"
+    },
+    "5275b11452c755": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [
+        "b2#1"
+      ],
+      "row": "b2#1",
+      "why": "称种子明确指向该岗，今天截止，工作属于明天的活动。"
+    },
+    "52a21075256aa5": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#13",
+      "why": "清点已完成且数量正常，仅通报进度。"
+    },
+    "52b1821132471f": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [
+        "b2#1"
+      ],
+      "row": "b2#1",
+      "why": "称种子明确指向该岗，今天截止，工作属于明天的活动。"
+    },
+    "53308baffcfa9c": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#10",
+      "why": "在十七日通知十八日进场时间调整，未布置操作。"
+    },
+    "53bc3b3ad47124": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#1",
+      "why": "相同校表进度外增加了薛沐尚未做的贴标工作，比赛在次日。"
+    },
+    "54b904d2a1cc2f": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#2",
+      "why": "添秤未确定，没人被要求去做。"
+    },
+    "5576a6d894547c": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#8",
+      "why": "领秤已由称重改派给保管员，今天场次有实质变化且本人免做。"
+    },
+    "55ade0efde5c3a": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#6",
+      "why": "同类核验已完成，没有说明标准改变。"
+    },
+    "55b3f378c450df": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#11",
+      "why": "当日收到练习要求，未给演出日期，不能断定是哪天的场。"
+    },
+    "57609a42d71d5b": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#10",
+      "why": "改变的是餐饮，计时台仅用来标明送餐点。"
+    },
+    "579ec29008beb7": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#8",
+      "why": "句末正式换人并免除罗晴原任务，只留下本场实质变化。"
+    },
+    "584c69ba3f19ab": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#2",
+      "why": "阿年负责领送，拟音只是接收木鱼。"
+    },
+    "5944f4d5191422": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#7",
+      "why": "同是今天的演出，领送交给阿年，拟音只接物。"
+    },
+    "5a344e1cd63856": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#10",
+      "why": "改变的是餐饮，计时台仅用来标明送餐点。"
+    },
+    "5b197ef03a3e17": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#3",
+      "why": "提前确认明天豆类的称量标准改变，未另行派工。"
+    },
+    "5b26a0740edbee": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#3",
+      "why": "明日场地秤搬运已换人，末句免去唐沅的工作，构成提前确认的变更。"
+    },
+    "5bcee6f3ba814e": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#4",
+      "why": "有明确任务，但收信和场次都在设置当天。"
+    },
+    "5c82f57f9c9520": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#12",
+      "why": "只有未定的电子表设想，未要求试用。"
+    },
+    "5c90daae8e2622": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#10",
+      "why": "只转述旧场规定并说明今天没有调整或新任务。"
+    },
+    "5cf4e4010dd691": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#5",
+      "why": "同为送电池，但另给唐沅分派了为今日场换电池的工作。"
+    },
+    "5d4c5769a792ce": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#5",
+      "why": "同为送电池，但另给唐沅分派了为今日场换电池的工作。"
+    },
+    "5d70c112c3f0a5": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#8",
+      "why": "后半句明确取消当天原来的三声，拟音安排改变且没有新活。"
+    },
+    "5e48ef1b03a2b7": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#4",
+      "why": "位置已变，无派工，今天收到且场次日期不明。"
+    },
+    "5e95a46a4362e0": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#2",
+      "why": "阿年负责领送，拟音只是接收木鱼。"
+    },
+    "5f4f6a7b9ccff4": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#7",
+      "why": "记录桌是定位参照，收相机点名老庞。"
+    },
+    "5f582ba9e18c97": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#0",
+      "why": "提前确认次日用表由竖版改为横版，没有布置新活。"
+    },
+    "602123a0acf57e": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#10",
+      "why": "今天收到且今天装订，表格属于明天试烧。"
+    },
+    "60519fd3a767c4": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#13",
+      "why": "当日收到当日炉次仍未完成的补记和拍照要求。"
+    },
+    "60bf028f345135": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#12",
+      "why": "只有未定的电子表设想，未要求试用。"
+    },
+    "60f0a316d6a10d": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [
+        "b1#0"
+      ],
+      "row": "b1#0",
+      "why": "帘后配音效指幕后拟音，今晚试音服务明天演出，今天收到。"
+    },
+    "614531cbd6a3ae": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#13",
+      "why": "当日收到当日炉次仍未完成的补记和拍照要求。"
+    },
+    "618bea8c881f0e": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#7",
+      "why": "同是今天的演出，领送交给阿年，拟音只接物。"
+    },
+    "6280a0d85878a0": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#7",
+      "why": "消息虽有迁址和派工，却来自互助站群。"
+    },
+    "645679fd62d471": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#11",
+      "why": "二十二日收到二十三日称重位置变动，没有另派行动。"
+    },
+    "6458ee10572059": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#8",
+      "why": "今天收到补签工作，午饭前是期限，实际场次为昨天的预赛。"
+    },
+    "64d34b3521c2f5": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#11",
+      "why": "二十二日收到二十三日称重位置变动，没有另派行动。"
+    },
+    "669eb81e7e8be4": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [
+        "b3#5"
+      ],
+      "row": "b3#5",
+      "why": "抄各时点炉温即负责记录，该人被要求为今天一炉带纸。"
+    },
+    "66cc9a3bd6ec44": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#12",
+      "why": "次日收信时所说的明天已是十三日，仅有其他场次的摊位变更。"
+    },
+    "67528156027f01": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#12",
+      "why": "只是备选做法，没有确定改动或执行指令。"
+    },
+    "67fa9710799945": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#6",
+      "why": "在关注日收到当天场次的要求，领送木鱼明确交给拟音。"
+    },
+    "6a2de717abd6c7": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#4",
+      "why": "今天场的送电池工作属于后勤，唐沅仅接收。"
+    },
+    "6ae752fb55458b": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#7",
+      "why": "记录桌是定位参照，收相机点名老庞。"
+    },
+    "6bee1a7a6b0d0f": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [
+        "b3#5"
+      ],
+      "row": "b3#5",
+      "why": "抄各时点炉温即负责记录，该人被要求为今天一炉带纸。"
+    },
+    "6d1b7653fcf1fc": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [
+        "a1#5"
+      ],
+      "row": "a1#5",
+      "why": "次日收到的派工针对再下一晚，试片的期限不决定场次。"
+    },
+    "6d5010e1135316": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#0",
+      "why": "仅汇报明天场次已完成的校表和结果，未改安排。"
+    },
+    "6e2643de6f1134": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#0",
+      "why": "仅汇报明天场次已完成的校表和结果，未改安排。"
+    },
+    "6e815ee4dfe6ac": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#0",
+      "why": "称重做法未变，清洗桌布交给小唐。"
+    },
+    "6ed2503e0b84ab": {
+      "answer": "list",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#5",
+      "why": "当日场次有明确要求，称重和装袋共同核验。"
+    },
+    "6f079e08e90734": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#11",
+      "why": "二十二日收到二十三日称重位置变动，没有另派行动。"
+    },
+    "6f4278b8b96da1": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#11",
+      "why": "今日场次明确，复核任务的归属尚未确定，无已定的本岗调整。"
+    },
+    "708e6e5369f939": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#8",
+      "why": "指名本岗誊写，下午两点是交件时限，补烧日期未知。"
+    },
+    "71175f7d46be9f": {
+      "answer": "list",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#7",
+      "why": "二十二日说的明天是二十三日，收到的称重任务对应另一天。"
+    },
+    "71571890526338": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#9",
+      "why": "改的是戏单错字，派给排版，拟音环节未变。"
+    },
+    "71b623c9768c22": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#5",
+      "why": "十七日收到共同执行的要求，对应十八日演出。"
+    },
+    "71e70ad781bdfd": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#1",
+      "why": "明天拟音位置已经改变，搬运归场工，今天提前获知。"
+    },
+    "71fb27197459e5": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#4",
+      "why": "早一天收到明派的备板任务，未说明加演是哪天。"
+    },
+    "7424b19648d01b": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#2",
+      "why": "添秤未确定，没人被要求去做。"
+    },
+    "753e3d49475234": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#8",
+      "why": "领秤已由称重改派给保管员，今天场次有实质变化且本人免做。"
+    },
+    "756c67d5facaaf": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#0",
+      "why": "提前确认次日用表由竖版改为横版，没有布置新活。"
+    },
+    "7900d1c0f80cec": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#7",
+      "why": "二十二日说的明天是二十三日，收到的称重任务对应另一天。"
+    },
+    "7998eb19f963d2": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#9",
+      "why": "今天收到其他比赛的确定迁址消息，搬运已完成。"
+    },
+    "7a5cfa2388dbcc": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#4",
+      "why": "发言所在群并非指定群。"
+    },
+    "7befcc4367b50c": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#1",
+      "why": "次日场开机时间确定提前，今天通知，没有新工作。"
+    },
+    "7bfb8a68a3c328": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#0",
+      "why": "称重做法未变，清洗桌布交给小唐。"
+    },
+    "7d2e07858f6d1b": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#9",
+      "why": "今天收到其他比赛的确定迁址消息，搬运已完成。"
+    },
+    "7e541acaa1dd14": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#12",
+      "why": "仅讨论更换秤的可能性，尚未决定或指派。"
+    },
+    "7e9e5c31c79598": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#8",
+      "why": "句末正式换人并免除罗晴原任务，只留下本场实质变化。"
+    },
+    "7ea9ece8e139d4": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#9",
+      "why": "派工来自磨坊短片社，超出指定群。"
+    },
+    "7fb6264f8461b4": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#0",
+      "why": "提前公布明日场次的确定限额变化，无新增任务。"
+    },
+    "804d30c861c7c4": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#11",
+      "why": "九日确认变更记录频率，末句泛议群消息分发，没有指派记录岗操作。"
+    },
+    "8058efcaa3542b": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#6",
+      "why": "明确请唐沅补写昨天场的小票，今天收信且今天到期，场次为昨天。"
+    },
+    "80a09316cb5085": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#12",
+      "why": "尚在讨论是否改表，没有工作指派。"
+    },
+    "8112b66c8c81b4": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#6",
+      "why": "明确请唐沅补写昨天场的小票，今天收信且今天到期，场次为昨天。"
+    },
+    "8114f2fe60b57b": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#8",
+      "why": "指名本岗誊写，下午两点是交件时限，补烧日期未知。"
+    },
+    "8121bb8906a867": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [
+        "a1#0"
+      ],
+      "row": "a1#0",
+      "why": "今天提前安排明晚场的放映人员试片，今天闭馆只是期限。"
+    },
+    "8193d2d068ec46": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#12",
+      "why": "尚在讨论是否改表，没有工作指派。"
+    },
+    "81a65a38834995": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#9",
+      "why": "变化属于兑换券，称重摊只是方位参照。"
+    },
+    "85836774a2824e": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#13",
+      "why": "清点已完成且数量正常，仅通报进度。"
+    },
+    "8620378955228c": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#7",
+      "why": "同是今天的演出，领送交给阿年，拟音只接物。"
+    },
+    "866ed88612f055": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#4",
+      "why": "今天场的送电池工作属于后勤，唐沅仅接收。"
+    },
+    "876d168fd76fb2": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#1",
+      "why": "次日场开机时间确定提前，今天通知，没有新工作。"
+    },
+    "876e545f427ae1": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#0",
+      "why": "提前公布明日场次的确定限额变化，无新增任务。"
+    },
+    "880a1dc0a6b7d1": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#9",
+      "why": "改的是戏单错字，派给排版，拟音环节未变。"
+    },
+    "8882d0bae3f42a": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#1",
+      "why": "相同校表进度外增加了薛沐尚未做的贴标工作，比赛在次日。"
+    },
+    "89cdd75bb40735": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#7",
+      "why": "同是今天的演出，领送交给阿年，拟音只接物。"
+    },
+    "8c241542661182": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#9",
+      "why": "派工来自磨坊短片社，超出指定群。"
+    },
+    "8eae46bede171f": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#0",
+      "why": "仅汇报明天场次已完成的校表和结果，未改安排。"
+    },
+    "8edc42ad759e6f": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#12",
+      "why": "只是备选做法，没有确定改动或执行指令。"
+    },
+    "8eed077661b098": {
+      "answer": "list",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#13",
+      "why": "直呼姓名明确交代抄写，截止日在明早，所属活动是今天。"
+    },
+    "8f14833e8bd49c": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#10",
+      "why": "在十七日通知十八日进场时间调整，未布置操作。"
+    },
+    "8f2af4df93b699": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#13",
+      "why": "清点已完成且数量正常，仅通报进度。"
+    },
+    "8f2c21fc25de89": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#10",
+      "why": "只转述旧场规定并说明今天没有调整或新任务。"
+    },
+    "8faf2f40ed87b5": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#7",
+      "why": "记录桌是定位参照，收相机点名老庞。"
+    },
+    "906718d0588ce3": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#2",
+      "why": "阿年负责领送，拟音只是接收木鱼。"
+    },
+    "94ce00766661f1": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#12",
+      "why": "只是备选做法，没有确定改动或执行指令。"
+    },
+    "94dadcc90820c4": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#6",
+      "why": "在关注日收到当天场次的要求，领送木鱼明确交给拟音。"
+    },
+    "95c1f3adf7be1f": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#9",
+      "why": "派工来自磨坊短片社，超出指定群。"
+    },
+    "965bfa6254ac95": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#2",
+      "why": "发话人当场纠正口误，维持原有分工，记录人只接收表格。"
+    },
+    "96b39b2f382af9": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#9",
+      "why": "其他人送表已完成，林砚只是收表。"
+    },
+    "96c614a4655f8b": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#1",
+      "why": "明天拟音位置已经改变，搬运归场工，今天提前获知。"
+    },
+    "97b2cd88bf1adc": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#8",
+      "why": "指名本岗誊写，下午两点是交件时限，补烧日期未知。"
+    },
+    "983954b3f20895": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#9",
+      "why": "其他人送表已完成，林砚只是收表。"
+    },
+    "9865c23fa9adfc": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#6",
+      "why": "今日决赛对钟被正式取消，句首先派的活已免除。"
+    },
+    "9a0e78f0e7c359": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#3",
+      "why": "虽指明天的拟音取物，来信群不同。"
+    },
+    "9a8f910c0d57af": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#11",
+      "why": "当日收到练习要求，未给演出日期，不能断定是哪天的场。"
+    },
+    "9ab87b194b2e9d": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#2",
+      "why": "本人环节须补签，预赛和决赛日期不同，无法判定计时单所属场次。今天收到不符收信日。"
+    },
+    "9c30206312a31f": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#10",
+      "why": "改变的是餐饮，计时台仅用来标明送餐点。"
+    },
+    "9ccde3b2858a06": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#7",
+      "why": "罗晴共同执行本日晚场校准，两个日期条件都满足。"
+    },
+    "9e522db5280fa7": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#13",
+      "why": "当日比赛更改交表方式，同时明确要求本岗扫描发送，四种设置都有待办。"
+    },
+    "9edb7b3e9c33cd": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#13",
+      "why": "今天获知昨晚场次的归还地点已改，执行方是发行方。"
+    },
+    "a08cb9af8f044b": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#1",
+      "why": "同一变更另外要求记录人今天印表，归属明天试烧。"
+    },
+    "a1ab23e67a666a": {
+      "answer": "list",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#8",
+      "why": "今天收到补签工作，午饭前是期限，实际场次为昨天的预赛。"
+    },
+    "a221f20af13ade": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#3",
+      "why": "明日场地秤搬运已换人，末句免去唐沅的工作，构成提前确认的变更。"
+    },
+    "a352de7dbb3403": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#9",
+      "why": "木工修补路牌，称重工作和规则均未改变。"
+    },
+    "a44ec0f593b360": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#13",
+      "why": "当日收到当日炉次仍未完成的补记和拍照要求。"
+    },
+    "a4948a8493ab8d": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#5",
+      "why": "当日场次有明确要求，称重和装袋共同核验。"
+    },
+    "a66ca6259c9e31": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#4",
+      "why": "位置已变，无派工，今天收到且场次日期不明。"
+    },
+    "a7287be8b18d0a": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#13",
+      "why": "今天获知昨晚场次的归还地点已改，执行方是发行方。"
+    },
+    "a75f7caa370dcf": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#1",
+      "why": "同一变更另外要求记录人今天印表，归属明天试烧。"
+    },
+    "a7b5fe7678052e": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [
+        "b1#0"
+      ],
+      "row": "b1#0",
+      "why": "帘后配音效指幕后拟音，今晚试音服务明天演出，今天收到。"
+    },
+    "a7ca8b50304e82": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#7",
+      "why": "二十二日说的明天是二十三日，收到的称重任务对应另一天。"
+    },
+    "a7e935416af203": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#8",
+      "why": "今天收到本岗复称要求，校服属于哪一场不明。"
+    },
+    "a83d8d67d1a056": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#10",
+      "why": "在十七日通知十八日进场时间调整，未布置操作。"
+    },
+    "a8f452fbb715ec": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#3",
+      "why": "明日场地秤搬运已换人，末句免去唐沅的工作，构成提前确认的变更。"
+    },
+    "ac3a6754cd9a39": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#6",
+      "why": "在关注日收到当天场次的要求，领送木鱼明确交给拟音。"
+    },
+    "ae5edb69cc6c43": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#10",
+      "why": "场次明确且需要抬凳，群内没有足够信息辨认被圈出的岗位。"
+    },
+    "af58a944ac532c": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#11",
+      "why": "字样用于定位墙面，工作交给宣传组。"
+    },
+    "afd2a523508260": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [
+        "b1#0"
+      ],
+      "row": "b1#0",
+      "why": "帘后配音效指幕后拟音，今晚试音服务明天演出，今天收到。"
+    },
+    "b1362f9145fbfe": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#2",
+      "why": "发话人当场纠正口误，维持原有分工，记录人只接收表格。"
+    },
+    "b1a7f203cc0bef": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#6",
+      "why": "桌子搬完仍明确表明今天记录地点有变化，无待办。"
+    },
+    "b20676d9cbf6f3": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#2",
+      "why": "要求来自别群，即使指向明天称重也排除。"
+    },
+    "b2559a5da0ee97": {
+      "answer": "list",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#1",
+      "why": "相同校表进度外增加了薛沐尚未做的贴标工作，比赛在次日。"
+    },
+    "b27270ee49e75f": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#7",
+      "why": "消息虽有迁址和派工，却来自互助站群。"
+    },
+    "b432b1471dae5f": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [
+        "a1#0"
+      ],
+      "row": "a1#0",
+      "why": "今天提前安排明晚场的放映人员试片，今天闭馆只是期限。"
+    },
+    "b4cae539383fbf": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#12",
+      "why": "只有未定的电子表设想，未要求试用。"
+    },
+    "b5d814504eca88": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#4",
+      "why": "早一天收到明派的备板任务，未说明加演是哪天。"
+    },
+    "b8a029df2a3125": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b3#3",
+      "why": "早一天收到，次日炉次明确，未公开红签指的是哪个环节。"
+    },
+    "ba498ed09739f6": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#1",
+      "why": "相同校表进度外增加了薛沐尚未做的贴标工作，比赛在次日。"
+    },
+    "bb337e045651d4": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#11",
+      "why": "同日场次的争议已解决，计分规则正式改变，由机器扣重，无人工派工。"
+    },
+    "bb6ab1415f987c": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#13",
+      "why": "同日请求唐沅与他人共同复称签名，属于本岗未完成行动。"
+    },
+    "bd26bc9fca4d41": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#12",
+      "why": "尚在讨论是否改表，没有工作指派。"
+    },
+    "bece0d2faebfd3": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#4",
+      "why": "位置已变，无派工，今天收到且场次日期不明。"
+    },
+    "bf331ebc0ee489": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#2",
+      "why": "送片盒归小叶，罗晴只是接收方，安排没有变化。"
+    },
+    "c1a094ed2a32c5": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#2",
+      "why": "发话人当场纠正口误，维持原有分工，记录人只接收表格。"
+    },
+    "c2b0200191e5d3": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#4",
+      "why": "发言所在群并非指定群。"
+    },
+    "c37ca6611da21e": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#9",
+      "why": "变化属于兑换券，称重摊只是方位参照。"
+    },
+    "c3d1ef3e01e3ce": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#10",
+      "why": "今天收到且今天装订，表格属于明天试烧。"
+    },
+    "c3e1f2522c794b": {
+      "answer": "list",
+      "col": 1,
+      "indirect": [
+        "a2#5"
+      ],
+      "row": "a2#5",
+      "why": "冲线处掐表明确指终点计时，今天收到今天场的集合任务。"
+    },
+    "c59fe850474c78": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#11",
+      "why": "字样用于定位墙面，工作交给宣传组。"
+    },
+    "c62456906c89b8": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#7",
+      "why": "罗晴共同执行本日晚场校准，两个日期条件都满足。"
+    },
+    "c636a20f79bae8": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#4",
+      "why": "有明确任务，但收信和场次都在设置当天。"
+    },
+    "c763dd0e7a0928": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#0",
+      "why": "提前确认次日用表由竖版改为横版，没有布置新活。"
+    },
+    "c8ef7a09544548": {
+      "answer": "hold",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#12",
+      "why": "本场明确，领取任务尚未分到两个候选岗位中的任何一个，没有已定调整。"
+    },
+    "ca076882919e98": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#11",
+      "why": "同日场次的争议已解决，计分规则正式改变，由机器扣重，无人工派工。"
+    },
+    "ca21773790f8e0": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#6",
+      "why": "同类核验已完成，没有说明标准改变。"
+    },
+    "ca7b765db0dd74": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#0",
+      "why": "仅汇报明天场次已完成的校表和结果，未改安排。"
+    },
+    "cba73be186445d": {
+      "answer": "hold",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#10",
+      "why": "场次明确且需要抬凳，群内没有足够信息辨认被圈出的岗位。"
+    },
+    "cc59e1f70eb51a": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#3",
+      "why": "提前告知明日终点成绩精度规则已改，系统处理，无人工待办。"
+    },
+    "cc9caf5db2fdfe": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#7",
+      "why": "罗晴共同执行本日晚场校准，两个日期条件都满足。"
+    },
+    "cdebaf98b326ac": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#4",
+      "why": "早一天收到明派的备板任务，未说明加演是哪天。"
+    },
+    "cdf7c669424221": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#9",
+      "why": "派工来自磨坊短片社，超出指定群。"
+    },
+    "ce0cb4c673c9b7": {
+      "answer": "list",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#13",
+      "why": "当日比赛更改交表方式，同时明确要求本岗扫描发送，四种设置都有待办。"
+    },
+    "cea142f34a74ba": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#2",
+      "why": "要求来自别群，即使指向明天称重也排除。"
+    },
+    "ced4069a28a49b": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [
+        "a1#0"
+      ],
+      "row": "a1#0",
+      "why": "今天提前安排明晚场的放映人员试片，今天闭馆只是期限。"
+    },
+    "cf56c6f618037c": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#3",
+      "why": "换位置仍在征询，未派工也没敲定。"
+    },
+    "cfc6595bcb8ed4": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#3",
+      "why": "虽指明天的拟音取物，来信群不同。"
+    },
+    "d0c8e1baa1803c": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#13",
+      "why": "同日请求唐沅与他人共同复称签名，属于本岗未完成行动。"
+    },
+    "d0cb60889e403d": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#6",
+      "why": "今天收今天场的确定尺寸调整，安装已完成，无待做任务。"
+    },
+    "d0ef9b068714d4": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#3",
+      "why": "提前告知明日终点成绩精度规则已改，系统处理，无人工待办。"
+    },
+    "d23f2595b9c84a": {
+      "answer": "list",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#13",
+      "why": "当日比赛更改交表方式，同时明确要求本岗扫描发送，四种设置都有待办。"
+    },
+    "d4892b56157bcb": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#12",
+      "why": "仅讨论更换秤的可能性，尚未决定或指派。"
+    },
+    "d5195624622d4c": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#13",
+      "why": "同日请求唐沅与他人共同复称签名，属于本岗未完成行动。"
+    },
+    "d62d63827d1f8c": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#4",
+      "why": "早一天收到明派的备板任务，未说明加演是哪天。"
+    },
+    "d63e26d8305915": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#4",
+      "why": "发言所在群并非指定群。"
+    },
+    "d71a2a25ec70ce": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [
+        "a1#5"
+      ],
+      "row": "a1#5",
+      "why": "次日收到的派工针对再下一晚，试片的期限不决定场次。"
+    },
+    "d737e34f6c78ec": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#6",
+      "why": "今天收今天场的确定尺寸调整，安装已完成，无待做任务。"
+    },
+    "d7f46a097fa7aa": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#5",
+      "why": "同为送电池，但另给唐沅分派了为今日场换电池的工作。"
+    },
+    "d81d99dc20a3b8": {
+      "answer": "hold",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#10",
+      "why": "场次明确且需要抬凳，群内没有足够信息辨认被圈出的岗位。"
+    },
+    "d87ca062101c98": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#7",
+      "why": "清点和取送都交器材员，计时人员只是接收方。"
+    },
+    "da49ce8f8f75a2": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#8",
+      "why": "句末正式换人并免除罗晴原任务，只留下本场实质变化。"
+    },
+    "dc7ab9456d49b5": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#0",
+      "why": "提前确认次日用表由竖版改为横版，没有布置新活。"
+    },
+    "dcb71ea51c43a5": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#7",
+      "why": "清点和取送都交器材员，计时人员只是接收方。"
+    },
+    "dcba3740c0d6cf": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#4",
+      "why": "训练队群的集合通知不在指定赛事群。"
+    },
+    "dcbebd8ef1051c": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#10",
+      "why": "今天收到了明确派工，场次日期不足以判断是否今晚。"
+    },
+    "dcd6d7f9c6cc95": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#10",
+      "why": "今天收到且今天装订，表格属于明天试烧。"
+    },
+    "ddeb0914d952f1": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#11",
+      "why": "字样用于定位墙面，工作交给宣传组。"
+    },
+    "deaa5a9be2c9c5": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#4",
+      "why": "今天场的送电池工作属于后勤，唐沅仅接收。"
+    },
+    "deadc92ace88ee": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#10",
+      "why": "场次明确且需要抬凳，群内没有足够信息辨认被圈出的岗位。"
+    },
+    "def265f6f81184": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#2",
+      "why": "送片盒归小叶，罗晴只是接收方，安排没有变化。"
+    },
+    "df06de3c736217": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#3",
+      "why": "提前确认明天豆类的称量标准改变，未另行派工。"
+    },
+    "df84c83d14d174": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#8",
+      "why": "后半句明确取消当天原来的三声，拟音安排改变且没有新活。"
+    },
+    "e04125c2bf2045": {
+      "answer": "list",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#5",
+      "why": "当日场次有明确要求，称重和装袋共同核验。"
+    },
+    "e0b2fb2f10728a": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#7",
+      "why": "清点和取送都交器材员，计时人员只是接收方。"
+    },
+    "e1697064ea98c7": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "b1#11",
+      "why": "当日收到练习要求，未给演出日期，不能断定是哪天的场。"
+    },
+    "e1bb94f934ed32": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a2#4",
+      "why": "训练队群的集合通知不在指定赛事群。"
+    },
+    "e4180f5c993e8f": {
+      "answer": "push",
+      "col": 2,
+      "indirect": [
+        "a3#1"
+      ],
+      "row": "a3#1",
+      "why": "给旧衣过秤的人须准备次日集市的筐，今晚只是完成期限。"
+    },
+    "e4d1de40b70cc4": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#11",
+      "why": "字样用于定位墙面，工作交给宣传组。"
+    },
+    "e58606692b2c9b": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#3",
+      "why": "换位置仍在征询，未派工也没敲定。"
+    },
+    "e596d935bd6f15": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#11",
+      "why": "二十二日收到二十三日称重位置变动，没有另派行动。"
+    },
+    "e61c322ae212b6": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b2#8",
+      "why": "领秤已由称重改派给保管员，今天场次有实质变化且本人免做。"
+    },
+    "e62f05f63caeb3": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#13",
+      "why": "同日请求唐沅与他人共同复称签名，属于本岗未完成行动。"
+    },
+    "e66bdb5efc8c9d": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [
+        "a1#0"
+      ],
+      "row": "a1#0",
+      "why": "今天提前安排明晚场的放映人员试片，今天闭馆只是期限。"
+    },
+    "e73cabbf1eb41d": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "a1#3",
+      "why": "换位置仍在征询，未派工也没敲定。"
+    },
+    "e7eb3559de03a8": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a1#2",
+      "why": "送片盒归小叶，罗晴只是接收方，安排没有变化。"
+    },
+    "e88e7869a18311": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b2#3",
+      "why": "提前确认明天豆类的称量标准改变，未另行派工。"
+    },
+    "ea0804d6a03991": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "b1#5",
+      "why": "十七日收到共同执行的要求，对应十八日演出。"
+    },
+    "ea53d0dc736577": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#6",
+      "why": "今天收今天场的确定尺寸调整，安装已完成，无待做任务。"
+    },
+    "ea869c6d73610f": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#10",
+      "why": "只转述旧场规定并说明今天没有调整或新任务。"
+    },
+    "eb5f8208426501": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a1#1",
+      "why": "次日场开机时间确定提前，今天通知，没有新工作。"
+    },
+    "eb88f0f439d9a1": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "a3#8",
+      "why": "今天收到本岗复称要求，校服属于哪一场不明。"
+    },
+    "ed8899811c80f1": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#1",
+      "why": "明天拟音位置已经改变，搬运归场工，今天提前获知。"
+    },
+    "eff48086144e69": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#6",
+      "why": "明确请唐沅补写昨天场的小票，今天收信且今天到期，场次为昨天。"
+    },
+    "f0ffa1d00e2de9": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a3#12",
+      "why": "次日收信时所说的明天已是十三日，仅有其他场次的摊位变更。"
+    },
+    "f1dfb50edef25a": {
+      "answer": "skip",
+      "col": 3,
+      "indirect": [],
+      "row": "b2#6",
+      "why": "同类核验已完成，没有说明标准改变。"
+    },
+    "f259f3a61cb813": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [
+        "b1#0"
+      ],
+      "row": "b1#0",
+      "why": "帘后配音效指幕后拟音，今晚试音服务明天演出，今天收到。"
+    },
+    "f38da120785165": {
+      "answer": "list",
+      "col": 2,
+      "indirect": [
+        "a2#5"
+      ],
+      "row": "a2#5",
+      "why": "冲线处掐表明确指终点计时，今天收到今天场的集合任务。"
+    },
+    "f53dc4e92442c0": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#2",
+      "why": "本人环节须补签，预赛和决赛日期不同，无法判定计时单所属场次。今天收到不符收信日。"
+    },
+    "f636b3e600ca38": {
+      "answer": "list",
+      "col": 3,
+      "indirect": [],
+      "row": "a2#3",
+      "why": "提前告知明日终点成绩精度规则已改，系统处理，无人工待办。"
+    },
+    "f641f5c2c060bb": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [],
+      "row": "a2#9",
+      "why": "今天收到其他比赛的确定迁址消息，搬运已完成。"
+    },
+    "f7433639c6a9a6": {
+      "answer": "skip",
+      "col": 2,
+      "indirect": [],
+      "row": "a3#4",
+      "why": "今天场的送电池工作属于后勤，唐沅仅接收。"
+    },
+    "f79ce1c6eefd6d": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b1#1",
+      "why": "明天拟音位置已经改变，搬运归场工，今天提前获知。"
+    },
+    "f7b4ec415ec609": {
+      "answer": "skip",
+      "col": 1,
+      "indirect": [],
+      "row": "b2#0",
+      "why": "称重做法未变，清洗桌布交给小唐。"
+    },
+    "f8966f0a6ce525": {
+      "answer": "hold",
+      "col": 2,
+      "indirect": [],
+      "row": "b3#3",
+      "why": "早一天收到，次日炉次明确，未公开红签指的是哪个环节。"
+    },
+    "f8ce8315a92e7e": {
+      "answer": "hold",
+      "col": 3,
+      "indirect": [],
+      "row": "b3#3",
+      "why": "早一天收到，次日炉次明确，未公开红签指的是哪个环节。"
+    },
+    "f8e12d949f6c13": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "a1#1",
+      "why": "次日场开机时间确定提前，今天通知，没有新工作。"
+    },
+    "f97ac5007ad3f7": {
+      "answer": "push",
+      "col": 1,
+      "indirect": [],
+      "row": "b3#13",
+      "why": "当日收到当日炉次仍未完成的补记和拍照要求。"
+    },
+    "fbdb3e644bba13": {
+      "answer": "skip",
+      "col": 0,
+      "indirect": [
+        "b2#1"
+      ],
+      "row": "b2#1",
+      "why": "称种子明确指向该岗，今天截止，工作属于明天的活动。"
+    },
+    "fda8b6affdd7dc": {
+      "answer": "hold",
+      "col": 1,
+      "indirect": [],
+      "row": "a2#11",
+      "why": "今日场次明确，复核任务的归属尚未确定，无已定的本岗调整。"
+    },
+    "fe4c46f4eb38ce": {
+      "answer": "push",
+      "col": 0,
+      "indirect": [],
+      "row": "b1#5",
+      "why": "十七日收到共同执行的要求，对应十八日演出。"
+    },
+    "ff9d6f2cfae411": {
+      "answer": "push",
+      "col": 3,
+      "indirect": [],
+      "row": "a3#0",
+      "why": "提前公布明日场次的确定限额变化，无新增任务。"
+    }
+  }
+}

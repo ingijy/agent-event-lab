@@ -1,0 +1,180 @@
+{"kind": "ask", "run": 0, "op": "本场取消", "at": 0}
+{"kind": "step", "run": 0, "op": "本场取消", "at": 30.2013, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "本场取消", "at": 30.3157, "method": "原版"}
+{"kind": "step", "run": 0, "op": "本场取消", "at": 30.2013, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "本场取消", "at": 30.3421, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "本场取消", "at": 30.2013, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "本场取消", "at": 30.3615, "method": "分开判定"}
+{"kind": "input", "run": 0, "op": "本场取消", "at": 105.4033, "processed": 105.4544}
+{"kind": "step", "run": 0, "op": "本场取消", "at": 165.6463, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 0, "op": "本场取消", "at": 165.7242, "method": "原版"}
+{"kind": "step", "run": 0, "op": "本场取消", "at": 165.6463, "method": "就绪优先", "code": "取消", "text": "你选的这场活动已取消。"}
+{"kind": "flush", "run": 0, "op": "本场取消", "at": 165.7418, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "本场取消", "at": 165.6463, "method": "分开判定", "code": "取消", "text": "你选的这场活动已取消。"}
+{"kind": "flush", "run": 0, "op": "本场取消", "at": 165.7541, "method": "分开判定"}
+{"kind": "end", "run": 0, "op": "本场取消", "at": 165.7652}
+{"kind": "ask", "run": 0, "op": "改北门", "at": 0}
+{"kind": "step", "run": 0, "op": "改北门", "at": 30.352, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "改北门", "at": 30.422, "method": "原版"}
+{"kind": "step", "run": 0, "op": "改北门", "at": 30.352, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "改北门", "at": 30.4389, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "改北门", "at": 30.352, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "改北门", "at": 30.4503, "method": "分开判定"}
+{"kind": "input", "run": 0, "op": "改北门", "at": 105.5286, "processed": 105.5618}
+{"kind": "step", "run": 0, "op": "改北门", "at": 166.0763, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 0, "op": "改北门", "at": 166.167, "method": "原版"}
+{"kind": "step", "run": 0, "op": "改北门", "at": 166.0763, "method": "就绪优先", "code": "北门", "text": "去北门。"}
+{"kind": "flush", "run": 0, "op": "改北门", "at": 166.1835, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "改北门", "at": 166.0763, "method": "分开判定", "code": "北门", "text": "去北门。"}
+{"kind": "flush", "run": 0, "op": "改北门", "at": 166.196, "method": "分开判定"}
+{"kind": "end", "run": 0, "op": "改北门", "at": 166.2112}
+{"kind": "ask", "run": 0, "op": "他场取消", "at": 0}
+{"kind": "step", "run": 0, "op": "他场取消", "at": 30.6193, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "他场取消", "at": 30.7037, "method": "原版"}
+{"kind": "step", "run": 0, "op": "他场取消", "at": 30.6193, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "他场取消", "at": 30.7205, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "他场取消", "at": 30.6193, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "他场取消", "at": 30.7316, "method": "分开判定"}
+{"kind": "input", "run": 0, "op": "他场取消", "at": 105.1804, "processed": 105.2145}
+{"kind": "step", "run": 0, "op": "他场取消", "at": 165.4419, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 0, "op": "他场取消", "at": 165.5263, "method": "原版"}
+{"kind": "step", "run": 0, "op": "他场取消", "at": 165.4419, "method": "就绪优先", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 0, "op": "他场取消", "at": 165.5452, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "他场取消", "at": 165.4419, "method": "分开判定", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 0, "op": "他场取消", "at": 165.5566, "method": "分开判定"}
+{"kind": "end", "run": 0, "op": "他场取消", "at": 165.5687}
+{"kind": "ask", "run": 0, "op": "图片", "at": 0}
+{"kind": "step", "run": 0, "op": "图片", "at": 30.5133, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "图片", "at": 30.5911, "method": "原版"}
+{"kind": "step", "run": 0, "op": "图片", "at": 30.5133, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "图片", "at": 30.608, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "图片", "at": 30.5133, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "图片", "at": 30.6186, "method": "分开判定"}
+{"kind": "input", "run": 0, "op": "图片", "at": 105.325, "processed": 105.4362}
+{"kind": "step", "run": 0, "op": "图片", "at": 165.8566, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 0, "op": "图片", "at": 165.9536, "method": "原版"}
+{"kind": "step", "run": 0, "op": "图片", "at": 165.8566, "method": "就绪优先", "code": "东门", "text": "去东门。"}
+{"kind": "flush", "run": 0, "op": "图片", "at": 165.976, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "图片", "at": 165.8566, "method": "分开判定", "code": "东门", "text": "去东门。"}
+{"kind": "flush", "run": 0, "op": "图片", "at": 165.9935, "method": "分开判定"}
+{"kind": "end", "run": 0, "op": "图片", "at": 166.0063}
+{"kind": "ask", "run": 0, "op": "本人撤回", "at": 0}
+{"kind": "step", "run": 0, "op": "本人撤回", "at": 30.4614, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "本人撤回", "at": 30.5355, "method": "原版"}
+{"kind": "step", "run": 0, "op": "本人撤回", "at": 30.4614, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "本人撤回", "at": 30.5546, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "本人撤回", "at": 30.4614, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "本人撤回", "at": 30.5678, "method": "分开判定"}
+{"kind": "input", "run": 0, "op": "本人撤回", "at": 105.4162, "processed": 105.4253}
+{"kind": "step", "run": 0, "op": "本人撤回", "at": 165.8033, "method": "原版", "code": null, "text": null}
+{"kind": "flush", "run": 0, "op": "本人撤回", "at": 192.2439, "method": "原版"}
+{"kind": "step", "run": 0, "op": "本人撤回", "at": 165.8033, "method": "就绪优先", "code": null, "text": null}
+{"kind": "flush", "run": 0, "op": "本人撤回", "at": 192.376, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "本人撤回", "at": 165.8033, "method": "分开判定", "code": null, "text": null}
+{"kind": "flush", "run": 0, "op": "本人撤回", "at": 192.4067, "method": "分开判定"}
+{"kind": "end", "run": 0, "op": "本人撤回", "at": 192.4319}
+{"kind": "ask", "run": 0, "op": "迟图", "at": 0}
+{"kind": "step", "run": 0, "op": "迟图", "at": 30.2891, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "迟图", "at": 30.4952, "method": "原版"}
+{"kind": "step", "run": 0, "op": "迟图", "at": 30.2891, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "迟图", "at": 30.5297, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "迟图", "at": 30.2891, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 0, "op": "迟图", "at": 30.5399, "method": "分开判定"}
+{"kind": "input", "run": 0, "op": "迟图", "at": 165.5374, "processed": 165.6392}
+{"kind": "step", "run": 0, "op": "迟图", "at": 165.6881, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 0, "op": "迟图", "at": 165.7157, "method": "原版"}
+{"kind": "step", "run": 0, "op": "迟图", "at": 165.6881, "method": "就绪优先", "code": "东门", "text": "去东门。"}
+{"kind": "flush", "run": 0, "op": "迟图", "at": 165.7298, "method": "就绪优先"}
+{"kind": "step", "run": 0, "op": "迟图", "at": 165.6881, "method": "分开判定", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 0, "op": "迟图", "at": 165.7409, "method": "分开判定"}
+{"kind": "end", "run": 0, "op": "迟图", "at": 165.7492}
+{"kind": "ask", "run": 1, "op": "迟图", "at": 0}
+{"kind": "step", "run": 1, "op": "迟图", "at": 30.5295, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "迟图", "at": 30.6397, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "迟图", "at": 30.5295, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "迟图", "at": 30.6556, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "迟图", "at": 30.5295, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "迟图", "at": 30.6701, "method": "原版"}
+{"kind": "input", "run": 1, "op": "迟图", "at": 165.5009, "processed": 165.5845}
+{"kind": "step", "run": 1, "op": "迟图", "at": 165.6279, "method": "分开判定", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 1, "op": "迟图", "at": 165.6525, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "迟图", "at": 165.6279, "method": "就绪优先", "code": "东门", "text": "去东门。"}
+{"kind": "flush", "run": 1, "op": "迟图", "at": 165.665, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "迟图", "at": 165.6279, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 1, "op": "迟图", "at": 165.6763, "method": "原版"}
+{"kind": "end", "run": 1, "op": "迟图", "at": 165.6848}
+{"kind": "ask", "run": 1, "op": "本人撤回", "at": 0}
+{"kind": "step", "run": 1, "op": "本人撤回", "at": 30.2988, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "本人撤回", "at": 30.3764, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "本人撤回", "at": 30.2988, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "本人撤回", "at": 30.3931, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "本人撤回", "at": 30.2988, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "本人撤回", "at": 30.4047, "method": "原版"}
+{"kind": "input", "run": 1, "op": "本人撤回", "at": 105.1865, "processed": 105.203}
+{"kind": "step", "run": 1, "op": "本人撤回", "at": 165.7176, "method": "分开判定", "code": null, "text": null}
+{"kind": "flush", "run": 1, "op": "本人撤回", "at": 165.801, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "本人撤回", "at": 165.7176, "method": "就绪优先", "code": null, "text": null}
+{"kind": "flush", "run": 1, "op": "本人撤回", "at": 165.8232, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "本人撤回", "at": 165.7176, "method": "原版", "code": null, "text": null}
+{"kind": "flush", "run": 1, "op": "本人撤回", "at": 165.8346, "method": "原版"}
+{"kind": "end", "run": 1, "op": "本人撤回", "at": 165.8476}
+{"kind": "ask", "run": 1, "op": "图片", "at": 0}
+{"kind": "step", "run": 1, "op": "图片", "at": 30.1581, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "图片", "at": 30.2452, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "图片", "at": 30.1581, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "图片", "at": 30.2626, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "图片", "at": 30.1581, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "图片", "at": 30.2736, "method": "原版"}
+{"kind": "input", "run": 1, "op": "图片", "at": 105.4265, "processed": 105.5137}
+{"kind": "step", "run": 1, "op": "图片", "at": 166.0532, "method": "分开判定", "code": "东门", "text": "去东门。"}
+{"kind": "flush", "run": 1, "op": "图片", "at": 166.1393, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "图片", "at": 166.0532, "method": "就绪优先", "code": "东门", "text": "去东门。"}
+{"kind": "flush", "run": 1, "op": "图片", "at": 166.1554, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "图片", "at": 166.0532, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 1, "op": "图片", "at": 166.1667, "method": "原版"}
+{"kind": "end", "run": 1, "op": "图片", "at": 166.1771}
+{"kind": "ask", "run": 1, "op": "他场取消", "at": 0}
+{"kind": "step", "run": 1, "op": "他场取消", "at": 30.2049, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "他场取消", "at": 30.2779, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "他场取消", "at": 30.2049, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "他场取消", "at": 30.2943, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "他场取消", "at": 30.2049, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "他场取消", "at": 30.3051, "method": "原版"}
+{"kind": "input", "run": 1, "op": "他场取消", "at": 105.5557, "processed": 105.5992}
+{"kind": "step", "run": 1, "op": "他场取消", "at": 165.9546, "method": "分开判定", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 1, "op": "他场取消", "at": 166.0549, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "他场取消", "at": 165.9546, "method": "就绪优先", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 1, "op": "他场取消", "at": 166.0729, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "他场取消", "at": 165.9546, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 1, "op": "他场取消", "at": 166.0868, "method": "原版"}
+{"kind": "end", "run": 1, "op": "他场取消", "at": 166.098}
+{"kind": "ask", "run": 1, "op": "改北门", "at": 0}
+{"kind": "step", "run": 1, "op": "改北门", "at": 30.4009, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "改北门", "at": 30.4786, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "改北门", "at": 30.4009, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "改北门", "at": 30.5306, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "改北门", "at": 30.4009, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "改北门", "at": 30.5458, "method": "原版"}
+{"kind": "input", "run": 1, "op": "改北门", "at": 105.376, "processed": 105.4257}
+{"kind": "step", "run": 1, "op": "改北门", "at": 165.8854, "method": "分开判定", "code": "北门", "text": "去北门。"}
+{"kind": "flush", "run": 1, "op": "改北门", "at": 165.9636, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "改北门", "at": 165.8854, "method": "就绪优先", "code": "北门", "text": "去北门。"}
+{"kind": "flush", "run": 1, "op": "改北门", "at": 165.9799, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "改北门", "at": 165.8854, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 1, "op": "改北门", "at": 165.9915, "method": "原版"}
+{"kind": "end", "run": 1, "op": "改北门", "at": 166.0032}
+{"kind": "ask", "run": 1, "op": "本场取消", "at": 0}
+{"kind": "step", "run": 1, "op": "本场取消", "at": 30.1336, "method": "分开判定", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "本场取消", "at": 30.2024, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "本场取消", "at": 30.1336, "method": "就绪优先", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "本场取消", "at": 30.2186, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "本场取消", "at": 30.1336, "method": "原版", "code": "核实中", "text": "正在核实新到的门牌。"}
+{"kind": "flush", "run": 1, "op": "本场取消", "at": 30.2306, "method": "原版"}
+{"kind": "input", "run": 1, "op": "本场取消", "at": 105.2109, "processed": 105.2413}
+{"kind": "step", "run": 1, "op": "本场取消", "at": 165.8632, "method": "分开判定", "code": "取消", "text": "你选的这场活动已取消。"}
+{"kind": "flush", "run": 1, "op": "本场取消", "at": 165.9475, "method": "分开判定"}
+{"kind": "step", "run": 1, "op": "本场取消", "at": 165.8632, "method": "就绪优先", "code": "取消", "text": "你选的这场活动已取消。"}
+{"kind": "flush", "run": 1, "op": "本场取消", "at": 165.9638, "method": "就绪优先"}
+{"kind": "step", "run": 1, "op": "本场取消", "at": 165.8632, "method": "原版", "code": "超时", "text": "门牌暂时读不出来，还不能确认入口。"}
+{"kind": "flush", "run": 1, "op": "本场取消", "at": 165.9747, "method": "原版"}
+{"kind": "end", "run": 1, "op": "本场取消", "at": 165.9856}

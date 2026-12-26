@@ -1,0 +1,230 @@
+{"kind":"warm","data":{"iteration":0,"file":"00.png","language":"zh-Hans-CN","sha256":"66e2a6bb5320c739be9cb3a42a5c29710e3112a820bf773507fae8c35118e082","setup_ms":127.4752,"opened_ms":42.929400000000015,"decoded_ms":32.02099999999999,"recognizer_ms":24.299499999999995,"elapsed_ms":99.2499,"text":"OPEN DAY NORTH GATE REV 08"},"ms":503.8271}
+{"kind":"begin","case":0,"batch":0}
+{"kind":"image","at":14.1609,"origin":14.0702,"release":14.0727,"data":{"iteration":1,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.8040999999999769,"decoded_ms":1.9382999999999981,"recognizer_ms":7.0382999999999925,"elapsed_ms":9.780699999999968,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.4852,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.2997,"read":true,"posted":50}
+{"kind":"ask","at":143.9943,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.9943}
+{"kind":"written","at":144.06,"method":"instant"}
+{"kind":"image","at":153.3338,"origin":153.2759,"release":153.278,"data":{"iteration":2,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.8637999999999693,"decoded_ms":2.5656000000000176,"recognizer_ms":6.72320000000002,"elapsed_ms":10.152600000000007,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"东门","text":"去东门。","decision":153.4221}
+{"kind":"written","at":153.449,"method":"candidate"}
+{"kind":"finish","at":153.4582}
+{"kind":"begin","case":1,"batch":0}
+{"kind":"image","at":11.0647,"origin":11.0184,"release":11.0203,"data":{"iteration":3,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.800200000000018,"decoded_ms":1.964400000000012,"recognizer_ms":7.7076000000000136,"elapsed_ms":10.472200000000043,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.1853,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.5386,"read":false,"posted":50}
+{"kind":"ask","at":143.9898,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.9898}
+{"kind":"written","at":144.0498,"method":"instant"}
+{"kind":"receipt","method":"candidate","result":"南门","text":"去南门。","decision":144.056}
+{"kind":"written","at":144.0675,"method":"candidate"}
+{"kind":"finish","at":144.0738}
+{"kind":"begin","case":2,"batch":0}
+{"kind":"image","at":20.6472,"origin":20.6093,"release":20.611,"data":{"iteration":4,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.8985999999999876,"decoded_ms":11.966799999999921,"recognizer_ms":7.021600000000035,"elapsed_ms":19.886999999999944,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.1574,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.4081,"read":true,"posted":50}
+{"kind":"ask","at":143.7128,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.7128}
+{"kind":"written","at":143.7824,"method":"instant"}
+{"kind":"image","at":153.1816,"origin":153.1253,"release":153.1268,"data":{"iteration":5,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.8557000000000698,"decoded_ms":2.220899999999915,"recognizer_ms":6.690000000000055,"elapsed_ms":9.76660000000004,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"核实","text":"请先核实你参加哪一场。","decision":153.265}
+{"kind":"written","at":153.2876,"method":"candidate"}
+{"kind":"finish","at":153.2955}
+{"kind":"begin","case":3,"batch":0}
+{"kind":"image","at":9.76,"origin":9.7243,"release":9.726,"data":{"iteration":6,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.739400000000046,"decoded_ms":1.740199999999959,"recognizer_ms":6.68870000000004,"elapsed_ms":9.168300000000045,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.2605,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.3306,"read":true,"posted":50}
+{"kind":"ask","at":143.8745,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.8745}
+{"kind":"written","at":143.9238,"method":"instant"}
+{"kind":"image","at":153.0526,"origin":152.9869,"release":152.9886,"data":{"iteration":7,"file":"05.png","language":"zh-Hans-CN","sha256":"30c52e320ceb59460056d0b4506b5f20bf730411d72fe56716913b3d527ef37f","setup_ms":127.4752,"opened_ms":0.7355999999999767,"decoded_ms":1.929399999999987,"recognizer_ms":7.2922000000000935,"elapsed_ms":9.957200000000057,"text":"OPEN DAY SOUTH GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"南门","text":"去南门。","decision":153.1508}
+{"kind":"written","at":153.1709,"method":"candidate"}
+{"kind":"finish","at":153.1786}
+{"kind":"begin","case":4,"batch":0}
+{"kind":"image","at":16.0337,"origin":16.0008,"release":16.0028,"data":{"iteration":8,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.7768999999999551,"decoded_ms":7.325500000000034,"recognizer_ms":7.372099999999932,"elapsed_ms":15.47449999999992,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.41,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.4453,"read":true,"posted":50}
+{"kind":"ask","at":143.8921,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.8921}
+{"kind":"written","at":143.9444,"method":"instant"}
+{"kind":"receipt","method":"candidate","result":"核实中","text":"正在核实新到的门牌。","decision":178.1839}
+{"kind":"written","at":178.2454,"method":"candidate"}
+{"kind":"image","at":203.2592,"origin":152.8712,"release":203.1738,"data":{"iteration":9,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7767999999999802,"decoded_ms":2.2251999999999725,"recognizer_ms":6.6281999999999925,"elapsed_ms":9.630199999999945,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"东门","text":"去东门。","decision":203.3538}
+{"kind":"written","at":203.3752,"method":"candidate"}
+{"kind":"finish","at":203.3826}
+{"kind":"begin","case":5,"batch":0}
+{"kind":"image","at":10.1182,"origin":10.0812,"release":10.0831,"data":{"iteration":10,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.9391000000000531,"decoded_ms":1.6613999999999578,"recognizer_ms":6.843599999999924,"elapsed_ms":9.444099999999935,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.3437,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.2564,"read":true,"posted":50}
+{"kind":"ask","at":143.7068,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.7068}
+{"kind":"written","at":143.7488,"method":"instant"}
+{"kind":"receipt","method":"candidate","result":"核实中","text":"正在核实新到的门牌。","decision":175.3665}
+{"kind":"written","at":175.4531,"method":"candidate"}
+{"kind":"receipt","method":"candidate","result":"超时","text":"门牌暂时读不出来，还不能确认入口。","decision":301.1792}
+{"kind":"written","at":301.2642,"method":"candidate"}
+{"kind":"image","at":372.3441,"origin":151.809,"release":372.2928,"data":{"iteration":11,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7384999999999309,"decoded_ms":1.5849000000000615,"recognizer_ms":6.503500000000031,"elapsed_ms":8.826900000000023,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"finish","at":372.453}
+{"kind":"begin","case":6,"batch":0}
+{"kind":"image","at":13.7348,"origin":13.6975,"release":13.6989,"data":{"iteration":12,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.7918999999999414,"decoded_ms":5.730400000000145,"recognizer_ms":6.495099999999866,"elapsed_ms":13.017399999999952,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.3438,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.5162,"read":true,"posted":50}
+{"kind":"ask","at":158.2468,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":158.2468}
+{"kind":"written","at":158.3041,"method":"instant"}
+{"kind":"withdraw","at":177.5902,"text":"不用查了。"}
+{"kind":"image","at":223.1521,"origin":152.5299,"release":223.0711,"data":{"iteration":13,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7602999999999156,"decoded_ms":2.016399999999976,"recognizer_ms":6.561900000000151,"elapsed_ms":9.338600000000042,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"finish","at":223.2159}
+{"kind":"begin","case":7,"batch":0}
+{"kind":"image","at":9.7619,"origin":9.7245,"release":9.7261,"data":{"iteration":14,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.8272999999999229,"decoded_ms":1.481999999999971,"recognizer_ms":6.7577000000001135,"elapsed_ms":9.067000000000007,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"carrier","at":142.504,"read":true,"posted":50}
+{"kind":"ask","at":144.1589,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":144.1589}
+{"kind":"written","at":144.2175,"method":"instant"}
+{"kind":"office","at":154.787,"posted":148,"text":"青屿开放日，上午场活动取消。"}
+{"kind":"receipt","method":"candidate","result":"取消","text":"你选的这场活动已取消。","decision":154.8564}
+{"kind":"written","at":154.8914,"method":"candidate"}
+{"kind":"image","at":223.5922,"origin":153.2238,"release":223.5454,"data":{"iteration":15,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.8410999999998694,"decoded_ms":2.2770000000000437,"recognizer_ms":6.835100000000011,"elapsed_ms":9.953199999999924,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"finish","at":223.6622}
+{"kind":"begin","case":8,"batch":0}
+{"kind":"image","at":10.3385,"origin":10.3007,"release":10.3024,"data":{"iteration":16,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.73700000000008,"decoded_ms":1.901399999999967,"recognizer_ms":7.02170000000001,"elapsed_ms":9.660100000000057,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"carrier","at":142.5787,"read":true,"posted":50}
+{"kind":"ask","at":144.2149,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":144.2149}
+{"kind":"written","at":144.2562,"method":"instant"}
+{"kind":"office","at":166.3278,"posted":148,"text":"青屿开放日，下午场活动取消。"}
+{"kind":"receipt","method":"candidate","result":"核实中","text":"正在核实新到的门牌。","decision":181.8677}
+{"kind":"written","at":181.9372,"method":"candidate"}
+{"kind":"image","at":230.0443,"origin":159.7036,"release":229.9894,"data":{"iteration":17,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7368999999998778,"decoded_ms":8.906000000000176,"recognizer_ms":6.704199999999901,"elapsed_ms":16.347099999999955,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"东门","text":"去东门。","decision":230.141}
+{"kind":"written","at":230.1631,"method":"candidate"}
+{"kind":"finish","at":230.1705}
+{"kind":"begin","case":9,"batch":0}
+{"kind":"image","at":9.3768,"origin":9.3045,"release":9.3061,"data":{"iteration":18,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.7472999999999956,"decoded_ms":1.3197999999997592,"recognizer_ms":6.6478000000001884,"elapsed_ms":8.714899999999943,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"carrier","at":142.4659,"read":true,"posted":50}
+{"kind":"ask","at":144.1378,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":144.1378}
+{"kind":"written","at":144.1849,"method":"instant"}
+{"kind":"office","at":154.7593,"posted":148,"text":"青屿开放日，上午场改在北门集合。"}
+{"kind":"receipt","method":"candidate","result":"北门","text":"去北门。","decision":154.84}
+{"kind":"written","at":154.9043,"method":"candidate"}
+{"kind":"image","at":222.1675,"origin":151.9131,"release":222.1218,"data":{"iteration":19,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7140999999996893,"decoded_ms":1.3531000000002678,"recognizer_ms":6.533399999999801,"elapsed_ms":8.600599999999758,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"finish","at":222.2295}
+{"kind":"begin","case":9,"batch":1}
+{"kind":"image","at":10.7883,"origin":10.7224,"release":10.7239,"data":{"iteration":20,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.8078000000000429,"decoded_ms":2.188499999999749,"recognizer_ms":6.994999999999891,"elapsed_ms":9.991299999999683,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"carrier","at":142.1319,"read":true,"posted":50}
+{"kind":"ask","at":143.8084,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.8084}
+{"kind":"written","at":143.9399,"method":"instant"}
+{"kind":"office","at":166.9155,"posted":148,"text":"青屿开放日，上午场改在北门集合。"}
+{"kind":"receipt","method":"candidate","result":"北门","text":"去北门。","decision":167.0062}
+{"kind":"written","at":167.0754,"method":"candidate"}
+{"kind":"image","at":226.6726,"origin":156.5715,"release":226.6309,"data":{"iteration":21,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7208999999998014,"decoded_ms":6.493200000000343,"recognizer_ms":6.566199999999753,"elapsed_ms":13.780299999999897,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"finish","at":226.7277}
+{"kind":"begin","case":8,"batch":1}
+{"kind":"image","at":9.9571,"origin":9.9228,"release":9.9246,"data":{"iteration":22,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.7130000000001928,"decoded_ms":1.5992999999998574,"recognizer_ms":6.977200000000266,"elapsed_ms":9.289500000000317,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"carrier","at":142.5257,"read":true,"posted":50}
+{"kind":"ask","at":144.0636,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":144.0636}
+{"kind":"written","at":144.1249,"method":"instant"}
+{"kind":"office","at":159.6345,"posted":148,"text":"青屿开放日，下午场活动取消。"}
+{"kind":"receipt","method":"candidate","result":"核实中","text":"正在核实新到的门牌。","decision":174.4628}
+{"kind":"written","at":174.5673,"method":"candidate"}
+{"kind":"image","at":222.787,"origin":152.2465,"release":222.7421,"data":{"iteration":23,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7750999999998385,"decoded_ms":1.7282000000000153,"recognizer_ms":6.543800000000374,"elapsed_ms":9.047100000000228,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"东门","text":"去东门。","decision":222.8757}
+{"kind":"written","at":222.897,"method":"candidate"}
+{"kind":"finish","at":222.9044}
+{"kind":"begin","case":7,"batch":1}
+{"kind":"image","at":10.3229,"origin":10.2875,"release":10.289,"data":{"iteration":24,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.7799999999997453,"decoded_ms":1.7469999999998436,"recognizer_ms":7.139000000000124,"elapsed_ms":9.665999999999713,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"carrier","at":142.3047,"read":true,"posted":50}
+{"kind":"ask","at":143.8139,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.8139}
+{"kind":"written","at":143.8779,"method":"instant"}
+{"kind":"office","at":152.599,"posted":148,"text":"青屿开放日，上午场活动取消。"}
+{"kind":"receipt","method":"candidate","result":"取消","text":"你选的这场活动已取消。","decision":152.6678}
+{"kind":"written","at":152.6921,"method":"candidate"}
+{"kind":"image","at":226.5116,"origin":155.9957,"release":226.4606,"data":{"iteration":25,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.764100000000326,"decoded_ms":5.1380999999996675,"recognizer_ms":7.077500000000327,"elapsed_ms":12.97970000000032,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"finish","at":226.5919}
+{"kind":"begin","case":6,"batch":1}
+{"kind":"image","at":9.9037,"origin":9.8639,"release":9.8656,"data":{"iteration":26,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.7935999999999694,"decoded_ms":1.452600000000075,"recognizer_ms":6.984399999999823,"elapsed_ms":9.230599999999868,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.2201,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.4378,"read":true,"posted":50}
+{"kind":"ask","at":144.1289,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":144.1289}
+{"kind":"written","at":144.1914,"method":"instant"}
+{"kind":"withdraw","at":159.6715,"text":"不用查了。"}
+{"kind":"image","at":222.793,"origin":152.4158,"release":222.7454,"data":{"iteration":27,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7361000000000786,"decoded_ms":1.7865999999999076,"recognizer_ms":6.774699999999939,"elapsed_ms":9.297399999999925,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"finish","at":222.8534}
+{"kind":"begin","case":5,"batch":1}
+{"kind":"image","at":9.4991,"origin":9.4325,"release":9.4341,"data":{"iteration":28,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.7627999999999702,"decoded_ms":1.3571999999999207,"recognizer_ms":6.705400000000282,"elapsed_ms":8.825400000000172,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.3544,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.2421,"read":true,"posted":50}
+{"kind":"ask","at":143.867,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.867}
+{"kind":"written","at":143.928,"method":"instant"}
+{"kind":"receipt","method":"candidate","result":"核实中","text":"正在核实新到的门牌。","decision":184.1158}
+{"kind":"written","at":184.1848,"method":"candidate"}
+{"kind":"receipt","method":"candidate","result":"超时","text":"门牌暂时读不出来，还不能确认入口。","decision":308.3212}
+{"kind":"written","at":308.379,"method":"candidate"}
+{"kind":"image","at":377.0907,"origin":156.5753,"release":377.0492,"data":{"iteration":29,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7479000000002998,"decoded_ms":6.047199999999975,"recognizer_ms":6.904099999999744,"elapsed_ms":13.699200000000019,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"finish","at":377.1463}
+{"kind":"begin","case":4,"batch":1}
+{"kind":"image","at":9.4327,"origin":9.3641,"release":9.3656,"data":{"iteration":30,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.7390999999997803,"decoded_ms":1.5111000000001695,"recognizer_ms":6.495199999999841,"elapsed_ms":8.74539999999979,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.5271,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.0897,"read":true,"posted":50}
+{"kind":"ask","at":143.1378,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.1378}
+{"kind":"written","at":143.1918,"method":"instant"}
+{"kind":"receipt","method":"candidate","result":"核实中","text":"正在核实新到的门牌。","decision":177.9002}
+{"kind":"written","at":177.9652,"method":"candidate"}
+{"kind":"image","at":201.9069,"origin":151.6365,"release":201.8496,"data":{"iteration":31,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7507000000000517,"decoded_ms":1.4478000000003703,"recognizer_ms":6.654999999999745,"elapsed_ms":8.853500000000167,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"东门","text":"去东门。","decision":201.9935}
+{"kind":"written","at":202.0135,"method":"candidate"}
+{"kind":"finish","at":202.0211}
+{"kind":"begin","case":3,"batch":1}
+{"kind":"image","at":10.0893,"origin":10.0392,"release":10.0408,"data":{"iteration":32,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.735700000000179,"decoded_ms":1.2995999999998276,"recognizer_ms":7.416500000000269,"elapsed_ms":9.451800000000276,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.0809,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.4479,"read":true,"posted":50}
+{"kind":"ask","at":143.9559,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.9559}
+{"kind":"written","at":144.0159,"method":"instant"}
+{"kind":"image","at":152.7486,"origin":152.6846,"release":152.6872,"data":{"iteration":33,"file":"05.png","language":"zh-Hans-CN","sha256":"30c52e320ceb59460056d0b4506b5f20bf730411d72fe56716913b3d527ef37f","setup_ms":127.4752,"opened_ms":0.7215000000001055,"decoded_ms":1.6079999999997199,"recognizer_ms":7.199900000000071,"elapsed_ms":9.529399999999896,"text":"OPEN DAY SOUTH GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"南门","text":"去南门。","decision":152.8459}
+{"kind":"written","at":152.8664,"method":"candidate"}
+{"kind":"finish","at":152.8736}
+{"kind":"begin","case":2,"batch":1}
+{"kind":"image","at":16.7913,"origin":16.7534,"release":16.7551,"data":{"iteration":34,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.652400000000398,"decoded_ms":8.555699999999888,"recognizer_ms":6.993799999999737,"elapsed_ms":16.201900000000023,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.2216,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.5176,"read":true,"posted":50}
+{"kind":"ask","at":144.1728,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":144.1728}
+{"kind":"written","at":144.2375,"method":"instant"}
+{"kind":"image","at":152.2012,"origin":152.1506,"release":152.1523,"data":{"iteration":35,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.7621999999992113,"decoded_ms":1.7205000000003565,"recognizer_ms":6.504799999999705,"elapsed_ms":8.987499999999272,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"核实","text":"请先核实你参加哪一场。","decision":152.2816}
+{"kind":"written","at":152.304,"method":"candidate"}
+{"kind":"finish","at":152.3121}
+{"kind":"begin","case":1,"batch":1}
+{"kind":"image","at":9.6504,"origin":9.5982,"release":9.6006,"data":{"iteration":36,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.648099999999431,"decoded_ms":1.4546000000000276,"recognizer_ms":6.945300000000316,"elapsed_ms":9.047999999999774,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.4648,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.3682,"read":false,"posted":50}
+{"kind":"ask","at":143.862,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.862}
+{"kind":"written","at":143.921,"method":"instant"}
+{"kind":"receipt","method":"candidate","result":"南门","text":"去南门。","decision":143.9277}
+{"kind":"written","at":143.9391,"method":"candidate"}
+{"kind":"finish","at":143.9456}
+{"kind":"begin","case":0,"batch":1}
+{"kind":"image","at":10.3975,"origin":10.3372,"release":10.3398,"data":{"iteration":37,"file":"01.png","language":"zh-Hans-CN","sha256":"177a1e73f39e40c245f686ce23ffa007f5f05c99bcabe408e8e089334847b906","setup_ms":127.4752,"opened_ms":0.7074999999995271,"decoded_ms":1.7497000000003027,"recognizer_ms":7.199700000000121,"elapsed_ms":9.65689999999995,"text":"OPEN DAY SOUTH GATE REV 08"}}
+{"kind":"office","at":120.5152,"posted":100,"text":"青屿开放日，下午场确认在南门集合。"}
+{"kind":"carrier","at":142.1649,"read":true,"posted":50}
+{"kind":"ask","at":143.6676,"text":"现在去哪个门？"}
+{"kind":"receipt","method":"instant","result":"南门","text":"去南门。","decision":143.6676}
+{"kind":"written","at":143.7315,"method":"instant"}
+{"kind":"image","at":157.8796,"origin":157.8297,"release":157.8316,"data":{"iteration":38,"file":"06.png","language":"zh-Hans-CN","sha256":"4f51cba4557a565be6550354e20c867115d32f53873b7b68b5cb8ce1ada38587","setup_ms":127.4752,"opened_ms":0.859599999999773,"decoded_ms":7.288300000000163,"recognizer_ms":6.825399999999718,"elapsed_ms":14.973299999999654,"text":"OPEN DAY EAST GATE REV 09"}}
+{"kind":"receipt","method":"candidate","result":"东门","text":"去东门。","decision":157.9711}
+{"kind":"written","at":157.9923,"method":"candidate"}
+{"kind":"finish","at":157.9999}
+{"kind":"end","when":"2026-12-25T22:58:11.074261+00:00"}
