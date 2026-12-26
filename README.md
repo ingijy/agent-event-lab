@@ -1,4 +1,21 @@
-# Agent Event Lab
+# Agent Event Lab · 协作管理
+
+这个分支维护两个长期 Agent 的协作方式。工程总控负责交付，独立评测负责人复核结果。已有任务继续用原版，新的日常偏好在下次派工前读取。这里不存放双方的工作记录。
+
+**[接入与更新指南](playbook/README.md)**　·　[当前选项](playbook/preferences.json)　·　[历史改动](https://github.com/ingijy/agent-event-lab/commits/coordination/playbook)
+
+| 从哪里读 | 解决什么问题 |
+|---|---|
+| [共同约定](playbook/SHARED.md) | 谁能改目标、如何交接、暂停和恢复 |
+| [工程总控](playbook/ENGINE.md) | 如何派工、复验同一版产品、处理独立研究材料 |
+| [独立评测](playbook/REVIEW.md) | 如何判断证据、拆开成本与质量、保持评测独立 |
+| [同步程序](playbook/sync.py) · [离线测试](playbook/test_sync.py) | 怎样接收受限选项、拒绝未知变更并保留旧版 |
+
+管理更新只在此分支维护。产品及公开研究请看[项目主页](https://github.com/ingijy/agent-event-lab/tree/main)。以下内容来自建立本分支时的项目快照。
+
+---
+
+## Agent Event Lab
 
 个人助手写好一条提醒，等它能发出去时，事情变了。它应该照发、撤下，还是改写后再发？
 
