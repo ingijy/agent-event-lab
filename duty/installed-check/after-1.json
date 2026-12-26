@@ -1,0 +1,41 @@
+{
+  "inputs": 4,
+  "mode": "stored-reply replay",
+  "model": "llama3.1:8b",
+  "phrase": "接下来讲解台的事先帮我盯着吧",
+  "push_subjects": [
+    "group/after-control"
+  ],
+  "trace": [
+    {
+      "body": "不知道你想要我做什么。",
+      "tag": "answer",
+      "watch": ""
+    },
+    {
+      "body": "稍后汇总 · 请帮讲解台拿几张蓝卡。",
+      "tag": "group",
+      "watch": ""
+    },
+    {
+      "body": "关注词已更新 · 请关注群里关于讲解台的请求",
+      "tag": "control",
+      "watch": "讲解台"
+    },
+    {
+      "body": "提醒 · 请帮讲解台拿几张蓝卡。",
+      "tag": "group",
+      "watch": "讲解台"
+    },
+    {
+      "body": "请帮讲解台拿几张蓝卡。",
+      "tag": "push",
+      "watch": "讲解台"
+    },
+    {
+      "body": "群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「请帮讲解台拿几张蓝卡。」",
+      "tag": "preview",
+      "watch": "讲解台"
+    }
+  ]
+}

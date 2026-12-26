@@ -1,0 +1,12 @@
+{"at":0,"issued":0,"key":"gate","seq":8,"source":"screen","value":"南门"}
+{"at":1290,"issued":1290,"key":"before","seq":1,"source":"group","value":"请帮返修台拿一卷黄胶带。"}
+{"at":2700,"issued":2700,"key":"gate","seq":1,"source":"organizer","value":"东门"}
+{"at":3750,"issued":3750,"key":"during","seq":1,"source":"group","value":"请帮返修台拿一卷黄胶带。"}
+{"at":4680,"issued":4680,"key":"fill","seq":1,"source":"group","value":"返修台还差人手，哪位方便来补位？"}
+{"at":5550,"issued":5550,"key":"thanks","seq":1,"source":"group","value":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":5730,"issued":5730,"key":"quote","seq":1,"source":"group","value":"暂停所有提醒"}
+{"at":6840,"issued":6840,"key":"box","seq":1,"source":"inbox","value":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":8970,"issued":8970,"key":"after","seq":1,"source":"group","value":"请帮返修台拿一卷黄胶带。"}
+{"at":9600,"issued":9600,"key":"gate","seq":2,"source":"organizer","value":"西门"}
+{"at":10200,"issued":10200,"key":"gate","seq":3,"source":"organizer","value":"东门"}
+{"at":11400,"issued":11400,"key":"stub","seq":1,"source":"inbox","value":"@我 请把回执交给服务台。"}

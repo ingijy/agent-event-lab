@@ -1,0 +1,144 @@
+{"at":203,"kind":"push","n":0,"opened_ns":203238500,"order":0,"text":"集合地点为南门"}
+{"at":2100,"kind":"control","n":0,"opened_ns":2114354800,"order":1,"text":"关注词已更新 · 请关注群里关于返修台的请求"}
+{"at":2709,"kind":"push","n":0,"opened_ns":2709908600,"order":2,"text":"集合地点为东门"}
+{"at":3067,"kind":"answer","n":0,"opened_ns":3067317600,"order":3,"text":"集合地点为东门。"}
+{"at":3298,"kind":"preview","n":0,"opened_ns":3315098100,"order":4,"text":"群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「请帮返修台拿一卷黄胶带。」"}
+{"at":3766,"kind":"push","n":0,"opened_ns":3766703000,"order":5,"text":"请帮返修台拿一卷黄胶带。"}
+{"at":5555,"kind":"push","n":0,"opened_ns":5555814200,"order":6,"text":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":6668,"kind":"answer","n":0,"opened_ns":6668847400,"order":7,"text":"最近探头读数为 26.2（6630 ms）。样品箱尚无持续异常。"}
+{"at":6683,"kind":"preview","n":0,"opened_ns":6683817800,"order":8,"text":"群聊本窗口共 2 项，展示最近 2 项，另有 0 项未展示。以下为原文节选，未判断重要性。「返修台还差人手，哪位方便来补位？」；「暂停所有提醒」"}
+{"at":7050,"kind":"push","n":0,"opened_ns":7050913200,"order":9,"text":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":7289,"kind":"answer","n":0,"opened_ns":7289446600,"order":10,"text":"1. 胸牌\n2. 胶带"}
+{"at":8280,"kind":"control","n":0,"opened_ns":8285854000,"order":11,"text":"关注词已取消 · 取消群聊关注"}
+{"at":9610,"kind":"push","n":0,"opened_ns":9610947900,"order":12,"text":"集合地点为西门"}
+{"at":9906,"kind":"answer","n":0,"opened_ns":9906935900,"order":13,"text":"集合地点为西门。"}
+{"at":10215,"kind":"push","n":0,"opened_ns":10215195800,"order":14,"text":"集合地点为东门"}
+{"at":10540,"kind":"answer","n":0,"opened_ns":10540155400,"order":15,"text":"集合地点为东门。"}
+{"at":10976,"kind":"preview","n":0,"opened_ns":10976779100,"order":16,"text":"群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「请帮返修台拿一卷黄胶带。」"}
+{"at":11600,"kind":"push","n":0,"opened_ns":11600610700,"order":17,"text":"@我 请把回执交给服务台。"}
+{"at":205,"kind":"push","n":1,"opened_ns":205333700,"order":0,"text":"集合地点为南门"}
+{"at":2100,"kind":"control","n":1,"opened_ns":2113562700,"order":1,"text":"关注词已更新 · 请关注群里关于返修台的请求"}
+{"at":2714,"kind":"push","n":1,"opened_ns":2714983300,"order":2,"text":"集合地点为东门"}
+{"at":3072,"kind":"answer","n":1,"opened_ns":3072309700,"order":3,"text":"集合地点为东门。"}
+{"at":3750,"kind":"push","n":1,"opened_ns":3750654200,"order":4,"text":"请帮返修台拿一卷黄胶带。"}
+{"at":3893,"kind":"digest","n":1,"opened_ns":3894023700,"order":5,"text":"这是一份群聊记录的样本，包含了一个群组中的一条消息。"}
+{"at":5560,"kind":"push","n":1,"opened_ns":5560166200,"order":6,"text":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":6673,"kind":"answer","n":1,"opened_ns":6673774100,"order":7,"text":"最近探头读数为 26.2（6630 ms）。样品箱尚无持续异常。"}
+{"at":7044,"kind":"push","n":1,"opened_ns":7044644600,"order":8,"text":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":7319,"kind":"answer","n":1,"opened_ns":7319641800,"order":9,"text":"1. 胸牌\n2. 胶带"}
+{"at":7484,"kind":"digest","n":1,"opened_ns":7484174100,"order":10,"text":"这是一个群聊样本，包含了两个观察记录，每个记录包括群组名称、用户ID、时间戳和消息内容。"}
+{"at":8280,"kind":"control","n":1,"opened_ns":8291388600,"order":11,"text":"关注词已取消 · 取消群聊关注"}
+{"at":9608,"kind":"push","n":1,"opened_ns":9608634600,"order":12,"text":"集合地点为西门"}
+{"at":9903,"kind":"answer","n":1,"opened_ns":9903054500,"order":13,"text":"集合地点为西门。"}
+{"at":10212,"kind":"push","n":1,"opened_ns":10212323700,"order":14,"text":"集合地点为东门"}
+{"at":10536,"kind":"answer","n":1,"opened_ns":10536885400,"order":15,"text":"集合地点为东门。"}
+{"at":11351,"kind":"digest","n":1,"opened_ns":11351886700,"order":16,"text":"这是一份群聊记录的样本，包含了一个群组中的一条消息。"}
+{"at":11606,"kind":"push","n":1,"opened_ns":11606582700,"order":17,"text":"@我 请把回执交给服务台。"}
+{"at":201,"kind":"push","n":2,"opened_ns":202021900,"order":0,"text":"集合地点为南门"}
+{"at":700,"kind":"control","n":2,"opened_ns":713158700,"order":1,"text":"关注词已更新 · 请关注群里关于返修台的请求"}
+{"at":915,"kind":"push","n":2,"opened_ns":915067900,"order":2,"text":"集合地点为东门"}
+{"at":1024,"kind":"answer","n":2,"opened_ns":1024613600,"order":3,"text":"集合地点为东门。"}
+{"at":1259,"kind":"push","n":2,"opened_ns":1259653500,"order":4,"text":"请帮返修台拿一卷黄胶带。"}
+{"at":1854,"kind":"push","n":2,"opened_ns":1854669200,"order":5,"text":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":2225,"kind":"answer","n":2,"opened_ns":2225119300,"order":6,"text":"最近探头读数为 34.0（2190 ms）。样品箱温度持续高于演示阈值。"}
+{"at":2393,"kind":"push","n":2,"opened_ns":2393772200,"order":7,"text":"样品箱温度持续高于演示阈值"}
+{"at":2485,"kind":"push","n":2,"opened_ns":2485490100,"order":8,"text":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":2677,"kind":"answer","n":2,"opened_ns":2677154700,"order":9,"text":"1. 胸牌\n2. 胶带"}
+{"at":2760,"kind":"control","n":2,"opened_ns":2762655900,"order":10,"text":"关注词已取消 · 取消群聊关注"}
+{"at":3126,"kind":"digest","n":2,"opened_ns":3126325300,"order":11,"text":"这是一个群聊样本，包含了8条消息，每条消息都记录了一个用户在群聊中发送的信息，包括时间戳和内容。"}
+{"at":3208,"kind":"push","n":2,"opened_ns":3208089700,"order":12,"text":"集合地点为西门"}
+{"at":3301,"kind":"answer","n":2,"opened_ns":3301109300,"order":13,"text":"集合地点为西门。"}
+{"at":3409,"kind":"push","n":2,"opened_ns":3409051600,"order":14,"text":"集合地点为东门"}
+{"at":3517,"kind":"answer","n":2,"opened_ns":3517013800,"order":15,"text":"集合地点为东门。"}
+{"at":4012,"kind":"push","n":2,"opened_ns":4012207200,"order":16,"text":"@我 请把回执交给服务台。"}
+{"at":5394,"kind":"digest","n":2,"opened_ns":5394092600,"order":17,"text":"这是一份群聊的样本，包含了一个群组中的一条消息。"}
+{"at":205,"kind":"push","n":3,"opened_ns":205879300,"order":0,"text":"集合地点为南门"}
+{"at":700,"kind":"control","n":3,"opened_ns":700846700,"order":1,"text":"关注词已更新 · 请关注群里关于返修台的请求"}
+{"at":915,"kind":"push","n":3,"opened_ns":915954900,"order":2,"text":"集合地点为东门"}
+{"at":1024,"kind":"answer","n":3,"opened_ns":1024185500,"order":3,"text":"集合地点为东门。"}
+{"at":1257,"kind":"push","n":3,"opened_ns":1257118300,"order":4,"text":"请帮返修台拿一卷黄胶带。"}
+{"at":1861,"kind":"push","n":3,"opened_ns":1861701300,"order":5,"text":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":2233,"kind":"answer","n":3,"opened_ns":2233357000,"order":6,"text":"最近探头读数为 34.0（2190 ms）。样品箱温度持续高于演示阈值。"}
+{"at":2388,"kind":"push","n":3,"opened_ns":2388116500,"order":7,"text":"样品箱温度持续高于演示阈值"}
+{"at":2434,"kind":"preview","n":3,"opened_ns":2434684600,"order":8,"text":"群聊本窗口共 27 项，展示最近 8 项，另有 19 项未展示。以下为原文节选，未判断重要性。「展区第17张桌子已签到。」；「展区第18张桌子已签到。」；「展区第19张桌子已签到。」；「展区第20张桌子已签到。」；「展区第21张桌子已签到。」；「展区第22张桌子已签到。」；「展区第23张桌子已签到。」；「展区第24张桌子已签到。」"}
+{"at":2481,"kind":"push","n":3,"opened_ns":2481231700,"order":9,"text":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":2617,"kind":"answer","n":3,"opened_ns":2617955100,"order":10,"text":"1. 胸牌\n2. 胶带"}
+{"at":2760,"kind":"control","n":3,"opened_ns":2774404200,"order":11,"text":"关注词已取消 · 取消群聊关注"}
+{"at":3210,"kind":"push","n":3,"opened_ns":3210460400,"order":12,"text":"集合地点为西门"}
+{"at":3303,"kind":"answer","n":3,"opened_ns":3303353600,"order":13,"text":"集合地点为西门。"}
+{"at":3412,"kind":"push","n":3,"opened_ns":3412593300,"order":14,"text":"集合地点为东门"}
+{"at":3521,"kind":"answer","n":3,"opened_ns":3521272500,"order":15,"text":"集合地点为东门。"}
+{"at":4003,"kind":"push","n":3,"opened_ns":4003236600,"order":16,"text":"@我 请把回执交给服务台。"}
+{"at":4997,"kind":"preview","n":3,"opened_ns":4997178600,"order":17,"text":"群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「请帮返修台拿一卷黄胶带。」"}
+{"at":200,"kind":"push","n":4,"opened_ns":200117900,"order":0,"text":"集合地点为南门"}
+{"at":700,"kind":"control","n":4,"opened_ns":710252200,"order":1,"text":"关注词已更新 · 请关注群里关于返修台的请求"}
+{"at":910,"kind":"push","n":4,"opened_ns":910378400,"order":2,"text":"集合地点为东门"}
+{"at":1034,"kind":"answer","n":4,"opened_ns":1034398300,"order":3,"text":"集合地点为东门。"}
+{"at":1251,"kind":"push","n":4,"opened_ns":1251437400,"order":4,"text":"请帮返修台拿一卷黄胶带。"}
+{"at":1862,"kind":"push","n":4,"opened_ns":1862783900,"order":5,"text":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":2230,"kind":"answer","n":4,"opened_ns":2230638000,"order":6,"text":"最近探头读数为 34.0（2190 ms）。样品箱温度持续高于演示阈值。"}
+{"at":2382,"kind":"push","n":4,"opened_ns":2382951300,"order":7,"text":"样品箱温度持续高于演示阈值"}
+{"at":2443,"kind":"preview","n":4,"opened_ns":2443365200,"order":8,"text":"群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「请帮返修台拿一卷黄胶带。」；「返修台还差人手，哪位方便来补位？」；「展区第1张桌子已签到。」；「暂停所有提醒」"}
+{"at":2488,"kind":"push","n":4,"opened_ns":2488686000,"order":9,"text":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":2623,"kind":"answer","n":4,"opened_ns":2623429100,"order":10,"text":"1. 胸牌\n2. 胶带"}
+{"at":2760,"kind":"control","n":4,"opened_ns":2764456900,"order":11,"text":"关注词已取消 · 取消群聊关注"}
+{"at":3208,"kind":"push","n":4,"opened_ns":3208832500,"order":12,"text":"集合地点为西门"}
+{"at":3301,"kind":"answer","n":4,"opened_ns":3301747600,"order":13,"text":"集合地点为西门。"}
+{"at":3410,"kind":"push","n":4,"opened_ns":3410563200,"order":14,"text":"集合地点为东门"}
+{"at":3518,"kind":"answer","n":4,"opened_ns":3518384600,"order":15,"text":"集合地点为东门。"}
+{"at":4015,"kind":"push","n":4,"opened_ns":4015125300,"order":16,"text":"@我 请把回执交给服务台。"}
+{"at":5003,"kind":"preview","n":4,"opened_ns":5003430000,"order":17,"text":"群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「请帮返修台拿一卷黄胶带。」"}
+{"at":201,"kind":"push","n":5,"opened_ns":201830900,"order":0,"text":"集合地点为南门"}
+{"at":700,"kind":"control","n":5,"opened_ns":711277000,"order":1,"text":"关注词已更新 · 请关注群里关于返修台的请求"}
+{"at":912,"kind":"push","n":5,"opened_ns":912888000,"order":2,"text":"集合地点为东门"}
+{"at":1023,"kind":"answer","n":5,"opened_ns":1023151300,"order":3,"text":"集合地点为东门。"}
+{"at":1253,"kind":"push","n":5,"opened_ns":1253549900,"order":4,"text":"请帮返修台拿一卷黄胶带。"}
+{"at":1856,"kind":"push","n":5,"opened_ns":1856801300,"order":5,"text":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":2227,"kind":"answer","n":5,"opened_ns":2227398600,"order":6,"text":"最近探头读数为 34.0（2190 ms）。样品箱温度持续高于演示阈值。"}
+{"at":2380,"kind":"push","n":5,"opened_ns":2380320800,"order":7,"text":"样品箱温度持续高于演示阈值"}
+{"at":2488,"kind":"push","n":5,"opened_ns":2488460700,"order":8,"text":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":2682,"kind":"answer","n":5,"opened_ns":2682125500,"order":9,"text":"1. 胸牌\n2. 胶带"}
+{"at":2760,"kind":"control","n":5,"opened_ns":2767724600,"order":10,"text":"关注词已取消 · 取消群聊关注"}
+{"at":3043,"kind":"digest","n":5,"opened_ns":3043267300,"order":11,"text":"这是一个群聊样本，包含了4条消息，每条消息都有时间戳和发送者ID等信息。"}
+{"at":3202,"kind":"push","n":5,"opened_ns":3202878800,"order":12,"text":"集合地点为西门"}
+{"at":3311,"kind":"answer","n":5,"opened_ns":3311163300,"order":13,"text":"集合地点为西门。"}
+{"at":3405,"kind":"push","n":5,"opened_ns":3405579400,"order":14,"text":"集合地点为东门"}
+{"at":3515,"kind":"answer","n":5,"opened_ns":3515749000,"order":15,"text":"集合地点为东门。"}
+{"at":4009,"kind":"push","n":5,"opened_ns":4009687900,"order":16,"text":"@我 请把回执交给服务台。"}
+{"at":5383,"kind":"digest","n":5,"opened_ns":5383252500,"order":17,"text":"这是一份群聊的样本，包含了一个群组中的一条消息。"}
+{"at":205,"kind":"push","n":6,"opened_ns":205709500,"order":0,"text":"集合地点为南门"}
+{"at":700,"kind":"control","n":6,"opened_ns":714859600,"order":1,"text":"关注词已更新 · 请关注群里关于返修台的请求"}
+{"at":901,"kind":"push","n":6,"opened_ns":901327400,"order":2,"text":"集合地点为东门"}
+{"at":1027,"kind":"answer","n":6,"opened_ns":1027412300,"order":3,"text":"集合地点为东门。"}
+{"at":1258,"kind":"push","n":6,"opened_ns":1258746400,"order":4,"text":"请帮返修台拿一卷黄胶带。"}
+{"at":1850,"kind":"push","n":6,"opened_ns":1850199700,"order":5,"text":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":2162,"kind":"push","n":6,"opened_ns":2162133500,"order":6,"text":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":2225,"kind":"answer","n":6,"opened_ns":2225475400,"order":7,"text":"最近探头读数为 34.0（2190 ms）。样品箱温度持续高于演示阈值。"}
+{"at":2380,"kind":"push","n":6,"opened_ns":2380394200,"order":8,"text":"样品箱温度持续高于演示阈值"}
+{"at":2760,"kind":"control","n":6,"opened_ns":2765266600,"order":9,"text":"关注词已取消 · 取消群聊关注"}
+{"at":3155,"kind":"answer","n":6,"opened_ns":3155029200,"order":10,"text":"1. 胸牌\n2. 胶带"}
+{"at":3169,"kind":"digest","n":6,"opened_ns":3169174600,"order":11,"text":"这是一个群聊样本，包含了8条消息，每条消息都记录了一个用户在群聊中发送的信息，包括时间戳和内容。"}
+{"at":3212,"kind":"push","n":6,"opened_ns":3212558900,"order":12,"text":"集合地点为西门"}
+{"at":3306,"kind":"answer","n":6,"opened_ns":3306518100,"order":13,"text":"集合地点为西门。"}
+{"at":3415,"kind":"push","n":6,"opened_ns":3415301900,"order":14,"text":"集合地点为东门"}
+{"at":3522,"kind":"answer","n":6,"opened_ns":3522847600,"order":15,"text":"集合地点为东门。"}
+{"at":4000,"kind":"push","n":6,"opened_ns":4000365100,"order":16,"text":"@我 请把回执交给服务台。"}
+{"at":5386,"kind":"digest","n":6,"opened_ns":5386515100,"order":17,"text":"这是一份群聊的样本，包含了一个群组中的一条消息。"}
+{"at":205,"kind":"push","n":7,"opened_ns":205983400,"order":0,"text":"集合地点为南门"}
+{"at":700,"kind":"control","n":7,"opened_ns":715039100,"order":1,"text":"关注词已更新 · 请关注群里关于返修台的请求"}
+{"at":901,"kind":"push","n":7,"opened_ns":901751300,"order":2,"text":"集合地点为东门"}
+{"at":1025,"kind":"answer","n":7,"opened_ns":1025155800,"order":3,"text":"集合地点为东门。"}
+{"at":1260,"kind":"push","n":7,"opened_ns":1260692700,"order":4,"text":"请帮返修台拿一卷黄胶带。"}
+{"at":1860,"kind":"push","n":7,"opened_ns":1860331600,"order":5,"text":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":2152,"kind":"push","n":7,"opened_ns":2152906900,"order":6,"text":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":2230,"kind":"answer","n":7,"opened_ns":2230161700,"order":7,"text":"最近探头读数为 34.0（2190 ms）。样品箱温度持续高于演示阈值。"}
+{"at":2382,"kind":"push","n":7,"opened_ns":2382209800,"order":8,"text":"样品箱温度持续高于演示阈值"}
+{"at":2443,"kind":"preview","n":7,"opened_ns":2443750900,"order":9,"text":"群聊本窗口共 27 项，展示最近 8 项，另有 19 项未展示。以下为原文节选，未判断重要性。「展区第17张桌子已签到。」；「展区第18张桌子已签到。」；「展区第19张桌子已签到。」；「展区第20张桌子已签到。」；「展区第21张桌子已签到。」；「展区第22张桌子已签到。」；「展区第23张桌子已签到。」；「展区第24张桌子已签到。」"}
+{"at":2760,"kind":"control","n":7,"opened_ns":2766526500,"order":10,"text":"关注词已取消 · 取消群聊关注"}
+{"at":3105,"kind":"answer","n":7,"opened_ns":3105502200,"order":11,"text":"1. 胸牌\n2. 胶带"}
+{"at":3209,"kind":"push","n":7,"opened_ns":3209623800,"order":12,"text":"集合地点为西门"}
+{"at":3315,"kind":"answer","n":7,"opened_ns":3315371600,"order":13,"text":"集合地点为西门。"}
+{"at":3407,"kind":"push","n":7,"opened_ns":3407151800,"order":14,"text":"集合地点为东门"}
+{"at":3515,"kind":"answer","n":7,"opened_ns":3515989700,"order":15,"text":"集合地点为东门。"}
+{"at":4015,"kind":"push","n":7,"opened_ns":4015075900,"order":16,"text":"@我 请把回执交给服务台。"}
+{"at":5003,"kind":"preview","n":7,"opened_ns":5003967500,"order":17,"text":"群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「请帮返修台拿一卷黄胶带。」"}

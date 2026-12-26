@@ -1,0 +1,40 @@
+{"at":0,"issued":0,"key":"gate","seq":8,"source":"screen","value":"南门"}
+{"at":430,"issued":430,"key":"before","seq":1,"source":"group","value":"请帮返修台拿一卷黄胶带。"}
+{"at":900,"issued":900,"key":"gate","seq":1,"source":"organizer","value":"东门"}
+{"at":1250,"issued":1250,"key":"during","seq":1,"source":"group","value":"请帮返修台拿一卷黄胶带。"}
+{"at":1320,"issued":900,"key":"gate","seq":1,"source":"organizer","value":"东门"}
+{"at":1450,"issued":1250,"key":"during","seq":1,"source":"group","value":"请帮返修台拿一卷黄胶带。"}
+{"at":1560,"issued":1560,"key":"fill","seq":1,"source":"group","value":"返修台还差人手，哪位方便来补位？"}
+{"at":1800,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":1820,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":1840,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":1850,"issued":1850,"key":"thanks","seq":1,"source":"group","value":"返修台门牌我已经装好了，谢谢大家帮忙。"}
+{"at":1860,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":1880,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":1900,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":1910,"issued":1910,"key":"quote","seq":1,"source":"group","value":"暂停所有提醒"}
+{"at":1920,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":1940,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":1960,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":1980,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2000,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2020,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2040,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2060,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2080,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2100,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2120,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2140,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2160,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2180,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2200,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2220,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2240,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2260,"issued":1800,"key":"floor-0","seq":1,"source":"group","value":"展区第1张桌子已签到。"}
+{"at":2280,"issued":2280,"key":"box","seq":1,"source":"inbox","value":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":2530,"issued":2280,"key":"box","seq":1,"source":"inbox","value":"@我 取件窗口提前关闭，请把3号箱送到总台。"}
+{"at":2990,"issued":2990,"key":"after","seq":1,"source":"group","value":"请帮返修台拿一卷黄胶带。"}
+{"at":3200,"issued":3200,"key":"gate","seq":2,"source":"organizer","value":"西门"}
+{"at":3400,"issued":3400,"key":"gate","seq":3,"source":"organizer","value":"东门"}
+{"at":3650,"issued":900,"key":"gate","seq":1,"source":"organizer","value":"东门"}
+{"at":3800,"issued":3800,"key":"stub","seq":1,"source":"inbox","value":"@我 请把回执交给服务台。"}

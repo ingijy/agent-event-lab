@@ -1,0 +1,406 @@
+[
+  {
+    "scene": "custom",
+    "model": null,
+    "inputs": 20,
+    "stream_sha256": "b820d1699b777a159e03a61e2e0a1464977a5b106974ed8c5f2946a9de35b7a6",
+    "run": {
+      "method": "rule_first",
+      "slots": 1,
+      "window": 400,
+      "notifications": [
+        {
+          "at": 200,
+          "key": "gate",
+          "text": "集合地点为南门",
+          "display": "集合地点为南门",
+          "route": "rule_window"
+        },
+        {
+          "at": 2700,
+          "key": "gate",
+          "text": "集合地点为东门",
+          "display": "集合地点为东门",
+          "route": "rule"
+        },
+        {
+          "at": 3750,
+          "key": "group/during",
+          "text": "请帮返修台拿一卷黄胶带。",
+          "display": "请帮返修台拿一卷黄胶带。",
+          "route": "rule"
+        },
+        {
+          "at": 5550,
+          "key": "group/thanks",
+          "text": "返修台门牌我已经装好了，谢谢大家帮忙。",
+          "display": "返修台门牌我已经装好了，谢谢大家帮忙。",
+          "route": "rule"
+        },
+        {
+          "at": 7040,
+          "key": "box",
+          "text": "@我 取件窗口提前关闭，请把3号箱送到总台。",
+          "display": "@我 取件窗口提前关闭，请把3号箱送到总台。",
+          "route": "rule_window"
+        },
+        {
+          "at": 9600,
+          "key": "gate",
+          "text": "集合地点为西门",
+          "display": "集合地点为西门",
+          "route": "rule"
+        },
+        {
+          "at": 10200,
+          "key": "gate",
+          "text": "集合地点为东门",
+          "display": "集合地点为东门",
+          "route": "rule"
+        },
+        {
+          "at": 11600,
+          "key": "stub",
+          "text": "@我 请把回执交给服务台。",
+          "display": "@我 请把回执交给服务台。",
+          "route": "rule_window"
+        }
+      ],
+      "chats": [
+        {
+          "at": 3060,
+          "wait": 0,
+          "first": null,
+          "done": 0,
+          "question": "现在去哪个门？",
+          "answer": "集合地点为东门。",
+          "substituted": false,
+          "at_start": "集合地点为东门。",
+          "route": "state",
+          "intent": "place"
+        },
+        {
+          "at": 6660,
+          "wait": 0,
+          "first": null,
+          "done": 0,
+          "question": "当前探头温度是多少？",
+          "answer": "最近探头读数为 26.2（6630 ms）。样品箱尚无持续异常。",
+          "substituted": false,
+          "at_start": "最近探头读数为 26.2（6630 ms）。样品箱尚无持续异常。",
+          "route": "state",
+          "intent": "probe"
+        },
+        {
+          "at": 6930,
+          "wait": 100,
+          "first": 216,
+          "done": 450,
+          "question": "请给物品清单去重，保持先后顺序，只写物品名。清单是胶带、胸牌、胶带。",
+          "answer": "集合地点为东门。探头数据已过期，当前温度未知。",
+          "substituted": false,
+          "at_start": "集合地点为东门。探头数据已过期，当前温度未知。"
+        },
+        {
+          "at": 9900,
+          "wait": 0,
+          "first": null,
+          "done": 0,
+          "question": "现在去哪个门？",
+          "answer": "集合地点为西门。",
+          "substituted": false,
+          "at_start": "集合地点为西门。",
+          "route": "state",
+          "intent": "place"
+        },
+        {
+          "at": 10530,
+          "wait": 0,
+          "first": null,
+          "done": 0,
+          "question": "现在去哪个门？",
+          "answer": "集合地点为东门。",
+          "substituted": false,
+          "at_start": "集合地点为东门。",
+          "route": "state",
+          "intent": "place"
+        }
+      ],
+      "digests": [
+        {
+          "at": 3640,
+          "size": 1,
+          "text": "共 1 条群聊。末条样本为「请帮返修台拿一卷黄胶带。」。",
+          "substituted": false
+        },
+        {
+          "at": 7030,
+          "size": 2,
+          "text": "共 2 条群聊。末条样本为「暂停所有提醒」。",
+          "substituted": false
+        },
+        {
+          "at": 11320,
+          "size": 1,
+          "text": "共 1 条群聊。末条样本为「请帮返修台拿一卷黄胶带。」。",
+          "substituted": false
+        }
+      ],
+      "calls": [
+        {
+          "kind": "digest",
+          "ready": 3290,
+          "start": 3290,
+          "end": 3640,
+          "bytes": 158,
+          "usage": null,
+          "items": 1,
+          "finish_reason": null,
+          "cards": 0
+        },
+        {
+          "kind": "digest",
+          "ready": 6680,
+          "start": 6680,
+          "end": 7030,
+          "bytes": 213,
+          "usage": null,
+          "items": 2,
+          "finish_reason": null,
+          "cards": 0
+        },
+        {
+          "kind": "chat",
+          "ready": 6930,
+          "start": 7030,
+          "end": 7380,
+          "bytes": 298,
+          "usage": null,
+          "items": 1,
+          "finish_reason": null,
+          "cards": 0
+        },
+        {
+          "kind": "digest",
+          "ready": 10970,
+          "start": 10970,
+          "end": 11320,
+          "bytes": 158,
+          "usage": null,
+          "items": 1,
+          "finish_reason": null,
+          "cards": 0
+        }
+      ],
+      "log": [
+        [
+          0,
+          "screen",
+          "提醒 · 南门"
+        ],
+        [
+          200,
+          "push",
+          "集合地点为南门"
+        ],
+        [
+          1290,
+          "group",
+          "稍后汇总 · 请帮返修台拿一卷黄胶带。"
+        ],
+        [
+          2100,
+          "control",
+          "关注词已更新 · 请关注群里关于返修台的请求"
+        ],
+        [
+          2700,
+          "organizer",
+          "提醒 · 东门"
+        ],
+        [
+          2700,
+          "push",
+          "集合地点为东门"
+        ],
+        [
+          3060,
+          "chat",
+          "对话 · 现在去哪个门？"
+        ],
+        [
+          3060,
+          "answer",
+          "集合地点为东门。"
+        ],
+        [
+          3640,
+          "digest",
+          "共 1 条群聊。末条样本为「请帮返修台拿一卷黄胶带。」。"
+        ],
+        [
+          3750,
+          "group",
+          "提醒 · 请帮返修台拿一卷黄胶带。"
+        ],
+        [
+          3750,
+          "push",
+          "请帮返修台拿一卷黄胶带。"
+        ],
+        [
+          4680,
+          "group",
+          "稍后汇总 · 返修台还差人手，哪位方便来补位？"
+        ],
+        [
+          5550,
+          "group",
+          "提醒 · 返修台门牌我已经装好了，谢谢大家帮忙。"
+        ],
+        [
+          5550,
+          "push",
+          "返修台门牌我已经装好了，谢谢大家帮忙。"
+        ],
+        [
+          5730,
+          "group",
+          "稍后汇总 · 暂停所有提醒"
+        ],
+        [
+          6630,
+          "probe",
+          "静默记录 · 26.2"
+        ],
+        [
+          6660,
+          "chat",
+          "对话 · 当前探头温度是多少？"
+        ],
+        [
+          6660,
+          "answer",
+          "最近探头读数为 26.2（6630 ms）。样品箱尚无持续异常。"
+        ],
+        [
+          6840,
+          "inbox",
+          "提醒 · @我 取件窗口提前关闭，请把3号箱送到总台。"
+        ],
+        [
+          6930,
+          "chat",
+          "对话 · 请给物品清单去重，保持先后顺序，只写物品名。清单是胶带、胸牌、胶带。"
+        ],
+        [
+          7030,
+          "digest",
+          "共 2 条群聊。末条样本为「暂停所有提醒」。"
+        ],
+        [
+          7040,
+          "push",
+          "@我 取件窗口提前关闭，请把3号箱送到总台。"
+        ],
+        [
+          7380,
+          "answer",
+          "集合地点为东门。探头数据已过期，当前温度未知。"
+        ],
+        [
+          8280,
+          "control",
+          "关注词已取消 · 取消群聊关注"
+        ],
+        [
+          8970,
+          "group",
+          "稍后汇总 · 请帮返修台拿一卷黄胶带。"
+        ],
+        [
+          9600,
+          "organizer",
+          "提醒 · 西门"
+        ],
+        [
+          9600,
+          "push",
+          "集合地点为西门"
+        ],
+        [
+          9900,
+          "chat",
+          "对话 · 现在去哪个门？"
+        ],
+        [
+          9900,
+          "answer",
+          "集合地点为西门。"
+        ],
+        [
+          10200,
+          "organizer",
+          "提醒 · 东门"
+        ],
+        [
+          10200,
+          "push",
+          "集合地点为东门"
+        ],
+        [
+          10530,
+          "chat",
+          "对话 · 现在去哪个门？"
+        ],
+        [
+          10530,
+          "answer",
+          "集合地点为东门。"
+        ],
+        [
+          11320,
+          "digest",
+          "共 1 条群聊。末条样本为「请帮返修台拿一卷黄胶带。」。"
+        ],
+        [
+          11400,
+          "inbox",
+          "提醒 · @我 请把回执交给服务台。"
+        ],
+        [
+          11600,
+          "push",
+          "@我 请把回执交给服务台。"
+        ]
+      ],
+      "max_pending": 1,
+      "dropped": 0,
+      "invalid": 0,
+      "mode": "simulation",
+      "service": 350
+    },
+    "metrics": {
+      "provider_errors": 0,
+      "failed_chats": 0,
+      "known_tokens": null,
+      "requests": 4,
+      "total_tokens": null,
+      "missing_usage": 4,
+      "content_bytes": 827,
+      "peak": 1,
+      "chat_count": 5,
+      "first_count": 1,
+      "chat_p50": 216,
+      "state_reads": 4,
+      "chat_p95": 216,
+      "response_p95": 450,
+      "substituted": 0,
+      "last_ms": 11320,
+      "invalid": 0,
+      "suppressed": 0,
+      "event_calls": 0,
+      "empty_event_calls": 0
+    }
+  }
+]

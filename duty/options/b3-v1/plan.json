@@ -1,0 +1,27 @@
+{
+  "context": 4096,
+  "local_facts": true,
+  "model": "llama3.2:latest",
+  "order": [
+    {
+      "method": "rule_first",
+      "option": "excerpt",
+      "scene": "interactive",
+      "slots": 1
+    }
+  ],
+  "output_cap": 256,
+  "requests_with_warmup": 3,
+  "slots": 1,
+  "structured_events": true,
+  "temperature": 0,
+  "tokens_with_warmup": 308,
+  "version": "1aa7505ccaaabd876ec195be81a909413d02d87a",
+  "warmup_usage": [
+    99,
+    9
+  ],
+  "weights": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "wheel": "24ac967cee26458131d7a08edd62805bb19486121aad35d4d831f8f2182ce19e",
+  "window_ms": 400
+}

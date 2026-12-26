@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>返修台值班 ｜ Agent Event Lab · 5.1 预研</title>
+<style>
+:root{--ink:#162f40;--teal:#006e62;--muted:#4b6370;--soft:#eff6f4;--mist:#f4f6f8;--line:#d5e0e1;--hot:#ab391f;--warm:#fff1e8;--dark:#112f40}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;color:var(--ink);background:#fdfdfb;font:16px/1.62 "Segoe UI","Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;overflow-wrap:anywhere}
+button,select,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer;touch-action:manipulation}
+a{color:var(--teal);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #bb6300;outline-offset:3px}
+button,select{border:1px solid #b9c9ce;background:#fff;border-radius:6px;min-height:42px;padding:6px 14px;font-weight:600}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:white}
+button:hover,select:hover{border-color:var(--teal)}
+button.subtle{border-color:transparent;color:var(--teal);background:transparent;text-decoration:underline;text-underline-offset:4px;font-size:.94rem}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}
+h1,h2,h3{line-height:1.27;text-wrap:balance}
+h1{font-size:clamp(1.9rem,3.5vw,2.8rem);font-weight:730;letter-spacing:-.035em;margin:.22em 0}
+h2{font-size:clamp(1.4rem,2.4vw,1.88rem);letter-spacing:-.025em}
+h3{font-size:1.15rem}
+.wrap{max-width:1184px;margin:auto;padding-inline:32px}
+nav{border-top:5px solid var(--teal);border-bottom:1px solid var(--line);background:white}
+nav .wrap,.brand,.links,.buttons,.titleline,.labelrow,.controls,.meta,.kicker,.rowhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav .wrap,.titleline,.labelrow,.rowhead{justify-content:space-between}
+nav .wrap{min-height:64px;padding-block:10px}
+.brand{font-weight:710;letter-spacing:.02em}
+.mark{display:flex;gap:3px;align-items:flex-end;height:24px}
+.mark i{display:block;width:4px;background:var(--teal)}
+.mark i:nth-child(1){height:40%}.mark i:nth-child(2){height:76%}.mark i:nth-child(3){height:54%}.mark i:nth-child(4){height:100%}
+.links{gap:21px}
+.links a{font-weight:600;font-size:.93rem;text-decoration:none}
+.links a:hover{text-decoration:underline}
+#intro{padding-top:27px}
+.kicker{color:var(--teal);font-size:.9rem;font-weight:700;letter-spacing:.055em}
+p.lead{font-size:1.07rem;color:#364f5c;max-width:65em;text-wrap:pretty}
+p.lead b{color:var(--ink)}
+.controls{margin-block:22px 20px;padding-block:12px;gap:14px 24px;border-block:1px solid var(--line)}
+.buttons{gap:5px}
+.label,.meta,.note,small{font-size:.91rem;color:var(--muted)}
+.buttons>.label{margin-right:6px;white-space:nowrap;font-weight:600}
+#reset{margin-left:auto;padding-inline:2px}
+.pair{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(300px,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.mini{font-weight:500;color:var(--muted);font-size:.86rem}
+.rowhead{padding-block:4px 12px;border-bottom:1px solid var(--line);gap:3px}
+#cases{list-style:none;padding:0}
+.event{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding-block:16px}
+time,.number,.clock{font-family:Consolas,ui-monospace,monospace}
+time,.clock{color:var(--muted);font-size:.92rem}
+.event strong{font-size:1.04rem}
+.event .note{margin-top:3px}
+.stamp{color:var(--teal);background:#e3f3eb;display:inline-block;border-radius:4px;font-size:.88rem;white-space:nowrap;font-weight:700;padding:4px 9px}
+.stamp.bad{color:var(--hot);background:var(--warm)}
+.alert{color:var(--hot);font-weight:700}
+.good{color:var(--teal);font-weight:700}
+#reason{margin-top:13px;line-height:1.7}
+.box{padding:22px 24px 19px;background:var(--dark);color:#fff;border-radius:10px}
+.box h3{font-weight:650;font-size:1rem;color:#d5ebe8}
+.box strong{font-size:2.32rem;line-height:1.36;color:#8eecd0;letter-spacing:-.02em}
+.box strong.low{color:#ffc9a6}
+#rateNote{font-size:.9rem;color:#e2ecf0}
+.bars{display:grid;gap:10px;padding:14px 0 16px}
+.barrow{display:grid;grid-template-columns:auto 1fr 60px;align-items:center;gap:10px;font-size:.93rem}
+.barrow span:last-child{text-align:right}
+.rail{height:10px;background:#36505e;border-radius:2px;overflow:hidden}
+.bar{height:100%;background:#aebfc8}
+.barrow+.barrow .bar{background:#67dabc}
+#fee{color:#e2ecf0;font-size:.93rem;border-top:1px solid #47606a;padding-top:12px;line-height:1.72}
+#fee small{color:#cee1e5}
+.result{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #ccdcd9;border-inline:0;background:var(--soft);padding:15px 0;margin-top:22px}
+.result div{padding:0 19px;border-left:1px solid #c8d9d5}
+.result div:first-child{border:0}
+.result dt{font-size:.9rem;color:#39555e}
+.result dd{font-size:1.65rem;font-weight:700;line-height:1.5}
+.result dd small{font-weight:500}.result div:nth-child(2) dd small{display:inline-block;font-size:.86rem}
+.footnote{font-size:.9rem;color:var(--muted);margin:10px 0}
+.block{margin-top:36px;border-top:2px solid var(--ink);padding-top:22px}
+.block .kicker{margin-bottom:6px}
+.block p.lead{margin-top:12px;font-size:1rem}
+.block .titleline{margin-bottom:12px}
+details{margin-top:11px;border:1px solid var(--line);border-radius:6px;background:white}
+details[open]{padding-bottom:12px}
+summary{font-weight:650;color:var(--teal);padding:12px 17px}
+details>div,details>p{padding:0 17px}
+#dues li,#extra li,.trace li{list-style:none;border-top:1px solid var(--line);padding:10px 0}
+#dues li,.trace li{display:grid;grid-template-columns:105px minmax(0,1fr) auto;align-items:start;gap:10px}
+.trace li code{font-size:.87rem}
+#dues,#extra,.trace{padding:0}
+#dues .micro{font-size:.8rem;vertical-align:middle}
+#extra{margin-top:12px}
+.stream{display:grid;grid-template-columns:90px 90px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:.96rem}
+.stream>span:last-child,.say{white-space:pre-wrap;overflow-wrap:anywhere}
+.stream.push>span:nth-child(2),.stream.control>span:nth-child(2){color:var(--teal);font-weight:700}
+small.meta{display:block;line-height:1.5}
+table{width:100%;border-collapse:collapse;margin:14px 0 9px}
+th,td{padding:10px;text-align:right;border-bottom:1px solid var(--line);vertical-align:middle}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:600;background:var(--mist);font-size:.92rem}
+tbody tr.selected>*{background:#e6f3ee}
+tbody button{border:0;background:transparent;text-decoration:underline;text-decoration-color:#8eb8ae;text-underline-offset:4px;color:var(--teal);padding:5px 0;min-height:36px}
+tbody tr.selected button{text-decoration:none;color:var(--ink)}
+.callout{border-left:4px solid var(--teal);background:var(--soft);padding:14px 19px;margin:16px 0;line-height:1.75}
+.chatpair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0}
+.quote{background:#f1f5f6;padding:18px 21px;border-radius:6px}
+.quote .say{margin-top:10px;font-size:1.07rem}
+.quote .label{display:block;font-weight:650}
+.quote.actual{background:var(--soft)}
+.quote.actual.bad{background:#fff3eb}
+#live,#dialog,#listAll,#tableTop,#evidence{scroll-margin-top:15px}
+#liveStatus{padding-bottom:6px}
+#flow{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:12px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+#flow>div{padding:12px 15px;background:white}
+#flow b{display:block}
+.decision{margin-top:24px;padding:21px 0;border-block:1px solid var(--line);display:grid;grid-template-columns:1fr 3fr;gap:12px}
+.decision p{line-height:1.8}
+.end{padding:24px 0 44px}
+[data-placeholder]{display:none}
+#failure{background:#fff2e8;color:var(--hot);padding:16px;text-align:center;font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:1040px){
+ .wrap{padding-inline:24px}.event{gap:10px;grid-template-columns:63px minmax(0,1fr) auto}
+ .controls{gap:10px 15px}.controls button,.controls select{padding-inline:10px}
+ .pair{grid-template-columns:minmax(0,1.45fr) minmax(300px,1fr)}
+ .result div{padding-inline:13px}
+}
+@media(max-width:830px){
+ .wrap{padding-inline:20px}.pair{grid-template-columns:1fr;gap:17px}
+ .controls .buttons{flex:auto}.box{padding:18px 20px}
+ .links{gap:14px}.result{margin-top:18px}
+ .result dd small,.result div:nth-child(2) dd small{display:block;font-size:.85rem}
+ .links a{font-size:.88rem}nav .wrap{gap:6px 24px}
+}
+@media(max-width:680px){
+ body{font-size:15px}.wrap{padding-inline:16px}
+ nav .wrap{padding:9px 16px;gap:7px}.brand{font-size:.94rem}
+ .links{width:100%;justify-content:space-between;gap:7px}
+ .links a{font-size:.9rem}
+ #intro{padding-top:18px}
+ h1{font-size:clamp(1.55rem,6.35vw,2rem);line-height:1.36}
+ .kicker{font-size:.81rem;letter-spacing:.015em}
+ p.lead,.block p.lead{font-size:.98rem}
+ .controls{margin-block:14px;padding-block:10px;display:grid;grid-template-columns:auto auto;gap:8px 6px}
+ .controls #sceneGroup{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+ #sceneGroup .label,#slotGroup .label{display:none}
+ .controls button,.controls select{line-height:1.3;font-size:.92rem;padding:7px 6px;min-height:41px}
+ #slotGroup button{flex:auto}
+ .controls #methodGroup{justify-content:flex-end;min-width:0}
+ .controls #methodGroup select{width:100%;max-width:196px;font-size:.92rem}
+ #methodGroup .label{display:none}
+ #reset{grid-column:2;justify-self:end;min-height:30px;font-size:.86rem;padding-block:2px}
+ #now{grid-column:1;grid-row:3;margin:0;font-size:.86rem;display:block}
+ .event{gap:7px 10px;grid-template-columns:minmax(0,1fr) auto;padding-block:12px}
+ .event strong{font-size:1rem}.event time{grid-column:1;font-size:.8rem}
+ .event .content{grid-row:2;grid-column:1/-1}
+ .event .stamp{grid-row:1;grid-column:2;font-size:.83rem;padding:2px 7px}
+ .event .note{font-size:.89rem}
+ .result{grid-template-columns:1fr 1fr;padding-block:0}
+ .result div{padding:10px 12px}
+ .result div:nth-child(3){border-left:0}
+ .result div:nth-child(n+3){border-top:1px solid #c8d9d5}
+ .result dd{font-size:1.42rem}.result dt,.mini{font-size:.86rem}
+ .block{margin-top:25px;padding-top:18px}
+ .trace li,#dues li{grid-template-columns:1fr auto;gap:4px 8px}
+ .trace li>span:nth-child(2),#dues li>span:nth-child(2){grid-row:2;grid-column:1/-1}
+ details>div,details>p{padding-inline:12px}summary{padding:11px 12px}
+ .stream{grid-template-columns:80px 1fr;gap:4px 8px}
+ .stream>span:last-child{grid-column:1/-1}
+ .chatpair,.decision{grid-template-columns:1fr;gap:10px}
+ .quote{padding:14px 16px}.quote .say{font-size:1rem}
+ .decision{padding-block:16px}
+ #flow>div{padding:9px}
+ table,tbody{display:block}
+ thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr 1fr 1.24fr;padding:9px 1px;border-bottom:1px solid var(--line);row-gap:5px}
+ tbody tr.selected{background:#e6f3ee}
+ tbody th,tbody td,tbody th:first-child{display:block;text-align:center;border:0;padding:0 3px}
+ tbody th{grid-row:1;grid-column:1/4;align-self:center}
+ tbody th:first-child{text-align:left}
+ tbody th button{padding:4px 6px;font-size:1rem;min-height:41px}
+ tbody td::before{content:attr(data-label);display:block;color:var(--muted);font-size:.79rem}
+ tbody td:last-child{grid-column:4;grid-row:1}
+ #liveSwitch{width:100%}#liveSwitch button{flex:1;padding-inline:5px}
+}
+@media(max-width:360px){
+ .wrap{padding-inline:12px}nav .wrap{padding-inline:12px}.links a{font-size:.84rem}
+ .controls button,.controls select{padding-inline:3px;font-size:.87rem}
+ #slotGroup button{padding-inline:4px}#slotGroup{gap:4px}
+ #methodGroup select{max-width:155px}.rowhead h3{font-size:1.05rem}
+ .result div{padding-inline:9px}
+ tbody td{font-size:.86rem}tbody td::before{font-size:.72rem}h1{font-size:1.4rem}.kicker{font-size:.74rem}
+ #flow{font-size:.84rem}#flow>div{padding:7px}
+}
+@media(min-width:681px){#now{display:none}}
+@media print{.controls,.links,.subtle{display:none}.block{break-inside:avoid}.wrap{max-width:none}.box{border:1px solid var(--ink)}.box,.box *{color:var(--ink)!important}.bar{print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<nav aria-label="回放目录">
+<div class="wrap">
+<div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>AGENT EVENT LAB</div>
+<div class="links"><a href="#intro">值班现场</a><a href="#tableTop">费用对照</a><a href="#dialog">中途插话</a><a href="#live">更改关注</a></div>
+</div>
+</nav>
+<div id="failure" role="alert">回放数据未载入。请下载完整文件，用启用 JavaScript 的浏览器离线打开。</div>
+<main class="wrap" id="reader" hidden>
+<section id="intro">
+<div class="kicker">返修台值班　/　5.1 预研　·　合成消息，本机实测</div>
+<h1 id="headline" aria-live="polite"></h1>
+<p class="lead">你是开放日值班员。你说<b>“请关注群里关于返修台的请求”</b>。缺人要及时知道，事情办完后的感谢可以稍后再看。</p>
+<div class="controls">
+<div class="buttons" id="sceneGroup" role="group" aria-label="选择场景"><span class="label">场景</span>
+<button data-scene="sparse">稀疏</button><button data-scene="burst">密集</button><button data-scene="retry">重投</button><button data-scene="priority">急事插队</button></div>
+<div class="buttons" id="slotGroup" role="group" aria-label="同时运行的模型请求上限"><span class="label">并发上限</span>
+<button data-slot="1" aria-label="同时最多运行一个模型请求">单路</button><button data-slot="2" aria-label="同时最多运行两个模型请求">双路</button></div>
+<label class="buttons" id="methodGroup"><span class="label">处理办法</span><select id="method" aria-label="处理办法">
+<optgroup label="主试 · 四种办法"><option value="rule_first">规则优先</option><option value="raw">原文逐条</option><option value="direct">逐条审候选</option><option value="batch">批量审候选</option></optgroup>
+<optgroup label="补测 · 可选入口"><option value="own_turn">规则＋独立对话</option><option value="excerpt">独立对话＋节选</option></optgroup>
+</select></label>
+<span id="now" class="note"></span><button class="subtle" id="reset">全部重置</button>
+</div>
+<div class="pair">
+<div>
+<div class="rowhead"><h3>关注期间的三条群消息</h3><span class="mini" id="focusTime"></span></div>
+<ol id="cases"></ol>
+<p id="reason"></p>
+</div>
+<aside class="box" aria-label="当前场次费用">
+<h3 id="costLabel"></h3>
+<strong id="rate"></strong>
+<div id="rateNote"></div>
+<div class="bars" id="bars"></div>
+<div id="fee"></div>
+</aside>
+</div>
+<dl class="result" id="result"></dl>
+<p class="footnote" id="context"></p>
+<p class="footnote">弹窗、回答和汇总分开记。这里的“收到”指程序已写完本机文件，未测系统通知送达或真人阅读。每组只跑一次，切换选项重看已保存的结果。</p>
+<details id="why"><summary>这三条消息经过了哪些判断？</summary><div id="evidence"></div></details>
+<details id="all"><summary id="allLabel">查看应收与实收</summary><div><p class="footnote">左边是消息到达时刻，右边是写完距到达的时间。超过 1.5 秒记迟到。地点改动、设备恢复或取消关注后，旧提醒即失效。</p>
+<ul id="dues"></ul><ul id="extra"></ul></div></details>
+<details id="logs"><summary id="logLabel">查看完整时间线</summary><div>
+<div class="buttons" aria-label="时间线范围" role="group"><button data-filter="out">只看实收</button><button data-filter="all">输入与实收</button><button data-filter="brief">汇总或节选</button></div>
+<p class="footnote" id="logTime"></p><div id="entries"></div></div></details>
+</section>
+<section class="block" id="tableTop">
+<div class="kicker">同一批消息　/　同一台电脑</div>
+<div class="titleline"><h2>换个办法，这一场会怎样？</h2><span id="sceneName" class="label"></span></div>
+<p class="lead">四种办法都用 Llama 3.1 8B。只有“原文逐条”让模型独立判断每个背景输入，即使本地规则先漏掉了它。点名称回到现场看收件。</p>
+<div id="methods"></div>
+<p class="footnote">“按时”按应收次数算，“多发”按实际弹窗次数算。“及时答对”按五次提问算。总 Token 含输入和输出，计入摘要及对话。固定句式改口与四次事实查询由本机直接处理。</p>
+<div id="optionalMethods"></div>
+<p class="footnote">补测也用同一版本和定时输入。独立对话只给模型当前的普通问题。节选另将生成摘要换成最近几条群消息，服务内容随之改变。</p>
+<div class="callout" id="sweep"></div>
+<details id="eight"><summary id="eightLabel">比较八场</summary><div id="eightTable"></div></details>
+</section>
+<section class="block" id="dialog">
+<div class="kicker" id="chatContext"></div>
+<div class="titleline"><h2>忙的时候，还能回答我吗？</h2><button class="subtle" id="compareChat"></button></div>
+<p class="lead" id="question"></p>
+<div class="chatpair">
+<div class="quote"><span class="label">模型原答</span><p class="say" id="original"></p></div>
+<div class="quote actual" id="delivered"><span class="label">用户实际收到</span><p class="say" id="written"></p></div>
+</div>
+<p id="chatVerdict"></p><p class="footnote" id="latency"></p>
+<p class="footnote">另外三次问路和一次查温度都在 1 秒内收到正确答案，答案来自本机记录。清单要求保留顺序、去重且只写物品名。若只问内容是否有用，另列判断。</p>
+<details id="showChat"><summary>核对这场的五问五答</summary><div id="qList"></div></details>
+</section>
+<section class="block" id="live">
+<div class="kicker">另一次试用　/　运行途中改口</div>
+<div class="titleline"><h2>说完“帮我盯着”，关注改了吗？</h2><div class="buttons" id="liveSwitch" role="group" aria-label="切换短试模型"><button data-live="0">Llama 3.1</button><button data-live="1">Llama 3.2</button></div></div>
+<p id="liveStatus" class="lead"></p>
+<div class="chatpair" id="change"></div>
+<p id="outcome"></p>
+<div class="callout" id="check"></div>
+<details id="originalLive"><summary>看原来的运行中试用，含添加和取消关注</summary><div><p class="footnote" id="liveCounts"></p><div id="flow"></div><p class="footnote">原短试里，口语之后的新请求早于模型回答。上方另用已存回答验证等待后的行为。两次短试均与主表分开。</p><div id="liveLog"></div></div></details>
+</section>
+<section class="block" id="listAll">
+<h2>这次能据此决定什么？</h2>
+<div class="decision"><h3>核对每条收件</h3><p>8 场规则优先合计弹了 70 次，应收也恰好是 70 次。逐条对照才发现，8 次补位请求都没弹，另有 8 次感谢打扰了值班人。把这两句话都留下，今后换模型、改规则或换消息都要能验出这类问题。</p></div>
+<div class="decision"><h3>改口要能核实</h3><p>已支持的明确口令改变了下一条消息的去向。口语只得到聊天答复。今后应在设置确实写入后展示范围、期限和撤销方式，听不懂时请用户澄清。不能凭一句应答让人放心离开。</p></div>
+<div class="decision"><h3>继续分开算账</h3><p>现有版本还不适合作默认交付。省下的 Token 是相对本次逐条对照的差额。尚未测得实际工作日的稳定性、不同收件人之间的误发，或相对 Linger 的净收益。</p></div>
+<details id="limits"><summary>样本、设备、时限和复核方法</summary><div>
+<p>受控回放为虚构开放日的一名值班人。办公文字含群聊、主办方公告与收件箱。本机用包内合成日历图，在计时前实际识别一次文字并统一回放。外设用模拟温度采样。无真人账号或真实外设。</p>
+<p class="footnote">0.4.0.dev2 同一份安装包的内容，经 30 个文件逐一核对。模型为本地 Llama 3.1 8B Q4_K_M，温度 0，上下文 4,096，最多生成 256 个 Token，独立请求上限为 1 或 2。四种办法各跑四条流、两种上限。另测两种包内选项。模型预热另计。原文逐条只在测量端增加，发送前仍检查重复与失效。</p>
+<p class="footnote">一条温度样本算一次输入。连续三次达到 32 才需提示，降到 29 或以下即恢复。提醒 1.5 秒、问答 1 秒是本次自定筛选线。计时从规范化消息的计划到达时刻起，包含排队和写入。传感与识别耗时另列。程序使用相同计划，实际取走时刻略有偏差。</p>
+<p class="footnote">脚本按给定消息与原包的输出格式核对。提醒依赖事项标识和原文，无法自动裁决所有同义改写。聊天另列了事后内容复读。改口试用调用的两个模型与等待回答后的复验分开留存。页面不执行模型，不会读取你的消息。</p>
+<p id="hash" class="footnote"></p>
+<p class="footnote">完整复核包可用 Python 3.10 或以上版本，离线运行 <code>python -I -B -S -X utf8 复算.py</code>。它核对原始账单、时刻和页面，不再请求模型。</p>
+</div></details>
+<p class="end note">Agent Event Lab　·　AIHT 2027 课题 5.1　/　2026 年 12 月 26 日独立预研</p>
+</section>
+</main>
+<script>
+"use strict";
+const D=/*DATA*/;
+const $=s=>document.getElementById(s),q=s=>Array.from(document.querySelectorAll(s));
+const put=(id,text)=>$(id).textContent=text;
+const h=(id,text)=>$(id).innerHTML=text;
+const names={rule_first:"规则优先",raw:"原文逐条",direct:"逐条审候选",batch:"批量审候选",own_turn:"规则＋独立对话",excerpt:"独立对话＋节选"};
+const scenes={sparse:"稀疏",burst:"密集",retry:"重投",priority:"急事插队"};
+const clocks={sparse:"拉开消息间隔，只有一次正常测温。",burst:"加入 24 条不同动态和连续温度变化。",retry:"把同一动态反复投递，另有 4 次重点消息重投。",priority:"在密集消息中改变急件与提问时机，设备也在恢复。"};
+const channel={group:'群聊',control:'设置',organizer:'主办方',probe:'探头',inbox:'收件箱',screen:'日历识别',chat:'我问',push:'弹窗',digest:'摘要',answer:'回答',preview:'原文节选'};
+const badges={on:'按时提醒',late:'提醒迟到',missing:'漏了提醒',quiet:'保持安静',extra:'多发弹窗'};
+const clip=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+const fmt=n=>n.toLocaleString("en-US"),ms=t=>(t<10?t.toFixed(1):Math.round(t))+' 毫秒',sec=t=>(t/1000).toFixed(3)+' 秒';
+const badge=s=>`<span class="stamp ${['extra','missing','late'].includes(s)?'bad':''}">${badges[s]}</span>`;
+const diff=(a,b)=>100*(1-a/b);
+const delta=v=>v===0?"基准":(v>0?"少 ":"多 ")+Math.abs(v).toFixed(2)+"%";
+const sum=(a,k)=>a.reduce((t,x)=>t+x[k],0);
+const choose=(attr,value)=>q('[data-'+attr+']').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[attr]===String(value))));
+const line=(a,ch,v,source=false,sub='')=>`<div class="stream ${ch}"><time>${sec(a)}</time><span>${source?'入 · ':''}${channel[ch]}</span><span>${clip(v)}${sub?'<small class="meta">'+clip(sub)+'</small>':''}</span></div>`;
+let scene='sparse',slots=1,method='rule_first',filter='out',live=1;
+const key=()=>slots+'-'+scene;
+const current=()=>D.trials[key()];
+const active=()=>current().runs[method];
+const slotname=n=>n===1?'单路':'双路';
+const idline=t=>scenes[t.scene]+' · '+slotname(t.slots);
+const groupname=t=>idline(t)+' · '+names[method];
+const dueType={gate0:"日历",gate1:"主办方",gate2:"主办方",gate3:"主办方",box:"收件箱",stub:"收件箱",during:"群聊",fill:"群聊",heat:"探头"};
+function failure(message){
+ $('failure').hidden=false;$('reader').hidden=true;
+ put('failure','回放未能完整载入。请重新取得原文件，核对附带的复算结果。');
+ console.error(message);
+}
+function focus(t,r){
+ const story=r.focus, fill=story[1], count=r.alerts,why=r.extra.length;
+ const title=(count===r.due&&r.missing>0&&why>0)?`弹了 ${count} 次，怎么还漏了 ${r.missing} 件？`:
+   r.timely===r.due?`应到的 ${r.due} 件全到了，又多弹了 ${why} 次`:
+   `应提醒 ${r.due} 件，按时收到 ${r.timely} 件`;
+ put("headline",title);
+ const es=D.signals[scene], cmds=es.filter(e=>e[1]==='control');
+ put('focusTime',`${(cmds[0][0]/1000).toFixed(2)} 至 ${(cmds[1][0]/1000).toFixed(2)} 秒`);
+ h("cases",story.map((x,i)=>{
+    const timing=x.sent==null?'没弹窗':'等了 '+ms(x.sent-x.at);
+    const job=['还要拿胶带','还缺人手','门牌已装好'][i];
+    
+    return `<li class="event" data-event="${x.key}"><time>${sec(x.at)}</time><div class="content"><strong>${clip(x.text)}</strong><p class="note">${job}，${i===2?'无需提醒':'应该提醒'}　·　${timing}</p></div>${badge(x.status)}</li>`;
+ }).join(''));
+ let explain;
+ if(method==='raw'){
+   const end=fill.decisions[0].ended;
+   explain=fill.status==='on'?`模型读到征人请求后选了“是”，值班人收到了补位提醒。但取消关注后，相同的胶带请求又弹了出来。这场一共多弹 ${why} 次。`:
+   `模型对补位选了“是”，但到第 ${(end/1000).toFixed(2)} 秒才返回。第 ${(cmds[1][0]/1000).toFixed(2)} 秒已经取消关注，程序拦下了这条提醒。`;
+ }else if(method==='batch'||method==='direct'){
+   explain=`模型收到了补位原文，但可选的提醒里没有它。${method==='direct'?'逐条调用也救不回本地已筛掉的请求。':'同一批里即使勾选了其他提醒，也选不到这条求助。'}`;
+ }else{
+   explain=`本地规则识别了“帮忙”，漏掉了“补位”。${method==='excerpt'?'节选保留了最近的部分原文，仍需值班人自己翻。':'这三次是否弹窗，都由本地规则决定。'}`;
+ }
+ put("reason",explain);
+ let out=''; 
+ for(const [i,x] of story.entries()){
+    let where='';
+    for(const d of x.decisions){
+       const vote=JSON.parse(d.answers);
+       const s=method==='raw'?'模型判断为“'+vote["1"]+'”':!d.positions.length?'没有可选的这条提醒':d.positions.some(pos=>vote.show.includes(pos))?'模型选中':'模型没有选中';
+       where+=`<p class="note">第 ${sec(d.began)} 开始，第 ${sec(d.ended)} 返回，本次调用共 ${d.cost} Token。${s}。</p>`;
+    }
+    if(!x.decisions.length)where='<p class="note">没有交给模型判断是否弹窗。'+(x.summary?'原文进入过摘要请求。':'')+'</p>';
+    out+=`<li><time>${sec(x.at)}</time><span>${clip(x.text)}${where}</span>${badge(x.status)}</li>`;
+ }
+ const preview=r.log.find(e=>['digest','preview'].includes(e[1])&&e[2].includes('补位'));
+ const rescue=preview?`“补位”在 ${ms(preview[0]-fill.at)} 后出现在可翻看的${channel[preview[1]]}第 ${fill.preview_number} 条，${preview[0]-fill.at>1500?'已经超过提醒时限。':'仍需主动打开。'}`:
+ '本场的'+(method==='excerpt'?'原文节选':'模型摘要')+'里没有出现“补位”二字。可在完整时间线检查有没有用其他话说。';
+ h('evidence','<ul class="trace">'+out+'</ul><p class="callout">'+rescue+'</p><p class="note">重投的同一版消息只应收到一次。是否提醒看最后写出的弹窗。模型勾选后仍会检查是否重复或已失效。</p>');
+}
+function fees(t,r){
+ const raw=t.runs.raw,change=diff(r.cost,raw.cost),max=Math.max(r.cost,raw.cost),option=method==='excerpt';
+ put('costLabel',idline(t)+(method==='raw'?'　·　原文逐条基准':'　·　相对原文逐条'));
+ put('rate',method==='raw'?fmt(raw.cost)+' Token':delta(change));
+ $('rate').classList.toggle('low',change<80&&method!=='raw');
+ put('rateNote',method==='raw'?`${t.signals} 条背景信号各交模型判断一次`:option?'已把生成摘要改为节选，功能有变化':(change>=80?'这一场省到八成，仍要核对实收':'这一场没省到八成'));
+ const row=(text,cost)=>`<div class="barrow"><span>${text}</span><div class="rail" aria-hidden="true"><div class="bar" style="width:${cost*100/max}%"></div></div><span class="number">${fmt(cost)}</span></div>`;
+ h('bars',row("原文逐条",raw.cost)+(method==='raw'?row("规则优先",t.runs.rule_first.cost):row("当前办法",r.cost)));
+ const k=r.kinds;
+ h('fee',`本场共 <b>${fmt(r.cost)}</b> Token，用了 ${r.calls} 次模型<br><small>判断 ${fmt(k.event||0)}　汇总 ${fmt(k.digest||0)}　对话 ${fmt(k.chat||0)}<br>处理 ${t.signals} 条背景信号，实际并发峰值为 ${r.peak}</small>`);
+ const cells=[['按时收到',r.timely,r.due,'件应收',false],['未按时收到',r.late+r.missing,0,'迟到 '+r.late+' · 漏掉 '+r.missing,true],['多余弹窗',r.extra.length,r.alerts,'次弹窗',true],['及时答对',r.strict,5,'次提问',false]];
+ h('result',cells.map(([text,n,den,unit,bad],i)=>`<div><dt>${text}</dt><dd class="${bad&&(i===1?den+n:n)?'alert':''}">${i===1?n+' 件':n+' / '+den} <small>${unit}</small></dd></div>`).join(''));
+ put('context',`${groupname(t)}。${clocks[scene]}提醒限 1.5 秒内且仍有效，回答限 1 秒内。${method==='direct'?'这一场有 '+r.empty_card+' 次模型判断拿到的候选为空。':''}`);
+ put('now',scene==='priority'?'急事插队 · '+slotname(slots):idline(t));
+}
+function outputs(t,r){
+ put('allLabel',`逐项对照　·　应收 ${r.due} 件，实发 ${r.alerts} 次`);
+ h('dues',r.targets.map(x=>`<li><time>${sec(x.start)}<br><small>${dueType[x.key]}</small></time><span>${clip(x.label)}${x.end===null?'':'<small class="meta">第 '+sec(x.end)+' 失效</small>'}</span><span>${badge(x.status)}${x.delay===null?'':'<small class="meta">'+ms(x.delay)+'</small>'}</span></li>`).join(''));
+ const why={'group/before':'尚未关注','group/after':'已取消关注','group/quote':'群友发言','group/thanks':'已经办完'};
+ h('extra','<li><b>多余弹窗共 '+r.extra.length+' 次</b></li>'+r.extra.map(x=>`<li><span class="alert">${why[x.key]||'无关消息'}</span>　${sec(x.t)}　${clip(x.text)}</li>`).join(''));
+ put('logLabel',`完整时间线　·　${t.signals+7} 条输入，${r.log.length} 条实收`);
+ timeline();
+}
+function timeline(){
+ const r=active();choose('filter',filter);
+ const group=r.log.filter(([_,ch])=>filter!=='brief'||['digest','preview'].includes(ch)).map(e=>[e[0],1,line(...e)]);
+ if(filter==='all')for(const [a,s,id,seq,issued,value] of D.signals[scene]){
+     group.push([a,0,line(a,s,value,true,`${id}　版本 ${seq}　产生于 ${sec(issued)}`)]);
+ }
+ put('logTime',`共 ${group.length} 条。输入按计划到达，实收按本机写完排序。${filter==='all'?'同一消息新旧版本或重投按来源、编号和版本区分。':''}`);
+ h('entries',group.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(e=>e[2]).join(''));
+}
+function table(head,rows){
+ const top=head.map(x=>'<th scope="col">'+x+'</th>').join('');
+ return `<table><thead><tr>${top}</tr></thead><tbody>`+rows.map(([attr,v,chosen,label,...cells])=>{
+   const select=`<button data-${attr}="${v}" aria-label="查看${label}">${label}${chosen?' · 当前':''}</button>`;
+   return `<tr class="${chosen?'selected':''}"><th scope="row">${select}</th>`+cells.map((n,i)=>`<td data-label="${head[i+1]}">${n}</td>`).join('')+'</tr>';
+ }).join('')+'</tbody></table>';
+}
+function costs(t,r){
+ const raw=t.runs.raw;
+ put('sceneName',idline(t)+' · '+t.signals+' 条背景信号');
+ const header=['办法','按时','多发','及时答对','总 Token','比原文逐条'];
+ const primary=['rule_first','raw','direct','batch'];
+ const more=['own_turn','excerpt'];
+ function methodrow(m){
+   const x=t.runs[m];
+   const d=diff(x.cost,raw.cost);
+   return ['method',m,m===method,names[m],x.timely+'/'+x.due,x.extra.length+'/'+x.alerts,x.strict+'/5',fmt(x.cost),delta(d)];
+ }
+ h('methods',table(header,primary.map(methodrow)));
+ h('optionalMethods',table(['补测',...header.slice(1)],more.map(methodrow)));
+ const points=Object.values(D.trials),arr=points.map(pt=>pt.runs[method]),base=sum(points.map(pt=>pt.runs.raw),'cost');
+ const total=sum(arr,'cost'),sparse=points.filter(pt=>pt.scene==='sparse');
+ const result=method==='raw'?
+ `原文逐条共花 ${fmt(base)} Token，实际判断 ${sum(arr,'events')} 次背景输入。排队会让及时收到的数量下降。`:
+ `八场合计 ${fmt(total)} Token，相比原文逐条的 ${fmt(base)}，${delta(diff(total,base))}。拆开看，两个稀疏场分别${sparse.map(pt=>delta(diff(pt.runs[method].cost,pt.runs.raw.cost))).join(' 和 ')}。`;
+ const good=points.filter(pt=>{
+   const x=pt.runs[method];return x.cost<=pt.runs.raw.cost*.2&&x.timely===x.due&&x.extra.length===0&&x.strict===5;
+ }).length;
+ h('sweep',`<b>${names[method]}　</b>${result}按时收到 ${sum(arr,'timely')}/${sum(arr,'due')} 件，多发 ${arr.reduce((a,v)=>a+v.extra.length,0)}/${sum(arr,'alerts')} 次。${method==='excerpt'?'节选与生成摘要功能不同。':''}<br>同时省到八成、该报全按时、没有多发且五问答对的有 <b>${good}/8 场</b>。`);
+ put('eightLabel',`展开八场记录　·　${names[method]}`);
+ h('eightTable',table(['场次','按时','多发','总 Token','原文逐条','相差'],points.map(pt=>{
+   const x=pt.runs[method],v=pt.slots+'-'+pt.scene;
+   return ['point',v,v===key(),idline(pt),x.timely+'/'+x.due,x.extra.length+'/'+x.alerts,fmt(x.cost),fmt(pt.runs.raw.cost),delta(diff(x.cost,pt.runs.raw.cost))];
+ })));
+}
+function chats(t,r){
+ put('chatContext',groupname(t)+'　/　五问中的清单任务');
+ put('compareChat',method==='own_turn'?'换回规则优先':'对照独立对话');
+ const task=r.list_task;
+ put('question','你在第 '+sec(task.at)+' 插话。“'+task.question+'”');
+ put('original',task.actual);put('written',task.shown);
+ const states={state:'答复被换掉了。生成期间后台有变动，程序改写成了地点和设备状态，清单没有交到用户手里。',reverse:'顺序反了。用户要求胶带在前、胸牌在后，交出的答案把胸牌排到了前面。',content:'物品和顺序都对，附加的解释违反了“只写物品名”。放宽格式要求可算有用。',exact:'去重、顺序和格式均符合要求。'};
+ $('delivered').classList.toggle('bad',!['exact','content'].includes(task.category));
+ h('chatVerdict',`<b class="${task.category==='exact'?'good':'alert'}">${states[task.category]}</b>`);
+ put('latency',`模型出现首段文字用了 ${ms(task.first)}，本机写完用了 ${ms(task.done)}。按原要求本场及时答对 ${r.strict}/5 次。放宽格式后是 ${r.content}/5 次。`);
+ h('qList',r.dialogs.map(([s,at,delay,v,ok])=>line(at,'chat',s)+line(at+delay,'answer',v,false,ms(delay)+' · '+(ok?'按时答对':'未通过原要求'))).join(''));
+}
+function interaction(){
+ choose('live',live);
+ const x=D.live[live],p=x.replay,trace=p.trace;
+ put('liveStatus','转到讲解台值班。这里展示 '+x.model+' 的实测答复。我们在装好的程序里回放这句答复，等它写完，再试下方两种情形。');
+ const half=(title,question,reply,group,watch,ok)=>`<div class="quote actual ${ok?'':'bad'}"><span class="label">${title}</span><p class="say"><b>“${clip(question)}”</b></p><p class="say">${clip(reply)}</p><p class="footnote">当前关注　${clip(watch||'空')}</p><p class="${ok?'good':'alert'}">${clip(group)}</p></div>`;
+ h('change',half('先试一句口语',p.phrase,trace[0].body,trace[1].body,trace[1].watch,false)+half('再用明确口令',trace[2].body.split(' · ')[1],trace[2].body.split(' · ')[0],trace[3].body,trace[3].watch,true));
+ put('outcome','两次蓝卡请求内容相同，只有第二次弹窗。这次复核重用了已保存的模型答复，没有再调用模型。');
+ put('check','判断关注是否生效，要核对实际设置和下一次收件。两个模型对口语的答复不同，关注范围都保持为空。');
+ put('liveCounts',`另看原始短试。${x.model} 接收 ${x.accepted}/${x.inputs} 条输入，两次模型调用共 ${x.tokens} Token。从收到第一条回答后开始添加关注，看到蓝卡提醒后才取消。`);
+ h('flow',['关注前','关注中','取消后'].map((text,i)=>`<div><span class="label">${text}</span><b>${i===1?'弹窗 1 次':'弹窗 0 次'}</b></div>`).join(''));
+ const all=x.ev.map(e=>[e.at,0,line(e.at,e.source,e.value,true)]).concat(x.actual.map(z=>[z[0],1,line(...z)]));
+ h('liveLog',all.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(r=>r[2]).join(''));
+}
+function render(){
+ const t=current(),r=active();
+ if(r.due!==r.missing+r.late+r.timely||r.alerts!==r.extra.length+r.late+r.timely||t.runs.raw.events!==t.signals||r.dialogs.length!==5||r.peak>t.slots)throw Error('record mismatch');
+ $('method').value=method;choose('scene',scene);choose('slot',slots);
+ focus(t,r);fees(t,r);outputs(t,r);costs(t,r);chats(t,r);
+ put('hash',`${groupname(t)}。本轮最大取走偏差 ${r.max_admission.toFixed(2)} 毫秒。输入 SHA-256　${t.sha}`);
+}
+function topSection(){
+ $('intro').scrollIntoView({block:'start'});
+ $('headline').setAttribute('tabindex','-1');$('headline').focus({preventScroll:true});
+}
+function respond(e){
+ const b=e.target.closest('button');
+ if(!b)return;
+ const a=b.dataset;
+ if(b.id==='reset'){
+   scene='sparse';slots=1;method='rule_first';filter='out';live=1;
+   q('details').forEach(d=>d.open=false);interaction();render();window.scrollTo(0,0);return;
+ }
+ if('live' in a){live=Number(a.live);interaction();return}
+ if('filter' in a){filter=a.filter;timeline();return}
+ if('method' in a)method=a.method;
+ if('scene' in a)scene=a.scene;
+ if('slot' in a)slots=Number(a.slot);
+ if('point' in a){const [k,s]=a.point.split('-');slots=Number(k);scene=s}
+ if(b.id==='compareChat')method=method==='own_turn'?'rule_first':'own_turn';
+ render();
+ if('method' in a||'point' in a)topSection();
+ if(b.id==='compareChat')$('dialog').scrollIntoView({block:'start'});
+}
+window.addEventListener('error',e=>failure(e.error));
+try{
+ if(Object.keys(D.trials).length!==8||Object.values(D.trials).some(t=>Object.keys(t.runs).length!==6)||D.live.length!==2)throw Error('source');
+ render();interaction();
+ document.addEventListener('click',respond);
+ $('method').addEventListener('change',e=>{method=e.target.value;render()});
+ $('reader').hidden=false;$('failure').hidden=true;
+}catch(e){failure(e)}
+</script>
+</body>
+</html>

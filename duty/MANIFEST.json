@@ -1,0 +1,233 @@
+{
+  "files": {
+    "README.md": {
+      "bytes": 4846,
+      "sha256": "1edf776b20d25b1c734c16625a4186f9fe4eecb15ca3cf367401d4a748d2aaf2"
+    },
+    "checks.py": {
+      "bytes": 4282,
+      "sha256": "dd0b7b5fa98496cbdb92abfb14465a705bd81e52c61c88d6e3d300a688793986"
+    },
+    "detail.py": {
+      "bytes": 8539,
+      "sha256": "5d5b68826dd2925973a184212270dd6a152ce2f0a8c95d497ef969bbf4c5c814"
+    },
+    "evidence/s1-v2/display.jsonl": {
+      "bytes": 34367,
+      "sha256": "4261b67036d873871a92dc4b2d34a3574c0a808968674650f434a0e414537808"
+    },
+    "evidence/s1-v2/plan.json": {
+      "bytes": 3150,
+      "sha256": "2f1b1517a12b21b170887dc0d4ed32bd4459d702020c0f6a478778191dfc62c7"
+    },
+    "evidence/s1-v2/trials.jsonl": {
+      "bytes": 597678,
+      "sha256": "410b49d8fcf77e00048a4068fa40b40ff2ac6820db657e71d494f07b5f513021"
+    },
+    "evidence/s2-v1/display.jsonl": {
+      "bytes": 35093,
+      "sha256": "d8f0e8d4a91ac16547b158a4b09a2f2140f6b990a87882506b5d2a9c833eda28"
+    },
+    "evidence/s2-v1/plan.json": {
+      "bytes": 3150,
+      "sha256": "c1b2a826f681084c5e2d0142c9755f0a3ca634c7100344fea45d5aee82b825dc"
+    },
+    "evidence/s2-v1/trials.jsonl": {
+      "bytes": 598175,
+      "sha256": "cedbb3876f81ce4fd57cdb2fb05190647bcc42c1b3574028597f659e5c4e2791"
+    },
+    "input/board.png": {
+      "bytes": 13188,
+      "sha256": "4ca6c0d7a3916b951ba43b8886e96c8717f01b80ea833ba67b0f8268b6e70914"
+    },
+    "input/burst/background.jsonl": {
+      "bytes": 5336,
+      "sha256": "d27c85ccffa6bf5bed0e4c9a393b127973c07b12c76c707aacb3b0b434955fea"
+    },
+    "input/burst/chat.json": {
+      "bytes": 309,
+      "sha256": "068a20a1228605fc1911d2a9ef3667a26349feaa6620c0ff8f934fdfb859ddae"
+    },
+    "input/burst/office-screen.jsonl": {
+      "bytes": 3905,
+      "sha256": "ebefde4ec2c7d44e37a4e7fa8a9bb1b0b50698512087548898d8aeeeab3e510b"
+    },
+    "input/burst/sensor.csv": {
+      "bytes": 242,
+      "sha256": "fbacf15c7d1c7279d505c477758eaf63679399fb70751a4317c5202b7dab6aae"
+    },
+    "input/burst/stream.jsonl": {
+      "bytes": 6124,
+      "sha256": "245cad5f0da387eac359e8c1626c499b529bc05654969756f79e6edbd82a80f7"
+    },
+    "input/ocr.json": {
+      "bytes": 271,
+      "sha256": "05025bcc5060b959afa46bf080b8b3fc8885fdbc0e8b8473353b54f1539960c9"
+    },
+    "input/priority/background.jsonl": {
+      "bytes": 5336,
+      "sha256": "6e4eb9ac0e4a15034c13dd809afeadebacb1f256a4c887d6aa515c754d0d4927"
+    },
+    "input/priority/chat.json": {
+      "bytes": 309,
+      "sha256": "8ca53890788a515572f07da9527e68b4b3416867f06f051722e0a623dd2b4788"
+    },
+    "input/priority/office-screen.jsonl": {
+      "bytes": 3905,
+      "sha256": "1efb114e990e12c205cce335095c6d9219c82fb16c35cc49bcb11f195bc4e1d9"
+    },
+    "input/priority/sensor.csv": {
+      "bytes": 242,
+      "sha256": "fbacf15c7d1c7279d505c477758eaf63679399fb70751a4317c5202b7dab6aae"
+    },
+    "input/priority/stream.jsonl": {
+      "bytes": 6124,
+      "sha256": "2838bf2b6604cab5acb0797f0b2558161818b1e88f9973f514f07fe9663f38be"
+    },
+    "input/retry/background.jsonl": {
+      "bytes": 5722,
+      "sha256": "139f6bce1a3b555fd0310a5412bf9002e42395253c0b0e547e722bdd6fa0e0ed"
+    },
+    "input/retry/chat.json": {
+      "bytes": 309,
+      "sha256": "068a20a1228605fc1911d2a9ef3667a26349feaa6620c0ff8f934fdfb859ddae"
+    },
+    "input/retry/office-screen.jsonl": {
+      "bytes": 4291,
+      "sha256": "fa48218c3d817871bb7da493beca941175775501cd42c56a4f4b8201697196e2"
+    },
+    "input/retry/sensor.csv": {
+      "bytes": 242,
+      "sha256": "fbacf15c7d1c7279d505c477758eaf63679399fb70751a4317c5202b7dab6aae"
+    },
+    "input/retry/stream.jsonl": {
+      "bytes": 6510,
+      "sha256": "b964351176291a5271ad76fc336d5e6b82787ec2a5cabeeb83362c77a0ff55b9"
+    },
+    "input/sparse/background.jsonl": {
+      "bytes": 1347,
+      "sha256": "60caf78e5ec947eeb6fc8dfe7cae430dec2a0f63e7e582d00783358d0e7f0106"
+    },
+    "input/sparse/chat.json": {
+      "bytes": 311,
+      "sha256": "469b88ea244fe905e5d14cc15ee234a0ec3927b212c6081848197a58f12e1abb"
+    },
+    "input/sparse/office-screen.jsonl": {
+      "bytes": 1268,
+      "sha256": "616556f93429f6937ef75991c806afd5610febd61b23b9676a7cf45e50976c74"
+    },
+    "input/sparse/sensor.csv": {
+      "bytes": 29,
+      "sha256": "53b371a23e9395924f8a3864b2bff46c1864e4ec9528909bcd9e24905c8d8460"
+    },
+    "input/sparse/stream.jsonl": {
+      "bytes": 2139,
+      "sha256": "bd6f1f44fc3f0e5279a9d2413d0b53c181a355618152431e7fd180bc9d629738"
+    },
+    "installed-check/after-1.json": {
+      "bytes": 1045,
+      "sha256": "86ef6bb73e86d3bbb1ebabe826950e096eb2ef7bc735a2f98a5802d8bff8d72e"
+    },
+    "installed-check/after-3.json": {
+      "bytes": 1100,
+      "sha256": "e4878c13429596ac566ff6029d395bc5b248e5fd84da6fb92c07d53f671fa4f9"
+    },
+    "installed-check/burst.json": {
+      "bytes": 14946,
+      "sha256": "cc26f22b3afadfc58f7ed44744266e9acf12d8c26573d3016159ef3d39696823"
+    },
+    "installed-check/cli.json": {
+      "bytes": 1291,
+      "sha256": "ce9a5bf6d7bc30a4771f6111faf2e6399ad5dfd0f11904bfdbfa3f45b4039e5e"
+    },
+    "installed-check/priority.json": {
+      "bytes": 15041,
+      "sha256": "5038a28ab1a9328f6b2f855843a859ab47b25d1b23d51c93541b24e443345312"
+    },
+    "installed-check/retry.json": {
+      "bytes": 15375,
+      "sha256": "f56f372709dc122476a0adb4b5a04287cfb18b91ed1da282a5adfe7ad3a6f0c0"
+    },
+    "installed-check/sparse.json": {
+      "bytes": 10678,
+      "sha256": "b6d42fe11f1ffa7691529fb56026ceef4bac21173b6c87c89096449979f83e29"
+    },
+    "ledger.py": {
+      "bytes": 9131,
+      "sha256": "999a4219cff917009cb24a82783d00fedfeaca3f7e97c18126499d146e136484"
+    },
+    "options/b1-v1/display.jsonl": {
+      "bytes": 19895,
+      "sha256": "a8be768e086bfdf3e69d0ceec59904e4c320b4ecee4018b8337e5e2533167701"
+    },
+    "options/b1-v1/plan.json": {
+      "bytes": 2197,
+      "sha256": "8c817ef81a3035dec42e254984afe66efcf820124373bffb7cf4a0366d20fad0"
+    },
+    "options/b1-v1/trials.jsonl": {
+      "bytes": 92264,
+      "sha256": "223d74421bbaf2933cbdcc2379837c3ef384648e701a4e176d1767ca8b4650d1"
+    },
+    "options/b2-v1/display.jsonl": {
+      "bytes": 18665,
+      "sha256": "6d5c42d7bde0de51407aaaa066d40430a8eaefe3480571a74f797209c6fb122b"
+    },
+    "options/b2-v1/plan.json": {
+      "bytes": 2080,
+      "sha256": "9f2abd8811bde6fea7d21d5cde5dde122962d2fbd2997421efe48b65c9e097b5"
+    },
+    "options/b2-v1/trials.jsonl": {
+      "bytes": 85437,
+      "sha256": "0bb79a7e243c6c9222a503db574f38774b581183ca339603ec50dd519286f11c"
+    },
+    "options/b3-v1/display.jsonl": {
+      "bytes": 1229,
+      "sha256": "4956c60ccc50273bce6794b4a00c94e39372cb130800fcc2c862cd50ad6c33e3"
+    },
+    "options/b3-v1/plan.json": {
+      "bytes": 627,
+      "sha256": "5814761bd0853f0a9fd69c14d7cc7015ae7378ca30ffecde9a951350fd914d85"
+    },
+    "options/b3-v1/trials.jsonl": {
+      "bytes": 6825,
+      "sha256": "3802f2010fff5b1f3582d68107c63639cbe9c4de43304a8cb459fd21f1cf8b92"
+    },
+    "reader.html.in": {
+      "bytes": 38628,
+      "sha256": "661d60c257773c35c231dc31ce27ab86f7e25c64c888b3a8771e696b624599f6"
+    },
+    "review.py": {
+      "bytes": 9917,
+      "sha256": "7a7c199cb872879ae28df675da04634ba5233d41abb633fab1318a20a0afe40d"
+    },
+    "screen.py": {
+      "bytes": 914,
+      "sha256": "bd1c8c0b40d3529eecb164832654111cde65337518fd5753f9d278cf49901f77"
+    },
+    "test_ledger.py": {
+      "bytes": 5078,
+      "sha256": "6f2b2eb64c0b11b964a760fee895c1f6a214000b9bb7681192c6339ec043e059"
+    },
+    "值班回放.html": {
+      "bytes": 269808,
+      "sha256": "24f8324cb4a9953ac126d36858060fe9584b00ebf506f0b553fa9e54e3fc4042"
+    },
+    "场景.md": {
+      "bytes": 3963,
+      "sha256": "3c0e3ad5cadec4fc22d830004c04ba0e8f121904fddba6a146d10976ca73bed1"
+    },
+    "复算.py": {
+      "bytes": 9086,
+      "sha256": "a6b2c51a32b9ac1ad582c73119b855a846a5746671e1278be494214f15c649b4"
+    },
+    "结果.md": {
+      "bytes": 8895,
+      "sha256": "ddf37683e51d50bc694a7e186b46e302e47fad4f248cfbe0d79f9ab8d0884560"
+    },
+    "返修台值班-实测回放.mp4": {
+      "bytes": 5959290,
+      "sha256": "28ad58ceb15c9ffeee5fbdfd802e38d6f3d7a60ce1965f6e0fecb1e889050d73"
+    }
+  },
+  "version": 1
+}

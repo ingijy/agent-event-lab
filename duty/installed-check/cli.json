@@ -1,0 +1,42 @@
+{
+  "check": {
+    "burst": {
+      "inputs": 61,
+      "scored": false,
+      "stream": "bcd5abbcb09e09de34bf33551ea554b8fc20b2dc901c075d63e2f5abf97caa1f",
+      "terminal": "f1386978c8073ebfef2a4711918aff6611c953801f4db7b4a2af347ebc6eef28",
+      "timings": "simulation"
+    },
+    "priority": {
+      "inputs": 61,
+      "scored": false,
+      "stream": "e1673f4fa5cea2d8645556f5355fa7f7ad5580c614e2543ae1d25bfd25513185",
+      "terminal": "d91bb1519267c59d6cde656c1b2dc379c8dce720babd94d62999c3ffddf905ac",
+      "timings": "simulation"
+    },
+    "retry": {
+      "inputs": 65,
+      "scored": false,
+      "stream": "4916430d076cdffe1b21ab7fdc8847d4066697cec7ccf1e81993e6975604d04e",
+      "terminal": "35315d74f356cfe27920873c7c1beac3dbad3e885c8b61f7394bd2e5d1f8ef53",
+      "timings": "simulation"
+    },
+    "sparse": {
+      "inputs": 20,
+      "scored": false,
+      "stream": "b820d1699b777a159e03a61e2e0a1464977a5b106974ed8c5f2946a9de35b7a6",
+      "terminal": "842e20c3336795627c0b791df43d19853d8839c5eb237bfe45b43c56e07d89a9",
+      "timings": "simulation"
+    }
+  },
+  "modules": [
+    "eventlab",
+    "eventlab.cli",
+    "eventlab.domain",
+    "eventlab.feeds",
+    "eventlab.model",
+    "eventlab.runtime",
+    "eventlab.scoring"
+  ],
+  "unregistered_source": "rejected"
+}
