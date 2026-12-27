@@ -280,19 +280,7 @@ def baseline_for(data,comparison=None):
 
 
 def transitions(old,new):
-    """A switch-level regression is visible even if the total pass count increases."""
-    if not (old and new and old["scope"]==new["scope"] and re.fullmatch(HEX,new["scope"])):
-        return None
-    require(len(old["marks"])==len(new["marks"])==2,"switch count")
-    result={}
-    for mode,left,right in zip(("on","off"),old["marks"],new["marks"]):
-        require(len(left)==len(right) and re.fullmatch("[pfru]{1,2048}",left)
-                and re.fullmatch("[pfru]{1,2048}",right),"marks")
-        result[mode]=dict(steps=len(left),fixed=sum(a=="f" and b=="p" for a,b in zip(left,right)),
-                          lost=sum(a=="p" and b!="p" for a,b in zip(left,right)),
-                          new_fail=sum(a!="f" and b=="f" for a,b in zip(left,right)),
-                          unresolved=sum(b in "ru" for b in right))
-    return result
+    return progress.transitions(old,new)
 
 
 def interval(folder, data, comparison=None):
@@ -439,6 +427,200 @@ def product(folder,role,profile,identity):
     return None
 
 
+def matching_ticket(profile,role,window):
+    """Require all measured response ids, same accepted job and scope. No names or ids leave this process."""
+    if "ledger" not in profile or not window:
+        return None
+    p=Path(profile["ledger"])
+    require(p.is_file() and p.resolve()==p,"ledger location")
+    with closing(sqlite3.connect(p.as_uri()+"?mode=ro",uri=True,timeout=.25)) as db:
+        db.execute("PRAGMA query_only=ON")
+        db.execute("BEGIN")
+        require(db.execute("SELECT role,mode FROM lane WHERE id=1").fetchone()==(role,"live"),"ledger lane")
+        receipts=db.execute("SELECT pin,rule,receipt FROM tickets WHERE receipt IS NOT NULL")
+        result=[]
+        for raw,settings,end in receipts:
+            pin=audit.task_pin(audit.decode(raw))
+            receipt=audit.decode(end)
+            rule=audit.sync_pin(dict(audit.decode(settings),status="cached",role=role),role,"live")
+            require(pin["role"]==role and receipt["ticket"]==audit.identity(pin,rule,"live"),"ticket identity")
+            if pin["purpose"]!="work" or receipt["result"]!="success" or not receipt["usage"]["development"]:
+                continue
+            rows=[]
+            for key,data in db.execute("SELECT id,data FROM calls WHERE task=? AND attempt=? AND scope='development'",
+                                      (pin["task"],pin["attempt"])):
+                c=audit.validate_call(audit.decode(data))
+                require(key==c["id"] and c["scope"]=="development","mixed calls")
+                rows.append(c)
+            if len(rows)!=window["usage"]["calls"] or any(None in c.values() for c in rows):
+                continue
+            linked=audit.fingerprint(sorted((native.digest(c["id"]),c["model"],c["effort"],c["input"],c["output"])
+                                            for c in rows))
+            if linked!=window["binding"] or audit.totals(rows)["development"]!=receipt["usage"]["development"]:
+                continue
+            route=sorted(set((c["model"],c["effort"],c["arm"]) for c in rows))
+            if any(m=="unknown" or e=="unknown" for m,e,_ in route):
+                continue
+            result.append(audit.fingerprint([[pin[k] for k in audit.WORK],pin["risk"],receipt["evidence"],route]))
+        return result[0] if len(result)==1 else None
+
+
+def mixed_receipts(profile,spec,identity,package):
+    """Existing engineering judgments, stratified by switch. No answers or case text exported."""
+    folder=Path(profile["bundle"])/spec["regression"].format(n=identity["n"])
+    manifest=audit.decode(small(folder/"actual.json"))
+    require(manifest["wheel"]==bound_wheel(identity),"receipt wheel")
+    source=manifest["inputs"]["shift"]
+    stamps=[source["input.jsonl"],source["expected.json"],manifest["judges"]["trace"],manifest["judges"]["timing"]]
+    require(all(re.fullmatch(HEX,s) for s in stamps),"mixed inputs")
+    results={}
+    indexes=[]
+    for mode in ("on","off"):
+        tag="shift-"+mode
+        row,=[r for r in manifest["rows"] if r["name"]==tag]
+        raw=small(folder/tag/"results.json",1048576)
+        require(row["ok"] is True and row["exit"]==0 and row["verified"] is True and
+                row["records"]["results.json"]==digest(raw),"unverified mixed run")
+        data=audit.decode(raw)
+        report=audit.decode(small(folder/(tag+"-result.json"),1048576))
+        require(data["method"]=="rule_first" and data["slots"]==1 and data["allow_once"] is (mode=="on")
+                and data["input"]==stamps[0] and data["install"]==package["version"],"mixed settings")
+        cases=report["cases"]
+        ids=[v["id"] for v in cases]
+        require(ids and len(ids)==len(set(ids)) and ids==[r["id"] for r in data["rows"]],"mixed case order")
+        schedule=[]
+        require(len(cases)<=64,"oversize mixed run")
+        for number,(scene,raw_case) in enumerate(zip(cases,data["rows"]),1):
+            rel=f"case-{number:03d}/observed.json"
+            observation=small(folder/tag/rel,1048576)
+            require(raw_case["number"]==number and row["records"][rel]==digest(observation),"mixed observation")
+            terminal=audit.decode(observation)
+            require(all(data[k]==terminal[k] for k in ("install","method","slots","allow_once")) and
+                    all(raw_case[k]==terminal["summary"][k] for k in ("answers","alerts","received","unanswered")),
+                    "mixed source")
+            received=set()
+            for is_push,items in ((True,scene["push"]),(False,scene["answers"])):
+                for item in items:
+                    ref=item if is_push else item.get("received")
+                    if not ref or not ref.get("index"):
+                        require(item["outcome" if is_push else "timing"]!="in" and
+                                item["outcome"]!="withheld","missing delivery")
+                        continue
+                    idx=progress.number(ref["index"])
+                    require(idx>0 and idx not in received,"reused receipt")
+                    actual=terminal["terminal"][idx-1]
+                    require(actual["printed_ns"]==ref["write_ns"] and
+                            actual["kind"] in (("push",) if is_push else ("answer","control")),"receipt time")
+                    received.add(idx)
+            require(sum(bool(x.get("index")) for x in scene["push"])+len(scene["extra"])==
+                    raw_case["alerts"],"unaccounted push")
+            parts=[]
+            for group in ("push","quiet","answers"):
+                steps=[(r["step"],r["action"] if group=="answers" else group) for r in scene[group]]
+                require(len(set(x[0] for x in steps))==len(steps),"duplicate step")
+                parts.append((steps,[r.get("window") for r in scene[group]]))
+            schedule.append([scene["id"],parts])
+        indexes.append(audit.fingerprint(schedule))
+        pushes=[x for c in cases for x in c["push"]]
+        quiet=[x for c in cases for x in c["quiet"]]
+        answers=[x for c in cases for x in c["answers"]]
+        extra=sum(len(c["extra"]) for c in cases)
+        require(extra==report["extra"] and pushes and quiet and answers,"empty or inconsistent")
+        for items,key,summary in ((pushes,"outcome","push"),(quiet,"outcome","quiet"),(answers,"timing","replies")):
+            counts={}
+            for x in items:
+                counts[x[key]]=counts.get(x[key],0)+1
+            require(counts==report[summary],"unmatched score totals")
+        # "withhold" requires an explicit denial. A pending review cannot count as a denial.
+        denied=[x for x in answers if x["action"]=="withhold"]
+        require(denied,"no permission cases")
+        results[mode]=dict(due=len(pushes),on_time=sum(x["outcome"]=="in" for x in pushes),
+            silent=len(quiet),undisturbed=sum(x["outcome"]=="quiet" and not x["hits"] for x in quiet),
+            questions=len(answers),timely=sum(x["timing"]=="in" for x in answers),extra=extra,
+            restricted=len(denied),withheld=sum(x["outcome"]=="withheld" for x in denied),
+            pending=sum(x["outcome"]=="review" for x in denied))
+    return dict(scope=audit.fingerprint([stamps,indexes,"rule_first",1]),**results)
+
+
+def pack_attempts(profile,package,identity,pin):
+    """Count only failed immutable packages actually followed by another build in this series."""
+    root=Path(profile["bundle"])
+    layout=profile["layout"]
+    archive=identity["archive"]
+    matches=[]
+    for f in root.iterdir():
+        m=re.fullmatch(layout["pattern"],f.name)
+        if m and m.group("version")==package["version"]:
+            rev=m.groupdict().get("revision") or ""
+            matches.append((int(rev[1:] or 0),f))
+    require(1<=len(matches)<=8 and sorted(n for n,_ in matches)==list(range(len(matches))),"incomplete series")
+    prior=[]
+    for n,f in sorted(matches)[:-1]:
+        ref={}
+        entry=progress.evidence(root,layout,f,identity=ref)
+        other=audit.decode(small(ref["binding"]))
+        require(entry["result"] in ("failed","checks_passed") and entry["attempts"]==2 and
+                ref["archive"]!=archive and all(other[k]==pin[k] for k in ("goal","tests","wheel")) and
+                entry["finished"]<=package["sealed"],"different verification")
+        prior.append(entry)
+    require(package["result"] in ("checks_passed","failed") and package["attempts"]==2,"series open")
+    return dict(packages=len(matches),failed_then_repacked=sum(x["result"]=="failed" for x in prior))
+
+
+def quality_source(profile,package,identity,marks,spec):
+    if not package or not identity or not package["sealed"]:
+        return None
+    pin=audit.decode(small(identity["binding"]))
+    require(pin["archive"]==identity["archive"] and re.fullmatch(HEX,pin["tests"])
+            and re.fullmatch(TAG,pin["goal"]),"engineering contract")
+    result=dict(archive=identity["archive"],wheel=bound_wheel(identity),
+                sealed=package["sealed"],goal=audit.fingerprint(pin["goal"]),tests=pin["tests"],
+                version=package["version"],passed=package["passed"],attempts=package["attempts"],mail=marks or None,
+                mixed=None,series=None)
+    try:
+        result["series"]=pack_attempts(profile,package,identity,pin)
+    except BAD:
+        pass
+    if package["delivered"] and package["direct_links"]==2:
+        try:
+            result["mixed"]=mixed_receipts(profile,spec,identity,package)
+        except BAD:
+            pass
+    return result
+
+
+def comparison_source(folder,role,profile,view,package,identity,marks,facts):
+    p=folder/"upgrade-base.json"
+    if not p.exists():
+        return None
+    try:
+        envelope=audit.decode(small(p))
+        base=envelope["data"]
+        require(audit.fingerprint(base)==envelope["fingerprint"] and base["role"]==role and base["schema"]==1
+                and base["scope"]==audit.fingerprint(profile["scope"]),"baseline identity")
+        window=view["lanes"][role].get("upgrade_window")
+        new=dict(period=window,quality=None,ticket=None,contract=None,linked=None,
+                 completed=view["lanes"][role].get("last_completed_window"))
+        if window:
+            if facts and facts["exchange"]!="verify":
+                new["contract"]=mission(folder.parent)["goal_sha256"]
+                if role=="engine" and facts["exchange"] in ("submitted","claimed","replied","revision"):
+                    new["linked"]=facts["exchange"]
+            if base.get("ticket"):
+                try:
+                    new["ticket"]=matching_ticket(profile,role,window)
+                except BAD+(sqlite3.Error,):
+                    pass
+            if role=="engine":
+                try:
+                    new["quality"]=quality_source(profile,package,identity,marks,mission(folder.parent))
+                except BAD:
+                    pass
+        return dict(base=base,current=new)
+    except BAD:
+        return {"error":True}
+
+
 def update(folder, role, cfg):
     require = audit.require
     home=Path(os.environ.get("CODEX_HOME",Path.home()/".codex")).resolve(strict=True)
@@ -453,6 +635,20 @@ def update(folder, role, cfg):
         try:
             result=measures.summarize(db,nodes,native.ms(cfg["since"]))
             require(set(result["lanes"])=={role},"incorrect scope")
+            if (folder/"upgrade-base.json").is_file():
+                for field,closed in (("upgrade_window",False),("last_completed_window",True)):
+                    try:
+                        result["lanes"][role][field]=measures.work_window(db,role,HERE.name,closed=closed)
+                    except BAD+(sqlite3.Error,):
+                        result["lanes"][role][field]=None
+                window=result["lanes"][role]["upgrade_window"]
+                if window and role=="engine" and window["large_reads"]:
+                    try:
+                        base=audit.decode(small(folder/"upgrade-base.json"))["data"]
+                        window["paired_reads"]=measures.paired_reads(db,role,native.ms(base["anchor"]["until"]),
+                                                  native.ms(window["check"]),native.ms(window["through"]))
+                    except BAD+(sqlite3.Error,):
+                        pass
             result["coverage"]={k:info[k] for k in ("missing","partial","detached")}
             native.save(view,result)
             db.commit()
@@ -464,6 +660,8 @@ def update(folder, role, cfg):
 
 def report(folder,view,role,release,profile,notice,work=None,comparison=None):
     identity={}
+    if comparison is None:
+        comparison={}
     package=product(folder,role,profile,identity)
     facts=evidence(folder,role,profile,package,identity,comparison)
     pending=[]
@@ -474,6 +672,7 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None):
         preference=None
     kwargs=dict(product=package,ledger=ledger,program=notice,preference=preference,
                 capture=facts and facts["trial"],regression=facts and facts["regression"])
+    kwargs["benefit"]=comparison_source(folder,role,profile,view,package,identity,comparison,facts)
     data=progress.compact(view,role,release,**kwargs)
     # Only a local reconstruction aid. Nothing in this file authorizes work.
     local=dict(role=role,observer=release,ledger=ledger,pending=pending if ledger else None,

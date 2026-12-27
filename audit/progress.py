@@ -258,8 +258,309 @@ def clean_regression(item,stage):
     return dict(row,both_fixed=common,affected_scenes=affected)
 
 
+def transitions(old,new):
+    """A switch-level regression is visible even if the total pass count increases."""
+    if not (old and new and old["scope"]==new["scope"] and re.fullmatch(r"[0-9a-f]{64}",new["scope"])):
+        return None
+    require(len(old["marks"])==len(new["marks"])==2,"switch count")
+    result={}
+    for mode,left,right in zip(("on","off"),old["marks"],new["marks"]):
+        require(len(left)==len(right) and re.fullmatch("[pfru]{1,2048}",left)
+                and re.fullmatch("[pfru]{1,2048}",right),"marks")
+        result[mode]=dict(steps=len(left),fixed=sum(a=="f" and b=="p" for a,b in zip(left,right)),
+                          lost=sum(a=="p" and b!="p" for a,b in zip(left,right)),
+                          new_fail=sum(a!="f" and b=="f" for a,b in zip(left,right)),
+                          unresolved=sum(b in "ru" for b in right))
+    return result
+
+
+def meter(row):
+    result=stats(row)
+    require(result["calls"]>0 and result["total"]>0,"empty sample")
+    return dict(result,uncached=result["input"]-result["cached"])
+
+
+def savings(a,b):
+    # Do not add the reasoning subset twice. A negative value is an increase.
+    saved={k:a[k]-b[k] for k in ("input","cached","uncached","output","total")}
+    saved["percent"]=round(100*saved["total"]/a["total"],2)
+    return saved
+
+
+def period(row):
+    start,check,through=map(iso,(row["start"],row["check"],row["through"]))
+    require(start and start<=check<through,"period order")
+    usage,after=meter(row["usage"]),meter(row["after_check"])
+    counts={k:number(row[k]) for k in ("children","commands","failed_commands","retry_after_failure","large_reads")}
+    same=None if row["identical_large"] is None else number(row["identical_large"])
+    require(counts["children"]<usage["calls"] and all(after[k]<=usage[k] for k in usage)
+            and counts["retry_after_failure"]<=counts["failed_commands"]<=counts["commands"]
+            and (same or 0)<=counts["large_reads"]<=counts["commands"],"period counters")
+    return dict(start=start,check=check,through=through,turn_status=option(row["turn_status"],STATUSES),
+                usage=usage,after_check=after,**counts,identical_large=same,
+                retries_per_100=round(100*counts["retry_after_failure"]/counts["commands"],2)
+                if counts["commands"] else None)
+
+
+def identical(a,b):
+    return bool(a and a==b and re.fullmatch("[a-f0-9]{64}",a))
+
+
+def small_pair(old,new):
+    a,b=old["response"],new["response"]
+    if not (a and b and identical(a["condition"],b["condition"])):
+        return None
+    x,y=meter(a["usage"]),meter(b["usage"])
+    for item,row in ((x,old),(y,new)):
+        require(item["calls"]==1 and all(item[k]<=row["after_check"][k] for k in COUNTS),"response subset")
+    return dict(before=x,after=y,saved=savings(x,y))
+
+
+def pack_series(row):
+    if not row:
+        return None
+    n=number(row["packages"])
+    fixed=number(row["failed_then_repacked"])
+    require(0<=fixed<n<=8,"repack denominator")
+    return dict(packages=n,failed_then_repacked=fixed)
+
+
+def mixed_counts(row):
+    result={}
+    for key in ("on","off"):
+        x={k:number(row[key][k]) for k in ("due","on_time","silent","undisturbed","questions","timely",
+                                           "extra","restricted","withheld","pending")}
+        require(0<x["due"]>=x["on_time"] and 0<x["silent"]>=x["undisturbed"]
+                and x["timely"]<=x["questions"] and 0<x["restricted"]<=x["questions"]
+                and x["restricted"]>=x["withheld"]+x["pending"],"receipt denominators")
+        result[key]=x
+    return result
+
+
+def same_scenarios(a,b):
+    if not (a and b and identical(a["scope"],b["scope"])):
+        return None
+    before,after=mixed_counts(a),mixed_counts(b)
+    change={}
+    for key in ("on","off"):
+        x,y=before[key],after[key]
+        if any(x[k]!=y[k] for k in ("due","silent","questions","restricted")):
+            return None
+        change[key]={k:y[k]-x[k] for k in ("on_time","undisturbed","timely","extra","withheld","pending")}
+    return dict(before=before,after=after,change=change)
+
+
+def quality_change(data,base,new,answer):
+    a,b=base["quality"],new["quality"]
+    goal=identical(base["contract"],new["contract"])
+    result=dict(status="unknown",contract_verified=goal,mail=None,mixed=None,rework=None,
+                unseen_score=None,agreement=None,product_token_saving=None,maintenance_cost=None,cross_model=None)
+    if data["role"]!="engine":
+        answer.append("评测侧只报本侧投入。工程表现见工程侧，同包一致性另核。")
+        return result
+    if not (a and b):
+        answer.append("缺少同包实物或基准，不能判断质量和改包次数。")
+        return result
+    stage=data["product"]
+    require(stage and b["archive"][:16]==stage["archive"] and b["version"]==stage["version"]
+            and iso(b["sealed"])==stage["sealed"] and b["passed"]==stage["passed"]
+            and b["attempts"]==stage["attempts"],"comparison package")
+    if not identical(a["goal"],b["goal"]):
+        result["status"]="goal_changed"
+        answer.append("交付目标已变，优先核对原方向。")
+        return result
+    if not identical(a["tests"],b["tests"]):
+        result["status"]="checks_changed"
+        answer.append("验装条件改变，质量和改包次数暂不对比。")
+        return result
+    same=identical(a["archive"],b["archive"])
+    wheel=identical(a["wheel"],b["wheel"])
+    if not same and not iso(base["enabled"])<=stage["sealed"]<=data["as_of"]:
+        result["status"]="outside_window"
+        answer.append("候选不在升级后的交付窗口，未归为新成果。")
+        return result
+    left,right=pack_series(a["series"]),pack_series(b["series"])
+    if not same and a["version"]!=b["version"] and left and right:
+        count=right["failed_then_repacked"]-left["failed_then_repacked"]
+        result["rework"]=dict(before=left,after=right,change=count)
+        answer.append(f"各取一个发行版本，验装失败后改包 {left['failed_then_repacked']} → {right['failed_then_repacked']} 次。")
+    if not same and (stage["result"]!="checks_passed" or not stage["delivered"] or stage["direct_links"]!=2):
+        result["status"]="install_failed" if stage["result"]=="failed" else "delivery_pending"
+        answer.append("新包验装失败，优先排查。" if stage["result"]=="failed" else "新包验装或交付证据不齐。")
+        return result
+    mail=transitions(a["mail"],b["mail"])
+    observed=data["mail_regression"]
+    if mail:
+        for mode,marks in zip(("on","off"),b["mail"]["marks"]):
+            require(observed and all(marks.count(k)==observed[mode][name] for k,name in
+                    zip("pfru",("pass","fail","review","unverified"))),"judgment mismatch")
+    mixed=same_scenarios(a["mixed"],b["mixed"])
+    result.update(mail=mail,mixed=mixed)
+    worse=bool(mail and any(x["lost"] or x["new_fail"] for x in mail.values()))
+    better=bool(mail and any(x["fixed"] for x in mail.values()))
+    if mixed:
+        for x in mixed["change"].values():
+            for k in ("on_time","undisturbed","timely","withheld","extra","pending"):
+                gain=-x[k] if k in ("extra","pending") else x[k]
+                worse|=gain<0
+                # Fewer pending cases alone do not prove correct handling.
+                better|=gain>0 and k!="pending"
+    if mail and not (same or wheel):
+        answer.append("旧题逐项核对，许可开、关分别修好 " +
+                      "、".join(str(x["fixed"]) for x in mail.values())+" 项，原通过转差 "+
+                      "、".join(str(x["lost"]) for x in mail.values())+" 项。")
+    if worse:
+        result["status"]="regression_risk"
+        answer.append("有退步信号，先核对失败、漏提醒、误扰和权限。不能据用量减少认定增效。")
+    elif same or wheel:
+        result["status"]="same_package" if same else "same_wheel"
+        answer.append("还是原包，未计入新进展。" if same else "安装件未变，改包不能证明能力提升。")
+    elif not goal or not (mail and mixed):
+        result["status"]="partial"
+        answer.append("共同目标或同条件结果未齐，不能确认整体进步。")
+    elif better:
+        result["status"]="better_on_measured_cases"
+        answer.append("已测旧样本有改善，未见所列指标下降。换批效果另核。")
+    else:
+        result["status"]="no_demonstrated_gain"
+        answer.append("现有同条件样本还没有证明质量提升。")
+    return result
+
+
+def describe(diff):
+    return f"减少 {diff:,}" if diff>0 else f"增加 {-diff:,}" if diff<0 else "持平"
+
+
+def clean_pairs(row,before,after):
+    if not row:
+        return None
+    counts={k:number(row[k]) for k in ("reads","distinct","seen_before","pairs")}
+    n=counts["pairs"]
+    require(iso(row["cutoff"])==before["through"] and n<=counts["seen_before"]<=counts["distinct"]
+            <=counts["reads"]<=after["large_reads"],"read scope")
+    if n:
+        a,b=meter(row["before"]),meter(row["after"])
+        require(a["calls"]==b["calls"]==n and all(b[k]<=after["after_check"][k] for k in COUNTS),"paired usage")
+        counts.update(before=a,after=b,saved=savings(a,b))
+    return counts
+
+
+def compare_stage(data,material):
+    """Only same-lane, matched observations. Rebuild the public shape from scalar allowlists."""
+    base,new=material["base"],material["current"]
+    ref=base["anchor"]
+    require(base["role"]==ref["role"]==data["role"] and base["schema"]==1 and ref["valid"] is True
+            and ref["since"]==data["from"] and ref["first"]==data["first_response"],"scope changed")
+    old=period(base["period"])
+    gate=iso(base["enabled"])
+    require(old["through"]==iso(ref["until"])<gate,"invalid cutoff")
+    reply=["升级前基准已固定，等待本版正常开工并产生新用量。"]
+    out=dict(schema=1,status="waiting",before=old,after=None,last_completed=None,matched_work=None,first_check_response=None,
+             quality=None,answer=reply,after_minus_before=None,since_baseline=None)
+    cov=data["coverage"]
+    if any(cov[k] for k in ("no_detail","missing","partial","detached","bad_usage","unparsed","counter_gaps",
+                            "unconfirmed_parent","snapshot_missing","dup_usage")) or not (
+            cov["with_usage"]==cov["thread_match"]==cov["indexed"]>=ref["threads"]):
+        out.update(status="incomplete",answer=["本次计量覆盖不全，暂不比较。"])
+        return out
+    start,end=meter(ref["meter"]),meter(data["development"])
+    change={k:number(end[k]-start[k]) for k in COUNTS}
+    require(change["calls"] or not any(change.values()),"revised meter")
+    out["since_baseline"]=meter(change) if change["calls"] else None
+    tail=[]
+    if new.get("completed") and data["management"].get("brief_pair"):
+        last=period(new["completed"])
+        last["ended"]=iso(new["completed"]["ended"])
+        if (last["turn_status"]=="completed" and gate<=last["start"] and last["through"]<=last["ended"]<=data["as_of"]
+                and all(last["usage"][k]<=change[k] for k in COUNTS)):
+            out["last_completed"]=last
+            tail.append(f"另列最近有开工和交付回执的已结束轮，共 {last['usage']['total']:,} Token，勿重复相加。")
+    if new["period"] is None or not data["management"]["brief_check_at"]:
+        reply.extend(tail)
+        return out
+    current=period(new["period"])
+    if current["start"]<gate:
+        out.update(status="crossed_boundary",answer=["本轮跨越升级时点，不能归为升级后样本。"])
+        return out
+    require(current["check"]<=data["management"]["brief_check_at"]<=current["through"]<=data["last_response"]
+            and all(current["usage"][k]<=change[k] for k in COUNTS),"outside observation")
+    a,b=old["usage"],current["usage"]
+    diff={k:b[k]-a[k] for k in b}
+    out.update(status="observed",after=current,after_minus_before=diff)
+    reply[:]=[f"截至取样，阶段总量 {a['total']:,} → {b['total']:,} Token，非缓存输入 "
+              f"{a['uncached']:,} → {b['uncached']:,}，输出 {a['output']:,} → {b['output']:,}。"]
+    if current["turn_status"]!="completed":
+        reply.append("本轮尚未见结束回执，尾段用量待补。")
+    if identical(base["ticket"],new["ticket"]) and identical(base["contract"],new["contract"]):
+        delta=out["matched_work"]=savings(a,b)
+        reply.append(f"同条件已交付工作各一项，总量{describe(delta['total'])}，变化幅度 {abs(delta['percent'])}%。")
+    else:
+        reply.append("缺少可完整配对的同任务交付，整项节省未知。")
+    pair=out["first_check_response"]=small_pair(base["period"],new["period"])
+    if pair:
+        d=pair["saved"]
+        reply.append(f"开工核对后首个响应各一次，总量{describe(d['total'])}，非缓存输入"
+                     f"{describe(d['uncached'])}，输出{describe(d['output'])}。只代表这一步。")
+    else:
+        observations={}
+        for side,row in (("before",base["period"]),("after",new["period"])):
+            item=row["response"]
+            value=meter(item["usage"]) if item else None
+            if value:
+                require(value["calls"]==1 and all(value[k]<=row["after_check"][k] for k in COUNTS),"unpaired usage")
+            observations[side]=value
+        out["unpaired_check_responses"]=observations
+        reply.append("开工响应不独立或偏好版本、模型、推理档位未对齐，保留已知用量，不计算这一步的节省。")
+    if data["role"]=="engine":
+        reads=out["paired_reads"]=clean_pairs(new["period"].get("paired_reads"),old,current)
+        if reads and reads["pairs"]:
+            reply.append(f"同命令且同大段结果配成 {reads['pairs']} 对，紧邻响应的总量"
+                         f"{describe(reads['saved']['total'])}，不能单独归因于读取。")
+    reply.append(f"失败后重试从 {old['retry_after_failure']}/{old['commands']} 到 "
+                 f"{current['retry_after_failure']}/{current['commands']}，分母为命令数，只作返工线索。")
+    try:
+        notes=[]
+        result=quality_change(data,base,new,notes)
+        result["direction"]="unverified"
+        if data["role"]=="engine":
+            linked=option(new.get("linked"),(None,"submitted","claimed","replied","revision"))
+            # Only a matched public receipt count. Do not forward either side's exchange state or verdict.
+            result["same_package_receipts"]=1 if linked in ("revision","replied") else None
+            if result["status"] in ("regression_risk","install_failed","goal_changed") or linked=="revision":
+                result["direction"]="investigate"
+                notes.append("先复核同包交付和原目标下的退步风险。")
+            elif result["contract_verified"]:
+                if result["status"]=="better_on_measured_cases":
+                    result["direction"]="progress_on_old_inputs"
+                elif result["status"] in ("same_package","same_wheel","no_demonstrated_gain"):
+                    result["direction"]="no_new_gain_demonstrated"
+            if result["rework"] is None:
+                notes.append("未取得两批可比的改包记录。")
+            if result["mixed"]:
+                for mode,label in (("on","开"),("off","关")):
+                    r=result["mixed"]["after"][mode]
+                    notes.append(f"许可{label}，按时提醒 {r['on_time']}/{r['due']}，静默 {r['undisturbed']}/{r['silent']}，"
+                                 f"额外提醒 {r['extra']}，明确拒绝 {r['withheld']}/{r['restricted']}，待核 {r['pending']}。")
+            notes.append("换用户、来源及模型的效果、接入维护成本和产品运行节省仍须另核。")
+        if not result["contract_verified"]:
+            notes.append("共同目标绑定待核，暂不能判断方向。")
+        out["quality"]=result
+        reply.extend(notes)
+    except (ValueError,KeyError,IndexError,TypeError,AttributeError,OverflowError,OSError):
+        reply.append("质量证据未能对齐，暂不作比较。")
+    reply.extend(tail)
+    return out
+
+
+def safe_comparison(data,material):
+    try:
+        return compare_stage(data,material)
+    except (ValueError,KeyError,IndexError,TypeError,AttributeError,OverflowError,OSError):
+        return dict(schema=1,status="invalid_reference",answer=["基准、时间或用量校验未通过，暂不比较。"])
+
+
 def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None,
-            capture=None, regression=None):
+            capture=None, regression=None, benefit=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
     require(view["schema"] == 1 and version(release), "schema")
@@ -368,6 +669,8 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     }
     require(all(sum(g["calls"] for g in group.values())==payload["development"]["calls"]
                 for group in (labels,contexts,payload["turn_costs"])), "model counts")
+    if benefit is not None:
+        payload["comparison"]=safe_comparison(payload,benefit)
     return payload
 
 
@@ -470,7 +773,12 @@ def publish(client, view, role, release, *, previous_hash=None, previous_blob=No
         if previous_hash:
             require(previous_hash==audit.fingerprint(before),"different writer")
     doc={"data":data,"sent_at":datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")}
-    raw=(json.dumps(doc,indent=2,sort_keys=True,ensure_ascii=True,allow_nan=False)+"\n").encode("ascii")
+    # Unicode is limited to locally generated fixed sentences with validated numeric arguments.
+    check=dict(data)
+    if "comparison" in check:
+        check["comparison"]=dict(check["comparison"],answer=[])
+    require(json.dumps(check,ensure_ascii=False,allow_nan=False).isascii(),"unapproved text")
+    raw=(json.dumps(doc,indent=2,sort_keys=True,ensure_ascii=False,allow_nan=False)+"\n").encode("utf-8")
     require(len(raw)<=MAX_BYTES and b"\\" not in raw and b"://" not in raw,"unexpected export")
     path="management/"+role+".metrics.json"
     body=dict(message="Update verified progress metrics / "+role+" [skip ci]",branch=BRANCH,content=base64.b64encode(raw).decode())

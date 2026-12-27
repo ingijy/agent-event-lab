@@ -9,6 +9,7 @@ from pathlib import Path
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
 from native import LANES, METRICS, stamp
+import audit
 
 
 def distribution(items):
@@ -77,6 +78,124 @@ def hints(commands):
                               last=stamp(group[-1][0]), nonzero=sum(x[4] not in (0,None) for x in group)))
     return dict(three_errors=failed, large_repeats=large, multi_actor=across, large_fingerprints=observed,
                 identical_after_first=same_output if observed else None, sample=sorted(leads,key=lambda x:-x["n"])[:12])
+
+
+def response_anchor(db, lead, turn, at, pin, through):
+    """An adjacent model response is a narrow observation, not the cost of the operation."""
+    prev=db.execute("SELECT MAX(ts) FROM usage WHERE tid=? AND turn=? AND ts<?",(lead,turn,at)).fetchone()[0]
+    row=db.execute("""SELECT ts,turn,model,effort,input,cached,output,reasoning,total FROM usage
+        WHERE tid=? AND turn=? AND ts>? AND ts<=? ORDER BY ts LIMIT 1""",(lead,turn,at,through)).fetchone()
+    if not (prev and row and 0<row[0]-at<=90000 and row[2]!="unknown" and row[3]!="unknown"):
+        return None
+    times=(lead,prev,row[0])
+    actions=list(db.execute("SELECT kind,done FROM actions WHERE tid=? AND done>? AND done<=?",times))
+    commands=list(db.execute("""SELECT kind,ts FROM marks WHERE tid=? AND ts>? AND ts<=? AND
+        (kind IN ('command','compacted','compact_span','file_change') OR kind GLOB 'child_*')""",times))
+    if (len(actions)!=1 or actions[0][0]!="exec" or abs(actions[0][1]-at)>300 or commands!=[("command",at)]
+            or db.execute("SELECT COUNT(*) FROM usage WHERE tid=? AND ts>? AND ts<=?",times).fetchone()[0]!=1):
+        return None
+    return dict(condition=audit.fingerprint([pin,row[2],row[3]]),usage=tokens([row]))
+
+
+def paired_reads(db,role,cutoff,after,through):
+    """Compare one isolated response per unchanged command AND large result. No commands or keys leave."""
+    if role!="engine" or not cutoff<after<through:
+        return None
+    lead,=db.execute("SELECT tid FROM files WHERE lane=? AND parent IS NULL",(role,)).fetchone()
+    def events(low,high):
+        rows=db.execute("""SELECT ts,value FROM marks WHERE tid=? AND kind='command' AND ts>? AND ts<=?
+                           ORDER BY ts,id""",(lead,low,high))
+        for t,v in rows:
+            cmd=json.loads(v)
+            if len(cmd)==5 and cmd[1]=="read" and cmd[2]>=8000 and cmd[3]==0 and cmd[4]:
+                yield (cmd[0],cmd[2],cmd[4]),t
+    fresh={}
+    n=0
+    for key,t in events(after,through):
+        n+=1
+        fresh.setdefault(key,t)
+    earlier={}
+    if fresh:
+        for key,t in events(0,cutoff):
+            if key in fresh:
+                earlier[key]=t
+    samples=[]
+    def adjacent(key,t,limit):
+        turn=db.execute("SELECT turn FROM usage WHERE tid=? AND ts<? ORDER BY ts DESC LIMIT 1",(lead,t)).fetchone()
+        if turn:
+            return response_anchor(db,lead,turn[0],t,key,limit)
+    for key,old in earlier.items():
+        a=adjacent(key,old,cutoff)
+        c=adjacent(key,fresh[key],through)
+        if a and c and a["condition"]==c["condition"]:
+            samples.append((a["usage"],c["usage"]))
+    def totals(i):
+        if samples:
+            return {k:sum(row[i][k] for row in samples) for k in samples[0][i]}
+    return dict(cutoff=stamp(cutoff),reads=n,distinct=len(fresh),seen_before=len(earlier),
+                pairs=len(samples),before=totals(0),after=totals(1))
+
+
+def work_window(db,role,release,*,historical=False,closed=False):
+    """Last lead turn to observed activity only. Never charge the prior turn or a role twice."""
+    lead,=db.execute("SELECT tid FROM files WHERE lane=? AND parent IS NULL",(role,)).fetchone()
+    if closed:
+        # A normal stage cannot see its own successful return or the final response of that turn.
+        # Resolve the last completed one from the next observation, without polling.
+        latest=db.execute("""SELECT turn,start,end,result FROM turns JOIN marks USING(tid)
+            WHERE tid=? AND result='completed' AND kind='brief_stage' AND ts BETWEEN start AND end
+            AND value=? ORDER BY start DESC LIMIT 1""",(lead,json.dumps([release,None]))).fetchone()
+    else:
+        latest=db.execute("SELECT turn,start,end,result FROM turns WHERE tid=? ORDER BY start DESC LIMIT 1",(lead,)).fetchone()
+    if not latest:
+        return None
+    turn,start,end,status=latest
+    through=db.execute("SELECT MAX(ts) FROM usage WHERE tid=? AND turn=?",(lead,turn)).fetchone()[0]
+    if not through or start>through or (end is not None and through>end):
+        return None
+    checks=list(db.execute("""SELECT m.ts,m.value,b.value FROM marks m LEFT JOIN marks b
+        ON b.tid=m.tid AND b.id=m.id AND b.ts=m.ts AND b.kind='brief_check'
+        WHERE m.tid=? AND m.kind='observer_check' AND m.ts>=? AND m.ts<=? ORDER BY m.ts""",(lead,start,through)))
+    first=next(((t,json.loads(v)[1]) for t,v,brief in checks
+                if json.loads(v)[0]==release and (historical or v==brief)),None)
+    if not first or not audit.version(first[1]):
+        return None
+    at,pin=first
+    if closed and not db.execute("""SELECT 1 FROM marks WHERE tid=? AND kind='brief_stage'
+            AND value=? AND ts>? AND ts<=?""",(lead,json.dumps([release,None]),at,end)).fetchone():
+        return None
+    rows=list(db.execute("""SELECT ts,turn,model,effort,input,cached,output,reasoning,total,rid,tid FROM usage
+        JOIN files USING(tid) WHERE lane=? AND ts BETWEEN ? AND ? ORDER BY ts,rid""",(role,start,through)))
+    if not rows or any(r[-1]==lead and r[1]!=turn for r in rows):
+        return None
+    # This only counts repeat attempts after a non-zero exit. Ordinary repetitions are separate.
+    last={}
+    seen=set()
+    commands=failed=again=huge=same=0
+    for tid,t,value in db.execute("""SELECT tid,ts,value FROM marks JOIN files USING(tid)
+            WHERE kind='command' AND lane=? AND ts BETWEEN ? AND ? ORDER BY ts,id""",(role,start,through)):
+        details=json.loads(value)
+        sig,kind,size,rc=details[:4]
+        if type(rc) is not int:
+            continue
+        key=(tid,sig)
+        commands+=1
+        failed+=int(rc!=0)
+        if key in last and last[key][0]<t and last[key][1]!=0:
+            again+=1
+        last[key]=(t,rc)
+        if kind=="read" and size>=8000:
+            huge+=1
+            if role=="engine" and len(details)>4 and details[4]:
+                same+=int((sig,details[4]) in seen)
+                seen.add((sig,details[4]))
+    return dict(start=stamp(start),check=stamp(at),through=stamp(through),turn_status=status,
+                **({"ended":stamp(end)} if closed else {}),
+                usage=tokens(rows),children=sum(r[-1]!=lead for r in rows),
+                after_check=tokens([r for r in rows if r[0]>at]),commands=commands,failed_commands=failed,
+                retry_after_failure=again,large_reads=huge,identical_large=same if role=="engine" and seen else None,
+                response=response_anchor(db,lead,turn,at,pin,through),
+                binding=audit.fingerprint(sorted((r[9],r[2],r[3],r[4],r[6]) for r in rows)))
 
 
 def summarize(db, nodes, since):
