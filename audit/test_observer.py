@@ -1,0 +1,371 @@
+"""Local synthetic records. No network, private data or model calls."""
+import base64
+import copy
+import json
+import os
+from pathlib import Path
+import sqlite3
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import native
+import audit
+import progress
+import guardian
+import measures
+import boundary
+
+A = "10000000-0000-0000-0000-000000000000"
+B = "20000000-0000-0000-0000-000000000000"
+C = "30000000-0000-0000-0000-000000000000"
+LEAK = "PRIVATE_INPUT_CANARY"
+READY = "c"*40
+T0="2025-01-01T01:00:00Z"
+
+
+def line(kind,sec=0,**p):
+    return (json.dumps(dict(timestamp=f"2025-01-01T01:00:{sec:02d}Z",ordinal=sec,type=kind,payload=p),
+                       separators=(",",":"))+"\n").encode()
+
+
+def call(x,sec,rid,n=5,thread=5,turn="one"):
+    return line("token_usage_record",sec,thread_id=x,response_id=rid,turn_id=turn,
+                model="gpt-5",usage=dict(input_tokens=n-2,cached_input_tokens=1,output_tokens=2,
+                reasoning_output_tokens=1,total_tokens=n),thread_token_usage=dict(total_tokens=thread))
+
+
+def top(x,parent=None):
+    return line("session_meta",id=x,parent_thread_id=parent,base_instructions=LEAK)
+
+
+def start(x,sec=1,turn="one"):
+    return (line("event_msg",sec,type="task_started",turn_id=turn)+line("turn_context",sec,turn_id=turn,effort="high")
+            +line("event_msg",sec,type="thread_settings_applied",thread_id=x))
+
+
+class Fake(progress.Client):
+    def __init__(self):
+        super().__init__(dict(name="owner/example",id="12345"))
+        self.slots={}
+        self.allowed=True
+        self.conflict=self.mismatch=self.race=False
+        self.lookups=0
+
+    def call(self,path,body=None):
+        if path==self.prefix:
+            self.lookups+=1
+            return dict(private=self.allowed and (not self.race or self.lookups==1),visibility="private",id=12345,full_name=self.repo)
+        filename=path.split("?")[0].split("contents/")[1]
+        if body is not None:
+            if self.conflict:
+                raise ValueError("concurrent")
+            assert body["branch"]==progress.BRANCH
+            assert self.slots.get(filename,{}).get("sha")==body.get("sha")
+            self.writes+=1
+            row=dict(content=body["content"],sha=("a" if self.writes==1 else "b")*40,type="file",
+                     path=filename,encoding="base64",size=len(base64.b64decode(body["content"])))
+            self.slots[filename]=row
+            return dict(commit=dict(sha="d"*40),content=row)
+        raw=self.slots.get(filename)
+        return dict(raw,sha="e"*40) if raw and self.mismatch else raw
+
+
+class Observer(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root=Path(self.tmp.name).resolve()
+        self.home=self.root/"home"
+        self.base=self.home/"sessions"
+        self.base.mkdir(parents=True)
+        self.scope=dict(database="state_1.sqlite",project=str(self.root),roots=dict(engine=A),since=T0)
+        self.a=self.base/("rollout-date-"+A+".jsonl")
+        self.b=self.base/("rollout-date-"+B+".jsonl")
+        self.a.write_bytes(top(A)+start(A)+line("response_item",2,type="reasoning",content=LEAK)+
+                           line("response_item",2,type="message",content=LEAK)+call(A,3,"x")+
+                           line("event_msg",4,type="token_count",info=dict(total_token_usage=dict(total_tokens=5)))+
+                           line("event_msg",4,type="item_completed",thread_id=A,item=dict(type="SubAgentActivity",kind="started",
+                           agent_thread_id=B,model="gpt-5",reasoning_effort="high",id="start-b")))
+        self.b.write_bytes(top(B,A)+top(A)+start(A)+call(A,3,"x")+line("response_item",4,type="function_call",
+                          name="spawn_agent",arguments="{}",call_id="not-b")+start(B,5)+call(B,6,"y",9,9)+
+                          line("event_msg",7,type="task_complete",turn_id="one",last_agent_message=LEAK))
+        self.src=sqlite3.connect(self.home/self.scope["database"])
+        self.addCleanup(self.src.close)
+        self.src.executescript("""CREATE TABLE threads(id TEXT,rollout_path TEXT,cwd TEXT,agent_path TEXT,created_at_ms INT,tokens_used INT);
+            CREATE TABLE thread_spawn_edges(parent_thread_id TEXT,child_thread_id TEXT);""")
+        self.src.executemany("INSERT INTO threads VALUES(?,?,?,?,?,?)",[(A,str(self.a),str(self.root),None,1,5),
+             (B,str(self.b),str(self.root/"other"),"/root/test",2,9),(C,"forbidden",str(self.root),None,3,1)])
+        self.src.execute("INSERT INTO thread_spawn_edges VALUES(?,?)",(A,B))
+        self.src.commit()
+        self.path=self.root/"index.sqlite3"
+        self.db=native.initialize(self.path)
+        self.addCleanup(self.db.close)
+
+    def scan(self):
+        self.stats,nodes=native.scan(self.home,self.scope,self.db)
+        view=measures.summarize(self.db,nodes,native.ms(T0))
+        view["coverage"]={k:self.stats[k] for k in ("partial","missing","detached")}
+        return view
+
+    def test_scope_resume_and_fork(self):
+        first=self.scan()
+        a=first["lanes"]["engine"]
+        self.assertEqual((a["children"],a["all"]["calls"],a["all"]["total"]),(1,2,14))
+        self.assertEqual(a["all"]["cached"],2)
+        self.assertEqual(a["agents"][1]["tool_requests"],0)
+        self.assertEqual(a["agents"][1]["turns"][0]["status"],"completed")
+        self.assertEqual(a["agents"][1]["effort"]["high"]["total"],9)
+        self.assertEqual(a["quality"]["foreign"],1)
+        self.assertNotIn(LEAK.encode(),self.path.read_bytes())
+        self.assertEqual(self.scan(), first)
+        self.assertEqual(self.stats["bytes"],0)
+        with self.a.open("ab") as f:
+            f.write(call(A,3,"x")+start(A,8,"new")+call(A,9,"z",6,11,"new"))
+        changed=self.scan()["lanes"]["engine"]
+        self.assertEqual(changed["all"]["total"],20)
+        self.assertEqual(changed["quality"]["dup_usage"],1)
+        self.assertEqual(self.stats["streams"],1)
+
+    def test_atomic_collision_and_unterminated_tail(self):
+        self.scan()
+        inc=call(A,8,"new",8,13)
+        with self.a.open("ab") as f:f.write(inc[:62])
+        partial=self.scan()
+        self.assertEqual(partial["coverage"]["partial"],1)
+        with self.assertRaises(ValueError):progress.publish(Fake(),partial,"engine",READY)
+        with self.a.open("ab") as f:f.write(inc[62:])
+        self.assertEqual(self.scan()["lanes"]["engine"]["all"]["total"],22)
+        with self.a.open("ab") as f:f.write(call(A,9,"new",9,14))
+        with self.assertRaises(ValueError):self.scan()
+        self.assertEqual(self.db.execute("SELECT SUM(total) FROM usage").fetchone()[0],22)
+
+    def test_rotation_truncation_and_restart(self):
+        self.scan()
+        old=self.a.read_bytes()
+        self.a.write_bytes(top(A))
+        with self.assertRaises(ValueError):self.scan()
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM usage").fetchone()[0],2)
+        self.a.write_bytes(old+call(A,8,"more",5,10))
+        new=self.home/"archived_sessions"/self.a.name
+        new.parent.mkdir()
+        new.write_bytes(self.a.read_bytes())
+        self.src.execute("UPDATE threads SET rollout_path=? WHERE id=?",(str(new),A))
+        self.src.commit()
+        self.db.close()
+        self.db=native.initialize(self.path)
+        self.addCleanup(self.db.close)
+        self.assertEqual(self.scan()["lanes"]["engine"]["all"]["total"],19)
+        self.assertEqual(self.stats["rotations"],1)
+
+    def test_rollback_before_commit(self):
+        first=self.scan()
+        with self.a.open("ab") as f:f.write(call(A,9,"z",5,10))
+        with patch.object(native,"marker",side_effect=OSError("interrupted")):
+            with self.assertRaises(OSError):self.scan()
+        self.assertEqual(self.db.execute("SELECT sum(total) FROM usage").fetchone()[0],14)
+        self.assertEqual(self.scan()["lanes"]["engine"]["all"]["total"],19)
+
+    def test_bad_identity_or_wrong_scope(self):
+        self.b.write_bytes(top(B,C))
+        with self.assertRaises(ValueError):self.scan()
+        self.assertFalse(self.db.execute("SELECT * FROM usage").fetchall())
+        self.scope["project"]=str(self.home)
+        with self.assertRaises(ValueError):self.scan()
+
+    def test_missing_is_unknown_not_zero(self):
+        self.b.write_bytes(top(B,A)+start(B))
+        data=self.scan()
+        self.assertIsNone(data["lanes"]["engine"]["agents"][1]["usage"]["total"])
+        self.assertNotEqual(data["lanes"]["engine"]["meter"]["with_usage"],2)
+        self.assertEqual(progress.compact(data,"engine",READY)["coverage"]["no_detail"],1)
+        self.assertEqual(progress.publish(Fake(),data,"engine",READY)["status"],"verified")
+
+    def test_change_same_total_on_rotation_is_held(self):
+        self.scan()
+        new=self.home/"archived_sessions"/self.a.name
+        new.parent.mkdir()
+        new.write_bytes(self.a.read_bytes().replace(b'gpt-5',b'gpt-6'))
+        self.src.execute("UPDATE threads SET rollout_path=? WHERE id=?",(str(new),A))
+        self.src.commit()
+        with self.assertRaises(ValueError):self.scan()
+        self.assertEqual(self.db.execute("SELECT DISTINCT model FROM usage").fetchall(),[("gpt-5",)])
+
+    def test_separate_reviews_and_cached_preferences(self):
+        v=self.scan()
+        p=dict(role="engine",release=READY,ready="f"*40,observed="a"*40,
+               status="ready_next_task",program_status="review_required")
+        row=progress.compact(v,"engine",READY,program="unchanged",preference=p)
+        self.assertEqual(row["management"]["observer_release"],"unchanged")
+        self.assertEqual(row["management"]["coordination_review"]["program_status"],"review_required")
+        self.assertEqual(row,progress.compact(v,"engine",READY,program="unchanged",preference=dict(p,status="cached")))
+        self.assertIsNone(row["management"]["role_adopted_collector"])
+        self.assertEqual(row["context_levels"]["high"]["total"],14)
+        with self.assertRaises(ValueError):progress.compact(v,"engine",READY,preference=dict(p,role="review"))
+
+    def test_token_counter_gap_and_compaction(self):
+        with self.a.open("ab") as f:
+            f.write(call(A,5,"compact",7,12)+line("compacted",6,message=LEAK))
+        view=self.scan()
+        self.assertEqual(view["lanes"]["engine"]["meter"]["linked_tokens"],7)
+        self.assertEqual(view["lanes"]["engine"]["meter"]["reconciled"],1)
+        with self.a.open("ab") as f:f.write(call(A,7,"broken",7,99))
+        with self.assertRaises(ValueError):progress.publish(Fake(),self.scan(),"engine",READY)
+
+    def test_publish_redaction_privacy_race_noop(self):
+        f=Fake()
+        v=self.scan()
+        v["lanes"]["engine"]["prompt"]=LEAK
+        self.assertEqual(progress.publish(f,v,"engine",READY)["status"],"verified")
+        self.assertEqual(progress.publish(f,v,"engine",READY)["status"],"unchanged")
+        self.assertEqual(f.writes,1)
+        msg=base64.b64decode(next(iter(f.slots.values()))["content"])
+        self.assertNotIn(LEAK.encode(),msg)
+        self.assertNotIn(A.encode(),msg)
+        f=Fake()
+        f.race=True
+        with self.assertRaises(ValueError):progress.publish(f,v,"engine",READY)
+        self.assertEqual(f.writes,0)
+        f.allowed=False
+        with self.assertRaises(ValueError):progress.publish(f,v,"engine",READY)
+        f=Fake()
+        f.conflict=True
+        with self.assertRaises(ValueError):progress.publish(f,v,"engine",READY)
+        f=Fake()
+        f.mismatch=True
+        with self.assertRaises(ValueError):progress.publish(f,v,"engine",READY)
+
+    def test_earlier_and_malformed_observations_rejected(self):
+        f=Fake()
+        v=self.scan()
+        progress.publish(f,v,"engine",READY)
+        with self.a.open("ab") as file:file.write(call(A,9,"more",7,12))
+        progress.publish(f,self.scan(),"engine",READY)
+        with self.assertRaises(ValueError):progress.publish(f,v,"engine",READY)
+        v["lanes"]["engine"]["hints"]["multi_actor"]=True
+        with self.assertRaises(ValueError):progress.compact(v,"engine",READY)
+
+    def test_same_activity_requires_known_previous_management_decision(self):
+        f=Fake()
+        v=self.scan()
+        progress.publish(f,v,"engine",READY)
+        prior=audit.fingerprint(progress.compact(v,"engine",READY))
+        with self.assertRaises(ValueError):
+            progress.publish(f,v,"engine",READY,program="review_required")
+        self.assertEqual(progress.publish(f,v,"engine",READY,program="review_required",previous_hash=prior)["status"],"verified")
+        with self.assertRaises(ValueError):
+            progress.publish(f,v,"engine",READY,program="unchanged",previous_hash=prior)
+
+    def test_live_ledger_readonly_and_role_conflict(self):
+        from test_audit import STATE,TICKET,SYNC
+        path=self.root/"t.db"
+        audit.observe(path,"engine","begin",dict(ticket=TICKET,sync=SYNC,state=STATE))
+        old=path.read_bytes()
+        record=progress.read_tickets(path,"engine")
+        self.assertEqual(record["open"],1)
+        self.assertEqual(record["observed_report"],0)
+        with self.assertRaises(ValueError):progress.read_tickets(path,"review")
+        self.assertEqual(old,path.read_bytes())
+
+    def test_build_change_cannot_inherit_success(self):
+        folder=self.root/"sample"
+        folder.mkdir()
+        layout=dict(pattern=r"sample-(?P<version>1\.0\.0\.dev(?P<n>\d+))\.zip",bind="bind",result="{slot}",log="{slot}.log")
+        zipfile=folder/"sample-1.0.0.dev2.zip"
+        zipfile.write_bytes(b"sample")
+        bind=dict(archive=progress.sha(zipfile),at=T0,rules=dict(role="engine",ready=READY))
+        (folder/"bind").write_text(json.dumps(bind))
+        for slot in "ab":
+            log=folder/(slot+".log")
+            log.write_text(LEAK)
+            (folder/slot).write_text(json.dumps(dict(slot=slot,started=T0,finished=T0,log=progress.sha(log),code=0)))
+        row=progress.current_product(folder,layout)
+        self.assertEqual(row["result"],"checks_passed")
+        self.assertIsNone(row["delivered"])
+        self.assertEqual(row["direct_links"],0)
+        layout["delivery"]="done"
+        receipt=dict(archive=bind["archive"],deliveries=[audit.decode((folder/s).read_bytes()) for s in "ab"],
+                     result="local verified",at=T0)
+        (folder/"done").write_text(json.dumps(receipt))
+        self.assertIsNotNone(progress.current_product(folder,layout)["delivered"])
+        (folder/"done").write_text(json.dumps(dict(receipt,archive="f"*64)))
+        with self.assertRaises(ValueError):progress.current_product(folder,layout)
+        layout.pop("delivery")
+        (folder/"a.log").write_text("other")
+        with self.assertRaises(ValueError):progress.current_product(folder,layout)
+        zipfile.write_bytes(b"modified")
+        row=progress.current_product(folder,layout)
+        self.assertEqual((row["result"],row["passed"]),("unbound",None))
+
+
+class Releases(unittest.TestCase):
+    def setUp(self):
+        d=tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.root=Path(d.name).resolve()
+        self.db=guardian.store(self.root)
+        self.addCleanup(self.db.close)
+        self.tip="b"*40
+        self.blobs={name:b"raise RuntimeError('stage only')\n" for name in guardian.MODULES}
+        self.manifest=guardian.manifest(self.blobs)
+
+    def fake(self,path):
+        if path.startswith("/branches/"):
+            return dict(name=guardian.BRANCH,commit=dict(sha=self.tip))
+        name=path.split("?")[0].split("/")[-1]
+        raw=self.manifest if name=="release.json" else self.blobs[name]
+        return dict(type="file",encoding="base64",path="audit/"+name,size=len(raw),content=base64.b64encode(raw).decode())
+
+    def approve(self,previous):
+        proof=dict(reviewed=True,checks_passed=True,manifest=guardian.sha(self.manifest),
+                   commit=self.tip,protocol=guardian.SPEC,test_digest="1"*64)
+        return guardian.switch(self.root,self.db,previous,proof)
+
+    def test_no_activation_before_local_review_and_rollback(self):
+        self.assertEqual(guardian.discover(self.root,self.db,self.fake)["status"],"review_required")
+        with self.assertRaises(ValueError):guardian.selected(self.root,self.db)
+        old=self.approve(None)
+        self.tip="f"*40
+        self.blobs["policy.py"]+=b"# version two\n"
+        self.manifest=guardian.manifest(self.blobs)
+        self.assertEqual(guardian.discover(self.root,self.db,self.fake,True)["status"],"review_required")
+        self.assertEqual(guardian.selected(self.root,self.db)[0].name,old)
+        with self.assertRaises(ValueError):self.approve(None)
+        self.approve(old)
+        (self.root/self.tip/"policy.py").write_bytes(b"edited")
+        self.assertTrue(guardian.selected(self.root,self.db)[1])
+        self.assertEqual(guardian.switch(self.root,self.db,self.tip),old)
+
+    def test_invalid_digest_incompatible_and_offline_preserve_approved(self):
+        guardian.discover(self.root,self.db,self.fake)
+        old=self.approve(None)
+        self.tip="e"*40
+        initial=self.manifest
+        self.manifest=initial.replace(b'"local_api": 1',b'"local_api": 2')
+        self.assertEqual(guardian.discover(self.root,self.db,self.fake,True)["status"],"incompatible")
+        self.manifest=initial
+        self.blobs["audit.py"]=b"mismatch"
+        self.assertEqual(guardian.discover(self.root,self.db,self.fake,True)["status"],"invalid")
+        def offline(_):
+            raise OSError()
+        self.assertEqual(guardian.discover(self.root,self.db,offline,True)["status"],"unavailable")
+        self.assertEqual(guardian.selected(self.root,self.db)[0].name,old)
+
+    def test_same_program_at_later_document_commit_keeps_pin(self):
+        guardian.discover(self.root,self.db,self.fake)
+        old=self.approve(None)
+        self.tip="f"*40
+        self.assertEqual(guardian.discover(self.root,self.db,self.fake,True)["status"],"current")
+        self.assertEqual(guardian.selected(self.root,self.db)[0].name,old)
+
+    def test_paused_lane_never_enters_stage(self):
+        (self.root/"engine").mkdir()
+        (self.root/"STOP-engine").touch()
+        with self.assertRaises(ValueError):
+            boundary.execute(self.root,"stage","engine","current",False)
+
+
+if __name__=="__main__":
+    unittest.main()
