@@ -32,6 +32,8 @@ python -I -B -S -X utf8 guardian.py stage --root . --role engine
 
 1. 按 [POLICY.md](POLICY.md) 为每侧准备独立的 `ROLE/rules` Git 副本。只在本机写 `ROLE/local.json`。必需字段为 role 和 scope。scope 只包含 project、database、since 与 roots。依次为授权根目录、当前状态库文件名、带时区的统计起点、仅含本角色及经本机核验的根标识的对象。更换负责人或起点时建独立索引，先对照覆盖时间和重复响应，再由维护者决定切换，禁止直接拼加新旧总量。
 2. 可选 ledger 指向本侧既有独立工单库。仅工程侧可设置 bundle 与 layout。layout 指定包名全匹配 pattern，含 version 和 n 两个分组，及 bind、result、log、可选 delivery 的受信相对路径模板，支持 {n}、{slot}。新布局未审阅就留空。绝不扫描评测目录。只在已批准的原私有目标存在时将仓库全名 name 和数字串 id 写入本地 target.json。分支固定，远端身份和可见性校验失败禁止发出。
+
+   同版本重新封包时，可在 version 外增加可选分组 `(?P<revision>r[1-9][0-9]{0,4})?`。本机 layout.revised 单列 bind、result、log、delivery 四个模板，每个都须含 {revision}。按开发版本、数字修订号、文件更新时间依次选择，修订版两份结果都须自带对应包摘要。修订资料未齐不得借用原版成功记录。汇总仍用发行版本与包摘要区分实物。旧配置沿用原行为，退回旧程序时新包可能显示尚未关联。
 3. 执行 `python -I -B -S -X utf8 guardian.py discover --root . --refresh`。仅从固定公开仓库、固定分支、精确提交读清单和允许文件，检查格式、协议、本地接口、Python、字节大小和逐文件摘要。它不会运行下载内容。无新程序保持原批准。取回失败或不兼容时保留现场。最多容纳 12 个版本及准备目录，达到上限由维护者按本地规则归档。不得擅删。
 4. 在**独立且已审查**的同一提交副本内，先核对基线和差异，再运行下列离线测试。逐一核对 release.json 的 SHA-256 与清单内六个 Git 文件的 LF 原始字节、实际测试对象、本地准备目录及审查记录。若涉及接口、数据迁移、隔离和权限变化，先单独评审。单靠摘要无法建立可信来源。
 

@@ -104,8 +104,17 @@ def evidence(root, layout, candidate, cache=None):
     n = number(int(match.group("n")))
     ver = match.group("version")
     require(re.fullmatch(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.dev\d{1,5}", ver), "version")
+    # A repack keeps its distribution version but has a separate receipt namespace.
+    # Earlier readers ignore the optional capture and the additional local templates.
+    revision = match.groupdict().get("revision") or ""
+    if revision:
+        require(re.fullmatch(r"r[1-9][0-9]{0,4}",revision), "invalid revision")
+        layout = layout.get("revised")
+        require(isinstance(layout,dict) and set(layout)=={"bind","result","log","delivery"}
+                and all(isinstance(v,str) and "{revision}" in v for v in layout.values()),
+                "missing revision layout")
     def local(key, slot=""):
-        p = root / layout[key].format(n=n,slot=slot)
+        p = root / layout[key].format(n=n,slot=slot,revision=revision)
         require(p.resolve() == p and p.is_relative_to(root), "outside product evidence")
         return p
     binding = local("bind")
@@ -121,7 +130,7 @@ def evidence(root, layout, candidate, cache=None):
                 facts.append([p.name, st.st_size, st.st_mtime_ns, st.st_ino])
             else:
                 facts.append(None)
-        return audit.fingerprint(facts)
+        return audit.fingerprint([revision, [p.relative_to(root).as_posix() for p in targets], facts])
     tag = fingerprint()
     if cache and cache.exists():
         entry = audit.decode(cache.read_bytes())
@@ -150,7 +159,8 @@ def evidence(root, layout, candidate, cache=None):
                 start, end = iso(doc["started"]), iso(doc["finished"])
                 require(doc["slot"] == slot and sha(log) == doc["log"] and type(doc["code"]) is int
                         and row["sealed"] <= start <= end, "mixed installation evidence")
-                require("archive" not in doc or doc["archive"]==archive, "different installation")
+                require((not revision and "archive" not in doc) or doc.get("archive")==archive,
+                        "different installation")
                 outcomes.append((end,doc["code"] == 0,"archive" in doc))
                 originals.append(doc)
             if outcomes:
@@ -176,7 +186,9 @@ def current_product(root, layout, cache=None):
     for item in root.iterdir():
         m = re.fullmatch(layout["pattern"],item.name)
         if m and item.is_file():
-            candidates.append((int(m.group("n")),item.stat().st_mtime_ns,item.name,item))
+            revision = m.groupdict().get("revision") or ""
+            require(not revision or re.fullmatch(r"r[1-9][0-9]{0,4}",revision), "invalid revision")
+            candidates.append((int(m.group("n")),int(revision[1:] or "0"),item.stat().st_mtime_ns,item.name,item))
     if not candidates:
         return None
     return evidence(root,layout,max(candidates)[-1],cache)

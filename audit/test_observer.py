@@ -447,6 +447,83 @@ class Observer(unittest.TestCase):
         with self.assertRaises(ValueError):progress.read_tickets(path,"review")
         self.assertEqual(old,path.read_bytes())
 
+    def revision_case(self):
+        layout=dict(pattern=r"sample-(?P<version>1\.0\.0\.dev(?P<n>\d+))(?P<revision>r\d+)?\.zip",
+                    bind="bind",result="{slot}",log="{slot}.log",delivery="done",
+                    revised=dict(bind="{revision}/bind",result="{revision}/{slot}",
+                                 log="{revision}/{slot}.log",delivery="{revision}/done"))
+        def prepare(tag,exit_code):
+            folder=self.root/tag
+            folder.mkdir(exist_ok=True)
+            item=self.root/("sample-1.0.0.dev2"+tag+".zip")
+            item.write_bytes(("fixture"+tag).encode())
+            archive=progress.sha(item)
+            (folder/"bind").write_text(json.dumps(dict(archive=archive,at=T0,rules=dict(role="engine",ready=READY))))
+            records=[]
+            for slot in "ab":
+                log=folder/(slot+".log")
+                log.write_text(tag+slot)
+                row=dict(archive=archive,slot=slot,started=T0,finished=T0,log=progress.sha(log),code=exit_code)
+                records.append(row)
+                (folder/slot).write_text(json.dumps(row))
+            if not exit_code:
+                (folder/"done").write_text(json.dumps(dict(archive=archive,deliveries=records,
+                                                          result="local verified",at=T0)))
+            return item
+        return layout,prepare
+
+    def test_revision_is_distinct_even_if_old_package_is_touched(self):
+        layout,prepare=self.revision_case()
+        base=prepare("",1)
+        cache=self.root/"cache"
+        self.assertEqual(progress.current_product(self.root,layout,cache)["result"],"failed")
+        item=prepare("r1",0)
+        os.utime(base,(base.stat().st_atime,item.stat().st_mtime+60))
+        row=progress.current_product(self.root,layout,cache)
+        self.assertEqual(row["archive"],progress.sha(item)[:16])
+        self.assertEqual((row["version"],row["passed"],row["direct_links"]),("1.0.0.dev2",2,2))
+        self.assertIsNotNone(row["delivered"])
+        self.assertEqual(progress.evidence(self.root,layout,base)["passed"],0)
+        self.assertEqual(progress.current_product(self.root,layout,cache)["passed"],2)
+        next_item=prepare("r10",0)
+        prepare("r2",1)
+        self.assertEqual(progress.current_product(self.root,layout,cache)["archive"],progress.sha(next_item)[:16])
+
+    def test_revision_cannot_reuse_prior_success(self):
+        layout,prepare=self.revision_case()
+        prepare("",0)
+        item=self.root/"sample-1.0.0.dev2r1.zip"
+        item.write_bytes(b"other")
+        row=progress.current_product(self.root,layout)
+        self.assertEqual((row["result"],row["passed"],row["delivered"]),("unbound",None,None))
+        prepare("r1",1)
+        self.assertEqual(progress.current_product(self.root,layout)["result"],"failed")
+        for old in (True,False):
+            receipt=self.root/"r1/a"
+            data=audit.decode((self.root/"a").read_bytes())
+            data["log"]=progress.sha(self.root/"r1/a.log")
+            if not old:
+                data.pop("archive")
+            receipt.write_text(json.dumps(data))
+            with self.assertRaises(ValueError):
+                progress.current_product(self.root,layout)
+
+    def test_revision_requires_separate_safe_paths(self):
+        layout,prepare=self.revision_case()
+        prepare("r1",0)
+        for key in ("bind","delivery","result","log"):
+            for bad in (layout[key],"../{revision}/untrusted"):
+                cfg=copy.deepcopy(layout)
+                cfg["revised"][key]=bad
+                with self.assertRaises(ValueError):
+                    progress.current_product(self.root,cfg)
+        layout.pop("revised")
+        with self.assertRaises(ValueError):
+            progress.current_product(self.root,layout)
+        prepare("r0",0)
+        with self.assertRaisesRegex(ValueError,"invalid revision"):
+            progress.current_product(self.root,layout)
+
     def test_build_change_cannot_inherit_success(self):
         folder=self.root/"sample"
         folder.mkdir()

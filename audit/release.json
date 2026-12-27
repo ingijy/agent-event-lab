@@ -5,7 +5,7 @@
     "measures.py": "b37a51195e837302a7598a19b17d75c86b4563266e2dd68a994c3d577c5c9c0d",
     "native.py": "d999bcdbda3bf929d88f20d56ea79c5eccd79fc243021bebf35132b496947c6c",
     "policy.py": "45e1fe6a194ed64a98723f9fdd49a1d58f64f6bcdad6bffdb583b77f8eb8e68d",
-    "progress.py": "fb3d781f517f32daf8b55df3bcfcd74a18028caac96a0de65da40eb4a72ab5b2"
+    "progress.py": "45ee6679a3f0b52d2c3b983601b61937e2b9590653c6d8d588c9d3a892a66245"
   },
   "local_api": 1,
   "protocol": "AEL51-native-4",
