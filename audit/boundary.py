@@ -1,8 +1,10 @@
 """Only called by the locally approved bootstrap at an existing, authorized boundary."""
 from contextlib import closing
+import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import sys
 import sqlite3
 import time
@@ -14,6 +16,420 @@ import measures
 import native
 import policy
 import progress
+
+
+# Only trusted local settings select these sources. No path, instruction, free
+# text, case content, expected answer or judgment from a peer is forwarded.
+BAD = (OSError, KeyError, ValueError, TypeError, AttributeError, IndexError, RecursionError, OverflowError, RuntimeError)
+HEX = r"[0-9a-f]{64}"
+TAG = r"[A-Za-z0-9][A-Za-z0-9._-]{0,79}"
+require = audit.require
+
+
+def small(path, cap=65536):
+    require(path.is_absolute() and path.resolve(strict=True)==path and path.is_file()
+            and path.stat().st_nlink==1, "plain local metadata only")
+    with path.open("rb") as f:
+        raw=f.read(cap+1)
+    require(0<len(raw)<=cap, "metadata size")
+    return raw
+
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def mission(root):
+    spec=audit.decode(small(root/"mission.json",2048))
+    require(set(spec)=={"schema","shared","study","regression","goal_sha256"} and spec["schema"]==1 and
+            re.fullmatch(HEX,spec["goal_sha256"]) and isinstance(spec["shared"],list) and
+            len(spec["shared"])==2 and all(re.fullmatch(TAG,s) for s in spec["shared"]) and
+            re.fullmatch(r"\w{1,32}\{n\}",spec["study"]) and
+            re.fullmatch(r"\w{1,32}\{n\}/\w{1,32}",spec["regression"]), "local settings")
+    return spec
+
+
+def bound_wheel(identity):
+    pin=audit.decode(small(identity["binding"]))
+    require(pin["archive"]==identity["archive"] and re.fullmatch(HEX,pin["wheel"]), "wheel binding")
+    return pin["wheel"]
+
+
+def captures(profile, spec, identity, package):
+    """Count recorded runs of a frozen engineering batch. Nothing here opens an answer or grades a run."""
+    if not package or not package["delivered"] or package["direct_links"]!=2:
+        return None
+    d=Path(profile["bundle"])/spec["study"].format(n=identity["n"])
+    if not (d/"first.json").is_file():
+        return None
+    raw=small(d/"binding.json")
+    bind=audit.decode(raw)
+    first=audit.decode(small(d/"first.json",262144))
+    require(bind["format"]=="new-shift-study/2" and bind["version"]==package["version"]
+            and bind["archive"]==identity["archive"] and bind["verified"]==digest(small(identity["delivery"]))
+            and first["binding"]==digest(raw) and first["inspector"]==digest(small(d/"first.py"))
+            and first["capture"]==digest(small(d/"capture.py")) and bind["wheel"]==bound_wheel(identity)
+            and set(first["first"])=={"a","b"} and first["first"]["a"]["version"]!=first["first"]["b"]["version"],
+            "unbound batch")
+    fixed=progress.iso(bind["fixed"])
+    at=progress.iso(first["time"])
+    require(progress.iso(bind["frozen"]) <= package["delivered"] <= fixed <= at, "capture chronology")
+    require(bind["slots"]=={"mail":[1],"shift":[1,2]} and bind["modes"]==["rule_first","focus"]
+            and bind["allow_once"]==[True,False] and all(type(x) is bool for x in bind["allow_once"])
+            and set(bind["cases"])==set(bind["slots"]) and all(progress.number(v)>0 for v in bind["cases"].values()),
+            "unknown schedule")
+    planned={f"{lane}-{slot}-{mode}-"+("on" if flag else "off"):(lane,slot,mode,flag)
+             for lane,slots in bind["slots"].items() for slot in slots
+             for mode in bind["modes"] for flag in bind["allow_once"]}
+    complete=0
+    for unit,summary in first["first"].items():
+        buf=small(d/unit/"capture.json",262144)
+        book=audit.decode(buf)
+        require(summary["capture"]==digest(buf) and book["binding"]==first["binding"]
+                and book["program"]==first["capture"] and book["wheel"]==bind["wheel"]
+                and all(book[k]==summary[k] for k in ("version","started","completed"))
+                and fixed<=progress.iso(book["started"])<=progress.iso(book["completed"])<=at
+                and set(summary["rows"])==set(planned) and [r["name"] for r in book["records"]]==list(planned),
+                "mixed runs")
+        for row in book["records"]:
+            name=row["name"]
+            lane,slot,mode,flag=planned[name]
+            entry=summary["rows"][name]
+            ok=row["code"]==0 and row["ok"] is True
+            require(type(row["code"]) is int and type(row["ok"]) is bool and type(entry["code"]) is int
+                    and row["code"]==entry["code"] and row["slots"]==slot and row["method"]==mode
+                    and row["allow_once"] is flag and entry["complete"] is ok
+                    and re.fullmatch(HEX,book["inputs"][lane]) and book["inputs"][lane]==bind["inputs"][lane]["input.jsonl"]
+                    and (not ok or (entry["cases"]==bind["cases"][lane] and re.fullmatch(HEX,
+                         row["files"]["actual.json" if lane=="mail" else "results.json"]))), "missing run")
+            complete+=int(ok)
+    matched=None
+    try:
+        path=Path(profile["bundle"])/spec["regression"].format(n=identity["n"])/"actual.json"
+        old=audit.decode(small(path))
+        hashes=[old["inputs"][lane]["input.jsonl"] for lane in bind["slots"]]
+        require(old["wheel"]==bind["wheel"] and all(re.fullmatch(HEX,x) for x in hashes),"old inputs")
+        matched=sum(bind["inputs"][lane]["input.jsonl"] in hashes for lane in bind["slots"])
+    except BAD:
+        pass
+    return progress.clean_capture(dict(archive=package["archive"],at=at,runs=2*len(planned),
+        complete=complete,scenes=sum(bind["cases"].values()),matching_input_files=matched),package)
+
+
+def regression(profile,spec,identity,package,comparison=None):
+    """Group pre-existing judgments by scene and step, never by wording or exit status."""
+    if not package or not package["delivered"] or package["direct_links"]!=2:
+        return None
+    d=Path(profile["bundle"])/spec["regression"].format(n=identity["n"])
+    if not (d/"actual.json").is_file():
+        return None
+    link=audit.decode(small(d/"actual.json"))
+    require(link["wheel"]==bound_wheel(identity) and progress.iso(link["started"])<=progress.iso(link["finished"]),
+            "different wheel")
+    totals={}
+    keys=[]
+    fixed=[]
+    marks=[]
+    for switch in ("on","off"):
+        label="mail-"+switch
+        source,=[r for r in link["rows"] if r["name"]==label]
+        require(source["ok"] is True and source["exit"]==0,"incomplete collection")
+        book=audit.decode(small(d/(label+"-result.json"),1048576))
+        ids=book["sha256"]
+        obs=book["observation"]
+        require(book["schema"]=="visible-receipts.v4" and obs["version"]==package["version"]
+                and obs["method"]=="rule_first" and obs["mode"]=="bound" and obs["allow_once"] is (switch=="on")
+                and ids["input"]==link["inputs"]["mail"]["input.jsonl"]
+                and ids["expected"]==link["inputs"]["mail"]["expected.json"]
+                and re.fullmatch(HEX,ids["expected"]) and re.fullmatch(HEX,ids["input"])
+                and ids["actual"]==source["records"]["actual.json"]==digest(small(d/label/"actual.json",1048576)),
+                "different regression")
+        counts={"pass":0,"fail":0,"review":0,"unverified":0}
+        scenes=set()
+        steps=set()
+        hits=set()
+        values={}
+        for case in book["cases"]:
+            cid=case["id"]
+            require(isinstance(cid,str) and cid and cid not in scenes and case["steps"]
+                    and case["integrity"]=="consistent_counts_and_clock","case mismatch")
+            scenes.add(cid)
+            for pos,row in enumerate(case["steps"],1):
+                require(pos==row["i"] and isinstance(row["fixed_indices"],list),"order")
+                counts[row["verdict"]]+=1
+                values[cid,pos]=row["verdict"][0]
+                steps.add((cid,pos))
+                if row["verdict"]=="fail" and row["fixed_indices"]:
+                    hits.add((cid,pos))
+        require(counts==book["totals"] and len(hits)==book["by_reply"]["fixed_reply_only"]["fail"],
+                "counts disagree")
+        totals[switch]=counts
+        keys.append(steps)
+        fixed.append(hits)
+        marks.append("".join(values[k] for k in sorted(steps)))
+    require(keys[0]==keys[1],"changed comparison set")
+    common=fixed[0] & fixed[1]
+    out=progress.clean_regression(dict(archive=package["archive"],at=link["finished"],scenes=len(scenes),
+        steps=len(steps),both_fixed=len(common),affected_scenes=len({cid for cid,_ in common}),**totals),package)
+    if comparison is not None and len(steps)<=2048 and re.fullmatch(HEX,link["judges"]["mail"]):
+        # Fixed reader, two switches. Persist no case IDs, labels, queries or text.
+        key=audit.fingerprint([book["schema"],obs["method"],obs["mode"],ids["input"],ids["expected"],
+                               link["judges"]["mail"],sorted(steps)])
+        positions={pos for _,pos in common}
+        comparison.update(scope=key,marks=marks,shared_step=next(iter(positions)) if len(positions)==1 else None)
+    return out
+
+
+def one(pattern, text):
+    items=re.findall(pattern,text)
+    require(len(items)==1,"ambiguous metadata")
+    return items[0]
+
+
+def exchange(spec, role, identity):
+    """Match one open public request and its linked local receipts. A match never authorizes work."""
+    # A sandbox can remap the application-data environment variable per run.
+    base=(Path.home()/"AppData"/"Local").joinpath(*spec["shared"])
+    require(base.is_absolute() and base.resolve(strict=True)==base,"shared location")
+    engine,review=base/"engine",base/"review"
+    for folder in (engine,review):
+        require(folder.resolve(strict=True)==folder,"public location")
+    watch={}
+    def read(path):
+        raw=small(path)
+        watch[path]=digest(raw)
+        return raw.decode("utf-8-sig")
+    def result(code):
+        require(all(digest(small(p))==v for p,v in watch.items()), "changed metadata")
+        return code
+    e,r=read(engine/"ready.md"),read(review/"ready.md")
+    goal=one(r"^# [^\n]*共同目标 ("+TAG+r")\s*\n",read(engine/"目标.md"))
+    goal_hash=spec["goal_sha256"]
+    require(watch[engine/"目标.md"]==goal_hash and f"有效目标 [{goal}](目标.md)" in e and
+            f"采用 [{goal}](../engine/目标.md)，文件 SHA-256 为 `{goal_hash}`" in r, "goal changed")
+    eid=one(r"工程本轮编号 `([0-9a-f]{32})`",e)
+    rid=one(r"。本轮编号 `([0-9a-f]{32})`",r)
+    require(eid!=rid and "AEL51-native-4" in e and "AEL51-native-4" in r and
+            f"已看到评测方 `{rid}`" in e and f"已读工程本轮编号 `{eid}`" in r, "different round")
+    def requests():
+        active=[]
+        for i,p in enumerate(engine.iterdir()):
+            require(i<256,"too many entries")
+            if "--" not in p.name or not p.name.endswith(".md") or p.name.endswith("--adopted.md"):
+                continue
+            require(p.stem.count("--")==1 and re.fullmatch(TAG+"--"+TAG,p.stem),"unrecognized request")
+            if not (engine/(p.stem+"--adopted.md")).exists():
+                active.append(p)
+        return active
+    jobs=requests()
+    if not jobs:
+        return result("no_open")
+    require(len(jobs)==1,"check multiple requests")
+    req=jobs[0]
+    target=req.stem
+    task,attempt=target.split("--")
+    text=read(req)
+    rule=one(r"公开复核约定 `("+TAG+r")`",text)
+    case=one(r"候选标识为 `("+HEX+r")`",text)
+    archive=one(r"压缩包 SHA-256 为 `("+HEX+r")`",text)
+    wheel=one(r"安装件版本 [0-9.]+dev[0-9]+，摘要 `("+HEX+r")`",text)
+    require("AEL51-native-4" in text and f"任务 `{task}`，尝试 `{attempt}`，需求 `{goal}`" in text,
+            "submission identity")
+    if role=="engine":
+        if identity.get("archive")!=archive:
+            return result("other_package")
+        require(wheel==bound_wheel(identity) and audit.decode(small(identity["binding"]))["goal"]==goal,"goal or wheel")
+    claim=review/(target+"--claim.md")
+    reply=review/req.name
+    def match(p):
+        doc=read(p)
+        checker=one(r"评测器 `([A-Za-z0-9._/-]{1,80})`",doc)
+        fields=[f"AEL51-native-4。评测方 `{rid}`，工程方 `{eid}`。",
+                f"任务 `{task}`，尝试 `{attempt}`，关联 `{target}`，共同目标 `{goal}`，公开约定 `{rule}`，评测器 `{checker}`。",
+                f"候选 `{case}`，原包 `{archive}`，安装件 `{wheel}`。",
+                f"[原提交](../engine/{req.name})摘要 `{watch[req]}`。"]
+        require(all(doc.splitlines().count(s)==1 for s in fields) and
+                all(doc.count(k)==1 for k in ("共同目标 `","尝试 `","原包 `","候选 `","任务 `","安装件 `","[原提交]")),
+                "receipt identity")
+        return doc,checker
+    if not claim.exists():
+        require(not reply.exists(),"orphan result")
+        return result("submitted")
+    a,checker=match(claim)
+    require(a.startswith("# 已领取") and jobs==requests(),"claim")
+    if not reply.exists():
+        return result("claimed")
+    b,version=match(reply)
+    require(checker==version and f"[领取]({claim.name})摘要 `{watch[claim]}`" in b and b.count("[领取]")==1,
+            "unlinked reply")
+    verdict=one(r"本轮判定 \*\*([a-z_]+)\*\*",b)
+    return result("revision" if verdict=="needs_revision" else "replied")
+
+
+def baseline_for(data,comparison=None):
+    """Local baseline bound to one immutable stage, not the most recent preview."""
+    cov=data["coverage"]
+    complete=not any(cov[k] for k in ("no_detail","missing","partial","detached","unparsed","bad_usage",
+                                     "counter_gaps","snapshot_missing","unconfirmed_parent"))
+    p=data["product"]
+    return dict(key=audit.fingerprint(data),role=data["role"],first=data["first_response"],since=data["from"],
+                until=data["as_of"],threads=cov["indexed"],valid=complete and cov["thread_match"]==cov["indexed"],
+                meter=progress.stats(data["development"]),links=data["signals"]["identical_after_first"],
+                retries=data["signals"]["three_errors"],archive=p and p["archive"],install=p and p["result"],
+                comparison=comparison or None)
+
+
+def transitions(old,new):
+    """A switch-level regression is visible even if the total pass count increases."""
+    if not (old and new and old["scope"]==new["scope"] and re.fullmatch(HEX,new["scope"])):
+        return None
+    require(len(old["marks"])==len(new["marks"])==2,"switch count")
+    result={}
+    for mode,left,right in zip(("on","off"),old["marks"],new["marks"]):
+        require(len(left)==len(right) and re.fullmatch("[pfru]{1,2048}",left)
+                and re.fullmatch("[pfru]{1,2048}",right),"marks")
+        result[mode]=dict(steps=len(left),fixed=sum(a=="f" and b=="p" for a,b in zip(left,right)),
+                          lost=sum(a=="p" and b!="p" for a,b in zip(left,right)),
+                          new_fail=sum(a!="f" and b=="f" for a,b in zip(left,right)),
+                          unresolved=sum(b in "ru" for b in right))
+    return result
+
+
+def interval(folder, data, comparison=None):
+    try:
+        receipt=audit.decode(small(folder/"delivery.json"))
+        if receipt["status"]=="pending":
+            return None
+        require(receipt["role"]==data["role"] and receipt["status"] in ("verified","unchanged"),"stage")
+        old=receipt.get("baseline") or audit.decode(small(folder/"initial-window.json",4096))
+        new=baseline_for(data)
+        require(old["key"]==receipt["data_hash"] and old["key"]!=new["key"] and old["valid"] is True and
+                new["valid"] and all(old[k]==new[k] for k in ("role","first","since")) and
+                old["threads"]<=new["threads"] and progress.iso(old["until"])<=new["until"], "scope changed")
+        start=progress.stats(old["meter"])
+        stop=new["meter"]
+        ds={k:stop[k]-start[k] for k in progress.COUNTS}
+        if any(ds.values()):
+            progress.stats(ds)
+        def change(key):
+            a,b=old[key],new[key]
+            return b-a if a is not None and b is not None and b>=a else None
+        upgrade=None
+        if old["archive"] and new["archive"]:
+            upgrade=("different_archive" if old["archive"]!=new["archive"] else
+                     "same_archive_evidence_changed" if old["install"]!=new["install"] else "same_archive")
+        return dict(since=old["until"],until=new["until"],calls=ds["calls"],fresh=ds["input"]-ds["cached"],
+                    old_input_delta=transitions(old.get("comparison"),comparison),
+                    output=ds["output"],repeat_hints=change("links"),retry_hints=change("retries"),package=upgrade)
+    except BAD:
+        return None
+
+
+def evidence(folder, role, profile, package, identity,comparison=None):
+    """Local routing only. Never used to change a decision or grant a permission."""
+    if not (folder.parent/"mission.json").is_file():
+        return None
+    if comparison is None:
+        comparison={}
+    spec=None
+    route="verify"
+    trial=None
+    past=None
+    old_status="unknown"
+    batch="unknown"
+    try:
+        spec=mission(folder.parent)
+        route=exchange(spec,role,identity)
+    except BAD:
+        pass
+    if role=="engine" and spec:
+        try:
+            trial=captures(profile,spec,identity,package)
+            if trial:
+                batch="recorded" if trial["complete"]==trial["runs"] else "partial"
+        except BAD:
+            batch="verify"
+        try:
+            past=regression(profile,spec,identity,package,comparison)
+            if past:
+                old_status="recorded"
+        except BAD:
+            old_status="verify"
+    return dict(exchange=route,installation=package and package["result"],batch=batch,trial=trial,
+                regression=past,old_batch=old_status,shared_step=comparison.get("shared_step"),
+                interval=None,user_gain=None,unseen_quality=None,same_scope_agreement=None,product_saving=None)
+
+
+def advice(role, facts):
+    """Return bounded fixed wording. No commands, free-form evidence or model judgments."""
+    if not facts:
+        return None
+    state=facts["exchange"]
+    pair={"no_open":"未识别在途交接，核原记录","submitted":"有提交，领取待核",
+          "claimed":"同包已领，未见结论，勿重复提交或领取","other_package":"交接与现包不同，分开处理",
+          "replied":"同包有回执，逐项核对判据与实收","revision":"同包反馈待修，核最小反例",
+          "verify":"先核目标和交接，勿套用旧结论"}[state]
+    if role=="engine":
+        inst=facts["installation"]
+        trial=facts["trial"]
+        if state=="revision":
+            step="优先复现反馈，保留首败，修后同条件回归并换批"
+        elif inst=="failed":
+            step="先查安装首败，按差异修复，保留重验"
+        elif inst!="checks_passed":
+            step="先核同包安装与已有收据，缺证才补"
+        elif trial:
+            count=trial["matching_input_files"]
+            note=("输入待核" if count is None else f"{count}/2份沿用旧输入，分开计" if count else "两份输入已换")
+            step=f"验装2/2，{note}。{trial['scenes']}场采集{trial['complete']}/{trial['runs']}组。"
+            step+=("按约定复用首轮查实收，采齐不算通过" if facts["batch"]=="recorded"
+                   else "先查不完整组，勿重跑已齐组或提前开判")
+        else:
+            step="验装2/2，先核封存批次和实收，缺证才补"
+        old=facts["regression"]
+        if old and old["both_fixed"]:
+            where=f"第{facts['shared_step']}步" if facts["shared_step"] else ""
+            step+=f"。旧题两种设置均有{old['affected_scenes']}/{old['scenes']}场{where}固定答复失败，先查一例共因再回归"
+        elif old and any(old[k]["pass"]!=old["steps"] for k in ("on","off")):
+            step+="。核旧题未通过或存疑项"
+        elif facts["old_batch"]=="verify":
+            step+="。旧题记录需复核"
+        goal="优先减少漏收、误扰和接入负担，核插话与撤权。原交付说明哪一步由错转对，另报未见输入分母与失败。"
+    else:
+        step=("沿用原领取与判据，独立查实收、时序、权限与接入，盲题隔离" if state=="claimed" else
+              "按原授权独立查实收、时序、权限与接入，先查本侧已验范围，保留盲测")
+        goal="原回执分开旧例与未见输入，列实收分母、失败与适用范围。只比较同包同项的结论。"
+    window=facts["interval"]
+    cost="只取关键字段，保留必要复测。研发另计，赛题同条件分场景、并发1/2核节省80%目标。须用户受益且质量不退。"
+    if window:
+        delta=window["old_input_delta"]
+        if delta and any(r["lost"] or r["new_fail"] for r in delta.values()):
+            step="同题出现退步或新增失败，优先查。"+step
+        elif delta and any(r["fixed"] for r in delta.values()):
+            step+=f"。同题失败转通过开{delta['on']['fixed']}、关{delta['off']['fixed']}步，另验新批次"
+        cost=f"阶段新增非缓存输入{window['fresh']}、输出{window['output']}。"+cost
+        if window["retry_hints"]:
+            cost+="核重试依据。"
+        if window["repeat_hints"]:
+            cost+="核重复大输出。"
+    return dict(pair=pair,next=step,quality=goal,cost=cost)
+
+
+def shorter(work):
+    return dict(work,quality="沿用原授权，核实收与未见输入。",cost="只补缺口，保留独立复测。")
+
+
+def emit(result,work=None):
+    if work:
+        result=dict(result,work=work)
+    print(json.dumps(result,ensure_ascii=False,separators=(",",":")))
+
+
+def product(folder,role,profile,identity):
+    if role=="engine" and "bundle" in profile:
+        return progress.current_product(Path(profile["bundle"]),profile["layout"],folder/"product-cache.json",
+                                        identity=identity)
+    return None
 
 
 def update(folder, role, cfg):
@@ -39,18 +455,19 @@ def update(folder, role, cfg):
     return result
 
 
-def report(folder,view,role,release,profile,notice):
-    if role=="engine" and "bundle" in profile:
-        package=progress.current_product(Path(profile["bundle"]),profile["layout"],folder/"product-cache.json")
-    else:
-        package=None
+def report(folder,view,role,release,profile,notice,work=None,comparison=None):
+    identity={}
+    package=product(folder,role,profile,identity)
+    facts=evidence(folder,role,profile,package,identity,comparison)
     pending=[]
     ledger=progress.read_tickets(Path(profile["ledger"]),role,pending) if "ledger" in profile else None
     prefs=folder/"preferences.json"
     preference=audit.decode(prefs.read_bytes()) if prefs.is_file() else None
     if preference and preference.get("release")!=release:
         preference=None
-    kwargs=dict(product=package,ledger=ledger,program=notice,preference=preference)
+    kwargs=dict(product=package,ledger=ledger,program=notice,preference=preference,
+                capture=facts and facts["trial"],regression=facts and facts["regression"])
+    data=progress.compact(view,role,release,**kwargs)
     # Only a local reconstruction aid. Nothing in this file authorizes work.
     local=dict(role=role,observer=release,ledger=ledger,pending=pending if ledger else None,
                current_package=package,last_turn=view["lanes"][role]["agents"][0]["turns"][-1:] or None,
@@ -58,8 +475,14 @@ def report(folder,view,role,release,profile,notice):
                "sequence","pending_vs_artifacts","pinned_rules","prior_receipts"])
     local["local_returns"] = view["lanes"][role].get("local_returns")
     local["read_order"] = ["version_and_changes","selected_fields","exceptions","visual_if_needed"]
+    if facts:
+        facts["interval"]=interval(folder,data,comparison)
+        local["evidence"]=facts
+        local["work"]=advice(role,facts)
+        if work is not None:
+            work.update(local["work"])
     native.save(folder/"handover.json",local)
-    return progress.compact(view,role,release,**kwargs),kwargs
+    return data,kwargs
 
 
 def execute(root,action,role,notice,fallback):
@@ -90,23 +513,43 @@ def observe(root,folder,action,role,notice,fallback):
             native.save(prefs,dict(release=release,**item))
             print(json.dumps(dict(role=role,status="local_error",collector=release)))
             return 2
-        native.save(prefs,dict(release=release,**item))
-        print(json.dumps(dict(item,collector=release)))
+        saved=dict(release=release,**item)
+        work=None
+        if not fallback and item["status"] in ("cached","unchanged","ready_next_task") and (root/"mission.json").is_file():
+            identity={}
+            try:
+                package=product(folder,role,profile,identity)
+            except BAD:
+                package,identity=None,{}
+            work=advice(role,evidence(folder,role,profile,package,identity))
+            if work:
+                key=audit.fingerprint([role,release,item["ready"],identity.get("archive"),work])
+                if item["status"]=="cached" and prefs.is_file():
+                    try:
+                        previous=audit.decode(small(prefs))
+                        if previous.get("brief_key")==key:
+                            work=shorter(work)
+                    except BAD:
+                        pass
+                saved["brief_key"]=key
+        native.save(prefs,saved)
+        emit(dict(item,collector=release),work)
         return int(item["status"]=="keep_previous")
     if fallback and action=="stage":
         raise ValueError("fallback is read only")
     status={"current":"unchanged","review_required":"review_required","invalid":"keep_previous",
             "incompatible":"keep_previous","unavailable":"keep_previous"}.get(notice,"unknown")
     view=update(folder,role,profile["scope"])
-    data,kwargs=report(folder,view,role,release,profile,status)
+    work,comparison={},{}
+    data,kwargs=report(folder,view,role,release,profile,status,work,comparison)
     if action=="preview":
         native.save(folder/"preview.json",data)
-        print(json.dumps({"status":"local_only","release":release,"role":role,"calls":data["development"]["calls"]}))
+        emit(dict(status="local_only",release=release,role=role,calls=data["development"]["calls"]),work)
         return 0
-    return deliver(root,folder,role,view,release,data,kwargs,status)
+    return deliver(root,folder,role,view,release,data,kwargs,status,work,comparison)
 
 
-def deliver(root,folder,role,view,release,data,kwargs,status):
+def deliver(root,folder,role,view,release,data,kwargs,status,work=None,comparison=None):
     # Stable signature excludes collection/sending time. No model or regular timer.
     state=folder/"delivery.json"
     before=audit.decode(state.read_bytes()) if state.exists() else {}
@@ -114,7 +557,7 @@ def deliver(root,folder,role,view,release,data,kwargs,status):
                   "wrong delivery record")
     signature=audit.fingerprint(data)
     if before.get("data_hash")==signature and before.get("status") in ("verified","unchanged"):
-        print(json.dumps(dict(status="cached",role=role,collector=release)))
+        emit(dict(status="cached",role=role,collector=release),shorter(work) if work else None)
         return 0
     client=progress.Client(audit.decode((root/"target.json").read_bytes()))
     if (before.get("status")=="pending" and before.get("data_hash")==signature
@@ -131,10 +574,11 @@ def deliver(root,folder,role,view,release,data,kwargs,status):
         else:
             raise ValueError("review old pending record without an intent")
         if before.get("data_hash")==signature:
-            print(json.dumps(dict(status=before["status"],role=role,collector=release)))
+            emit(dict(status=before["status"],role=role,collector=release),work)
             return 0
     prior=before.get("data_hash")
-    record=dict(attempted=int(time.time()),role=role,data_hash=signature,status="pending",previous_hash=prior,
+    baseline=baseline_for(data,comparison)
+    record=dict(attempted=int(time.time()),role=role,data_hash=signature,status="pending",previous_hash=prior,baseline=baseline,
                 confirmed=before or None)
     def checkpoint(**fields):
         record.update(fields)
@@ -145,9 +589,9 @@ def deliver(root,folder,role,view,release,data,kwargs,status):
     result=progress.publish(client,view,role,release,previous_hash=prior,previous_blob=before.get("blob"),
                             checkpoint=checkpoint,**kwargs)
     # Fixed-size latest receipt. Never nest a history of prior attempts.
-    native.save(state,dict(role=role,data_hash=signature,previous_hash=prior,attempted=record["attempted"],
+    native.save(state,dict(role=role,data_hash=signature,previous_hash=prior,attempted=record["attempted"],baseline=baseline,
                            reads=client.reads,writes=client.writes,**result))
-    print(json.dumps(dict(status=result["status"],program=status,role=role,collector=release)))
+    emit(dict(status=result["status"],program=status,role=role,collector=release),work)
     return 0
 
 

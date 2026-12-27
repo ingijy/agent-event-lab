@@ -96,7 +96,7 @@ def sha(path):
     return h.hexdigest()
 
 
-def evidence(root, layout, candidate, cache=None):
+def evidence(root, layout, candidate, cache=None, *, identity=None):
     """Only the explicit engine archive, bind and two installation receipts. Never enumerate a review area."""
     name = candidate.name
     match = re.fullmatch(layout["pattern"], name)
@@ -134,8 +134,13 @@ def evidence(root, layout, candidate, cache=None):
     tag = fingerprint()
     if cache and cache.exists():
         entry = audit.decode(cache.read_bytes())
-        if entry["key"] == tag:
-            return clean_product(entry["value"])
+        if entry["key"] == tag and (identity is None or entry.get("digest")):
+            found = clean_product(entry["value"])
+            if identity is not None:
+                digest = entry["digest"]
+                require(re.fullmatch("[a-f0-9]{64}",digest) and digest[:16]==found["archive"], "package identity")
+                identity.update(archive=digest,n=n,delivery=delivery,binding=binding)
+            return found
     def small(p):
         require(p.stat().st_size < 65536, "oversize receipt")
         return audit.decode(p.read_bytes())
@@ -176,11 +181,13 @@ def evidence(root, layout, candidate, cache=None):
                 row["delivered"]=iso(fin["at"])
     require(tag == fingerprint(), "artifact changed")
     if cache:
-        native.save(cache, {"key":tag,"value":row})
+        native.save(cache, {"key":tag,"value":row,"digest":archive})
+    if identity is not None:
+        identity.update(archive=archive,n=n,delivery=delivery,binding=binding)
     return row
 
 
-def current_product(root, layout, cache=None):
+def current_product(root, layout, cache=None, *, identity=None):
     root = root.resolve(strict=True)
     candidates = []
     for item in root.iterdir():
@@ -191,7 +198,7 @@ def current_product(root, layout, cache=None):
             candidates.append((int(m.group("n")),int(revision[1:] or "0"),item.stat().st_mtime_ns,item.name,item))
     if not candidates:
         return None
-    return evidence(root,layout,max(candidates)[-1],cache)
+    return evidence(root,layout,max(candidates)[-1],cache,identity=identity)
 
 
 def clean_product(p):
@@ -214,7 +221,45 @@ def clean_product(p):
     return dict(p,sealed=iso(p["sealed"]),finished=iso(p["finished"]),delivered=iso(p["delivered"]),rule=version(p["rule"]))
 
 
-def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None):
+def clean_capture(item, stage):
+    """Only aggregate engineering capture coverage, never a score or an independent result."""
+    if item is None:
+        return None
+    require(stage and stage["delivered"] and stage["direct_links"]==2 and
+            set(item)=={"archive","at","runs","complete","scenes","matching_input_files"} and
+            item["archive"]==stage["archive"], "mixed capture")
+    stamp=iso(item["at"])
+    require(stamp and stamp>=stage["delivered"] and 0 < number(item["scenes"]) <= 100000
+            and 0 <= number(item["complete"]) <= number(item["runs"]) <= 1024 and item["runs"]>0, "capture counts")
+    count=item["matching_input_files"]
+    require(count is None or number(count)<=2,"comparison size")
+    return dict(archive=stage["archive"],at=stamp,runs=item["runs"],complete=item["complete"],scenes=item["scenes"],
+                matching_input_files=count)
+
+
+def clean_regression(item,stage):
+    """Already scored engineering data. This only describes the same wheel on old inputs."""
+    if item is None:
+        return None
+    require(stage and stage["delivered"] and stage["direct_links"]==2 and item["archive"]==stage["archive"]
+            and set(item)=={"archive","at","scenes","steps","on","off","both_fixed","affected_scenes"},
+            "regression fields")
+    n,m=number(item["scenes"]),number(item["steps"])
+    require(0<n<=m<=100000 and iso(item["at"]),"regression size")
+    row=dict(archive=stage["archive"],at=iso(item["at"]),scenes=n,steps=m)
+    for key in ("on","off"):
+        values={k:number(item[key][k]) for k in ("pass","fail","review","unverified")}
+        require(set(item[key])==set(values) and sum(values.values())==m,"regression denominator")
+        row[key]=values
+    common=number(item["both_fixed"])
+    affected=number(item["affected_scenes"])
+    require(common<=min(row[k]["fail"] for k in ("on","off")) and affected<=min(common,n)
+            and bool(affected)==bool(common),"regression overlap")
+    return dict(row,both_fixed=common,affected_scenes=affected)
+
+
+def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None,
+            capture=None, regression=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
     require(view["schema"] == 1 and version(release), "schema")
@@ -254,8 +299,11 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         records["last_pin"] = version(ledger["last_pin"])
     stage = clean_product(product)
     require(role == "engine" or stage is None, "role separation")
+    trial = clean_capture(capture,stage)
+    old_batch = clean_regression(regression,stage)
     end = iso(last_turn.get("end") if last_turn else None)
     seen_check=at_stage=adoption=pin_at_check=None
+    shown=shown_pair=None
     for event in a.get("observed_boundaries",[]):
         if event["collector"]!=release:
             continue
@@ -265,8 +313,13 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         elif event["kind"]=="observer_stage" and at and seen_check and at>seen_check:
             at_stage=at
             adoption=dict(check=seen_check,stage=at_stage,ready=pin_at_check)
+        elif event["kind"]=="brief_check" and at and version(event["pin"]):
+            shown=at
+        elif event["kind"]=="brief_stage" and at and shown and shown==seen_check and at>shown:
+            shown_pair=dict(check=shown,stage=at)
     when = max(filter(None,[iso(a["last"]),end,iso(last["at"]) if last else None,seen_check,at_stage,
-                            stage and stage["finished"],stage and stage["sealed"],stage and stage["delivered"]]),default=None)
+                            stage and stage["finished"],stage and stage["sealed"],stage and stage["delivered"],
+                            trial and trial["at"],old_batch and old_batch["at"]]),default=None)
     require(when and iso(a["first"]), "insufficient activity")
     # A stable observation clock. Re-querying unchanged evidence after six hours must not create a commit.
     lower = native.ms(when) - 6*3600000
@@ -278,6 +331,7 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         "management":{"output_at":iso(ready["at"]) if ready else None,"output_ready":version(ready["value"]) if ready else None,
                       "role_adopted_collector":release if adoption else None,
                       "role_check_at":seen_check,"role_use_pair":adoption,
+                      "brief_check_at":shown,"brief_pair":shown_pair,
                       "last_check":option(last["kind"],("ready","sync_failure")) if last else None,
                       "observer_release":option(program,CHECKS),"coordination_review":coordinator,
                       "last_program_output":option(outputs[-1]["value"],CHECKS) if outputs else None,"tickets":records},
@@ -298,6 +352,7 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         },
         "development":stats(a["all"]),"lead":stats(leader["usage"]),"after_boundary":stats(a["since"]),
         "from":iso(view["since"]),"product_tokens":None,"subscription_spend":None,
+        "trial_capture":trial,"mail_regression":old_batch,
         "model_responses":labels,"context_levels":contexts,
         "creation_levels":{option(k,levels):number(v) for k,v in a["spawn_efforts"].items()},
         "turn_costs":{k:stats(a["by_turn_result"][k]) for k in STATUSES},
@@ -382,8 +437,11 @@ def recover(client, role, pending):
         require(commit,"missing readback revision")
     require(client.get(role,commit)==(doc,oid),"recovery readback mismatch")
     require(iso(doc["sent_at"]), "missing send time")
-    return dict(role=role, status="verified", commit=commit, blob=oid, synced=doc["sent_at"],
-                data_hash=pending["data_hash"],previous_hash=pending.get("previous_hash"),recovered=True)
+    recovered=dict(role=role, status="verified", commit=commit, blob=oid, synced=doc["sent_at"],
+                   data_hash=pending["data_hash"],previous_hash=pending.get("previous_hash"),recovered=True)
+    if pending.get("baseline",{}).get("key")==pending["data_hash"]:
+        recovered["baseline"]=pending["baseline"]
+    return recovered
 
 
 def publish(client, view, role, release, *, previous_hash=None, previous_blob=None, checkpoint=None, **kwargs):

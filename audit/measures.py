@@ -186,7 +186,7 @@ def summarize(db, nodes, since):
                     checks.append(dict(at=stamp(t),kind=kind,value=v))
                 elif kind == "coordination_review":
                     policy_outputs.append(dict(at=stamp(t),value=v))
-                elif not parent and kind in ("observer_check","observer_stage"):
+                elif not parent and kind in ("observer_check","observer_stage","brief_check","brief_stage"):
                     collector,pin=json.loads(v)
                     used.append(dict(at=stamp(t),kind=kind,collector=collector,pin=pin))
                 elif kind == "command":

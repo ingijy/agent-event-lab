@@ -165,6 +165,12 @@ def usage(db, tid, p, m, t):
     m["snapped"] = False
 
 
+def has_work(v):
+    w=v.get("work")
+    return (isinstance(w,dict) and set(w)=={"pair","next","quality","cost"}
+            and all(type(x) is str and 0<len(x)<=256 for x in w.values()))
+
+
 def observer_output(db,tid,lane,item,t,uid):
     """Narrow evidence of CLI use by this root. A matching JSON line alone is insufficient."""
     raw=item.get("aggregated_output")
@@ -201,6 +207,8 @@ def observer_output(db,tid,lane,item,t,uid):
         else:
             return
         mark(db,tid,uid,"observer_"+op,t,value=json.dumps([v["collector"],pin]))
+        if has_work(v):
+            mark(db,tid,uid,"brief_"+op,t,value=json.dumps([v["collector"],pin]))
     except (ValueError,KeyError,TypeError,AttributeError,RecursionError):
         return
 
@@ -217,6 +225,11 @@ def sync_output(db, tid, lane, item, t, uid):
             v = audit.decode(s)
             if not isinstance(v, dict) or not {"base", "ready", "options", "role", "status"} <= v.keys():
                 continue
+            if "work" in v:
+                # The optional, local work brief is neither a preference nor an event to store.
+                if not audit.version(v.get("collector")) or v.get("scope")!="preferences_only" or not has_work(v):
+                    continue
+                v.pop("work")
             if v.keys() - {"base", "observed", "ready", "options", "role", "status", "cached", "program_status", "behavior_changed", "scope", "reason","collector"}:
                 continue
             if v["role"] != lane or not audit.version(v["base"]):
