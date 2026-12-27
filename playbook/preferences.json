@@ -1,12 +1,12 @@
 {
   "protocol": "AEL51-native-4",
   "engine": {
-    "report": "brief",
+    "report": "evidence_first",
     "priority": "user_impact",
     "reasoning": "by_risk"
   },
   "review": {
-    "report": "brief",
+    "report": "evidence_first",
     "priority": "counterexample",
     "reasoning": "by_risk"
   }
