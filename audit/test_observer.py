@@ -267,6 +267,32 @@ class Observer(unittest.TestCase):
             self.assertIsNone(r["tickets"])
             self.assertIsNone(progress.compact(self.scan(),"engine","d"*40)["management"]["role_adopted_collector"])
 
+    def test_observer_accepts_only_installation_file_uri(self):
+        # The desktop records the execution cwd as a file URI even on Windows.
+        from test_audit import SYNC
+        install=self.root/"管理 folder"
+        uri=install.as_uri()
+        def record(sec,op,directory):
+            data=dict(SYNC,base=READY,scope="preferences_only") if op=="check" else dict(status="cached")
+            output=json.dumps(dict(data,collector=READY,role="engine"))+"\r\n"
+            cmd=f"python -I -B -S -X utf8 guardian.py {op} --root . --role engine"
+            return line("event_msg",sec,type="item_completed",thread_id=A,item=dict(type="CommandExecution",
+                        id="desktop-"+str(sec),command=["pwsh.exe","-Command",cmd],exit_code=0,status="completed",
+                        cwd=directory,aggregated_output=output))
+        def add(*events):
+            with self.a.open("ab") as f:
+                f.write(b"".join(events))
+            return progress.compact(self.scan(),"engine",READY)["management"]
+        with patch.object(native,"ROOT",install/"versions"/READY):
+            bad=[self.root.as_uri(),uri+"/other",uri+"?a",uri+"#b",uri.replace("file:///","file://other/")]
+            self.assertIsNone(add(*(record(10+j,"check",p) for j,p in enumerate(bad)))["role_check_at"])
+            r=add(record(20,"check",uri),record(21,"stage",uri+"/other"))
+            self.assertIsNotNone(r["role_check_at"])
+            self.assertIsNone(r["role_use_pair"])
+            r=add(record(22,"stage",uri))
+            self.assertEqual(r["role_adopted_collector"],READY)
+            self.assertEqual(r["role_use_pair"]["ready"],SYNC["ready"])
+
     def test_earlier_and_malformed_observations_rejected(self):
         f=Fake()
         v=self.scan()

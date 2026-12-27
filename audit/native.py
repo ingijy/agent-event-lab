@@ -178,8 +178,12 @@ def observer_output(db,tid,lane,item,t,uid):
         v=audit.decode(raw)
         if not isinstance(v,dict) or v.get("role")!=lane or not audit.version(v.get("collector")):
             return
-        folder=Path(cwd.removeprefix("\\\\?\\"))
-        if not folder.is_absolute() or folder!=ROOT.parent.parent or ROOT.parent.name!="versions":
+        install=ROOT.parent.parent
+        if ROOT.parent.name!="versions" or not install.is_absolute():
+            return
+        # Desktop may serialize cwd as a file URI. Compare to the canonical
+        # representation generated locally, without following an input URI.
+        if cwd!=install.as_uri() and Path(cwd.removeprefix("\\\\?\\"))!=install:
             return
         # Fixed invocation in the documented installation. Ignore scripts, pipelines and echoed results.
         if len(cmd)==3 and Path(cmd[0]).name.lower() in ("powershell.exe","pwsh.exe","pwsh","powershell") and cmd[1].lower()=="-command":
