@@ -237,6 +237,34 @@ class Observer(unittest.TestCase):
         f.mismatch=True
         with self.assertRaises(ValueError):progress.publish(f,v,"engine",READY)
 
+    def test_observed_role_requires_root_two_phases_same_release_no_echo(self):
+        from test_audit import SYNC
+        def event(op,sec,*,rev=READY,role="engine",thread=A,cmdprefix="",cwd=None,code=0):
+            data=dict(SYNC,base=READY,scope="preferences_only") if op=="check" else dict(status="verified")
+            out=json.dumps(dict(data,collector=rev,role=role))
+            cmd=cmdprefix+"python -I -B -S -X utf8 guardian.py "+op+" --root . --role "+role
+            return line("event_msg",sec,type="item_completed",thread_id=thread,item=dict(type="CommandExecution",
+                        id="synthetic-"+str(sec),command=["powershell.exe","-Command",cmd],exit_code=code,
+                        cwd=str(cwd or self.root),aggregated_output=out))
+        def extend(*events):
+            with self.a.open("ab") as f:
+                f.write(b"".join(events))
+            return progress.compact(self.scan(),"engine",READY)["management"]
+        with patch.object(native,"ROOT",self.root/"versions"/READY):
+            with self.b.open("ab") as f:f.write(event("check",8,thread=B)+event("stage",9,thread=B))
+            r=extend(event("stage",8),event("check",9,cmdprefix="echo "),event("check",10,cwd=self.home),
+                     event("check",11,code=1),event("check",12,role="review"),event("stage",13))
+            self.assertIsNone(r["role_check_at"])
+            self.assertIsNone(r["role_adopted_collector"])
+            r=extend(event("check",14),event("stage",15,rev="d"*40),event("stage",16,code=2))
+            self.assertIsNotNone(r["role_check_at"])
+            self.assertIsNone(r["role_adopted_collector"])
+            r=extend(event("stage",17))
+            self.assertEqual(r["role_adopted_collector"],READY)
+            self.assertEqual(r["role_use_pair"]["ready"],SYNC["ready"])
+            self.assertIsNone(r["tickets"])
+            self.assertIsNone(progress.compact(self.scan(),"engine","d"*40)["management"]["role_adopted_collector"])
+
     def test_earlier_and_malformed_observations_rejected(self):
         f=Fake()
         v=self.scan()

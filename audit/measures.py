@@ -101,6 +101,7 @@ def summarize(db, nodes, since):
             continue
         checks = []
         policy_outputs = []
+        used = []
         delivery = collections.defaultdict(list)
         parent_activity = {}
         start_info = {}
@@ -178,6 +179,9 @@ def summarize(db, nodes, since):
                     checks.append(dict(at=stamp(t),kind=kind,value=v))
                 elif kind == "coordination_review":
                     policy_outputs.append(dict(at=stamp(t),value=v))
+                elif not parent and kind in ("observer_check","observer_stage"):
+                    collector,pin=json.loads(v)
+                    used.append(dict(at=stamp(t),kind=kind,collector=collector,pin=pin))
                 elif kind == "command":
                     data=json.loads(v)
                     commands.append((t,who,data))
@@ -221,6 +225,7 @@ def summarize(db, nodes, since):
                            first=stamp(min((x[0] for x in samples),default=None)),last=stamp(max((x[0] for x in samples),default=None)),
                            models=groups(samples,lambda c:c[2]),efforts=groups(samples,lambda c:c[3]),
                            categories={key:tokens(v) for key,v in buckets.items()},checks=checks,coordination_outputs=policy_outputs,
+                           observed_boundaries=used,
                            hourly=groups(samples, lambda c:stamp(c[0])[:13]),by_turn_result=by_status,dispatch=issued,
                            child_config=dict(config),spawn_efforts=dict(collections.Counter(v[1] for v in start_info.values())),
                            quality=dict(errors),tools=dict(tool_stats),meter=dict(meter),receipt_ms=distribution(lag),

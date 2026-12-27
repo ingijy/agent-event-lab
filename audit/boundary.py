@@ -71,7 +71,7 @@ def execute(root,action,role,notice,fallback):
     if action=="check":
         item=policy.Reader(folder/"rules",role).inspect()
         native.save(folder/"preferences.json",dict(release=release,**item))
-        print(json.dumps(item))
+        print(json.dumps(dict(item,collector=release)))
         return int(item["status"]=="keep_previous")
     if fallback and action=="stage":
         raise ValueError("fallback is read only")
@@ -94,7 +94,7 @@ def deliver(root,folder,role,view,release,data,kwargs,status):
     before=audit.decode(state.read_bytes()) if state.exists() else {}
     signature=audit.fingerprint(data)
     if before.get("data_hash")==signature and before.get("status") in ("verified","unchanged"):
-        print('{"status":"cached"}')
+        print(json.dumps(dict(status="cached",role=role,collector=release)))
         return 0
     client=progress.Client(audit.decode((root/"target.json").read_bytes()))
     if (before.get("status")=="pending" and before.get("data_hash")==signature
@@ -107,7 +107,7 @@ def deliver(root,folder,role,view,release,data,kwargs,status):
     audit.require(not (root/"STOP").exists() and not (root/("STOP-"+role)).exists(),"stopped")
     result=progress.publish(client,view,role,release,previous_hash=prior,**kwargs)
     native.save(state,{**record,**result,"reads":client.reads,"writes":client.writes})
-    print(json.dumps(dict(status=result["status"],program=status,role=role)))
+    print(json.dumps(dict(status=result["status"],program=status,role=role,collector=release)))
     return 0
 
 

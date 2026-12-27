@@ -243,7 +243,17 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     stage = clean_product(product)
     require(role == "engine" or stage is None, "role separation")
     end = iso(last_turn.get("end") if last_turn else None)
-    when = max(filter(None,[iso(a["last"]),end,iso(last["at"]) if last else None,
+    seen_check=at_stage=adoption=pin_at_check=None
+    for event in a.get("observed_boundaries",[]):
+        if event["collector"]!=release:
+            continue
+        at=iso(event["at"])
+        if event["kind"]=="observer_check" and at and version(event["pin"]):
+            seen_check,pin_at_check=at,version(event["pin"])
+        elif event["kind"]=="observer_stage" and at and seen_check and at>seen_check:
+            at_stage=at
+            adoption=dict(check=seen_check,stage=at_stage,ready=pin_at_check)
+    when = max(filter(None,[iso(a["last"]),end,iso(last["at"]) if last else None,seen_check,at_stage,
                             stage and stage["finished"],stage and stage["sealed"],stage and stage["delivered"]]),default=None)
     require(when and iso(a["first"]), "insufficient activity")
     payload = {
@@ -251,7 +261,8 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         "last_response":iso(a["last"]),"last_turn":option(last_turn["status"],STATUSES) if last_turn else "unknown",
         "last_turn_end":end,"pause":None,"budget_remaining":None,"product":stage,
         "management":{"output_at":iso(ready["at"]) if ready else None,"output_ready":version(ready["value"]) if ready else None,
-                      "role_adopted_collector":None,
+                      "role_adopted_collector":release if adoption else None,
+                      "role_check_at":seen_check,"role_use_pair":adoption,
                       "last_check":option(last["kind"],("ready","sync_failure")) if last else None,
                       "observer_release":option(program,CHECKS),"coordination_review":coordinator,
                       "last_program_output":option(outputs[-1]["value"],CHECKS) if outputs else None,"tickets":records},
@@ -276,6 +287,7 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         "creation_levels":{option(k,levels):number(v) for k,v in a["spawn_efforts"].items()},
         "turn_costs":{k:stats(a["by_turn_result"][k]) for k in STATUSES},
         "task_hints":{option(k,CATEGORIES):[number(v["calls"]),number(v["total"]) if v["calls"] else None] for k,v in a["categories"].items()},
+        "worker_hints":{k:sum(x["category_hint"]==k for x in a["agents"] if x["parent"]) for k in CATEGORIES if k!="lead"},
         "signals":{k:number(a["hints"][k]) if a["hints"][k] is not None else None for k in
                    ("three_errors","large_repeats","multi_actor","large_fingerprints","identical_after_first")},
         "coverage":{"indexed":number(a["threads"]),**{k:number(meta[k]) for k in ("with_usage","no_detail","snapshot_missing","reconciled","compactions","linked_tokens","snapshot_sum","thread_match")},

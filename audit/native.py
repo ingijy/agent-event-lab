@@ -165,6 +165,42 @@ def usage(db, tid, p, m, t):
     m["snapped"] = False
 
 
+def observer_output(db,tid,lane,item,t,uid):
+    """Narrow evidence of CLI use by this root. A matching JSON line alone is insufficient."""
+    raw=item.get("aggregated_output")
+    cmd=item.get("command")
+    cwd=item.get("cwd")
+    if (type(item.get("exit_code")) is not int or item["exit_code"]!=0 or not isinstance(cmd,list)
+            or not all(isinstance(x,str) for x in cmd) or not isinstance(cwd,str)
+            or not isinstance(raw,str) or len(raw)>1600 or '"collector"' not in raw):
+        return
+    try:
+        v=audit.decode(raw)
+        if not isinstance(v,dict) or v.get("role")!=lane or not audit.version(v.get("collector")):
+            return
+        folder=Path(cwd.removeprefix("\\\\?\\"))
+        if not folder.is_absolute() or folder!=ROOT.parent.parent or ROOT.parent.name!="versions":
+            return
+        # Fixed invocation in the documented installation. Ignore scripts, pipelines and echoed results.
+        if len(cmd)==3 and Path(cmd[0]).name.lower() in ("powershell.exe","pwsh.exe","pwsh","powershell") and cmd[1].lower()=="-command":
+            cmd=cmd[2].strip().split()
+        if cmd[:6]!=["python","-I","-B","-S","-X","utf8"] or len(cmd)!=12:
+            return
+        if cmd[6]!="guardian.py" or cmd[8:]!=["--root",".","--role",lane]:
+            return
+        op=cmd[7]
+        if op=="check" and v.get("scope")=="preferences_only" and v.get("base"):
+            audit.require(audit.version(v["base"]),"base")
+            pin=audit.sync_pin(v,lane,"live")["ready"]
+        elif op=="stage" and v.get("status") in ("cached","unchanged","verified"):
+            pin=None
+        else:
+            return
+        mark(db,tid,uid,"observer_"+op,t,value=json.dumps([v["collector"],pin]))
+    except (ValueError,KeyError,TypeError,AttributeError,RecursionError):
+        return
+
+
 def sync_output(db, tid, lane, item, t, uid):
     # Only exact, small program receipts from successful commands. Never store output.
     out = item.get("aggregated_output") or ""
@@ -177,7 +213,7 @@ def sync_output(db, tid, lane, item, t, uid):
             v = audit.decode(s)
             if not isinstance(v, dict) or not {"base", "ready", "options", "role", "status"} <= v.keys():
                 continue
-            if v.keys() - {"base", "observed", "ready", "options", "role", "status", "cached", "program_status", "behavior_changed", "scope", "reason"}:
+            if v.keys() - {"base", "observed", "ready", "options", "role", "status", "cached", "program_status", "behavior_changed", "scope", "reason","collector"}:
                 continue
             if v["role"] != lane or not audit.version(v["base"]):
                 continue
@@ -220,6 +256,7 @@ def completed(db, tid, lane, p, t, lead):
         mark(db, tid, uid, "command", end, max(0, end-begin), json.dumps(data))
         if lead:
             sync_output(db, tid, lane, item, end, uid)
+            observer_output(db,tid,lane,item,end,uid)
     elif kind == "FileChange":
         mark(db, tid, uid, "file_change", end, int(item.get("status") == "completed"))
 
