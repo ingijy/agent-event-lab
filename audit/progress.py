@@ -256,6 +256,9 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     when = max(filter(None,[iso(a["last"]),end,iso(last["at"]) if last else None,seen_check,at_stage,
                             stage and stage["finished"],stage and stage["sealed"],stage and stage["delivered"]]),default=None)
     require(when and iso(a["first"]), "insufficient activity")
+    # A stable observation clock. Re-querying unchanged evidence after six hours must not create a commit.
+    lower = native.ms(when) - 6*3600000
+    recent = [x for x in a["agents"] if x["parent"] and x["created"] and lower < native.ms(x["created"]) <= native.ms(when)]
     payload = {
         "schema":1,"role":role,"collector":release,"as_of":when,"first_response":iso(a["first"]),
         "last_response":iso(a["last"]),"last_turn":option(last_turn["status"],STATUSES) if last_turn else "unknown",
@@ -288,6 +291,8 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         "turn_costs":{k:stats(a["by_turn_result"][k]) for k in STATUSES},
         "task_hints":{option(k,CATEGORIES):[number(v["calls"]),number(v["total"]) if v["calls"] else None] for k,v in a["categories"].items()},
         "worker_hints":{k:sum(x["category_hint"]==k for x in a["agents"] if x["parent"]) for k in CATEGORIES if k!="lead"},
+        "recent_workers":dict(last_hours=6,linked=number(len(recent)),
+                              by_hint={k:sum(x["category_hint"]==k for x in recent) for k in CATEGORIES if k!="lead"}),
         "signals":{k:number(a["hints"][k]) if a["hints"][k] is not None else None for k in
                    ("three_errors","large_repeats","multi_actor","large_fingerprints","identical_after_first")},
         "coverage":{"indexed":number(a["threads"]),**{k:number(meta[k]) for k in ("with_usage","no_detail","snapshot_missing","reconciled","compactions","linked_tokens","snapshot_sum","thread_match")},
@@ -340,7 +345,36 @@ class Client:
         return doc,entry["sha"]
 
 
-def publish(client, view, role, release, *, previous_hash=None, **kwargs):
+def recover(client, role, pending):
+    """Recover an ambiguous PUT only when current and pinned bytes match our exact local intent."""
+    client.private()
+    doc, oid = client.get(role,BRANCH)
+    known = pending.get("confirmed")
+    if doc is None:
+        require(not known and not pending.get("previous_hash") and not pending.get("put_commit"),
+                "previously confirmed file disappeared")
+        return None
+    if known and known["data_hash"]==audit.fingerprint(doc["data"]) and known["blob"]==oid:
+        require(not pending.get("put_commit"),"confirmed write is no longer current")
+        return known
+    require(pending["document_hash"]==audit.fingerprint(doc) and pending["data_hash"]==audit.fingerprint(doc["data"]),
+            "different writer while pending")
+    commit=pending.get("put_commit")
+    if commit:
+        require(version(commit) and pending["put_blob"]==oid,"unexpected pending object")
+    else:
+        # A timeout during the write itself can leave no receipt. Pin the head before re-reading.
+        ref=client.call(client.prefix+"/git/ref/heads/"+BRANCH)
+        require(ref["ref"]=="refs/heads/"+BRANCH and ref["object"]["type"]=="commit","branch moved")
+        commit=version(ref["object"]["sha"])
+        require(commit,"missing readback revision")
+    require(client.get(role,commit)==(doc,oid),"recovery readback mismatch")
+    require(iso(doc["sent_at"]), "missing send time")
+    return dict(role=role, status="verified", commit=commit, blob=oid, synced=doc["sent_at"],
+                data_hash=pending["data_hash"],previous_hash=pending.get("previous_hash"),recovered=True)
+
+
+def publish(client, view, role, release, *, previous_hash=None, previous_blob=None, checkpoint=None, **kwargs):
     """One role per file, optimistic blob precondition, immutable commit read-back, no automatic conflict retry."""
     data=compact(view,role,release,**kwargs)
     cov=data["coverage"]
@@ -349,10 +383,14 @@ def publish(client, view, role, release, *, previous_hash=None, **kwargs):
             "hold incomplete sample")
     client.private()
     previous,oid=client.get(role,BRANCH)
+    require(previous or not previous_hash,"do not recreate a missing tracked stream")
+    if previous_blob:
+        require(oid==previous_blob,"unconfirmed change to remote object")
     if previous:
         before=previous["data"]
         if data==before:
             return dict(status="unchanged",blob=oid,synced=previous.get("sent_at"))
+        require(checkpoint is None or previous_hash, "missing local receipt for an existing stream")
         require(iso(before["as_of"])<=data["as_of"] and before["development"]["calls"]<=data["development"]["calls"]
                 and before["coverage"]["indexed"]<=cov["indexed"] and before["first_response"]==data["first_response"]
                 and before["from"]==data["from"],"stale or changed scope")
@@ -369,9 +407,13 @@ def publish(client, view, role, release, *, previous_hash=None, **kwargs):
     if oid:
         body["sha"]=oid
     client.private()
+    if checkpoint:
+        checkpoint(document_hash=audit.fingerprint(doc))
     put=client.call(client.prefix+"/contents/"+path,body)
     commit=version(put["commit"]["sha"])
-    require(commit and put["content"]["path"]==path,"write receipt")
+    require(commit and put["content"]["path"]==path and version(put["content"]["sha"]),"write receipt")
+    if checkpoint:
+        checkpoint(put_commit=commit,put_blob=put["content"]["sha"])
     check,blob=client.get(role,commit)
     require(check==doc and blob==put["content"]["sha"],"readback mismatch")
     return dict(status="verified",commit=commit,blob=blob,synced=doc["sent_at"])

@@ -289,14 +289,14 @@ def result(db, tid, line, t):
         if isinstance(x, list):
             x = (x or [{}])[0].get("text","")
         s = str(x)
-        if "limit" in s and "failed" in s:
-            state = "limit"
-        elif "already" in s or "failed" in s or "error" in s:
-            state = "rejected"
-        elif found[0] == "spawn_agent" and re.fullmatch(r'\{"task_name":"/[\w/-]+"\}', s):
+        if found[0] == "spawn_agent" and re.fullmatch(r'\s*\{\s*"task_name"\s*:\s*"/[\w/-]+"\s*\}\s*', s):
             state = "created"
         elif found[0] == "followup_task" and s == "":
             state = "accepted"
+        elif re.fullmatch(r"[\w-]+ [\w-]+ failed: agent thread limit reached", s, re.I):
+            state = "limit"
+        elif re.fullmatch(r"agent [\w-]+ \x60[^\r\n\x60]+\x60 already exists", s, re.I):
+            state = "rejected"
     db.execute("UPDATE actions SET done=?,state=? WHERE tid=? AND id=? AND done IS NULL", (t, state, tid, uid))
 
 
@@ -379,6 +379,11 @@ def parse(db, tid, lane, parent, line, m):
         m.pop("tentative",None)
         db.execute("INSERT OR IGNORE INTO turns VALUES(?,?,?,NULL,'open',NULL)", (tid, turn, t))
     elif k in (b"task_complete", b"turn_aborted", b"task_failed"):
+        # Short-lived forks can end before a usage record. Only promote a matching
+        # pending start after this thread has become active; keep missing usage null.
+        pending = m.pop("tentative",None)
+        if pending and pending.get("turn")==turn and p.get("turn_id") and m.get("identified"):
+            db.execute("INSERT OR IGNORE INTO turns VALUES(?,?,?,NULL,'open',NULL)", (tid,turn,pending["at"]))
         err = p.get("error") or {}
         why = err.get("codex_error_info") if isinstance(err, dict) else None
         reason = "quota" if why == "usage_limit_exceeded" else "other" if err else None

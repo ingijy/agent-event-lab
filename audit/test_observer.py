@@ -55,6 +55,8 @@ class Fake(progress.Client):
         self.lookups=0
 
     def call(self,path,body=None):
+        if path==self.prefix+"/git/ref/heads/"+progress.BRANCH:
+            return {"ref":"refs/heads/"+progress.BRANCH,"object":{"sha":"d"*40,"type":"commit"}}
         if path==self.prefix:
             self.lookups+=1
             return dict(private=self.allowed and (not self.race or self.lookups==1),visibility="private",id=12345,full_name=self.repo)
@@ -70,7 +72,7 @@ class Fake(progress.Client):
             self.slots[filename]=row
             return dict(commit=dict(sha="d"*40),content=row)
         raw=self.slots.get(filename)
-        return dict(raw,sha="e"*40) if raw and self.mismatch else raw
+        return dict(raw,sha="e"*40) if raw and self.mismatch and "?ref="+progress.BRANCH not in path else raw
 
 
 class Observer(unittest.TestCase):
@@ -285,6 +287,128 @@ class Observer(unittest.TestCase):
         self.assertEqual(progress.publish(f,v,"engine",READY,program="review_required",previous_hash=prior)["status"],"verified")
         with self.assertRaises(ValueError):
             progress.publish(f,v,"engine",READY,program="unchanged",previous_hash=prior)
+
+    def send(self, client, rev):
+        view=self.scan()
+        packed=progress.compact(view,"engine",rev)
+        with patch.object(progress,"Client",return_value=client):
+            return boundary.deliver(self.root,self.root,"engine",view,rev,packed,{},"unknown")
+
+    def test_pending_write_can_recover_before_next_distinct_update(self):
+        client=Fake()
+        (self.root/"target.json").write_bytes(b"{}")
+        self.assertEqual(self.send(client,READY),0)
+        receipt=self.root/"delivery.json"
+        first=audit.decode(receipt.read_bytes())
+        client.mismatch=True
+        with self.assertRaises(ValueError):self.send(client,"b"*40)
+        self.assertEqual(client.writes,2)
+        pending=audit.decode(receipt.read_bytes())
+        self.assertEqual(pending["status"],"pending")
+        self.assertEqual(pending["confirmed"]["commit"],first["commit"])
+        self.assertEqual(self.send(client,"b"*40),1)
+        client.mismatch=False
+        self.assertEqual(self.send(client,"f"*40),0)
+        self.assertEqual(client.writes,3)
+        self.assertEqual(audit.decode(receipt.read_bytes())["previous_hash"],pending["data_hash"])
+        self.assertEqual(self.send(client,"f"*40),0)
+        self.assertEqual(client.writes,3)
+
+    def test_disconnect_during_put_and_foreign_writer(self):
+        f=Fake()
+        (self.root/"target.json").write_bytes(b"{}")
+        self.send(f,READY)
+        put=f.call
+        def disconnect(path,body=None):
+            result=put(path,body)
+            if body:raise OSError("response lost")
+            return result
+        with patch.object(f,"call",side_effect=disconnect):
+            with self.assertRaises(OSError):self.send(f,"d"*40)
+        saved=(self.root/"delivery.json").read_bytes()
+        name="management/engine.metrics.json"
+        original=f.slots[name]
+        # Another writer with the same observer id but a different submission time.
+        doc=audit.decode(base64.b64decode(original["content"]))
+        doc["sent_at"]=T0
+        f.slots[name]=dict(original,content=base64.b64encode(audit.canonical(doc).encode()).decode())
+        with self.assertRaises(ValueError):self.send(f,"e"*40)
+        self.assertEqual(f.writes,2)
+        self.assertEqual((self.root/"delivery.json").read_bytes(),saved)
+        f.slots[name]=original
+        self.assertEqual(self.send(f,"e"*40),0)
+        self.assertEqual(f.writes,3)
+
+    def test_failed_before_put_preserves_previous_and_cannot_recreate_missing_remote(self):
+        f=Fake()
+        (self.root/"target.json").write_bytes(b"{}")
+        self.send(f,READY)
+        f.conflict=True
+        with self.assertRaises(ValueError):self.send(f,"d"*40)
+        f.conflict=False
+        self.assertEqual(self.send(f,"e"*40),0)
+        self.assertEqual(f.writes,2)
+        f.slots.clear()
+        with self.assertRaises(ValueError):self.send(f,"f"*40)
+        self.assertEqual(f.writes,2)
+
+    def test_guard_before_reading_any_role_snapshot(self):
+        folder=self.root/"engine"
+        folder.mkdir()
+        (folder/"local.json").write_text(json.dumps(dict(role="engine",scope=self.scope)))
+        lock=sqlite3.connect(folder/"writer.sqlite3")
+        try:
+            lock.execute("BEGIN IMMEDIATE")
+            with patch.object(boundary,"update",side_effect=AssertionError("read before lock")):
+                for op in ("stage","preview","check"):
+                    with self.assertRaises(sqlite3.OperationalError):
+                        boundary.execute(self.root,op,"engine","current",False)
+        finally:lock.close()
+
+    def test_check_failure_cannot_reuse_last_valid_status(self):
+        root=self.root/"engine"
+        root.mkdir()
+        release="c"*40
+        (root/"local.json").write_text(json.dumps(dict(role="engine",scope=self.scope)))
+        original=dict(ready="a"*40,role="engine",program_status="unchanged",status="cached",release=release)
+        native.save(root/"preferences.json",original)
+        with patch.object(boundary,"HERE",self.root/release):
+            self.assertEqual(boundary.execute(self.root,"check","engine","current",False),2)
+        data,_=boundary.report(root,self.scan(),"engine",release,{},"unknown")
+        cfg=data["management"]["coordination_review"]
+        self.assertEqual((cfg["ready"],cfg["program_status"],cfg["read"]),("a"*40,"local_error","keep_previous"))
+
+    def test_structured_success_takes_priority_over_failure_words_in_names(self):
+        with self.a.open("ab") as f:
+            for j,body in enumerate(['{"task_name":"/root/error_analysis"}','{"task_name":"/root/failed_limit"}',
+                    '{"task_name":"/root/already_done"}',"Agent spawn failed: agent thread limit reached",
+                    "agent name "+chr(96)+"demo"+chr(96)+" already exists","unknown error annotation"]):
+                f.write(line("response_item",7,type="function_call",name="spawn_agent",arguments="{}",call_id=str(j)))
+                f.write(line("response_item",8,type="function_call_output",call_id=str(j),output=body))
+        data=self.scan()["lanes"]["engine"]["dispatch"]["spawn_agent"]
+        self.assertEqual(data["states"],dict(created=3,limit=1,rejected=1,returned=1))
+
+    def test_inherited_settings_short_child_turn_without_response(self):
+        self.b.write_bytes(top(B,A)+top(A)+start(A)+start(B,5,"short")+
+                           line("event_msg",6,type="turn_aborted",turn_id="short"))
+        row=self.scan()["lanes"]["engine"]["agents"][1]
+        self.assertEqual(len(row["turns"]),1)
+        self.assertEqual(row["turns"][0]["status"],"aborted")
+        self.assertEqual(row["usage"]["calls"],0)
+        self.assertIsNone(row["usage"]["total"])
+
+    def test_recent_workers_are_counted_by_creation_not_reuse(self):
+        ts=native.ms(T0)
+        self.src.execute("UPDATE threads SET created_at_ms=? WHERE id=?",(ts+4200,B))
+        self.src.commit()
+        report=progress.compact(self.scan(),"engine",READY)
+        self.assertEqual(report["recent_workers"]["linked"],1)
+        self.assertEqual(report["recent_workers"]["last_hours"],6)
+        with self.b.open("ab") as f:
+            f.write(start(B,8,"second")+call(B,9,"next",5,14,"second").replace(b"01:00:09",b"07:00:09"))
+        row=progress.compact(self.scan(),"engine",READY)
+        self.assertEqual(row["recent_workers"]["linked"],0)
+        self.assertEqual(row["dispatch"]["linked"],1)
 
     def test_live_ledger_readonly_and_role_conflict(self):
         from test_audit import STATE,TICKET,SYNC
