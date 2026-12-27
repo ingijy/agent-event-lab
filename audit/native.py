@@ -278,8 +278,37 @@ def action(db, tid, p, t):
     db.execute("INSERT OR IGNORE INTO actions VALUES(?,?,?,?,NULL,NULL,?)", (tid, digest(p["call_id"]), name, t, extra))
 
 
-def result(db, tid, line, t):
-    # Output text, including terminal logs, stays opaque except structured spawn acknowledgements.
+def footprint(line, t, meta):
+    """Bounded aggregate only. Do not retain text, images, identifiers, paths or fingerprints."""
+    info = meta.setdefault("returns_v1", dict(first=t, frames=0, images=0, with_images=0,
+                           text_chars=0, large_text=0, truncated=0, text_unknown=0))
+    info["frames"] += 1
+    images = line.count(b'"type":"input_image"')
+    info["images"] += images
+    info["with_images"] += int(bool(images))
+    if images or len(line) > 256 * 1024:
+        info["text_unknown"] += 1
+        return
+    try:
+        raw = json.loads(line)["payload"]["output"]
+        if isinstance(raw, str):
+            parts = [raw]
+        elif isinstance(raw, list) and all(isinstance(x,dict) and x.get("type") in ("text","input_text")
+                                           and isinstance(x.get("text"),str) for x in raw):
+            parts = [x["text"] for x in raw]
+        else:
+            info["text_unknown"] += 1
+            return
+        chars = sum(map(len,parts))
+        info["text_chars"] += chars
+        info["large_text"] += int(chars >= 8000)
+        info["truncated"] += int(any("Warning: truncated output" in s[:250] for s in parts))
+    except (ValueError, KeyError, TypeError, RecursionError):
+        info["text_unknown"] += 1
+
+
+def result(db, tid, line, t, meta=None):
+    # Account for size only. Extract state for short, structured spawn acknowledgements.
     key = re.search(rb'"call_id":"([^"]+)"', line[:512])
     if not key:
         return
@@ -301,7 +330,9 @@ def result(db, tid, line, t):
             state = "limit"
         elif re.fullmatch(r"agent [\w-]+ \x60[^\r\n\x60]+\x60 already exists", s, re.I):
             state = "rejected"
-    db.execute("UPDATE actions SET done=?,state=? WHERE tid=? AND id=? AND done IS NULL", (t, state, tid, uid))
+    updated=db.execute("UPDATE actions SET done=?,state=? WHERE tid=? AND id=? AND done IS NULL", (t, state, tid, uid))
+    if updated.rowcount and meta is not None and found[0] in ("exec","wait"):
+        footprint(line,t,meta)
 
 
 def parse(db, tid, lane, parent, line, m):
@@ -371,7 +402,7 @@ def parse(db, tid, lane, parent, line, m):
             mark(db, tid, last[0], "near_compaction", last[1], last[2])
         return
     if k in (b"function_call_output", b"custom_tool_call_output"):
-        result(db, tid, line, t)
+        result(db, tid, line, t, m)
         return
     p = json.loads(line)["payload"]
     turn = digest(p.get("turn_id"))

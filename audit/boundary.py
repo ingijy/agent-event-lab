@@ -56,6 +56,8 @@ def report(folder,view,role,release,profile,notice):
                current_package=package,last_turn=view["lanes"][role]["agents"][0]["turns"][-1:] or None,
                status="hold",recheck=["authority","pause","budget","goal","candidate","criteria","inflight",
                "sequence","pending_vs_artifacts","pinned_rules","prior_receipts"])
+    local["local_returns"] = view["lanes"][role].get("local_returns")
+    local["read_order"] = ["version_and_changes","selected_fields","exceptions","visual_if_needed"]
     native.save(folder/"handover.json",local)
     return progress.compact(view,role,release,**kwargs),kwargs
 

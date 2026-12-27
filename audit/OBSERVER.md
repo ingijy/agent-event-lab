@@ -51,6 +51,23 @@ python -I -B -S -X utf8 guardian.py status --root .
 
 首次 CURRENT 写 initial。程序仅在当前版本与预期相同且本机证据匹配时原子切换。原票应在其固定环境完成。每次执行重新验文件。损坏时只有可核实的上次批准版可作为后备，后备不发阶段更新。已确认版本有问题时在边界执行 `python -I -B -S -X utf8 guardian.py rollback --root . --previous CURRENT`，核对 status。没有上版就停用新入口并保留旧工具。无需重写分支历史。
 
+## 日常查验尽量少读
+
+派工附本侧允许的版本、待判断的问题、字段或行号。交回时给改动、分母、失败项和可查证据。相同输入和判据已有人验证时，复用对应的结果。独立盲审、预设对照、跨版本复测和必要的性能采样仍按原要求执行。接手先核对当前实物与交付，关键证据不全时展开原件。
+
+按需使用独立的只读小工具 [focus.py](focus.py)。它和测试都不在引导程序自动下载的清单内。仅使用本地逐项审过、来源和摘要已核实的副本。没有网络、自动扫描或共享缓存。只对本侧明确获准的普通文件运行，敏感材料和盲评隔离限制照旧。输出留在本侧。
+
+~~~text
+python -I -B -S -X utf8 focus.py result.json --get /summary/total --get /summary/missed
+python -I -B -S -X utf8 focus.py check.log --find ERROR --context 2
+python -I -B -S -X utf8 focus.py module.py --lines 51 76
+python -I -B -S -X utf8 focus.py next.png --before prior.png
+~~~
+
+仅查摘要可省略选项。上次同一问题已有结论时用 `--known` 加完整小写 SHA-256 跳过相同字节。换问题直接点取所需字段。文件上限 8 MiB，行号从 1 开始，字段按 JSON Pointer 选取。默认 2600 字符，`partial=true` 或退出 3 说明不全，缩小选择或按需展开。退出 2 说明读取或定位失败。无匹配不等于没有错误，字节相同不等于判据相同。使用数据对照结果，只有需要判断裁切、遮挡、顺序、可读性等体验时再看对应画面。
+
+本侧 handover.json 的 local_returns 为本地增量诊断。first 是本次可计的最早时间，lead 和 children 分开。只统计本版开始观察到的 exec 与 wait 工具返回，旧索引不补扫。frames 为返回次数，images 和 with_images 分别为标准图片项和带图返回次数。带图、超过 256 KiB 或格式未知的返回计入 text_unknown，其他按 text_chars 记录字符数，large_text 统计至少 8000 字符的次数，truncated 为包含截断提示的次数。未知不填零。不留文本、图片、路径或图片摘要，不随进度上传此字段。以上只提示检查，不能折算账单或直接判定浪费。
+
 ## 读懂证据
 
 - [native.py](native.py) 对本机匹配格式的元数据做短时只读事务，按确认根及父子关系选择文件。只解析允许的事件，排除继承记录。逐响应去重，对账单次、累计与最后快照。仍是尽力记录，不能替代服务端账单。记录里的上下文档位不保证每笔后端执行档位。相关字段见 [Codex 版本示例](https://github.com/openai/codex/blob/def35dcf1e9d26e96d542cbe87d9db15d088cb6b/codex-rs/protocol/src/protocol.rs#L2652-L2696)。本地内部格式随版本变化，变更后需复验。

@@ -112,6 +112,30 @@ class Observer(unittest.TestCase):
         view["coverage"]={k:self.stats[k] for k in ("partial","missing","detached")}
         return view
 
+    def test_local_only_incremental_return_counts(self):
+        old=self.scan()
+        self.assertIsNone(old["lanes"]["engine"]["local_returns"])
+        def frame(uid,items):
+            req=line("response_item",8,type="custom_tool_call",name="exec",call_id=uid)
+            res=line("response_item",9,type="custom_tool_call_output",call_id=uid,output=items)
+            return req+res+res
+        with self.a.open("ab") as f:
+            f.write(frame("long",[dict(type="input_text",text="Warning: truncated output "+LEAK*530)]))
+            f.write(frame("big","x"*270000))
+        with self.b.open("ab") as f:
+            f.write(frame("pic",[dict(type="input_image",image_url=LEAK)]*2))
+        now=self.scan()
+        stats=now["lanes"]["engine"]["local_returns"]
+        lead=stats["lead"]
+        self.assertEqual((lead["frames"],lead["large_text"],lead["truncated"],lead["text_unknown"]),(2,1,1,1))
+        self.assertEqual((stats["children"]["images"],stats["children"]["with_images"]),(2,1))
+        self.assertEqual(self.scan(),now)
+        self.assertEqual(self.stats["bytes"],0)
+        self.assertNotIn(LEAK.encode(),self.path.read_bytes())
+        second=copy.deepcopy(now)
+        second["lanes"]["engine"].pop("local_returns")
+        self.assertEqual(progress.compact(now,"engine",READY),progress.compact(second,"engine",READY))
+
     def test_scope_resume_and_fork(self):
         first=self.scan()
         a=first["lanes"]["engine"]

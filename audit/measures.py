@@ -117,11 +117,18 @@ def summarize(db, nodes, since):
             else:
                 delivery[child].append(t)
         tool_stats = collections.Counter()
+        footprint = {key:collections.Counter() for key in ("lead","children")}
+        starts = []
         config = collections.Counter()
         for tid,lane,parent,cat,created,encoded in rows:
             if side != lane:
                 continue
             m = json.loads(encoded)
+            obs = m.get("returns_v1")
+            if obs:
+                starts.append(obs["first"])
+                for k in ("frames","images","with_images","text_chars","large_text","truncated","text_unknown"):
+                    footprint["children" if parent else "lead"][k] += obs[k]
             for k in ("foreign","bad_usage","dup_usage","counter_gaps","inherited","unparsed"):
                 errors[k] += m[k]
             if tid not in nodes:
@@ -228,6 +235,7 @@ def summarize(db, nodes, since):
                            observed_boundaries=used,
                            hourly=groups(samples, lambda c:stamp(c[0])[:13]),by_turn_result=by_status,dispatch=issued,
                            child_config=dict(config),spawn_efforts=dict(collections.Counter(v[1] for v in start_info.values())),
+                           local_returns=dict(first=stamp(min(starts)),**footprint) if starts else None,
                            quality=dict(errors),tools=dict(tool_stats),meter=dict(meter),receipt_ms=distribution(lag),
                            finished_windows=sweep(lane_windows),worker_windows=sweep(worker_windows),after=sweep(spans),hints=hints(commands))
     return dict(schema=1,since=stamp(since),lanes=views,combined=sweep(all_windows))
