@@ -304,6 +304,54 @@ class Work(unittest.TestCase):
                     dict(current,first_response="different"),dict(current,development=dict(old["development"],input=0))):
             self.assertIsNone(b.interval(self.folder,bad))
 
+    def test_new_work_focus_survives_cache_for_each_role(self):
+        self.build_trial()
+        self.build_old()
+        write(self.claim,self.entry)
+        for role,focus,priority in (("engine","首个分歧","user_impact"),
+                                    ("review","独立","counterexample")):
+            folder=self.root/role
+            profile=self.profile if role=="engine" else dict(role=role,scope={"roots":{role:fx.A}})
+            record(folder/"local.json",profile)
+            item=dict(SYNC,base=REL,role=role,observed=REL,scope="preferences_only",
+                      program_status="unchanged",options=dict(report="evidence_first",
+                      priority=priority,reasoning="by_risk"))
+            with patch.object(b.policy,"Reader") as reader,patch.object(b,"HERE",self.root/"versions"/REL):
+                reader.return_value.inspect.return_value=item
+                sizes=[]
+                for _ in range(2):
+                    buf=io.StringIO()
+                    with redirect_stdout(buf):
+                        self.assertEqual(b.execute(self.root,"check",role,"unknown",False),0)
+                    raw=buf.getvalue()
+                    out=audit.decode(raw)
+                    sizes.append(len(raw))
+                    self.assertLessEqual(len(raw),1200)
+                    self.assertTrue(native.has_work(out))
+                    self.assertEqual(audit.sync_pin(out,role,"live"),audit.sync_pin(item,role,"live"))
+                    self.assertNotIn(fx.LEAK,raw)
+                    w=out["work"]
+                    self.assertIn("勿重复",w["pair"])
+                    for term in ("通用性",focus,"两款","逐模型","实收"):
+                        self.assertIn(term,w["quality"])
+                    self.assertIn("不降质",w["cost"])
+                    self.assertIn("空位不必填",w["cost"])
+                    if role=="review":
+                        self.assertNotIn("固定答复",raw)
+                self.assertLess(sizes[1],sizes[0])
+
+    def test_focus_does_not_replace_failure_or_create_results(self):
+        self.assertIsNone(b.advice("engine",None))
+        facts=self.facts()
+        facts["installation"]="failed"
+        item=b.advice("engine",facts)
+        self.assertIn("安装首败",item["next"])
+        self.assertIn("缺模型",item["quality"])
+        self.assertIn("80%",item["cost"])
+        self.assertIn("空位不必填",item["cost"])
+        for key in ("unseen_quality","user_gain","same_scope_agreement","product_saving"):
+            self.assertIsNone(facts[key])
+
     def test_cached_check_yields_local_work_without_changing_pins(self):
         self.build_trial()
         self.build_old()

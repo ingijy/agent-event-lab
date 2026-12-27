@@ -394,13 +394,17 @@ def advice(role, facts):
             step+="。核旧题未通过或存疑项"
         elif facts["old_batch"]=="verify":
             step+="。旧题记录需复核"
-        goal="优先减少漏收、误扰和接入负担，核插话与撤权。原交付说明哪一步由错转对，另报未见输入分母与失败。"
+        goal=("新任务优先通用性。换说法、用户和来源，查意图、规则生效与实收的首个分歧，修共因，勿为原句打补丁。"
+              "核插话、撤权、接入，报旧错转对与未见输入的分母、失败和退步。")
     else:
         step=("沿用原领取与判据，独立查实收、时序、权限与接入，盲题隔离" if state=="claimed" else
               "按原授权独立查实收、时序、权限与接入，先查本侧已验范围，保留盲测")
-        goal="原回执分开旧例与未见输入，列实收分母、失败与适用范围。只比较同包同项的结论。"
+        goal=("新任务优先通用性。独立换说法、用户和来源，查规则生效、例外与撤权后的逐项实收。"
+              "只比同包同项，分列旧例与未见输入的分母、失败、退步和适用范围。")
+    goal+="复用有效证据，同包同流用两款获准本地模型小测，逐模型查退步，缺模型标未测。"
     window=facts["interval"]
-    cost="只取关键字段，保留必要复测。研发另计，赛题同条件分场景、并发1/2核节省80%目标。须用户受益且质量不退。"
+    cost=("先做最能改变验收判断的事，空位不必填。先查关键字段，不降质，保留必要复测。"
+          "研发另计，赛题同模型对逐条基线，分场景、并发1/2核节省80%及漏报、误扰与延迟。")
     if window:
         delta=window["old_input_delta"]
         if delta and any(r["lost"] or r["new_fail"] for r in delta.values()):
@@ -415,8 +419,11 @@ def advice(role, facts):
     return dict(pair=pair,next=step,quality=goal,cost=cost)
 
 
-def shorter(work):
-    return dict(work,quality="沿用原授权，核实收与未见输入。",cost="只补缺口，保留独立复测。")
+def shorter(work,role):
+    # A fresh session can hit the cache. Keep the task priority in both paths.
+    focus=("换表达和来源查首个分歧" if role=="engine" else "独立换批，隔离盲题")
+    return dict(work,quality=f"新任务优先通用性。{focus}，两款获准本地模型同流小测，逐模型核实收和退步，缺项未知。",
+                cost="只补验收缺口，空位不必填，不降质，保留独立复测。")
 
 
 def emit(result,work=None):
@@ -528,7 +535,7 @@ def observe(root,folder,action,role,notice,fallback):
                     try:
                         previous=audit.decode(small(prefs))
                         if previous.get("brief_key")==key:
-                            work=shorter(work)
+                            work=shorter(work,role)
                     except BAD:
                         pass
                 saved["brief_key"]=key
@@ -557,7 +564,7 @@ def deliver(root,folder,role,view,release,data,kwargs,status,work=None,compariso
                   "wrong delivery record")
     signature=audit.fingerprint(data)
     if before.get("data_hash")==signature and before.get("status") in ("verified","unchanged"):
-        emit(dict(status="cached",role=role,collector=release),shorter(work) if work else None)
+        emit(dict(status="cached",role=role,collector=release),shorter(work,role) if work else None)
         return 0
     client=progress.Client(audit.decode((root/"target.json").read_bytes()))
     if (before.get("status")=="pending" and before.get("data_hash")==signature
