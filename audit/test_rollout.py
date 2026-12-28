@@ -120,6 +120,10 @@ class Rollout(unittest.TestCase):
         self.assertEqual(check(**interval),"covered_output")
         self.assertEqual(check(**dict(interval,arrivals=1)),"unknown")
         self.assertEqual(check(**dict(interval,cases=0)),"unknown")
+        dataset=dict(interval,kind="dataset",valid=7)
+        self.assertEqual(check(**dataset),"unknown")
+        self.assertEqual(check(**dataset,valid_added=0),"unknown")
+        self.assertEqual(check(**dataset,valid_added=1),"covered_output")
         with self.assertRaises(ValueError):
             check(**dict(interval,covered_from=at(0)))
 

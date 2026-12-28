@@ -814,7 +814,8 @@ def rollout(data,role,target,*,ready=None,since=None):
             out["install"]="delivered"
     else:
         if any(r.get("open_at_start")==r.get("arrivals")==0 and r.get("cases",0)>0
-               and r.get("kind") in ("replay","dataset","scorer","evaluation")
+               and (r.get("kind") in ("replay","scorer","evaluation") or
+                    (r.get("kind")=="dataset" and 0<r.get("valid_added",0)<=r.get("valid",0)<=r["cases"]))
                and r.get("started") and checked<=iso(r["started"])<iso(r["at"]) for r in rows):
             out["independent"]="covered_output"
         obs=m.get("review_wait") or {}
