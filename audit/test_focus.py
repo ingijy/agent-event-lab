@@ -11,6 +11,28 @@ import focus
 
 
 class Focus(unittest.TestCase):
+    def test_changed_fields_do_not_return_the_baseline_or_unchanged_text(self):
+        a={"description":"unchanged"*500,"n":0,"prior":"old-only","ok":True,"unknown":None}
+        b=dict(a,n=False,prior="now",ok=True)
+        selection=dict(before=focus.encode(a).encode(),fields=["/description","/n","/prior","/unknown"],changed_only=True)
+        out=focus.view(focus.encode(b).encode(),**selection)
+        self.assertEqual((out["requested"],out["changed"],out["partial"]),(4,2,False))
+        self.assertIs(out["items"][0][1],False)
+        self.assertEqual(out["items"][1],["/prior","now"])
+        self.assertNotIn("old-only",focus.encode(out))
+        self.assertNotIn("unchangedunchanged",focus.encode(out))
+        self.assertEqual(focus.view(selection["before"],**selection)["items"],[])
+        b["description"]="changed"*600
+        self.assertTrue(focus.view(focus.encode(b).encode(),**selection)["partial"])
+
+    def test_changed_fields_fail_closed_on_missing_or_ambiguous_evidence(self):
+        for old,new in ((b'{}',b'{}'),(b'{"n":1}',b'{}'),(b'{}',b'{"n":null}'),
+                        (b'{"n":0,"n":0}',b'{"n":0}'),(None,b'{"n":1}')):
+            with self.assertRaises((KeyError,ValueError)):
+                focus.view(new,before=old,fields=["/n"],changed_only=True)
+        with self.assertRaises(ValueError):
+            focus.view(b'{}',before=b'{}',changed_only=True)
+
     def test_access_time_only_versus_changed_content(self):
         with tempfile.TemporaryDirectory() as tmp:
             p=Path(tmp).resolve()/"one"

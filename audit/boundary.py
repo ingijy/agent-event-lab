@@ -343,7 +343,12 @@ def evidence(folder, role, profile, package, identity,comparison=None):
                 old_status="recorded"
         except BAD:
             old_status="verify"
-    return dict(exchange=route,installation=package and package["result"],batch=batch,trial=trial,
+    # Derive a local resume hint from already verified metadata. Never infer a new candidate
+    # from edits, reopen an archive, or treat the display prefix as full identity.
+    current=progress.clean_product(package) if role=="engine" and package else None
+    return dict(exchange=route,installation=current and current["result"],batch=batch,trial=trial,
+                package_label=(current["version"]+"/"+current["archive"][:8]) if current else None,
+                bound_checks=current and current["direct_links"],delivered=bool(current and current["delivered"]),
                 regression=past,old_batch=old_status,shared_step=comparison.get("shared_step"),
                 interval=None,user_gain=None,unseen_quality=None,same_scope_agreement=None,product_saving=None)
 
@@ -353,19 +358,29 @@ def advice(role, facts):
     if not facts:
         return None
     state=facts["exchange"]
-    pair={"no_open":"未识别在途交接，核原记录","submitted":"有提交，领取待核",
-          "claimed":"同包已领，未见结论，勿重复提交或领取","other_package":"交接与现包不同，分开处理",
-          "replied":"同包有回执，逐项核对判据与实收","revision":"同包反馈待修，核最小反例",
-          "verify":"先核目标和交接，勿套用旧结论"}[state]
+    pair={"no_open":"在途待核","submitted":"已交，领取待核",
+          "claimed":"已领，勿重复提交或领取","other_package":"另包分核",
+          "replied":"有回执，核判据与实收","revision":"反馈待修，核反例",
+          "verify":"核目标与交接，勿套旧结论"}[state]
     if role=="engine":
         inst=facts["installation"]
         trial=facts["trial"]
+        if facts.get("package_label"):
+            pair=facts["package_label"]+" "+pair
         if state=="revision":
-            step="优先复现反馈，保留首败，修后同条件回归并换批"
+            step="复现反馈并保留首败，修后同条件回归并换批"
         elif inst=="failed":
-            step="先查安装首败，按差异修复，保留重验"
+            step="查安装首败，先核共用记录、版本与时序，修后重验"
+        elif inst=="incomplete" and facts.get("bound_checks")==1:
+            step="验装1/2，核在途和原回执，同条件只补缺项"
         elif inst!="checks_passed":
-            step="先核同包安装与已有收据，缺证才补"
+            step="验装证据不足，核原件。开发按影响测，交付候选再全验"
+        elif facts.get("bound_checks")!=2:
+            step="验装2/2，先核两份回执是否绑定同包"
+        elif not facts.get("delivered"):
+            step="验装2/2，仅核交付回执，勿因缺回执重装"
+        elif facts["batch"]=="verify":
+            step="验装2/2，采集记录异常，先核绑定与时序"
         elif trial:
             count=trial["matching_input_files"]
             note=("输入待核" if count is None else f"{count}/2份沿用旧输入，分开计" if count else "两份输入已换")
@@ -373,7 +388,7 @@ def advice(role, facts):
             step+=("按约定复用首轮查实收，采齐不算通过" if facts["batch"]=="recorded"
                    else "先查不完整组，勿重跑已齐组或提前开判")
         else:
-            step="验装2/2，先核封存批次和实收，缺证才补"
+            step="验装2/2，同包同条件复用"
         old=facts["regression"]
         if old and old["both_fixed"]:
             where=f"第{facts['shared_step']}步" if facts["shared_step"] else ""
@@ -382,17 +397,16 @@ def advice(role, facts):
             step+="。核旧题未通过或存疑项"
         elif facts["old_batch"]=="verify":
             step+="。旧题记录需复核"
-        goal=("新任务优先通用性。换说法、用户和来源，查意图、规则生效与实收的首个分歧，修共因，勿为原句打补丁。"
-              "核插话、撤权、接入，报旧错转对与未见输入的分母、失败和退步。")
+        goal=("通用性。换用户、说法、来源查实收首个分歧及撤权。"
+              "按影响测，核心回归。候选预检后双验装，演示、文档、录屏同源。")
     else:
-        step=("沿用原领取与判据，独立查实收、时序、权限与接入，盲题隔离" if state=="claimed" else
-              "按原授权独立查实收、时序、权限与接入，先查本侧已验范围，保留盲测")
-        goal=("新任务优先通用性。独立换说法、用户和来源，查规则生效、例外与撤权后的逐项实收。"
-              "只比同包同项，分列旧例与未见输入的分母、失败、退步和适用范围。")
-    goal+="复用有效证据，同包同流用两款获准本地模型小测，逐模型查退步，缺模型标未测。"
+        step=("沿用原领取与判据，独立核实收、时序与权限，盲题隔离" if state=="claimed" else
+              "核本侧已验范围，复用同条件公开检查，保留独立盲测")
+        goal="通用性优先。独立换说法、用户和来源核撤权与实收。新旧题分报分母、失败和退步。"
+    goal+="按需同包同流小测两款获准本地模型，逐模型查退步，缺模型标未测。"
     window=facts["interval"]
-    cost=("先做最能改变验收判断的事，空位不必填。先查关键字段，不降质，保留必要复测。"
-          "研发另计，赛题同模型对逐条基线，分场景、并发1/2核节省80%及漏报、误扰与延迟。")
+    cost=("空位不必填，不降质。先核未结项，传字段差异和定位，仅查画面时看图。"
+          "研发另计，分场景同模型对逐条基线，并发1/2核节省80%及错漏延迟。")
     if window:
         delta=window["old_input_delta"]
         if delta and any(r["lost"] or r["new_fail"] for r in delta.values()):
@@ -409,9 +423,9 @@ def advice(role, facts):
 
 def shorter(work,role):
     # A fresh session can hit the cache. Keep the task priority in both paths.
-    focus=("换表达和来源查首个分歧" if role=="engine" else "独立换批，隔离盲题")
-    return dict(work,quality=f"新任务优先通用性。{focus}，两款获准本地模型同流小测，逐模型核实收和退步，缺项未知。",
-                cost="只补验收缺口，空位不必填，不降质，保留独立复测。")
+    focus=("查首个分歧" if role=="engine" else "独立盲测")
+    return dict(work,quality=f"通用性。{focus}，按需对两款获准模型逐模型核实收。",
+                cost="不降质，空位不必填。先传差异，仅查画面时看图。")
 
 
 def emit(result,work=None):
@@ -784,7 +798,7 @@ def observe(root,folder,action,role,notice,fallback):
             work=advice(role,evidence(folder,role,profile,package,identity))
             if work:
                 key=audit.fingerprint([role,release,item["ready"],identity.get("archive"),work])
-                if item["status"]=="cached" and prefs.is_file():
+                if item["status"] in ("cached","unchanged") and prefs.is_file():
                     try:
                         previous=audit.decode(small(prefs))
                         if previous.get("brief_key")==key:

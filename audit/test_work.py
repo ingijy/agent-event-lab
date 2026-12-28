@@ -340,6 +340,42 @@ class Work(unittest.TestCase):
                         self.assertNotIn("固定答复",raw)
                 self.assertLess(sizes[1],sizes[0])
 
+    def test_reuse_requires_two_bound_checks_and_delivery(self):
+        folder=self.root/"r1"
+        def next_step():
+            identity={}
+            package=progress.current_product(self.root,self.layout,identity=identity)
+            facts=b.evidence(self.folder,"engine",self.profile,package,identity)
+            work=b.advice("engine",facts)
+            self.assertIn(self.zip[:8],work["pair"])
+            self.assertNotIn(self.zip,json.dumps(work))
+            return work["next"]
+        self.assertIn("同包同条件复用",next_step())
+        (folder/"done").unlink()
+        self.assertIn("勿因缺回执重装",next_step())
+        (folder/"b").unlink()
+        self.assertIn("只补缺项",next_step())
+        record(folder/"a",dict(audit.decode((folder/"a").read_bytes()),code=2))
+        self.assertIn("安装首败",next_step())
+        (folder/"a").unlink()
+        self.assertIn("证据不足",next_step())
+
+    def test_resume_does_not_hint_reuse_for_unbound_or_wrong_side(self):
+        facts=self.facts()
+        facts["bound_checks"]=1
+        self.assertIn("是否绑定同包",b.advice("engine",facts)["next"])
+        review=b.advice("review",self.facts("review"))
+        self.assertNotIn(self.zip[:8],str(review))
+        self.assertNotIn("验装",str(review))
+        for role in ("engine","review"):
+            work=b.advice(role,self.facts(role))
+            short=b.shorter(work,role)
+            self.assertEqual(short["pair"],work["pair"])
+            self.assertEqual(short["next"],work["next"])
+            self.assertIn("仅查画面时看图",short["cost"])
+            self.assertIn("仅查画面时看图",work["cost"])
+            self.assertLess(len(str(short)),len(str(work)))
+
     def test_focus_does_not_replace_failure_or_create_results(self):
         self.assertIsNone(b.advice("engine",None))
         facts=self.facts()
@@ -381,6 +417,10 @@ class Work(unittest.TestCase):
             repeat=audit.decode(again.getvalue())
             self.assertEqual(repeat["work"]["next"],out["work"]["next"])
             self.assertLess(len(again.getvalue()),len(buf.getvalue()))
+            get.return_value.inspect.return_value=dict(item,status="unchanged")
+            with redirect_stdout(io.StringIO()) as fresh:
+                self.assertEqual(b.execute(self.root,"check","engine","unknown",False),0)
+            self.assertEqual(audit.decode(fresh.getvalue())["work"],repeat["work"])
             write(self.claim,self.entry.replace(WHEEL,CASE))
             changed=io.StringIO()
             with redirect_stdout(changed):

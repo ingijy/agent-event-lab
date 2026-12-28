@@ -58,10 +58,11 @@ def pointer(data, path):
     return data
 
 
-def view(data, *, before=None, known=None, fields=(), find=None, lines=None, context=1, limit=2600):
+def view(data, *, before=None, known=None, fields=(), find=None, lines=None, context=1, limit=2600, changed_only=False):
     """Report scope and omission. No match or an unchanged input never attests to quality."""
     check(500 <= limit <= 12000 and 0 <= context <= 20, "invalid limits")
     check(sum(bool(x) for x in (fields, find, lines)) <= 1 and not (known and before is not None), "mixed query")
+    check(not changed_only or (before is not None and fields), "select fields and a baseline")
     check(len(data) <= CAP and (before is None or len(before) <= CAP), "input too large")
     digest = fingerprint(data)
     out = dict(sha256=digest, bytes=len(data))
@@ -70,7 +71,7 @@ def view(data, *, before=None, known=None, fields=(), find=None, lines=None, con
     if known is not None:
         check(re.fullmatch("[0-9a-f]{64}", known), "full lowercase SHA-256 required")
         out.update(previous=known, unchanged=known == digest)
-        if out["unchanged"]:
+        if out["unchanged"] and not changed_only:
             return out
     if not fields and not find and not lines:
         return out
@@ -81,6 +82,12 @@ def view(data, *, before=None, known=None, fields=(), find=None, lines=None, con
         obj = json.loads(text, object_pairs_hook=unique)
         values = [(s, pointer(obj, s)) for s in fields]
         out["selection"] = "fields"
+        if changed_only:
+            prior = obj if out["unchanged"] else json.loads(before.decode("utf-8-sig"), object_pairs_hook=unique)
+            # Compare encoded JSON, not Python equality (False == 0). A missing pointer
+            # on either side is incomplete evidence, never silently an unchanged field.
+            values = [(k,v) for k,v in values if encode(pointer(prior,k)) != encode(v)]
+            out.update(selection="changed_fields", requested=len(fields), changed=len(values))
     else:
         rows = text.splitlines()
         out["lines"] = len(rows)
@@ -125,13 +132,14 @@ def main():
     select.add_argument("--get", dest="fields", action="append", default=[])
     select.add_argument("--find", action="append")
     select.add_argument("--lines", nargs=2, type=int)
+    p.add_argument("--changed-only", action="store_true", help="only changed values for --get against --before")
     p.add_argument("--context", type=int, default=1)
     p.add_argument("--limit", type=int, default=2600)
     args = p.parse_args()
     try:
         answer = view(read(args.file), before=read(args.before) if args.before else None,
                       known=args.known, fields=args.fields, find=args.find, lines=args.lines,
-                      context=args.context, limit=args.limit)
+                      context=args.context, limit=args.limit, changed_only=args.changed_only)
         print(encode(answer))
         return 3 if answer.get("partial") else 0
     except (ValueError, TypeError, OSError, KeyError, IndexError, RecursionError, OverflowError):
