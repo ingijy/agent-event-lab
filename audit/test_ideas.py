@@ -14,6 +14,7 @@ import boundary as b
 import native
 import progress
 import test_observer as fx
+from test_audit import SYNC
 
 
 def example(n=1):
@@ -70,6 +71,63 @@ class Ideas(unittest.TestCase):
         self.assertLess(len(buf.getvalue()),1600)
         self.now+=901
         return out
+
+    def opening(self,role="engine",opt=True,fallback=False):
+        folder=self.root/role
+        native.save(folder/"local.json",dict(role=role,scope=dict(roots={role:fx.A}),references_at_check=opt))
+        item=dict(SYNC,base=fx.READY,role=role,scope="preferences_only",program_status="unchanged")
+        buf=io.StringIO()
+        with patch.object(progress,"Client",return_value=self.c),patch.object(b.time,"time",return_value=self.now), \
+             patch.object(b.policy,"Reader") as reader,patch.object(b,"HERE",self.root/"versions"/fx.READY),redirect_stdout(buf):
+            reader.return_value.inspect.return_value=item
+            self.assertEqual(b.execute(self.root,"check",role,"unknown",fallback),0)
+        out=audit.decode(buf.getvalue())
+        self.assertEqual(audit.sync_pin(out,role,"live"),audit.sync_pin(item,role,"live"))
+        self.assertNotIn("示例正文",buf.getvalue())
+        return out
+
+    def test_opening_opt_in_throttle_and_stop(self):
+        self.assertNotIn("optional_reference",self.opening(opt=False))
+        self.assertNotIn("optional_reference",self.opening(fallback=True))
+        (self.root/"NO-REFERENCES").touch()
+        self.assertNotIn("optional_reference",self.opening())
+        (self.root/"NO-REFERENCES").unlink()
+        self.assertEqual(self.c.lookups,0)
+        out=self.opening()
+        self.assertEqual(out["optional_reference"]["items"][0]["n"],1)
+        self.assertEqual(self.c.writes,0)
+        self.assertEqual(self.c.extra,[(self.c.prefix+"/contents/management/ideas/engine.json?ref="+"d"*40,None,2)])
+        self.assertNotIn("optional_reference",self.opening())
+        self.assertNotIn("optional_reference",self.stage())
+        self.assertEqual(len(self.c.extra),1)
+        self.assertNotIn("optional_reference",self.opening())
+        self.c.reply=doc("review",2,3)
+        self.assertEqual([i["n"] for i in self.opening("review")["optional_reference"]["items"]],[2,3])
+
+    def test_check_pinned_private_and_failure_safe(self):
+        self.c.allowed=False
+        self.assertNotIn("optional_reference",self.opening())
+        self.assertFalse(self.c.extra)
+        self.c.allowed=True
+        self.now+=901
+        self.c.reply=subprocess.TimeoutExpired("offline",2)
+        self.assertNotIn("optional_reference",self.opening())
+        self.assertNotIn("optional_reference",self.opening())
+        self.assertEqual(len(self.c.extra),1)
+        self.assertEqual(self.c.writes,0)
+
+    def test_opening_proof_preserves_pin_and_omits_text(self):
+        out=self.opening()
+        cmd="python -I -B -S -X utf8 guardian.py check --root . --role engine"
+        with patch.object(native,"ROOT",self.root/"versions"/fx.READY):
+            with self.fx.a.open("ab") as f:
+                f.write(fx.line("event_msg",8,type="item_completed",thread_id=fx.A,item=dict(
+                        type="CommandExecution",id="check",command=cmd.split(),exit_code=0,
+                        cwd=self.root.as_uri(),aggregated_output=audit.canonical(out))))
+            result=progress.compact(self.fx.scan(),"engine",fx.READY)
+            self.assertEqual(result["management"]["reference_output"][0]["n"],1)
+            self.assertEqual(result["management"]["output_ready"],SYNC["ready"])
+            self.assertNotIn(example()["summary"],audit.canonical(result))
 
     def test_private_commit_single_read_and_no_repeat(self):
         out=self.stage()

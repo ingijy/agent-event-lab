@@ -133,7 +133,7 @@ def evidence(root, layout, candidate, cache=None, *, identity=None):
         for p in targets:
             if p.is_file():
                 st = p.stat()
-                facts.append([p.name, st.st_size, st.st_mtime_ns, st.st_ino])
+                facts.append([p.name, st.st_size, st.st_mtime_ns, st.st_ctime_ns, st.st_ino])
             else:
                 facts.append(None)
         return audit.fingerprint([revision, [p.relative_to(root).as_posix() for p in targets], facts])
@@ -145,12 +145,13 @@ def evidence(root, layout, candidate, cache=None, *, identity=None):
             if identity is not None:
                 digest = entry["digest"]
                 require(re.fullmatch("[a-f0-9]{64}",digest) and digest[:16]==found["archive"], "package identity")
-                identity.update(archive=digest,n=n,delivery=delivery,binding=binding)
+                identity.update(candidate=candidate,archive=digest,first_install=entry.get('first_install'),n=n,delivery=delivery,binding=binding)
             return found
     def small(p):
         require(p.stat().st_size < 65536, "oversize receipt")
         return audit.decode(p.read_bytes())
     archive = sha(candidate)
+    first_install=None
     row = dict(version=ver, archive=archive[:16], sealed=None, rule=None,
                attempts=None, passed=None, result="unbound", finished=None,direct_links=None,delivered=None)
     if binding.is_file():
@@ -172,6 +173,7 @@ def evidence(root, layout, candidate, cache=None, *, identity=None):
                         and row["sealed"] <= start <= end, "mixed installation evidence")
                 require((not revision and "archive" not in doc) or doc.get("archive")==archive,
                         "different installation")
+                first_install=min(first_install,start) if first_install else start
                 outcomes.append((end,doc["code"] == 0,"archive" in doc))
                 originals.append(doc)
             if outcomes:
@@ -187,9 +189,9 @@ def evidence(root, layout, candidate, cache=None, *, identity=None):
                 row["delivered"]=iso(fin["at"])
     require(tag == fingerprint(), "artifact changed")
     if cache:
-        native.save(cache, {"key":tag,"value":row,"digest":archive})
+        native.save(cache, {"key":tag,"value":row,"digest":archive,"first_install":first_install})
     if identity is not None:
-        identity.update(archive=archive,n=n,delivery=delivery,binding=binding)
+        identity.update(candidate=candidate,archive=archive,first_install=first_install,n=n,delivery=delivery,binding=binding)
     return row
 
 
@@ -654,7 +656,7 @@ def work_record(a,role,ledger,receipt,summaries):
 
 
 def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None,
-            capture=None, regression=None, benefit=None, receipt=None, summaries=None):
+            capture=None, regression=None, benefit=None, receipt=None, summaries=None, preflight=None, references=None, before_install=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
     require(view["schema"] == 1 and version(release), "schema")
@@ -773,6 +775,14 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     }
     require(all(sum(g["calls"] for g in group.values())==payload["development"]["calls"]
                 for group in (labels,contexts,payload["turn_costs"])), "model counts")
+    if references is not None:
+        payload["management"]["references"]=option(references,("off","stage","check_stage"))
+    if preflight is not None:
+        require(stage and role=="engine", "engineering only")
+        payload["management"]["preflight"]=option(preflight,GATES)
+        if before_install is True:
+            require(preflight=="passed" and stage["direct_links"]==2,"missing installation evidence")
+            payload["management"]["preflight_before_install"]=True
     if outputs_by_id:
         payload["management"]["reference_output"]=[outputs_by_id[n] for n in sorted(outputs_by_id)[-4:]]
     if benefit is not None:
@@ -818,8 +828,8 @@ class Client:
         require(proc.returncode==0 and len(proc.stdout)<500000,"remote conflict or unavailable")
         return audit.decode(proc.stdout)
 
-    def private(self):
-        d = self.call(self.prefix)
+    def private(self, *, brief=False):
+        d = self.call(self.prefix,timeout=2) if brief else self.call(self.prefix)
         require(d and d.get("private") is True and d.get("visibility")=="private"
                 and d.get("full_name")==self.repo and str(d.get("id"))==self.identifier
                 and not d.get("archived") and not d.get("fork"),"no verified private destination")
@@ -836,7 +846,7 @@ class Client:
         return doc,entry["sha"]
 
     def ideas(self, role, commit):
-        """One GET at the exact private commit just verified by publish()."""
+        """One GET pinned to a confirmed private commit."""
         require(role in native.LANES and audit.version(commit),"unverified reference source")
         path="management/ideas/"+role+".json"
         entry=self.call(self.prefix+"/contents/"+path+"?ref="+commit,timeout=2)
@@ -928,3 +938,199 @@ def publish(client, view, role, release, *, previous_hash=None, previous_blob=No
     check,blob=client.get(role,commit)
     require(check==doc and blob==put["content"]["sha"],"readback mismatch")
     return dict(status="verified",commit=commit,blob=blob,synced=doc["sent_at"])
+
+
+# Trusted local products only. A static precheck never executes the product, extracts
+# a member, opens paths from a manifest, changes a ticket, or certifies behavior.
+GATES=("passed","hold_binding","hold_archive","hold_wheel","hold_python","hold_links","hold_changed")
+
+
+def syntax(raw):
+    import warnings
+    require(len(raw)<=4*1024*1024, "source limit")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore",SyntaxWarning)
+        compile(raw,"<source>","exec",dont_inherit=True)
+
+
+def members(raw, budget):
+    import io
+    import zipfile
+    result={}
+    with zipfile.ZipFile(io.BytesIO(raw)) as z:
+        seen=set()
+        require(0<len(z.infolist())<=4096,"member count")
+        for item in z.infolist():
+            name=item.filename.removesuffix("/")
+            require(name==item.orig_filename.removesuffix("/") and "\\" not in name and ":" not in name
+                    and all(p not in ("",".","..") and p.rstrip(" .")==p for p in name.split("/"))
+                    and name.casefold() not in seen and (item.external_attr>>16)&0o170000 in (0,0o100000,0o040000)
+                    and not item.flag_bits&1,"member name")
+            seen.add(name.casefold())
+            if item.is_dir():
+                continue
+            budget[0]-=item.file_size
+            require(budget[0]>=0 and item.file_size<=64*1024*1024,"size")
+            result[name]=z.read(item)
+    return result
+
+
+def wheel_check(files, ver):
+    import csv
+    import io
+    from email.parser import BytesParser
+    meta,=[n for n in files if n.endswith(".dist-info/METADATA")]
+    require(BytesParser().parsebytes(files[meta],headersonly=True).get_all("Version")==[ver],"version")
+    record=meta.removesuffix("METADATA")+"RECORD"
+    seen=set()
+    for name,digest,size in csv.reader(io.StringIO(files[record].decode("utf-8"))):
+        require(name not in seen and name in files,"record")
+        seen.add(name)
+        if name==record:
+            require(not digest and not size,"self")
+        else:
+            token=base64.urlsafe_b64encode(hashlib.sha256(files[name]).digest()).decode().rstrip("=")
+            require(digest=="sha256="+token and size==str(len(files[name])),"member digest")
+    require(seen==set(files) and any(n.endswith(".py") for n in seen),"incomplete wheel")
+
+
+def linked_files(parts, links):
+    # Map only independently reviewed local relationships. Prefix wheel members with "wheel:".
+    require(type(links) is list and 0<len(links)<=64,"no approved mapping")
+    for link in links:
+        require(type(link) is dict and set(link)=={"document","keys","target"}
+                and type(link["keys"]) is list and 1<=len(link["keys"])<=8,"mapping")
+        raw=parts[link["document"]]
+        require(len(raw)<=1024*1024,"document")
+        value=audit.decode(raw)
+        for k in link["keys"]:
+            require((type(value) is dict and type(k) is str) or
+                    (type(value) is list and type(k) is int and k>=0),"key")
+            value=value[k]
+        require(value==hashlib.sha256(parts[link["target"]]).hexdigest(),"stale example")
+
+
+def inspect_package(identity,ver,links,cache=None):
+    """The CLI always reads the exact bytes. Only repeated observations may reuse a local pass."""
+    if type(links) is not list or not 0<len(links)<=64:
+        return "hold_links"
+    reason="hold_binding"
+    try:
+        candidate=identity["candidate"]
+        binding=identity["binding"]
+        require(candidate.resolve(strict=True)==candidate and candidate.is_file()
+                and binding.resolve(strict=True)==binding and binding.is_file()
+                and binding.stat().st_size<=65536 and re.fullmatch(r"\d+\.\d+\.\d+\.dev\d+",ver),"inputs")
+        def snapshot():
+            st=candidate.stat()
+            require(0<st.st_size<=128*1024*1024,"archive size")
+            return [st.st_size,st.st_mtime_ns,st.st_ctime_ns,st.st_ino]
+        stamp=snapshot()
+        raw=binding.read_bytes()
+        pin=audit.decode(raw)
+        require(pin["archive"]==identity["archive"] and pin["rules"]["role"]=="engine"
+                and re.fullmatch("[0-9a-f]{64}",pin["wheel"]),"binding")
+        key=audit.fingerprint([1,sys.version,ver,stamp,pin["archive"],pin["wheel"],links])
+        if cache and cache.is_file() and not cache.is_symlink() and cache.stat().st_size<=1024:
+            try:
+                old=audit.decode(cache.read_bytes())
+                if old==dict(key=key,status="passed"):
+                    return "passed"
+            except (OSError,ValueError):
+                pass
+        data=candidate.read_bytes()
+        require(hashlib.sha256(data).hexdigest()==pin["archive"],"archive binding")
+        reason="hold_archive"
+        budget=[192*1024*1024]
+        outer=members(data,budget)
+        reason="hold_wheel"
+        name,=[p for p in outer if p.endswith(".whl") and hashlib.sha256(outer[p]).hexdigest()==pin["wheel"]]
+        require(name.split("/")[-1].split("-")[1]==ver,"filename")
+        inner=members(outer[name],budget)
+        wheel_check(inner,ver)
+        parts=dict(outer,**{"wheel:"+p:b for p,b in inner.items()})
+        reason="hold_python"
+        for p,src in parts.items():
+            if p.lower().endswith(".py"):
+                syntax(src)
+        reason="hold_links"
+        linked_files(parts,links)
+        reason="hold_changed"
+        require(stamp==snapshot() and raw==binding.read_bytes(),"changed")
+        if cache:
+            require(not cache.is_symlink() and cache.resolve()==cache,"local cache")
+            native.save(cache,dict(key=key,status="passed"))
+        return "passed"
+    except Exception:
+        return reason
+
+
+def stopped(folder):
+    return any((folder.parent/name).exists() for name in ("STOP","STOP-engine"))
+
+
+def proof_key(identity,row,links):
+    return audit.fingerprint([sha(Path(__file__).resolve()),identity["archive"],row["version"],
+                              row["sealed"],row["rule"],sha(identity["binding"]),links])
+
+
+def before_install(folder,identity,row,links):
+    """Only the separate build command writes a proof. Observing a package cannot backfill one."""
+    try:
+        p=folder/"preflight-proof.json"
+        if (identity["preflight"]=="passed" and row["direct_links"]==2 and identity.get("first_install")
+                and p.is_file() and p.resolve()==p and p.stat().st_size<=1024):
+            doc=audit.decode(p.read_bytes())
+            if (doc["key"]==proof_key(identity,row,links)
+                    and row["sealed"]<=iso(doc["at"])<identity["first_install"]):
+                return True
+    except (ValueError,OSError,TypeError,KeyError,AttributeError,RecursionError,OverflowError):
+        pass
+    return None
+
+
+def main():
+    import argparse
+    parser=argparse.ArgumentParser(description="Static checks for approved local development files")
+    sub=parser.add_subparsers(dest="action",required=True)
+    sub.add_parser("source").add_argument("files",nargs="+",type=Path)
+    gate=sub.add_parser("preflight")
+    gate.add_argument("archive",type=Path)
+    gate.add_argument("--profile",type=Path,required=True)
+    args=parser.parse_args()
+    result="hold_python" if args.action=="source" else "hold_binding"
+    try:
+        if args.action=="source":
+            for p in args.files:
+                require(p.is_file() and not p.is_symlink() and p.suffix==".py"
+                        and p.stat().st_size<=4*1024*1024,"source")
+                syntax(p.read_bytes())
+            result="passed"
+        else:
+            p=args.profile.absolute()
+            require(p.name=="local.json" and p.is_file() and p.resolve()==p and p.stat().st_size<=65536
+                    and not args.archive.is_symlink() and not stopped(p.parent),"local inputs")
+            cfg=audit.decode(p.read_bytes())
+            require(cfg["role"]=="engine" and set(cfg["scope"]["roots"])=={"engine"},"role")
+            candidate=args.archive.resolve(strict=True)
+            identity={}
+            row=evidence(Path(cfg["bundle"]).resolve(strict=True),cfg["layout"],candidate,identity=identity)
+            require(row["sealed"] and row["rule"],"unsealed")
+            links=cfg.get("preflight_links")
+            checked=inspect_package(identity,row["version"],links)
+            if checked=="passed" and not identity.get("first_install"):
+                proof=p.parent/"preflight-proof.json"
+                require(not proof.is_symlink() and not stopped(p.parent),"paused")
+                at=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="milliseconds")
+                require(row["sealed"]<=at,"clock")
+                native.save(proof,dict(at=at,key=proof_key(identity,row,links)))
+            require(not stopped(p.parent),"paused")
+            result=checked
+    except Exception:
+        pass
+    print(json.dumps({args.action:result}))
+    return 0 if result=="passed" else 1
+
+
+if __name__=="__main__":
+    sys.exit(main())

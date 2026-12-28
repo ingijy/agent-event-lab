@@ -346,7 +346,7 @@ def evidence(folder, role, profile, package, identity,comparison=None):
     # Derive a local resume hint from already verified metadata. Never infer a new candidate
     # from edits, reopen an archive, or treat the display prefix as full identity.
     current=progress.clean_product(package) if role=="engine" and package else None
-    return dict(exchange=route,installation=current and current["result"],batch=batch,trial=trial,
+    return dict(exchange=route,preflight=identity.get("preflight"),installation=current and current["result"],batch=batch,trial=trial,
                 package_label=(current["version"]+"/"+current["archive"][:8]) if current else None,
                 bound_checks=current and current["direct_links"],delivered=bool(current and current["delivered"]),
                 regression=past,old_batch=old_status,shared_step=comparison.get("shared_step"),
@@ -397,12 +397,20 @@ def advice(role, facts):
             step+="。核旧题未通过或存疑项"
         elif facts["old_batch"]=="verify":
             step+="。旧题记录需复核"
-        goal=("通用性。换用户、说法、来源查实收首个分歧及撤权。"
-              "按影响测，核心回归。候选预检后双验装，演示、文档、录屏同源。")
+        gate=facts.get("preflight")
+        if gate and gate!="passed":
+            pair+="。新送评待核 "+gate
+            if step=="验装2/2，同包同条件复用":
+                step="既有验装2/2。新送评先处理预检，勿重跑旧票"
+        goal=("通用性。多源异步增量、插话、改口撤权，查实收首个分歧。独立安装、可换模型、演示同源。"
+              "随改随测，核心回归。相关改动合批，能力变化、关键反例或需独判才送，高风险及时。候选先预检再双验装。")
     else:
         step=("沿用原领取与判据，独立核实收、时序与权限，盲题隔离" if state=="claimed" else
               "核本侧已验范围，复用同条件公开检查，保留独立盲测")
-        goal="通用性优先。独立换说法、用户和来源核撤权与实收。新旧题分报分母、失败和退步。"
+        if state=="no_open":
+            step="确认无在途后，按缺口独立补获准公开样本、统一流回放、直接推送量化对照或失败分析。无增益可停"
+        goal=("通用性优先。独立换说法、用户和来源核撤权与实收。多源交错时查插话、改口、错漏。"
+              "同流对直接推送，含失败重试。新旧题分报分母、失败和退步，盲题隔离。")
     goal+="按需同包同流小测两款获准本地模型，逐模型查退步，缺模型标未测。"
     window=facts["interval"]
     cost=("空位不必填，不降质。先核未结项，传字段差异和定位，仅查画面时看图。"
@@ -423,7 +431,7 @@ def advice(role, facts):
 
 def shorter(work,role):
     # A fresh session can hit the cache. Keep the task priority in both paths.
-    focus=("查首个分歧" if role=="engine" else "独立盲测")
+    focus=("查首个分歧，随改随测，合批送评，候选预检后双验装" if role=="engine" else "独立盲测，同流对直接推送，查插话和错漏")
     return dict(work,quality=f"通用性。{focus}，按需对两款获准模型逐模型核实收。",
                 cost="不降质，空位不必填。先传差异，仅查画面时看图。")
 
@@ -436,8 +444,12 @@ def emit(result,work=None):
 
 def product(folder,role,profile,identity):
     if role=="engine" and "bundle" in profile:
-        return progress.current_product(Path(profile["bundle"]),profile["layout"],folder/"product-cache.json",
-                                        identity=identity)
+        package=progress.current_product(Path(profile["bundle"]),profile["layout"],folder/"product-cache.json",
+                                         identity=identity)
+        if package:
+            identity["preflight"]=progress.inspect_package(identity,package["version"],profile.get("preflight_links"),
+                                                            folder/"preflight-cache.json")
+        return package
     return None
 
 
@@ -740,6 +752,11 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None):
     kwargs=dict(product=package,ledger=ledger,program=notice,preference=preference,
                 receipt=own_receipt(role,facts),summaries=existing_results(folder,role,profile),
                 capture=facts and facts["trial"],regression=facts and facts["regression"])
+    kwargs["preflight"]=identity.get("preflight")
+    if package:
+        kwargs["before_install"]=progress.before_install(folder,identity,package,profile.get("preflight_links"))
+    kwargs["references"]=("off" if (folder.parent/"NO-REFERENCES").exists() else
+                          "check_stage" if profile.get("references_at_check") is True else "stage")
     kwargs["benefit"]=comparison_source(folder,role,profile,view,package,identity,comparison,facts)
     data=progress.compact(view,role,release,**kwargs)
     # Only a local reconstruction aid. Nothing in this file authorizes work.
@@ -807,7 +824,13 @@ def observe(root,folder,action,role,notice,fallback):
                         pass
                 saved["brief_key"]=key
         native.save(prefs,saved)
-        emit(dict(item,collector=release),work)
+        extra=None
+        if (not fallback and profile.get("references_at_check") is True
+                and item.get("scope")=="preferences_only" and audit.version(item.get("base"))
+                and item["status"] in ("cached","unchanged","ready_next_task")):
+            audit.sync_pin(item,role,"live")
+            extra=optional_reference(root,folder,role,None,None)
+        finish_output(folder,dict(item,collector=release),work,extra)
         return int(item["status"]=="keep_previous")
     if fallback and action=="stage":
         raise ValueError("fallback is read only")
@@ -833,12 +856,15 @@ def reference_doc(doc, role):
 
 
 def optional_reference(root, folder, role, client, result):
-    """Best effort after confirmed delivery only. Nothing here enters a ticket or the work brief."""
+    """Optional display. The two natural boundaries share one throttle and cursor."""
     try:
         def active():
             return not any((root/key).exists() for key in ("STOP","STOP-"+role,"NO-REFERENCES"))
-        if (role not in native.LANES or folder!=root/role or result.get("status")!="verified"
-                or not audit.version(result.get("commit")) or not active()):
+        opening=client is None and result is None
+        if role not in native.LANES or folder!=root/role or not active():
+            return None
+        if not opening and (client is None or result.get("status")!="verified"
+                            or not audit.version(result.get("commit"))):
             return None
         now=int(time.time())
         clock=folder/"ideas-check.json"
@@ -854,7 +880,17 @@ def optional_reference(root, folder, role, client, result):
             seen=stamp["seen"]
         previous=reference_doc(audit.decode(small(local,20480)),role) if local.exists() else None
         native.save(clock,dict(role=role,at=now,seen=seen))
-        doc=reference_doc(client.ideas(role,result["commit"]),role)
+        if opening:
+            client=progress.Client(audit.decode(small(root/"target.json",2048)))
+            client.private(brief=True)
+            require(active(),"stopped")
+            tip=client.call(client.prefix+"/git/ref/heads/"+progress.BRANCH,timeout=2)
+            require(tip["ref"]=="refs/heads/"+progress.BRANCH and tip["object"]["type"]=="commit","wrong stream")
+            commit=tip["object"]["sha"]
+        else:
+            commit=result["commit"]
+        require(active() and audit.version(commit),"stopped or unpinned")
+        doc=reference_doc(client.ideas(role,commit),role)
         require(active() and doc["high"]>=seen,"older or stopped")
         if previous:
             require(doc["high"]>=previous["high"] and all(
@@ -914,6 +950,11 @@ def deliver(root,folder,role,view,release,data,kwargs,status,work=None,compariso
                            reads=client.reads,writes=client.writes,**result))
     out=dict(status=result["status"],program=status,role=role,collector=release)
     extra=optional_reference(root,folder,role,client,result)
+    finish_output(folder,out,work,extra)
+    return 0
+
+
+def finish_output(folder,out,work,extra):
     if extra:
         out["optional_reference"]=extra[0]
     emit(out,work)
@@ -923,7 +964,6 @@ def deliver(root,folder,role,view,release,data,kwargs,status,work=None,compariso
             native.save(folder/"ideas-check.json",extra[1])
         except BAD:
             pass
-    return 0
 
 
 if __name__=="__main__":

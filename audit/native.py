@@ -231,7 +231,7 @@ def observer_output(db,tid,lane,item,t,uid):
         if has_work(v):
             mark(db,tid,uid,"brief_"+op,t,value=json.dumps([v["collector"],pin]))
         ref=v.get("optional_reference")
-        if (op=="stage" and v["status"]=="verified" and type(ref) is dict
+        if ((op=="check" or v["status"]=="verified") and type(ref) is dict
                 and set(ref)=={"label","items"} and ref["label"]==idea_label(lane)):
             ids=[r["n"] for r in idea_rows(ref["items"])]
             if ids:
@@ -246,7 +246,7 @@ def sync_output(db, tid, lane, item, t, uid):
     if not isinstance(out, str) or len(out) > 8192 or '"ready"' not in out:
         return
     for s in out.splitlines():
-        if not s.startswith("{") or len(s) > 1200:
+        if not s.startswith("{") or len(s) > 1600:
             continue
         try:
             v = audit.decode(s)
@@ -257,6 +257,12 @@ def sync_output(db, tid, lane, item, t, uid):
                 if not audit.version(v.get("collector")) or v.get("scope")!="preferences_only" or not has_work(v):
                     continue
                 v.pop("work")
+            if "optional_reference" in v:
+                ref=v.pop("optional_reference")
+                if (not audit.version(v.get("collector")) or v.get("scope")!="preferences_only"
+                        or type(ref) is not dict or set(ref)!={"label","items"}
+                        or ref["label"]!=idea_label(lane) or not idea_rows(ref["items"])):
+                    continue
             if v.keys() - {"base", "observed", "ready", "options", "role", "status", "cached", "program_status", "behavior_changed", "scope", "reason","collector"}:
                 continue
             if v["role"] != lane or not audit.version(v["base"]):
