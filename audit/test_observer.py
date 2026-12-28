@@ -638,6 +638,48 @@ class Releases(unittest.TestCase):
         self.tip="f"*40
         self.assertEqual(guardian.discover(self.root,self.db,self.fake,True)["status"],"current")
         self.assertEqual(guardian.selected(self.root,self.db)[0].name,old)
+        self.assertFalse((self.root/self.tip).exists())
+
+    def test_capacity(self):
+        folder=self.root/"versions"
+        folder.mkdir()
+        backup=self.root/"previous"
+        backup.mkdir()
+        db=guardian.store(folder)
+        self.addCleanup(db.close)
+        with db:
+            for n in range(1,13):
+                p=folder/f"{n:040x}"
+                p.mkdir()
+                for name,data in self.blobs.items():
+                    (p/name).write_bytes(data)
+                (p/"release.json").write_bytes(self.manifest)
+            keys=[f"{n:040x}" for n in range(1,13)]
+            db.execute("INSERT INTO approvals VALUES(?,?,?)",(keys[0],"a"*64,"b"*64))
+            db.execute("INSERT INTO switches VALUES(1,?,?,0)",(keys[1],keys[2]))
+            db.commit()
+            (folder/keys[3]/"extra").touch()
+            (folder/keys[4]/"audit.py").write_bytes(b"changed")
+            def run():
+                return guardian.discover(folder,db,self.fake,True)["status"]
+            self.assertEqual(run(),"invalid")
+            (backup/"auto-archive-v1").write_bytes(b"enabled")
+            (self.root/"STOP").touch()
+            self.assertEqual(run(),"invalid")
+            (self.root/"STOP").unlink()
+            self.assertEqual(run(),"review_required")
+            self.assertEqual(guardian.active(db),tuple(keys[1:3]))
+            self.assertTrue(all((folder/k).exists() for k in keys[:5]))
+            self.assertEqual(sum(p.is_dir() for p in folder.iterdir()),10)
+            receipts=list(backup.glob("*/original"))
+            self.assertEqual(len(receipts),3)
+            (folder/self.tip).rename(self.root/"staged")
+            for original in receipts:
+                dest=folder/original.parent.name[:40]
+                self.assertFalse(dest.exists())
+                guardian.check(original.parent/"copy",guardian.sha(self.manifest))
+                original.rename(dest)
+                guardian.check(dest,guardian.sha(self.manifest))
 
     def test_paused_lane_never_enters_stage(self):
         (self.root/"engine").mkdir()

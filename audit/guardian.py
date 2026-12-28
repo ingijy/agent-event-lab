@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import sqlite3
+import tempfile
 import subprocess
 import sys
 import time
@@ -107,6 +108,49 @@ def active(db):
     return db.execute("SELECT active,previous FROM switches ORDER BY n DESC LIMIT 1").fetchone() or (None,None)
 
 
+def archive_one(path,backup):
+    # An exclusive receipt directory preserves both copies, even across a crash.
+    rev(path.name)
+    manifest_path=path/"release.json"
+    expect(path.resolve()==path and manifest_path.resolve()==manifest_path and
+           manifest_path.is_file() and manifest_path.stat().st_size<4096,"unsafe manifest")
+    digest=sha(manifest_path.read_bytes())
+    check(path,digest)
+    receipt=Path(tempfile.mkdtemp(prefix=path.name+"-",dir=backup))
+    copy=receipt/"copy"
+    copy.mkdir()
+    for item in (*MODULES,"release.json"):
+        (copy/item).write_bytes((path/item).read_bytes())
+    check(copy,digest)
+    check(path,digest)
+    path.rename(receipt/"original")
+
+
+def reserve(folder,db,tip):
+    dirs=[p for p in folder.iterdir() if p.is_dir()]
+    backup=folder.parent/"previous"
+    flag=backup/"auto-archive-v1"
+    if (10<=len(dirs)<=12 and folder.name=="versions" and backup.resolve()==backup
+            and flag.resolve()==flag and flag.is_file() and flag.stat().st_size==7
+            and flag.read_bytes()==b"enabled" and not os.path.lexists(folder.parent/"STOP")):
+        protected={tip}
+        for (key,) in db.execute("""SELECT id FROM approvals UNION SELECT active FROM switches
+                                    UNION SELECT previous FROM switches UNION SELECT seen FROM checks"""):
+            protected.add(key)
+        count=len(dirs)
+        for path in sorted(dirs,key=lambda p:p.lstat().st_mtime_ns):
+            if count<=9:
+                break
+            if path.name in protected or not re.fullmatch("[0-9a-f]{40}",path.name):
+                continue
+            try:
+                archive_one(path,backup)
+            except (ValueError,TypeError,KeyError,RecursionError,OverflowError):
+                continue
+            count-=1
+    expect(sum(p.is_dir() for p in folder.iterdir()) < 12,"review pending releases before more downloads")
+
+
 def discover(folder,db,call=api,refresh=False):
     """At most one discovery per hour at a natural boundary. No automatic authorization."""
     folder=folder.resolve()
@@ -128,24 +172,36 @@ def discover(folder,db,call=api,refresh=False):
             raw=source("release.json",tip,call)
             files=validate(raw)
             result="invalid"
-            directory=folder/tip
-            if not directory.exists():
-                expect(sum(p.is_dir() for p in folder.iterdir()) < 12, "review pending releases before more downloads")
-                work=folder/("pending-"+os.urandom(8).hex())
-                work.mkdir()
-                for name in MODULES:
-                    b=source(name,tip,call)
-                    expect(sha(b)==files[name],"wrong object")
-                    with (work/name).open("xb") as stream:
-                        stream.write(b)
-                (work/"release.json").write_bytes(raw)
-                check(work,sha(raw))
-                work.rename(directory)
-            check(directory,sha(raw))
             current=active(db)[0]
             previous=db.execute("SELECT manifest FROM approvals WHERE id=?",(current,)).fetchone()
-            result="current" if previous==(sha(raw),) else "review_required"
-    except (OSError,subprocess.SubprocessError,ValueError,KeyError,TypeError,AttributeError,RecursionError):
+            blobs={}
+            directory=folder/tip
+            if directory.exists():
+                check(directory,sha(raw))
+            else:
+                # Keep remote integrity checks even for a matching manifest.
+                for name in MODULES:
+                    blobs[name]=source(name,tip,call)
+                    expect(sha(blobs[name])==files[name],"wrong object")
+            if previous==(sha(raw),):
+                check(folder/rev(current),sha(raw))
+                result="current"
+            else:
+                if blobs:
+                    with db:
+                        db.execute("BEGIN IMMEDIATE")
+                        if not directory.exists():
+                            reserve(folder,db,tip)
+                            work=folder/("pending-"+os.urandom(8).hex())
+                            work.mkdir()
+                            for name,data in blobs.items():
+                                (work/name).write_bytes(data)
+                            (work/"release.json").write_bytes(raw)
+                            check(work,sha(raw))
+                            work.rename(directory)
+                check(directory,sha(raw))
+                result="review_required"
+    except (sqlite3.OperationalError,OSError,subprocess.SubprocessError,ValueError,KeyError,TypeError,AttributeError,RecursionError):
         pass
     with db:
         db.execute("""INSERT INTO checks VALUES(1,?,?,?) ON CONFLICT(id) DO UPDATE SET
