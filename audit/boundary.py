@@ -413,7 +413,7 @@ def advice(role, facts):
             step="已回件，勿重复受理。可独立补回放或计量缺口"
         goal=("独立重审路线。对照可行的简单方案，从试用找改变取舍的反例。换说法或来源核插话、撤权与实收。"
               "新旧题分报分母、错漏与退步，盲题隔离。")
-    goal+="通用性按需同包同流比两款获准本地模型，逐模型查退步，缺模型标未测。"
+    goal+="通用性按需同包同流比两款获准本地模型，逐模型查退步，缺模型标未测。关键取舍随原交付记选择理由、备选去留及原因、效果和改判条件。"
     window=facts["interval"]
     cost=("自主选路，无新依据沿用判断，证据足够就停止补测。不降质，空位不必填。传差异，仅查画面时看图。"
           "研发另计，同模型分场景对逐条基线，并发1/2含失败重试核节省80%及错漏延迟。")
@@ -434,7 +434,7 @@ def advice(role, facts):
 def shorter(work,role):
     # A fresh session can hit the cache. Keep the task priority in both paths.
     focus=("核心研发从试用查首个分歧，可保留、简化或重做。候选预检双验装" if role=="engine" else "独立判断，试用找反例，对照简单方案，盲题隔离")
-    return dict(work,quality=f"{focus}。通用性按需选两款获准模型逐模型核实收。",
+    return dict(work,quality=f"{focus}。通用性按需选两款获准模型逐模型核实收。仅变更随原交付记取舍依据、备选去留、效果及改判条件。",
                 cost="不降质，证据足够就停止补测，空位不必填。仅查画面时看图。")
 
 
@@ -739,6 +739,37 @@ def existing_results(folder,role,profile):
     return result
 
 
+def existing_choices(folder,role,profile,match):
+    """Read just one approved, existing local handover; no default file or directory scan."""
+    name=profile.get("decision_source")
+    if name is None:
+        return None
+    try:
+        require(folder.name==role==profile["role"] and set(profile["scope"]["roots"])=={role}
+                and role in native.LANES and type(name) is str
+                and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_-]{0,63}\.json",name)
+                and not re.fullmatch(r"(?i:con|prn|aux|nul|com[1-9]|lpt[1-9])\.json",name.lower())
+                and name.lower() not in {"local.json","handover.json","delivery.json","preview.json",
+                                         "preferences.json","ideas.json","target.json"},"decision scope")
+        body=audit.decode(small(folder/name))
+        require(body.get("role",role)==role,"role scope")
+        if "ticket" in body:
+            require(body["ticket"]["role"]==role and "ledger" in profile,"ticket scope")
+            match["digest"]=audit.fingerprint(body)
+        else:
+            require(body["role"]==role,"summary scope")
+        rows=body["decisions"]
+        require(type(rows) is list and len(rows)<=32,"decision source")
+        skipped=[]
+        safe=progress.decisions(rows,role,skipped=skipped)
+        # A malformed source cannot certify that there were no decisions.
+        if rows and not safe:
+            return None
+        return dict(role=role,origin="receipt" if "ticket" in body else "summary",rows=safe,partial=bool(skipped))
+    except BAD:
+        return None
+
+
 def report(folder,view,role,release,profile,notice,work=None,comparison=None):
     identity={}
     if comparison is None:
@@ -746,13 +777,18 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None):
     package=product(folder,role,profile,identity)
     facts=evidence(folder,role,profile,package,identity,comparison)
     pending=[]
-    ledger=progress.read_tickets(Path(profile["ledger"]),role,pending) if "ledger" in profile else None
+    match={}
+    choices=existing_choices(folder,role,profile,match)
+    ledger=progress.read_tickets(Path(profile["ledger"]),role,pending,report_match=match) if "ledger" in profile else None
+    if "digest" in match and not match.get("confirmed"):
+        choices=None
     prefs=folder/"preferences.json"
     preference=audit.decode(prefs.read_bytes()) if prefs.is_file() else None
     if preference and preference.get("release")!=release:
         preference=None
     kwargs=dict(product=package,ledger=ledger,program=notice,preference=preference,
                 receipt=own_receipt(role,facts),summaries=existing_results(folder,role,profile),
+                choices=choices,
                 capture=facts and facts["trial"],regression=facts and facts["regression"])
     kwargs["preflight"]=identity.get("preflight")
     if package:

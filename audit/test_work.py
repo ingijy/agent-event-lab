@@ -339,6 +339,8 @@ class Work(unittest.TestCase):
                                  "核心" if role=="engine" else "反例",
                                  "保留、简化或重做" if role=="engine" else "简单方案"):
                         self.assertIn(term,w["quality"])
+                    self.assertIn("备选去留",w["quality"])
+                    self.assertIn("原交付",w["quality"])
                     self.assertIn("证据足够就停止补测",w["cost"])
                     self.assertIn("不降质",w["cost"])
                     self.assertIn("空位不必填",w["cost"])

@@ -58,7 +58,7 @@ def stats(row):
     return result
 
 
-def read_tickets(path, role, pending=None):
+def read_tickets(path, role, pending=None, *, report_match=None):
     """Read a trusted standalone ledger without starting a task or guessing a pause."""
     if not path or not path.is_file():
         return None
@@ -86,6 +86,8 @@ def read_tickets(path, role, pending=None):
                 if r.get("result") in OUTCOMES:
                     counts=result["outcomes"].setdefault(identity["purpose"],{})
                     counts[r["result"]]=counts.get(r["result"],0)+1
+                if report_match is not None and "digest" in report_match and r.get("report_digest")==report_match["digest"]:
+                    report_match["confirmed"]=True
                 result["observed_report"] += int(type(r.get("report_match")) is bool)
                 result["report_match"] += int(r.get("report_match") is True)
                 result["reuse_hints"] += int("check_reuse" in r["flags"])
@@ -629,9 +631,81 @@ def activity_timeline(cells):
     return dict(minutes=10,active_windows=len(slots),totals=totals,recent=recent)
 
 
-def work_record(a,role,ledger,receipt,summaries):
+# Explicit project-owner summaries only. Never mine report text, model traces or task names.
+# Codes describe evidence, never constrain research or authorize a task.
+ISSUES = "integration attention context timing cost interruption preference permission reliability quality evaluation adoption other".split()
+ROUTES = ("raw_facts adapter_rules fixed_rules per_event simple_batch dedup incremental shared_state queue "
+          "priority preempt model_only small_model large_model hybrid retrieve confirm recheck local_only "
+          "direct baseline existing_framework user_trial replay installed_entry cross_source cross_model "
+          "context_window preference_learning retrieval_cache policy_rules semantic_filter late_binding "
+          "outcome_check reply_check control other").split()
+REASONS = ("answer_given transferable stale_state ambiguous missed extra wrong_user unsafe slow costly "
+           "incomplete biased simpler reuse noise context_missing overfit quality_loss no_gain "
+           "lower_cost faster fewer_interruptions fewer_misses closer_to_use untested unknown other").split()
+PROBES = "new_source new_model new_user new_wording actual_delivery changed_state revoke overload lower_cost control real_use none unknown other".split()
+STEPS = "compare try adopt change stop recheck".split()
+ALTERNATIVES = "testing deferred rejected replaced undecided".split()
+MEASURES = "missed extra late wrong_user unauthorized completed correct passed changed_core tokens elapsed_ms".split()
+SAMPLES = "synthetic replay self_use user_trial public_input controlled".split()
+
+
+def decisions(rows, role, *, skipped=None):
+    """Bounded, typed facts. Invalid optional rows do not block an existing delivery."""
+    if role not in native.LANES or type(rows) is not list or len(rows)>32:
+        return []
+    unique_rows={}
+    for row in rows:
+        try:
+            require(type(row) is dict and set(row)<={"at","issue","step","pick","why","vs","probe","measure","archive","prior"},"keys")
+            at=native.ms(row["at"])
+            require(0<at<=int(datetime.datetime.now(datetime.timezone.utc).timestamp()*1000),"timestamp")
+            out={"at":native.stamp(at)}
+            for k,codes in (("issue",ISSUES),("step",STEPS),("pick",ROUTES),("why",REASONS),("probe",PROBES)):
+                require(row[k] in codes,"label")
+                out[k]=row[k]
+            vs=row.get("vs",[])
+            require(type(vs) is list and len(vs)<=4,"options")
+            seen={row["pick"]}
+            out["vs"]=[]
+            for item in vs:
+                require(type(item) is list and len(item)==3,"option")
+                route,status,why=item
+                require(route in ROUTES and route not in seen and status in ALTERNATIVES and why in REASONS,"option fields")
+                seen.add(route)
+                out["vs"].append([route,status,why])
+            if "prior" in row:
+                prior=native.ms(row["prior"])
+                require(0<prior<at,"previous decision")
+                out["prior"]=native.stamp(prior)
+            if "archive" in row:
+                require(re.fullmatch(r"[0-9a-f]{64}",row["archive"]),"package")
+                out["archive"]=row["archive"]
+            if "measure" in row:
+                m=row["measure"]
+                require(type(m) is list and len(m)==4,"observation")
+                source,metric,n,total=m
+                require(source in SAMPLES and metric in MEASURES and type(n) is int and type(total) is int
+                        and 0<=n<=10**12 and 0<total<=10**9,"observation fields")
+                require(metric in ("tokens","elapsed_ms") or n<=total,"denominator")
+                out["measure"]=[source,metric,n,total]
+            unique_rows[audit.fingerprint(out)]=out
+        except (ValueError,TypeError,KeyError,AttributeError,OSError,OverflowError):
+            if skipped is not None:
+                skipped.append(True)
+    return sorted(unique_rows.values(),key=lambda x:(x["at"],audit.fingerprint(x)))
+
+
+def work_record(a,role,ledger,receipt,summaries,choices=None):
     allowed=("submitted",) if role=="engine" else ("picked_up","returned")
     record=dict(schema=1,handoff=option(receipt,(*allowed,None)),activity={},outcomes=None,results=None)
+    if (type(choices) is dict and choices.get("role")==role and choices.get("origin") in ("summary","receipt")
+            and type(choices.get("rows")) is list and len(choices["rows"])<=32):
+        # Never silently turn a broken source into a claim of zero decisions.
+        notes=decisions(choices["rows"],role)
+        if notes or not choices["rows"]:
+            record["decisions"]=dict(origin=choices["origin"],available=len(notes),recent=notes[-8:])
+            if choices.get("partial") is True:
+                record["decisions"]["partial"]=True
     if a.get("activity_cells"):
         record["timeline"]=activity_timeline(a["activity_cells"])
     for actor in ("lead","children"):
@@ -656,7 +730,7 @@ def work_record(a,role,ledger,receipt,summaries):
 
 
 def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None,
-            capture=None, regression=None, benefit=None, receipt=None, summaries=None, preflight=None, references=None, before_install=None):
+            capture=None, regression=None, benefit=None, receipt=None, summaries=None, choices=None, preflight=None, references=None, before_install=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
     require(view["schema"] == 1 and version(release), "schema")
@@ -759,7 +833,7 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         "development":stats(a["all"]),"lead":stats(leader["usage"]),"after_boundary":stats(a["since"]),
         "from":iso(view["since"]),"product_tokens":None,"subscription_spend":None,
         "trial_capture":trial,"mail_regression":old_batch,
-        "work_record":work_record(a,role,ledger,receipt,summaries),
+        "work_record":work_record(a,role,ledger,receipt,summaries,choices),
         "model_responses":labels,"context_levels":contexts,
         "creation_levels":{option(k,levels):number(v) for k,v in a["spawn_efforts"].items()},
         "turn_costs":{k:stats(a["by_turn_result"][k]) for k in STATUSES},
@@ -791,6 +865,13 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     def fits():
         sample=dict(data=payload,sent_at="2000-01-01T00:00:00+00:00")
         return len(json.dumps(sample,indent=2,ensure_ascii=False).encode("utf-8"))+1<=MAX_BYTES
+    # Keep earlier counters intact. Never displace an existing timeline for a new note.
+    notes=payload["work_record"].get("decisions")
+    if notes is not None:
+        while notes["recent"] and not fits():
+            notes["recent"].pop(0)
+        if not fits():
+            del payload["work_record"]["decisions"]
     # Discard the oldest optional windows before sacrificing previously published fields.
     timeline=payload["work_record"].get("timeline")
     if timeline:
