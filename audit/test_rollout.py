@@ -36,6 +36,97 @@ class Rollout(unittest.TestCase):
             dict(kind=k,collector=fx.READY,at=at(1),pin="a"*40) for k in ("observer_check","brief_check")]
         return v
 
+    def test_routine_round_trip_and_actual_followup(self):
+        from test_audit import SYNC
+        from contextlib import redirect_stdout
+        import io
+        f=self.f
+        native.save(self.folder/"local.json",self.cfg)
+        revision="d"*40
+        pref=dict(SYNC,role="review",base=fx.READY,observed=revision,scope="preferences_only",
+                  routine="team",program_status="unchanged")
+        buf=io.StringIO()
+        with patch.object(boundary,"HERE",f.root/"versions"/fx.READY),redirect_stdout(buf), \
+                patch.object(boundary.policy.Reader,"__init__",return_value=None), \
+                patch.object(boundary.policy.Reader,"inspect",return_value=pref):
+            self.assertEqual(boundary.observe(f.root,self.folder,"check","review","unknown",False),0)
+        self.assertEqual(json.loads(buf.getvalue())["focus"],boundary.policy.FOCUS["team"])
+        cmd="python -I -B -S -X utf8 guardian.py check --root . --role review"
+        def log(sec):
+            return fx.line("event_msg",sec,type="item_completed",thread_id=fx.A,item=dict(type="CommandExecution",
+                           id="seen-"+str(sec),command=cmd.split(),exit_code=0,cwd=str(f.root),
+                           aggregated_output=buf.getvalue()))
+        with f.a.open("ab") as stream:
+            stream.write(log(7)+fx.line("response_item",8,type="function_call",name="followup_task",call_id="x1",
+                        arguments="{}")+fx.line("response_item",9,type="function_call_output",call_id="x1",output="")
+                        +fx.call(fx.A,10,"tick",5,10))
+        row=dict(bootstrap="b"*64,manifest="a"*64,selected=fx.READY,archive=True,
+                 full=False,state="review_required",candidate="e"*40)
+        with patch.object(native,"ROOT",f.root/"versions"/fx.READY):
+            view=f.scan()
+            def render():
+                return boundary.report(self.folder,view,"review",fx.READY,self.cfg,"review_required",stage=True)[0]
+            with patch.dict(boundary.os.environ,AEL51_STAGE=json.dumps(row)):
+                doc=render()
+                self.assertEqual(doc,render())
+            out=rollout.check(dict(data=doc),"review",fx.READY,bootstrap="b"*64,routine=revision)
+            self.assertEqual(out["shown_focus"],"team")
+            self.assertEqual(out["after_check"]["continued"],1)
+            self.assertEqual(out["after_check"]["spawned"],0)
+            self.assertEqual(out["bootstrap"],"matched")
+            self.assertNotIn("shown_focus",rollout.check(dict(data=doc),"review",fx.READY,routine="a"*40))
+            pending=rollout.check(dict(data=doc),"review","e"*40,routine=revision)
+            self.assertEqual((pending["program"],pending["candidate"]),("different","review_required"))
+            self.assertNotIn("after_check",pending)
+            self.assertNotIn(fx.LEAK,json.dumps(doc))
+            with patch.dict(boundary.os.environ,AEL51_STAGE=json.dumps(dict(row,extra=fx.LEAK))):
+                self.assertNotIn("maintenance",render()["management"])
+            with f.a.open("ab") as stream:
+                stream.write(log(11))
+            view=f.scan()
+            self.assertNotIn("behavior",render()["management"])
+
+    def test_bootstrap_through_verified_stage_no_duplicate_upload(self):
+        import os
+        import base64
+        from contextlib import closing,redirect_stdout
+        import io
+        root=self.f.root
+        versions=root/"versions"
+        path=versions/fx.READY
+        path.mkdir(parents=True)
+        for name in (*guardian.MODULES,"release.json"):
+            (path/name).write_bytes((HERE/name).read_bytes())
+        digest=guardian.sha((path/"release.json").read_bytes())
+        with closing(guardian.store(versions)) as db:
+            guardian.switch(versions,db,None,dict(commit=fx.READY,manifest=digest,protocol=guardian.SPEC,
+                            test_digest="1"*64,reviewed=True,checks_passed=True))
+        (root/"previous").mkdir()
+        (root/"previous"/"auto-archive-v1").write_bytes(b"enabled")
+        native.save(root/"target.json",{})
+        native.save(self.folder/"local.json",self.cfg)
+        client=fx.Fake()
+        view=self.f.scan()
+        def run(args,*,timeout,env):
+            self.assertEqual(args[-4:], ["stage","review","current","active"])
+            with patch.dict(os.environ,env),patch.object(boundary,"HERE",path), \
+                    patch.object(progress,"Client",return_value=client),patch.object(boundary,"update",return_value=view), \
+                    patch.object(boundary,"optional_reference",return_value=None):
+                return boundary.execute(root,"stage","review","current",False)
+        argv=["guardian.py","stage","--root",str(root),"--role","review"]
+        found=dict(status="current",seen=fx.READY)
+        with patch.object(sys,"argv",argv),patch.object(guardian,"discover",return_value=found), \
+                patch.object(guardian.subprocess,"call",side_effect=run),redirect_stdout(io.StringIO()):
+            self.assertEqual(guardian.cli(),0)
+            self.assertEqual(guardian.cli(),0)
+            (root/"STOP-review").touch()
+            self.assertEqual(guardian.cli(),2)
+        self.assertEqual(client.writes,1)
+        raw=base64.b64decode(next(iter(client.slots.values()))["content"])
+        actual=json.loads(raw)["data"]["management"]["maintenance"]
+        self.assertEqual(actual,dict(bootstrap=guardian.sha((HERE/"guardian.py").read_bytes()),manifest=digest,
+                        selected=fx.READY,archive=True,full=False,candidate=fx.READY,state="current"))
+
     def test_candidate_files_match_manifest_and_discovery_only_stages(self):
         app=fx.Releases()
         self.addCleanup(app.doCleanups)

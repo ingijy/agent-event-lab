@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parent
 if __name__ == "__main__" or str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 import audit
+import policy
 
 VERSION = 1
 LANES = ("engine", "review")
@@ -199,7 +200,7 @@ def observer_output(db,tid,lane,item,t,uid):
     cwd=item.get("cwd")
     if (type(item.get("exit_code")) is not int or item["exit_code"]!=0 or not isinstance(cmd,list)
             or not all(isinstance(x,str) for x in cmd) or not isinstance(cwd,str)
-            or not isinstance(raw,str) or len(raw)>1600 or '"collector"' not in raw):
+            or not isinstance(raw,str) or len(raw)>2048 or '"collector"' not in raw):
         return
     try:
         v=audit.decode(raw)
@@ -228,6 +229,9 @@ def observer_output(db,tid,lane,item,t,uid):
         else:
             return
         mark(db,tid,uid,"observer_"+op,t,value=json.dumps([v["collector"],pin]))
+        if (op=="check" and audit.version(v.get("observed")) and type(v.get("routine")) is str
+                and v["routine"] in policy.FOCUS and v.get("focus")==policy.FOCUS[v["routine"]]):
+            mark(db,tid,uid,"routine_check",t,value=json.dumps([v["collector"],v["observed"],v["routine"]]))
         if has_work(v):
             mark(db,tid,uid,"brief_"+op,t,value=json.dumps([v["collector"],pin]))
         ref=v.get("optional_reference")

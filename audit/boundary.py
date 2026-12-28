@@ -1056,6 +1056,16 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None,*,s
     kwargs["references"]=("off" if (folder.parent/"NO-REFERENCES").exists() else
                           "check_stage" if profile.get("references_at_check") is True else "stage")
     kwargs["benefit"]=comparison_source(folder,role,profile,view,package,identity,comparison,facts)
+    if stage and profile.get("restore_receipt") is True:
+        try:
+            kwargs["restored"]=progress.restore_output(audit.decode(small(folder/"restore-last.json",512)),role)
+        except BAD:
+            pass
+    if stage and os.environ.get("AEL51_STAGE"):
+        try:
+            kwargs["maintenance"]=progress.validated_maintenance(audit.decode(os.environ["AEL51_STAGE"]),release)
+        except BAD:
+            pass
     if stage and profile.get("source_archive"):
         kwargs["sources"]=transfer_selection(folder,role,profile,package,identity,kwargs.get("before_install"))
     data=progress.compact(view,role,release,**kwargs)
@@ -1130,7 +1140,10 @@ def observe(root,folder,action,role,notice,fallback):
                 and item["status"] in ("cached","unchanged","ready_next_task")):
             audit.sync_pin(item,role,"live")
             extra=optional_reference(root,folder,role,None,None)
-        finish_output(folder,dict(item,collector=release),work,extra)
+        out=dict(item,collector=release)
+        if not fallback and item.get("routine") in policy.FOCUS and item.get("status") in ("ready_next_task","cached","unchanged"):
+            out["focus"]=policy.FOCUS[item["routine"]]
+        finish_output(folder,out,work,extra)
         return int(item["status"]=="keep_previous")
     if fallback and action=="stage":
         raise ValueError("fallback is read only")
@@ -1249,6 +1262,10 @@ def deliver(root,folder,role,view,release,data,kwargs,status,work=None,compariso
     native.save(state,dict(role=role,data_hash=signature,previous_hash=prior,attempted=record["attempted"],baseline=baseline,
                            reads=client.reads,writes=client.writes,**result))
     out=dict(status=result["status"],program=status,role=role,collector=release)
+    m=data["management"]
+    w=m.get("behavior") or {}
+    if w.get("three_errors") or w.get("identical_after_first"):
+        out["review_hint"]="核对连续失败或重复大输出是否仍有必要，保留必要验证。"
     extra=optional_reference(root,folder,role,client,result)
     finish_output(folder,out,work,extra)
     return 0

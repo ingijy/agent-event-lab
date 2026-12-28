@@ -126,13 +126,18 @@ def archive_one(path,backup):
     path.rename(receipt/"original")
 
 
+def archive_enabled(folder):
+    backup=folder.parent/"previous"
+    flag=backup/"auto-archive-v1"
+    return (folder.name=="versions" and backup.resolve()==backup
+            and flag.resolve()==flag and flag.is_file() and flag.stat().st_size==7
+            and flag.read_bytes()==b"enabled" and not os.path.lexists(folder.parent/"STOP"))
+
+
 def reserve(folder,db,tip):
     dirs=[p for p in folder.iterdir() if p.is_dir()]
     backup=folder.parent/"previous"
-    flag=backup/"auto-archive-v1"
-    if (10<=len(dirs)<=12 and folder.name=="versions" and backup.resolve()==backup
-            and flag.resolve()==flag and flag.is_file() and flag.stat().st_size==7
-            and flag.read_bytes()==b"enabled" and not os.path.lexists(folder.parent/"STOP")):
+    if 10<=len(dirs)<=12 and archive_enabled(folder):
         protected={tip}
         for (key,) in db.execute("""SELECT id FROM approvals UNION SELECT active FROM switches
                                     UNION SELECT previous FROM switches UNION SELECT seen FROM checks"""):
@@ -284,12 +289,23 @@ def cli():
                 print('{"status":"disabled"}')
                 return 2
             if a.action=="stage" and not fallback:
-                notice=discover(folder,db,refresh=a.refresh)["status"]
+                found=discover(folder,db,refresh=a.refresh)
+                notice=found["status"]
             else:
                 notice="unknown"
             args=[sys.executable,"-I","-B","-S","-X","utf8",str(path/"boundary.py"),str(root),
                   a.action,a.role,notice,"fallback" if fallback else "active"]
-            return subprocess.call(args,timeout=85)
+            env=dict(os.environ)
+            env.pop("AEL51_STAGE",None)
+            if a.action=="stage" and not fallback:
+                try:
+                    env["AEL51_STAGE"]=json.dumps(dict(
+                        bootstrap=sha(Path(__file__).read_bytes()),manifest=sha((path/"release.json").read_bytes()),
+                        archive=archive_enabled(folder),full=sum(p.is_dir() for p in folder.iterdir())>=12,
+                        selected=path.name,candidate=found["seen"],state=notice))
+                except (OSError,ValueError,RuntimeError):
+                    pass
+            return subprocess.call(args,timeout=85,env=env)
     return 0
 
 

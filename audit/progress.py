@@ -14,6 +14,7 @@ from contextlib import closing
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit
 import native
+import policy
 
 BRANCH = "ael51-progress"
 MAX_BYTES = 24*1024
@@ -847,7 +848,33 @@ def source_receipt(record):
     return out
 
 
-def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None, sources=None,
+def restore_output(row,role):
+    require(set(row)=={"role","core","at"} and row["role"]==role and
+            re.fullmatch("[a-f0-9]{64}",row["core"]) and 0<number(row["at"])<253402300800,"restore receipt")
+    return dict(row)
+
+
+def validated_maintenance(row,release):
+    require(type(row) is dict and set(row)=={"bootstrap","manifest","selected","state","candidate","archive","full"}
+            and version(row["selected"])==release and version(release)
+            and all(type(row[k]) is bool for k in ("archive","full"))
+            and all(re.fullmatch("[a-f0-9]{64}",row[k]) for k in ("bootstrap","manifest")),"maintenance")
+    version(row["candidate"])
+    option(row["state"],("current","review_required","invalid","incompatible","unavailable"))
+    return dict(row)
+
+
+def observed_work(a,checked):
+    w=a.get("behavior")
+    if not checked or not w or iso(w["start"])!=checked or iso(w["through"])<=checked:
+        return None
+    out={k:number(w[k]) for k in ("commands","spawned","continued","returns","three_errors","large_repeats")}
+    if w.get("identical_after_first") is not None:
+        out["identical_after_first"]=number(w["identical_after_first"])
+    return dict(out,start=checked,through=iso(w["through"]))
+
+
+def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None, sources=None, maintenance=None, restored=None,
             capture=None, regression=None, benefit=None, receipt=None, summaries=None, choices=None, preflight=None, references=None, before_install=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
@@ -894,7 +921,12 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     seen_check=at_stage=adoption=pin_at_check=None
     shown=shown_pair=None
     outputs_by_id={}
+    routines={}
     for event in a.get("observed_boundaries",[]):
+        if event["kind"]=="routine_check":
+            if event["collector"]==release and version(event["revision"]) and event["mode"] in policy.FOCUS:
+                routines[iso(event["at"])]=dict(revision=event["revision"],mode=event["mode"])
+            continue
         if event["kind"]=="idea_stage":
             # Evidence of a root command's output, not a read or a decision.
             ids=event.get("ids")
@@ -919,7 +951,8 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
             shown=at
         elif event["kind"]=="brief_stage" and at and shown and shown==seen_check and at>shown:
             shown_pair=dict(check=shown,stage=at)
-    when = max(filter(None,[iso(a["last"]),end,iso(last["at"]) if last else None,seen_check,at_stage,
+    observed=observed_work(a,seen_check)
+    when = max(filter(None,[iso(a["last"]),observed and observed["through"],end,iso(last["at"]) if last else None,seen_check,at_stage,
                             stage and stage["finished"],stage and stage["sealed"],stage and stage["delivered"],
                             trial and trial["at"],old_batch and old_batch["at"]]),default=None)
     require(when and iso(a["first"]), "insufficient activity")
@@ -987,6 +1020,19 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     def fits():
         sample=dict(data=payload,sent_at="2000-01-01T00:00:00+00:00")
         return len(json.dumps(sample,indent=2,ensure_ascii=False).encode("utf-8"))+1<=MAX_BYTES
+    # Reserve space ahead of optional timelines, never remove primary outcomes.
+    additions={}
+    if restored and native.ms(payload["from"])<=restored["at"]*1000<=native.ms(when):
+        additions["restore_output"]=restore_output(restored,role)
+    if maintenance:
+        additions["maintenance"]=validated_maintenance(maintenance,release)
+    if seen_check in routines and coordinator and coordinator["read"]=="validated":
+        current=routines[seen_check]
+        if current["revision"]==coordinator["observed"] and current["mode"]==preference.get("routine"):
+            additions["routine"]=dict(current,shown=seen_check)
+    if observed:
+        additions["behavior"]=observed
+    payload["management"].update(additions)
     # Keep earlier counters intact. Never displace an existing timeline for a new note.
     notes=payload["work_record"].get("decisions")
     if notes is not None:
@@ -1005,6 +1051,11 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         payload["work_record"]["activity"]=None
         if not fits():
             del payload["work_record"]
+    if not fits():
+        for key in reversed(additions):
+            del payload["management"][key]
+            if fits():
+                break
     # Use only retained evidence and spare bytes. No new poll, upload or history eviction.
     management=payload["management"]
     if sources is not None:

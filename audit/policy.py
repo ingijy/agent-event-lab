@@ -20,6 +20,14 @@ REMOTE = "https://github.com/ingijy/agent-event-lab.git"
 BRANCH = "coordination"
 ROLES = ("engine", "review")
 PREFS = "playbook/preferences.json"
+ROUTINE = "playbook/routine.json"
+# Only these local choices can change the emphasis of the next work brief.
+FOCUS = {
+    "balanced":"按实际收益安排工作，交付看实收。",
+    "team":"有独立收益且获准时并行或续派，回收后核实整合。",
+    "economy":"优先复用有效证据，重测先看条件变化，保留必要回归。",
+    "outcomes":"先找影响用户的可验证差异，用反例核对实际改善。"
+}
 TTL = 900
 ERRORS = (OSError, ValueError, subprocess.SubprocessError, RecursionError)
 
@@ -128,6 +136,21 @@ class Reader:
             raise ValueError("expected a small regular file")
         return validate(self.git("cat-file", "blob", fields[2].decode("ascii")))[self.role]
 
+    def routine(self,revision):
+        row=self.git("ls-tree","-l",revision,"--",ROUTINE)
+        if not row:
+            return "balanced"
+        fields=row.split()
+        if (len(fields)!=5 or fields[:2]!=[b"100644",b"blob"] or fields[4]!=ROUTINE.encode()
+                or int(fields[3])>512):
+            raise ValueError("routine file")
+        doc=json.loads(self.git("cat-file","blob",fields[2].decode("ascii")),object_pairs_hook=unique)
+        if (type(doc) is not dict or set(doc)!={"schema",*ROLES}
+                or type(doc["schema"]) is not int or doc["schema"]!=1
+                or not all(type(doc[k]) is str and doc[k] in FOCUS for k in ROLES)):
+            raise ValueError("unapproved routine")
+        return doc[self.role]
+
     def fetch(self):
         # --get-url is local only. Reject configured URL rewrites.
         if self.git("ls-remote", "--get-url", REMOTE) != REMOTE.encode():
@@ -145,7 +168,7 @@ class Reader:
         if tip == BASE:
             return "unchanged"
         other = "REVIEW" if self.role == "engine" else "ENGINE"
-        exempt = (PREFS, "README.md", "playbook/README.md", "playbook/" + other + ".md")
+        exempt = (PREFS, ROUTINE, "README.md", "playbook/README.md", "playbook/" + other + ".md")
         pending = self.git("diff", "--quiet", "--no-renames", "--no-ext-diff",
                            "--no-textconv", BASE, tip, "--", ".",
                            *(":(exclude,literal)" + f for f in exempt), quiet_diff=True)
@@ -181,7 +204,7 @@ class Reader:
             if (cache.get("status") in ("unchanged", "ready_next_task")
                     and refs.get("seen") == refs.get("fetched") == out.get("observed")
                     and "seen" in refs):
-                return dict(out, status="cached")
+                return dict(out, status="cached",routine=self.routine(refs["seen"]))
         except ERRORS:
             pass
         return None
@@ -216,6 +239,7 @@ class Reader:
             result["program_status"] = self.program_status(tip)
             phase = "preferences"
             options = result["options"] if tip == result["ready"] else self.options(tip)
+            routine = self.routine(tip)
             changed = options != result["options"]
             ready = tip if changed else result["ready"]
             phase = "conflict"
@@ -232,7 +256,7 @@ class Reader:
             return self.remember(refs, dict(result, status="keep_previous", reason=phase))
         refs.update(ready=ready, seen=tip)
         return self.remember(refs, dict(result, status="ready_next_task" if changed else "unchanged",
-                                        ready=ready, options=options, behavior_changed=changed))
+                                        ready=ready, options=options, routine=routine, behavior_changed=changed))
 
 
 def main():

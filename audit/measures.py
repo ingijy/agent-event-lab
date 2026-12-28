@@ -8,7 +8,7 @@ from pathlib import Path
 
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-from native import LANES, METRICS, stamp, EDIT_GROUPS, EDIT_OPS, OPERATIONS
+from native import ms, LANES, METRICS, stamp, EDIT_GROUPS, EDIT_OPS, OPERATIONS
 import audit
 
 
@@ -224,6 +224,7 @@ def summarize(db, nodes, since):
         checks = []
         policy_outputs = []
         used = []
+        assignments=[]
         delivery = collections.defaultdict(list)
         parent_activity = {}
         start_info = {}
@@ -299,6 +300,8 @@ def summarize(db, nodes, since):
             waits = [(a,b) for k,a,b,_,_ in acts if k in ("wait","wait_agent","sleep") and b]
             tool_stats.update(action_types)
             if not parent:
+                assignments=[(done,k) for k,t,done,state,_ in acts if done and
+                             ((k=="spawn_agent" and state=="created") or (k=="followup_task" and state=="accepted"))]
                 # A request by this role, never a worker wait or a gap between messages.
                 sleep = next((dict(at=stamp(t),returned=stamp(done) if done and done>=t else None)
                               for k,t,done,_,_ in reversed(acts) if k=="sleep" and t>=since),None)
@@ -325,6 +328,9 @@ def summarize(db, nodes, since):
                 elif not parent and kind in ("observer_check","observer_stage","brief_check","brief_stage"):
                     collector,pin=json.loads(v)
                     used.append(dict(at=stamp(t),kind=kind,collector=collector,pin=pin))
+                elif not parent and kind=="routine_check":
+                    collector,revision,mode=json.loads(v)
+                    used.append(dict(at=stamp(t),kind=kind,collector=collector,revision=revision,mode=mode))
                 elif not parent and kind=="idea_stage":
                     collector,ids=json.loads(v)
                     used.append(dict(at=stamp(t),kind=kind,collector=collector,ids=ids))
@@ -386,7 +392,21 @@ def summarize(db, nodes, since):
         for st in ("completed","failed","aborted","open","unknown"):
             by_status[st] = tokens([c for s,c in scope if s == st])
         spans = [(max(a,since),b) for a,b in lane_windows if b>since]
-        views[side] = dict(threads=len(results),children=sum(1 for x in results if x["parent"]),agents=results,
+        # Only counters, anchored to the latest observed root check. No extra session reads.
+        window=None
+        start=max((ms(e["at"]) for e in used if e["kind"]=="observer_check"),default=None)
+        if start and start>=since:
+            ends=[r[0] for r in samples]+[t for t,_,_ in commands]+[t for t,_ in assignments]
+            ends.extend(t for receipts in delivery.values() for t in receipts)
+            through=max([start,*ends])
+            subset=[r for r in commands if start<r[0]<=through]
+            flags=hints(subset)
+            window=dict(start=stamp(start),through=stamp(through),commands=len(subset),
+                        spawned=sum(t>start and k=="spawn_agent" for t,k in assignments),
+                        continued=sum(t>start and k=="followup_task" for t,k in assignments),
+                        returns=sum(t>start for receipts in delivery.values() for t in receipts),
+                        **{k:flags[k] for k in ("three_errors","large_repeats","identical_after_first")})
+        views[side] = dict(behavior=window,threads=len(results),children=sum(1 for x in results if x["parent"]),agents=results,
                            all=tokens(samples),since=tokens([x for x in samples if x[0]>=since]),
                            first=stamp(min((x[0] for x in samples),default=None)),last=stamp(max((x[0] for x in samples),default=None)),
                            models=groups(samples,lambda c:c[2]),efforts=groups(samples,lambda c:c[3]),

@@ -66,6 +66,26 @@ class Offline(unittest.TestCase):
         git("-C", self.source, "commit", "-q", "-m", "fixture")
         return git("-C", self.source, "rev-parse", "HEAD")
 
+    def test_routine_uses_existing_fetch_and_rejects_unreviewed_text(self):
+        self.assertEqual(self.engine.inspect()["routine"],"balanced")
+        f=self.files/"routine.json"
+        f.write_text('{"schema":1,"engine":"team","review":"economy"}')
+        tip=self.save()
+        self.assertEqual(self.engine.inspect()["routine"],"balanced")
+        first=self.engine.inspect(True)
+        self.assertEqual((first["routine"],first["observed"],first["ready"]),("team",tip,self.base))
+        with patch.object(self.engine,"fetch",side_effect=AssertionError("unexpected network")):
+            self.assertEqual(self.engine.inspect()["routine"],"team")
+        self.assertEqual(self.review.inspect()["routine"],"economy")
+        for bad in ('"engine":"text"','"engine":"team","engine":"team"','"engine":"team","approve":true'):
+            f.write_text('{"schema":1,"review":"balanced",'+bad+'}')
+            self.save()
+            self.assertEqual(self.engine.inspect(True)["status"],"keep_previous")
+            self.assertEqual(self.engine.local()[0]["seen"],tip)
+        f.write_text('{"schema":1,"engine":"balanced","review":"balanced"}')
+        self.save()
+        self.assertEqual(self.engine.inspect(True)["routine"],"balanced")
+
     def test_options_do_not_change_the_other_role_or_worktree(self):
         one = self.engine.inspect()
         self.assertEqual(one["status"], "unchanged")

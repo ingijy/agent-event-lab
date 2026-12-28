@@ -61,6 +61,21 @@ class Restore(unittest.TestCase):
         (self.root/"STOP").touch()
         self.assertFalse(self.invoke("review"))
 
+    def test_output_receipt_only_for_bound_role_when_enabled(self):
+        f=self.root/"engine"/"local.json"
+        receipt=f.with_name("restore-last.json")
+        self.invoke()
+        self.assertFalse(receipt.exists())
+        f.write_text(json.dumps(dict(json.loads(f.read_bytes()),restore_receipt=True)))
+        self.invoke(agent_id="child")
+        self.assertFalse(receipt.exists())
+        self.invoke()
+        row=json.loads(receipt.read_bytes())
+        self.assertEqual(set(row),{"core","at","role"})
+        self.assertEqual(row["role"],"engine")
+        self.assertEqual(len(row["core"]),64)
+        self.assertFalse((self.root/"review"/receipt.name).exists())
+
     def test_fresh_each_time(self):
         p=self.root/"engine"/"preferences.json"
         for x,value in [("1","integration"),("2","user_impact"),("3","NEVER_INJECT")]:
