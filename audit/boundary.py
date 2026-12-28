@@ -755,6 +755,53 @@ def observe(root,folder,action,role,notice,fallback):
     return deliver(root,folder,role,view,release,data,kwargs,status,work,comparison)
 
 
+def reference_doc(doc, role):
+    require(type(doc) is dict and set(doc)=={"schema","role","high","items"}
+            and type(doc["schema"]) is int and doc["schema"]==1 and doc["role"]==role
+            and type(doc["high"]) is int and 0<=doc["high"]<=999999999, "reference envelope")
+    rows=native.idea_rows(doc["items"],full=True)
+    require(not rows or rows[-1]["n"]<=doc["high"],"reference sequence")
+    return doc
+
+
+def optional_reference(root, folder, role, client, result):
+    """Best effort after confirmed delivery only. Nothing here enters a ticket or the work brief."""
+    try:
+        def active():
+            return not (root/"STOP").exists() and not (root/("STOP-"+role)).exists()
+        if (role not in native.LANES or folder!=root/role or result.get("status")!="verified"
+                or not audit.version(result.get("commit")) or not active()):
+            return None
+        now=int(time.time())
+        clock=folder/"ideas-check.json"
+        local=folder/"ideas.json"
+        require(folder.resolve()==folder and not clock.is_symlink() and not local.is_symlink(),"local only")
+        seen=0
+        if clock.exists():
+            stamp=audit.decode(small(clock,1024))
+            require(stamp["role"]==role and type(stamp["at"]) is int and type(stamp["seen"]) is int
+                    and 0<=stamp["seen"]<=999999999,"reference cache")
+            if 0<=now-stamp["at"]<900:
+                return None
+            seen=stamp["seen"]
+        previous=reference_doc(audit.decode(small(local,20480)),role) if local.exists() else None
+        native.save(clock,dict(role=role,at=now,seen=seen))
+        doc=reference_doc(client.ideas(role,result["commit"]),role)
+        require(active() and doc["high"]>=seen,"older or stopped")
+        if previous:
+            require(doc["high"]>=previous["high"] and all(
+                r["n"]>previous["high"] or r in previous["items"] for r in doc["items"]),
+                "rewritten or restored reference")
+        new=[dict(n=r["n"],summary=r["summary"]) for r in doc["items"] if r["n"]>seen]
+        native.save(local,doc)
+        if not new or not active():
+            return None
+        return dict(label=native.idea_label(role),items=new),dict(role=role,at=now,seen=doc["high"])
+    except Exception:
+        # A missing file, malformed data or timeout cannot change a verified delivery.
+        return None
+
+
 def deliver(root,folder,role,view,release,data,kwargs,status,work=None,comparison=None):
     # Stable signature excludes collection/sending time. No model or regular timer.
     state=folder/"delivery.json"
@@ -797,7 +844,17 @@ def deliver(root,folder,role,view,release,data,kwargs,status,work=None,compariso
     # Fixed-size latest receipt. Never nest a history of prior attempts.
     native.save(state,dict(role=role,data_hash=signature,previous_hash=prior,attempted=record["attempted"],baseline=baseline,
                            reads=client.reads,writes=client.writes,**result))
-    emit(dict(status=result["status"],program=status,role=role,collector=release),work)
+    out=dict(status=result["status"],program=status,role=role,collector=release)
+    extra=optional_reference(root,folder,role,client,result)
+    if extra:
+        out["optional_reference"]=extra[0]
+    emit(out,work)
+    if extra:
+        try:
+            sys.stdout.flush()
+            native.save(folder/"ideas-check.json",extra[1])
+        except BAD:
+            pass
     return 0
 
 

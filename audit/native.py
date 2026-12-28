@@ -171,6 +171,27 @@ def has_work(v):
             and all(type(x) is str and 0<len(x)<=256 for x in w.values()))
 
 
+def idea_rows(rows, *, full=False):
+    """Bounded display data only. No links, markup, paths or command fields."""
+    audit.require(type(rows) is list and len(rows)<=4, "reference count")
+    previous=0
+    for row in rows:
+        keys={"n","summary","detail"} if full else {"n","summary"}
+        audit.require(type(row) is dict and set(row)==keys and type(row["n"]) is int
+                      and previous<row["n"]<=999999999, "reference sequence")
+        previous=row["n"]
+        for field in keys-{"n"}:
+            s=row[field]
+            audit.require(type(s) is str and 0<len(s)<=(72 if field=="summary" else 1200)
+                          and s==s.strip() and re.fullmatch(
+                          r"[一-鿿A-Za-z0-9 ，。？！、（）“”《》·…—％%＋×→]+",s), "reference text")
+    return rows
+
+
+def idea_label(lane):
+    return f"仅供参考，可忽略或推翻，无需执行或回复。正文按需见本侧 {lane}/ideas.json"
+
+
 def observer_output(db,tid,lane,item,t,uid):
     """Narrow evidence of CLI use by this root. A matching JSON line alone is insufficient."""
     raw=item.get("aggregated_output")
@@ -209,6 +230,12 @@ def observer_output(db,tid,lane,item,t,uid):
         mark(db,tid,uid,"observer_"+op,t,value=json.dumps([v["collector"],pin]))
         if has_work(v):
             mark(db,tid,uid,"brief_"+op,t,value=json.dumps([v["collector"],pin]))
+        ref=v.get("optional_reference")
+        if (op=="stage" and v["status"]=="verified" and type(ref) is dict
+                and set(ref)=={"label","items"} and ref["label"]==idea_label(lane)):
+            ids=[r["n"] for r in idea_rows(ref["items"])]
+            if ids:
+                mark(db,tid,uid,"idea_stage",t,value=json.dumps([v["collector"],ids]))
     except (ValueError,KeyError,TypeError,AttributeError,RecursionError):
         return
 

@@ -605,7 +605,16 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     end = iso(last_turn.get("end") if last_turn else None)
     seen_check=at_stage=adoption=pin_at_check=None
     shown=shown_pair=None
+    outputs_by_id={}
     for event in a.get("observed_boundaries",[]):
+        if event["kind"]=="idea_stage":
+            # Evidence of a root command's output, not a read or a decision.
+            ids=event.get("ids")
+            if (audit.version(event.get("collector")) and type(ids) is list and 0<len(ids)<=4
+                    and all(type(n) is int and 0<n<=999999999 for n in ids)):
+                for n in ids:
+                    outputs_by_id[n]=dict(n=n,at=iso(event["at"]),collector=event["collector"])
+            continue
         if event["collector"]!=release:
             continue
         at=iso(event["at"])
@@ -669,6 +678,8 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     }
     require(all(sum(g["calls"] for g in group.values())==payload["development"]["calls"]
                 for group in (labels,contexts,payload["turn_costs"])), "model counts")
+    if outputs_by_id:
+        payload["management"]["reference_output"]=[outputs_by_id[n] for n in sorted(outputs_by_id)[-4:]]
     if benefit is not None:
         payload["comparison"]=safe_comparison(payload,benefit)
     return payload
@@ -683,7 +694,7 @@ class Client:
         self.prefix = "repos/" + self.repo
         self.reads = self.writes = 0
 
-    def call(self, path, body=None):
+    def call(self, path, body=None, *, timeout=12):
         cmd = ["gh","api","--hostname","github.com",path]
         if body is not None:
             self.writes += 1
@@ -691,7 +702,7 @@ class Client:
         else:
             self.reads += 1
         proc = subprocess.run(cmd,input=audit.canonical(body).encode() if body else b"",
-                capture_output=True,timeout=12,env=dict(os.environ,GH_PROMPT_DISABLED="1",GH_NO_UPDATE_NOTIFIER="1"))
+                capture_output=True,timeout=timeout,env=dict(os.environ,GH_PROMPT_DISABLED="1",GH_NO_UPDATE_NOTIFIER="1"))
         if proc.returncode and body is None and b"(HTTP 404)" in proc.stderr:
             return None
         require(proc.returncode==0 and len(proc.stdout)<500000,"remote conflict or unavailable")
@@ -713,6 +724,18 @@ class Client:
         doc=audit.decode(raw)
         require(doc["data"]["role"]==role and doc["data"]["schema"]==1 and version(entry["sha"]),"wrong stream")
         return doc,entry["sha"]
+
+    def ideas(self, role, commit):
+        """One GET at the exact private commit just verified by publish()."""
+        require(role in native.LANES and audit.version(commit),"unverified reference source")
+        path="management/ideas/"+role+".json"
+        entry=self.call(self.prefix+"/contents/"+path+"?ref="+commit,timeout=2)
+        require(entry and entry.get("type")=="file" and entry.get("encoding")=="base64"
+                and entry.get("path")==path and not entry.get("target") and not entry.get("submodule_git_url")
+                and type(entry.get("size")) is int and 0<entry["size"]<=20*1024,"invalid reference source")
+        raw=base64.b64decode("".join(entry["content"].split()),validate=True)
+        require(len(raw)==entry["size"],"incomplete reference")
+        return audit.decode(raw)
 
 
 def recover(client, role, pending):

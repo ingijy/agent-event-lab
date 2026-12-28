@@ -308,6 +308,9 @@ def summarize(db, nodes, since):
                 elif not parent and kind in ("observer_check","observer_stage","brief_check","brief_stage"):
                     collector,pin=json.loads(v)
                     used.append(dict(at=stamp(t),kind=kind,collector=collector,pin=pin))
+                elif not parent and kind=="idea_stage":
+                    collector,ids=json.loads(v)
+                    used.append(dict(at=stamp(t),kind=kind,collector=collector,ids=ids))
                 elif kind == "command":
                     data=json.loads(v)
                     commands.append((t,who,data))
