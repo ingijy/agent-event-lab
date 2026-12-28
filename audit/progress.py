@@ -831,7 +831,23 @@ def rollout(data,role,target,*,ready=None,since=None):
     return out
 
 
-def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None,
+def source_receipt(record):
+    """Only fixed codes, counts and content/commit identities may enter the private summary."""
+    out=dict(private=option(record["private"],("held","verified")),
+             public=option(record["public"],("off","held","verified")))
+    if "content" in record:
+        require(re.fullmatch(r"[0-9a-f]{64}",record["content"]) and 0<number(record["files"])<=2000,"manifest")
+        out.update(content=record["content"],files=record["files"])
+    if out["private"]=="verified":
+        require("content" in out and version(record["commit"]),"private receipt")
+        out["commit"]=record["commit"]
+    if out["public"]=="verified":
+        require("commit" in out and version(record["published"]),"public receipt")
+        out["published"]=record["published"]
+    return out
+
+
+def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None, sources=None,
             capture=None, regression=None, benefit=None, receipt=None, summaries=None, choices=None, preflight=None, references=None, before_install=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
@@ -991,6 +1007,11 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
             del payload["work_record"]
     # Use only retained evidence and spare bytes. No new poll, upload or history eviction.
     management=payload["management"]
+    if sources is not None:
+        management["sources"]=source_receipt(sources)
+        require(role=="engine" or management["sources"]["public"]!="verified","role isolation")
+        if not fits():
+            del management["sources"]
     if role=="review":
         observed=waiting(a,choices,payload["from"],when)
         if observed:

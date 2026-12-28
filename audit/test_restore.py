@@ -50,6 +50,8 @@ class Restore(unittest.TestCase):
             self.assertIn("试用",msg)
             self.assertIn("自主",msg)
             self.assertIn("备选理由",msg)
+            self.assertIn("并行派工",msg)
+            self.assertIn("先核暂停",msg)
         for args in [dict(source="resume"),dict(agent_id="child"),dict(session_id=self.ids["review"]),
                      dict(hook_event_name="PostCompact")]:
             self.assertFalse(self.invoke(**args))

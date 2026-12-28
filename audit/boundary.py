@@ -353,6 +353,9 @@ def evidence(folder, role, profile, package, identity,comparison=None):
                 interval=None,user_gain=None,unseen_quality=None,same_scope_agreement=None,product_saving=None)
 
 
+TEAM="维护、只读交接的临时限制不延至研发。按授权和预算带队，独立工作能提速或减少关键不确定性就并行派工，回收即整合，不凑人数。"
+
+
 def advice(role, facts):
     """Return bounded fixed wording. No commands, free-form evidence or model judgments."""
     if not facts:
@@ -418,7 +421,7 @@ def advice(role, facts):
               "新旧题分报分母、错漏与退步，盲题隔离。")
     goal+="通用性按需同包同流比两款获准本地模型，逐模型查退步，缺模型标未测。关键取舍随原交付记选择理由、备选去留及原因、效果和改判条件。"
     window=facts["interval"]
-    cost=("自主选路，无新依据沿用判断，证据足够就停止补测。不降质，空位不必填。传差异，仅查画面时看图。"
+    cost=(TEAM+"自主选路，证据足够就停止补测。不降质。传差异，仅查画面时看图。"
           "研发另计，同模型分场景对逐条基线，并发1/2含失败重试核节省80%及错漏延迟。")
     if window:
         delta=window["old_input_delta"]
@@ -438,7 +441,7 @@ def shorter(work,role):
     # A fresh session can hit the cache. Keep the task priority in both paths.
     focus=("核心研发从试用查首个分歧，可保留、简化或重做。候选预检双验装" if role=="engine" else "独立判断，试用找反例，对照简单方案，盲题隔离")
     return dict(work,quality=f"{focus}。通用性按需选两款获准模型逐模型核实收。仅变更随原交付记取舍依据、备选去留、效果及改判条件。",
-                cost="不降质，证据足够就停止补测，空位不必填。仅查画面时看图。")
+                cost=TEAM+"不降质，证据足够就停止补测。仅查画面时看图。")
 
 
 def emit(result,work=None):
@@ -776,7 +779,258 @@ def existing_choices(folder,role,profile,match):
         return None
 
 
-def report(folder,view,role,release,profile,notice,work=None,comparison=None):
+# Selected source and release files. This path is separate from ordinary telemetry.
+# There is no checkout, index update, history transfer or implicit workspace scan.
+PUBLIC_REPO="ingijy/agent-event-lab"
+PUBLIC_ID="1510539168"
+
+
+def selection_name(name):
+    require(type(name) is str and 0<len(name)<=230,"file name")
+    parts=name.split("/")
+    require(len(parts)<=16 and all(re.fullmatch(r"[\w-][\w. +()-]*",p)
+            and p.rstrip(". ")==p and not Path(p).is_reserved()
+            and not re.search(r"(?i)(^|[._ -])(env|secrets?|private|passwords?|creds?|credentials?|cookies?|"
+                              r"blind|holdout|hidden|tokens?|chatlog|transcript|sessions?|logs?|"
+                              r"__pycache__|node_modules|venv|id_rsa|id_ed25519|盲题|保留题|凭据|私钥)([._ -]|$)",p)
+            for p in parts),"restricted path")
+    require(parts[-1].lower() not in ("local.json","target.json","handover.json","selection.json",
+             "delivery.json","preferences.json","mission.json","ideas.json","preview.json","auth.json",
+             "source-receipt.json"),"control file")
+    require(Path(name).suffix.lower() not in (".pem",".key",".pfx",".der",".p12",".sqlite",".db",
+            ".sqlite3",".log",".exe",".dll",".bin",".pyc",".jsonl",".7z",".rar",".tar",".gz"),"unsupported type")
+    return name
+
+
+def inspect_selected(name,raw,*,depth=0,budget=None):
+    selection_name(name)
+    suffix=Path(name).suffix.lower()
+    if suffix in (".zip",".whl"):
+        require(depth==0 or (depth==1 and suffix==".whl"),"nested archive")
+        if budget is None:
+            budget=[64*1024*1024]
+        for child,body in progress.members(raw,budget).items():
+            inspect_selected(child,body,depth=depth+1,budget=budget)
+    elif suffix not in (".png",".jpg",".jpeg",".webp",".mp4",".pdf",".gif"):
+        text=raw.decode("utf-8")
+        require("\x00" not in text and not re.search(
+            r"-----BEGIN [A-Z ]*PRIVATE KEY-----|(?:gh[pousr]_|github_pat_|sk-)[A-Za-z0-9_-]{20,}|"
+            r"(?i:authorization:\s*bearer\s+\S+|(?:api[_-]?key|password|access[_-]?token)\s*[:=]\s*['\"][^'\"]{8,}|"
+            r"[a-z]:[\\/]Users[\\/]|/(?:Users|home)/[^/]+/)",text),"sensitive text")
+
+
+def selected_files(folder,selection):
+    files=selection["files"]
+    require(type(files) is dict and 0<len(files)<=2000 and len({n.casefold() for n in files})==len(files),
+            "source inventory")
+    result={}
+    remaining=24*1024*1024
+    for name,expected in files.items():
+        p=folder/"selected"/selection_name(name)
+        require(p.is_file() and p.resolve(strict=True)==p and p.stat().st_nlink==1
+                and p.stat().st_size<=remaining,"source file")
+        with p.open("rb") as stream:
+            raw=stream.read(remaining+1)
+        remaining-=len(raw)
+        require(remaining>=0 and digest(raw)==expected,"changed selection")
+        inspect_selected(name,raw)
+        result[name]=raw
+    return result
+
+
+class SourceRemote:
+    """A role's pinned private archive or the one public product repository."""
+    def __init__(self,target,active,deadline,public=False):
+        self.active,self.deadline,self.public=active,deadline,public
+        if public:
+            self.repo,self.ident=PUBLIC_REPO,PUBLIC_ID
+        else:
+            cfg=progress.Client(target)
+            self.repo,self.ident=cfg.repo,cfg.identifier
+            require(self.repo.startswith("ingijy/") and self.repo!=PUBLIC_REPO,"archive scope")
+
+    def request(self,path="",body=None,method="GET"):
+        import subprocess
+        self.active()
+        allowed=min(8,self.deadline-time.monotonic())
+        require(allowed>0,"time budget")
+        args=["gh","api","--hostname","github.com","repos/"+self.repo+path,"--method",method]
+        data=None
+        if body is not None:
+            args.extend(["--input","-"])
+            data=audit.canonical(body).encode()
+        proc=subprocess.run(args,input=data,timeout=allowed,capture_output=True,
+                env=dict(os.environ,GH_PROMPT_DISABLED="1",GH_NO_UPDATE_NOTIFIER="1"))
+        if (proc.returncode and method=="GET" and path.startswith("/git/ref/heads/")
+                and b"(HTTP 404)" in proc.stderr):
+            return None
+        require(proc.returncode==0 and len(proc.stdout)<=4*1024*1024,"transfer")
+        return audit.decode(proc.stdout)
+
+    def target(self):
+        d=self.request()
+        require(d["full_name"]==self.repo and str(d["id"])==self.ident and not d["fork"] and not d["archived"]
+                and d["private"] is (not self.public)
+                and d["visibility"]==("public" if self.public else "private"),"visibility")
+
+    def tip(self,branch):
+        r=self.request("/git/ref/heads/"+branch)
+        if r is None:
+            require(not self.public,"missing product branch")
+            return None
+        require(r["ref"]=="refs/heads/"+branch and r["object"]["type"]=="commit" and
+                audit.version(r["object"]["sha"]),"head")
+        return r["object"]["sha"]
+
+    def post(self,kind,body):
+        s=self.request("/git/"+kind,body,"POST")["sha"]
+        require(audit.version(s),"git identity")
+        return s
+
+    def entry(self,commit,path):
+        if not commit:
+            return None
+        rev=commit
+        for part in path.split("/"):
+            tree=self.request("/git/trees/"+rev)
+            require(not tree["truncated"],"partial directory")
+            if not self.public:
+                require(len(tree["tree"])==1,"unexpected archive branch")
+            row=next((e for e in tree["tree"] if e["path"]==part),None)
+            if row is None:
+                require(self.public,"unexpected archive layout")
+                return None
+            require(row["type"]=="tree" and audit.version(row["sha"]),"folder")
+            rev=row["sha"]
+        return rev
+
+    def matches(self,tree,expected):
+        got=self.request("/git/trees/"+tree+"?recursive=1")
+        require(got["sha"]==tree and not got["truncated"],"incomplete snapshot")
+        return {e["path"]:(e["mode"],e["sha"]) for e in got["tree"] if e["type"]!="tree"}==expected
+
+    def put(self,role,files,version=None,*,previous=None):
+        import base64
+        branch,path=("main","deliverables/"+version) if self.public else ("source/"+role,"files")
+        self.target()
+        old=self.tip(branch)
+        existing=self.entry(old,path)
+        expected={k:("100644",hashlib.sha1(b"blob "+str(len(v)).encode()+b"\0"+v).hexdigest())
+                  for k,v in files.items()}
+        if existing and self.matches(existing,expected):
+            self.target()
+            require(self.tip(branch)==old,"moved")
+            return old
+        require(not self.public or not existing,"different release already published")
+        if not self.public:
+            require(old==previous,"archive moved outside this writer")
+        # Create objects only after identity, scope, collision and local byte checks.
+        self.target()
+        entries=[]
+        for k,v in files.items():
+            item=dict(path=k,type="blob",mode="100644")
+            try:
+                item["content"]=v.decode("utf-8")
+            except UnicodeDecodeError:
+                item["sha"]=self.post("blobs",dict(content=base64.b64encode(v).decode(),encoding="base64"))
+                require(item["sha"]==expected[k][1],"changed binary")
+            entries.append(item)
+        child=self.post("trees",dict(tree=entries))
+        require(self.matches(child,expected),"different bytes")
+        body=dict(tree=[dict(type="tree",path=path,mode="040000",sha=child)])
+        if old:
+            base=self.request("/git/commits/"+old)["tree"]["sha"]
+            require(audit.version(base),"base tree")
+            body["base_tree"]=base
+        tree=self.post("trees",body)
+        title="Publish selected deliverables "+version if self.public else "Save selected "+role+" source"
+        author=dict(name="Anatole Zhou",email="244210019+ingijy@users.noreply.github.com")
+        new=self.post("commits",dict(message=title+" (automated) [skip ci]",tree=tree,
+                       parents=[old] if old else [],author=author,committer=author))
+        require(self.entry(new,path)==child,"wrong candidate")
+        self.target()
+        if old:
+            self.request("/git/refs/heads/"+branch,dict(sha=new,force=False),"PATCH")
+        else:
+            self.request("/git/refs",dict(ref="refs/heads/"+branch,sha=new),"POST")
+        require(self.tip(branch)==new and self.entry(new,path)==child and self.matches(child,expected),
+                "readback")
+        return new
+
+
+def transfer_selection(folder,role,profile,package,identity,before_install):
+    """Only a trusted local selection can opt in. No request for normal unselected stages."""
+    target=profile.get("source_archive")
+    path=folder/"selection.json"
+    if not target or not path.is_file():
+        return None
+    result=dict(private="held",public="off")
+    try:
+        require(folder.name==profile["role"]==role and set(profile["scope"]["roots"])=={role}
+                and role in native.LANES,"role")
+        raw=small(path,512*1024)
+        chosen=audit.decode(raw)
+        if chosen.get("keep") is not True:
+            return None
+        require(chosen["role"]==role and type(chosen["schema"]) is int and chosen["schema"]==1 and
+                set(chosen)<={"role","schema","keep","files","release"},"selection")
+        def active():
+            require(not (folder.parent/"STOP").exists() and not (folder.parent/("STOP-"+role)).exists()
+                    and small(path,512*1024)==raw,"selection revoked or paused")
+        active()
+        state=folder/"source-receipt.json"
+        prior=audit.decode(small(state)) if state.exists() else {}
+        known_private=prior.get("last_private")
+        now=time.time()
+        selection=audit.fingerprint([role,target,chosen])
+        if prior.get("done") is True and prior.get("selection")==selection:
+            return progress.source_receipt(prior["result"])
+        key=audit.fingerprint([selection,profile.get("publish_results") is True,
+                               identity.get("archive") if "release" in chosen else None,
+                               bool(before_install) if "release" in chosen else None,
+                               bool(package and package["delivered"]) if "release" in chosen else None])
+        if prior.get("key")==key:
+            if prior.get("done") is True or 0<=now-prior["at"]<900:
+                return progress.source_receipt(prior["result"])
+        files=selected_files(folder,chosen)
+        deadline=time.monotonic()+22
+        active()
+        result["content"]=audit.fingerprint(chosen["files"])
+        result["files"]=len(files)
+        remote=SourceRemote(target,active,deadline)
+        rev=remote.put(role,files,previous=prior.get("last_private"))
+        known_private=rev
+        result.update(private="verified",commit=rev)
+        release=chosen.get("release")
+        if release is not None:
+            result["public"]="held"
+            require(role=="engine" and profile.get("publish_results") is True and
+                    set(release)=={"approved","version","archive","files"} and release["approved"] is True
+                    and package and package["result"]=="checks_passed" and package["direct_links"]==2
+                    and package["delivered"] and before_install is True and identity.get("preflight")=="passed"
+                    and re.fullmatch(HEX,release["archive"]) and release["archive"]==identity["archive"]
+                    and package["archive"]==release["archive"][:16] and package["version"]==release["version"]
+                    and re.fullmatch(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.dev\d{1,5}",release["version"]),"release gate")
+            approved=release["files"]
+            require(type(approved) is dict and approved and all(chosen["files"][k]==v for k,v in approved.items()),
+                    "release subset")
+            deliver={k:files[k] for k in approved}
+            publication=SourceRemote(None,active,deadline,public=True).put(role,deliver,release["version"])
+            result.update(public="verified",published=publication)
+        active()
+        native.save(state,dict(key=key,selection=selection,done=True,at=now,result=result,last_private=known_private))
+    except Exception:
+        # Never interrupt the normal delivery, never retry in a loop or log a path/error body.
+        if "key" in locals():
+            try:
+                active()
+                native.save(state,dict(key=key,done=False,at=now,result=result,last_private=known_private))
+            except Exception:
+                pass
+    return result
+
+
+def report(folder,view,role,release,profile,notice,work=None,comparison=None,*,stage=False):
     identity={}
     if comparison is None:
         comparison={}
@@ -802,6 +1056,8 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None):
     kwargs["references"]=("off" if (folder.parent/"NO-REFERENCES").exists() else
                           "check_stage" if profile.get("references_at_check") is True else "stage")
     kwargs["benefit"]=comparison_source(folder,role,profile,view,package,identity,comparison,facts)
+    if stage and profile.get("source_archive"):
+        kwargs["sources"]=transfer_selection(folder,role,profile,package,identity,kwargs.get("before_install"))
     data=progress.compact(view,role,release,**kwargs)
     # Only a local reconstruction aid. Nothing in this file authorizes work.
     local=dict(role=role,observer=release,ledger=ledger,pending=pending if ledger else None,
@@ -882,7 +1138,7 @@ def observe(root,folder,action,role,notice,fallback):
             "incompatible":"keep_previous","unavailable":"keep_previous"}.get(notice,"unknown")
     view=update(folder,role,profile["scope"])
     work,comparison={},{}
-    data,kwargs=report(folder,view,role,release,profile,status,work,comparison)
+    data,kwargs=report(folder,view,role,release,profile,status,work,comparison,stage=action=="stage")
     if action=="preview":
         native.save(folder/"preview.json",data)
         emit(dict(status="local_only",release=release,role=role,calls=data["development"]["calls"]),work)

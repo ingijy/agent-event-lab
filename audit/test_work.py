@@ -343,7 +343,8 @@ class Work(unittest.TestCase):
                     self.assertIn("原交付",w["quality"])
                     self.assertIn("证据足够就停止补测",w["cost"])
                     self.assertIn("不降质",w["cost"])
-                    self.assertIn("空位不必填",w["cost"])
+                    self.assertIn("并行派工",w["cost"])
+                    self.assertIn("不凑人数",w["cost"])
                     if role=="review":
                         self.assertNotIn("固定答复",raw)
                 self.assertLess(sizes[1],sizes[0])
@@ -381,6 +382,7 @@ class Work(unittest.TestCase):
             self.assertEqual(short["pair"],work["pair"])
             self.assertEqual(short["next"],work["next"])
             self.assertIn("仅查画面时看图",short["cost"])
+            self.assertIn("并行派工",short["cost"])
             self.assertIn("仅查画面时看图",work["cost"])
             self.assertLess(len(str(short)),len(str(work)))
 
@@ -392,7 +394,7 @@ class Work(unittest.TestCase):
         self.assertIn("安装首败",item["next"])
         self.assertIn("缺模型",item["quality"])
         self.assertIn("80%",item["cost"])
-        self.assertIn("空位不必填",item["cost"])
+        self.assertIn("按授权和预算带队",item["cost"])
         for key in ("unseen_quality","user_gain","same_scope_agreement","product_saving"):
             self.assertIsNone(facts[key])
 
