@@ -22,6 +22,8 @@ COUNTS = ("calls", "input", "cached", "output", "reasoning", "total")
 CHECKS = ("inactive", "unchanged", "review_required", "unknown", "keep_previous", "local_error")
 PRODUCT = ("version", "archive", "sealed", "rule", "attempts", "passed", "result", "finished","direct_links","delivered")
 STATUSES = ("completed","failed","aborted","open","unknown")
+PURPOSES = ("work","replicate","independent","control")
+OUTCOMES = ("success","failure","blocked","cancelled")
 require = audit.require
 
 
@@ -67,6 +69,7 @@ def read_tickets(path, role, pending=None):
         require(conn.execute("SELECT role,mode FROM lane WHERE id=1").fetchone() == (role,"live"), "wrong ledger")
         rows = conn.execute("SELECT pin,rule,state,seq,receipt FROM tickets ORDER BY rowid")
         result = dict(open=0, closed=0, observed_report=0, report_match=0, reuse_hints=0, retry_hints=0, last_pin=None)
+        result["outcomes"]={}
         for pin,rule,state,seq,receipt in rows:
             identity = audit.task_pin(audit.decode(pin))
             require(identity["role"] == role, "ticket role")
@@ -80,6 +83,9 @@ def read_tickets(path, role, pending=None):
             if receipt is not None:
                 r = audit.decode(receipt)
                 require(r["ticket"] == audit.identity(identity,key,"live"), "receipt identity")
+                if r.get("result") in OUTCOMES:
+                    counts=result["outcomes"].setdefault(identity["purpose"],{})
+                    counts[r["result"]]=counts.get(r["result"],0)+1
                 result["observed_report"] += int(type(r.get("report_match")) is bool)
                 result["report_match"] += int(r.get("report_match") is True)
                 result["reuse_hints"] += int("check_reuse" in r["flags"])
@@ -559,8 +565,69 @@ def safe_comparison(data,material):
         return dict(schema=1,status="invalid_reference",answer=["基准、时间或用量校验未通过，暂不比较。"])
 
 
+RESULT_KINDS=("dataset","evaluation","replay","integration","regression","scorer")
+ORIGINS=("public_events","public_mail","public_other","controlled_variant","synthetic","mixed","unknown")
+TOPICS=("timing","duplicate","permission","preference","recipient","delivery","interruption","integration","mixed","unknown")
+TOTALS=("cases","unique","valid","valid_added","labeled","held_out","passed","failed","pending",
+        "missed","extra","late","wrong_recipient","unauthorized","regressed","repaired")
+INTERVAL=("covered_from","covered_to","open_at_start","arrivals")
+RESULT_FIELDS=("role","at","started","source","topic",*TOTALS,*INTERVAL)
+
+
+def output_summary(row,role):
+    """A mapped, shareable result only. Never promote a file edit or a count difference to a result."""
+    require(type(row) is dict and row["role"]==role and set(row)<=set(RESULT_FIELDS)|{"kind"},"result scope")
+    kind=option(row["kind"],RESULT_KINDS)
+    at=iso(row["at"])
+    start=iso(row.get("started"))
+    require(at and (start is None or start<at),"result time")
+    out=dict(kind=kind,at=at,source=option(row.get("source","unknown"),ORIGINS),
+             topic=option(row.get("topic","unknown"),TOPICS))
+    if start:
+        out["started"]=start
+    counts={k:number(row[k]) for k in TOTALS if k in row}
+    cases=counts["cases"]
+    require(all(n<=cases for n in counts.values()),"case counts")
+    require(counts.get("valid",0)<=counts.get("unique",cases),"unique cases")
+    require(sum(counts.get(k,0) for k in ("passed","failed","pending"))<=cases,"disjoint results")
+    if "valid_added" in counts:
+        require(kind=="dataset" and start and counts["valid_added"]<=counts["valid"],"new cases")
+    out.update(counts)
+    if any(k in row for k in INTERVAL):
+        # Require complete intake coverage of exactly this work interval, never a queue snapshot.
+        require(role=="review" and start and iso(row["covered_from"])==start and iso(row["covered_to"])==at,
+                "intake coverage")
+        out["open_at_start"]=number(row["open_at_start"])
+        out["arrivals"]=number(row["arrivals"])
+    return out
+
+
+def work_record(a,role,ledger,receipt,summaries):
+    allowed=("submitted",) if role=="engine" else ("picked_up","returned")
+    record=dict(schema=1,handoff=option(receipt,(*allowed,None)),activity={},outcomes=None,results=None)
+    for actor in ("lead","children"):
+        group=a.get("edits",{}).get(actor)
+        if group is None:
+            continue
+        hints={}
+        for name,row in group["hints"].items():
+            counts={k:number(row[k]) for k in native.EDIT_OPS if k in row}
+            hints[option(name,native.EDIT_GROUPS)]=dict(last=native.stamp(number(row["last"])),**counts)
+        record["activity"][actor]=dict(incomplete=number(group["incomplete"]),
+                                       unclassified=number(group["unclassified"]),hints=hints)
+    if ledger is not None and "outcomes" in ledger:
+        totals={option(k,PURPOSES):{option(s,OUTCOMES):number(n) for s,n in v.items()}
+                for k,v in ledger["outcomes"].items()}
+        if sum(sum(row.values()) for row in totals.values())==ledger["closed"]:
+            record["outcomes"]=totals
+    if summaries is not None:
+        require(type(summaries) is list and len(summaries)<=3,"summary limit")
+        record["results"]=[output_summary(row,role) for row in summaries]
+    return record
+
+
 def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None,
-            capture=None, regression=None, benefit=None):
+            capture=None, regression=None, benefit=None, receipt=None, summaries=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
     require(view["schema"] == 1 and version(release), "schema")
@@ -663,6 +730,7 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         "development":stats(a["all"]),"lead":stats(leader["usage"]),"after_boundary":stats(a["since"]),
         "from":iso(view["since"]),"product_tokens":None,"subscription_spend":None,
         "trial_capture":trial,"mail_regression":old_batch,
+        "work_record":work_record(a,role,ledger,receipt,summaries),
         "model_responses":labels,"context_levels":contexts,
         "creation_levels":{option(k,levels):number(v) for k,v in a["spawn_efforts"].items()},
         "turn_costs":{k:stats(a["by_turn_result"][k]) for k in STATUSES},
@@ -682,6 +750,14 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         payload["management"]["reference_output"]=[outputs_by_id[n] for n in sorted(outputs_by_id)[-4:]]
     if benefit is not None:
         payload["comparison"]=safe_comparison(payload,benefit)
+    # The optional record must never push an otherwise deliverable stage over the old limit.
+    def fits():
+        sample=dict(data=payload,sent_at="2000-01-01T00:00:00+00:00")
+        return len(json.dumps(sample,indent=2,ensure_ascii=False).encode("utf-8"))+1<=MAX_BYTES
+    if not fits():
+        payload["work_record"]["activity"]=None
+        if not fits():
+            del payload["work_record"]
     return payload
 
 

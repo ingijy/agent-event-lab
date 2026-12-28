@@ -658,6 +658,59 @@ def update(folder, role, cfg):
     return result
 
 
+def own_receipt(role,facts):
+    """Presence of this side's matched document only. No peer status, identifiers or verdicts."""
+    route=facts and facts.get("exchange")
+    if role=="engine" and route in ("submitted","claimed","replied","revision"):
+        return "submitted"
+    if role=="review":
+        if route in ("replied","revision"):
+            return "returned"
+        if route=="claimed":
+            return "picked_up"
+    return None
+
+
+def existing_results(folder,role,profile):
+    """Optional maintainer mapping in trusted local settings. No directory search or new input to a lead."""
+    sources=profile.get("work_sources")
+    if sources is None:
+        return None
+    result=[]
+    try:
+        require(folder.name==role==profile["role"] and role in native.LANES and set(profile["scope"]["roots"])=={role}
+                and type(sources) is list and len(sources)<=3,"mapping scope")
+    except BAD:
+        return []
+    for src in sources:
+        try:
+            require(set(src)=={"base","path","kind","fields"} and src["base"] in ("local","project"),"mapping")
+            root=folder if src["base"]=="local" else Path(profile["scope"]["project"])/role
+            parts=src["path"]
+            require(type(parts) is list and 1<=len(parts)<=6 and all(
+                re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,78}[A-Za-z0-9_]|[A-Za-z0-9_]",part)
+                and not Path(part).is_reserved() and part.lower() not in native.LANES for part in parts)
+                and parts[-1].endswith(".json"),"local summary path")
+            fields=src["fields"]
+            require(type(fields) is dict and set(fields)<=set(progress.RESULT_FIELDS)
+                    and {"role","at","cases"}<=set(fields),"summary fields")
+            raw=audit.decode(small(root.joinpath(*parts)))
+            row=dict(kind=src["kind"])
+            for key,chain in fields.items():
+                require(type(chain) is list and 1<=len(chain)<=5,"bounded keys")
+                v=raw
+                for k in chain:
+                    require(type(v) is dict and type(k) is str and 1<=len(k)<=80,"object key")
+                    v=v[k]
+                row[key]=v
+            progress.output_summary(row,role)
+            require(0<native.ms(row["at"])<=int(time.time()*1000),"result timestamp")
+            result.append(row)
+        except BAD:
+            continue
+    return result
+
+
 def report(folder,view,role,release,profile,notice,work=None,comparison=None):
     identity={}
     if comparison is None:
@@ -671,6 +724,7 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None):
     if preference and preference.get("release")!=release:
         preference=None
     kwargs=dict(product=package,ledger=ledger,program=notice,preference=preference,
+                receipt=own_receipt(role,facts),summaries=existing_results(folder,role,profile),
                 capture=facts and facts["trial"],regression=facts and facts["regression"])
     kwargs["benefit"]=comparison_source(folder,role,profile,view,package,identity,comparison,facts)
     data=progress.compact(view,role,release,**kwargs)

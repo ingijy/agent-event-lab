@@ -8,7 +8,7 @@ from pathlib import Path
 
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-from native import LANES, METRICS, stamp
+from native import LANES, METRICS, stamp, EDIT_GROUPS, EDIT_OPS
 import audit
 
 
@@ -214,6 +214,7 @@ def summarize(db, nodes, since):
         buckets = collections.defaultdict(list)
         errors = collections.Counter()
         meter = collections.Counter()
+        edits={key:dict(incomplete=0,unclassified=0,hints={}) for key in ("lead","children")}
         scope = []
         lead = next((x[0] for x in rows if x[1]==side and not x[2]),None)
         if not lead:
@@ -311,6 +312,18 @@ def summarize(db, nodes, since):
                 elif not parent and kind=="idea_stage":
                     collector,ids=json.loads(v)
                     used.append(dict(at=stamp(t),kind=kind,collector=collector,ids=ids))
+                elif kind == "file_change":
+                    side_edits=edits["children" if parent else "lead"]
+                    if not amount:
+                        side_edits["incomplete"]+=1
+                        continue
+                    hint,_,op=(v or "").partition(":")
+                    if hint not in EDIT_GROUPS or op not in EDIT_OPS or type(t) is not int or not 0<t<253402300799000:
+                        side_edits["unclassified"]+=1
+                        continue
+                    row=side_edits["hints"].setdefault(hint,dict(last=0))
+                    row[op]=row.get(op,0)+1
+                    row["last"]=max(t,row["last"])
                 elif kind == "command":
                     data=json.loads(v)
                     commands.append((t,who,data))
@@ -354,7 +367,7 @@ def summarize(db, nodes, since):
                            first=stamp(min((x[0] for x in samples),default=None)),last=stamp(max((x[0] for x in samples),default=None)),
                            models=groups(samples,lambda c:c[2]),efforts=groups(samples,lambda c:c[3]),
                            categories={key:tokens(v) for key,v in buckets.items()},checks=checks,coordination_outputs=policy_outputs,
-                           observed_boundaries=used,
+                           observed_boundaries=used,edits=edits,
                            hourly=groups(samples, lambda c:stamp(c[0])[:13]),by_turn_result=by_status,dispatch=issued,
                            child_config=dict(config),spawn_efforts=dict(collections.Counter(v[1] for v in start_info.values())),
                            local_returns=dict(first=stamp(min(starts)),**footprint) if starts else None,

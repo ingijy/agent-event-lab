@@ -272,6 +272,47 @@ def sync_output(db, tid, lane, item, t, uid):
             continue
 
 
+EDIT_HINTS = {
+    "tests": ("test","tests","spec","unittest"),
+    "dataset": ("dataset","datasets","fixtures","corpus","cases","scenarios","samples"),
+    "scoring": ("scorer","score","judge","grader","oracle","rubric"),
+    "replay": ("replay","runner","benchmark","eval","evaluation"),
+    "integration": ("adapter","sdk","connector","ingest"),
+    "timing": ("queue","stream","clock","scheduler","latency"),
+    "delivery": ("notify","notification","delivery","inbox","mail"),
+    "preferences": ("preferences","preference","permission","policy","intent"),
+    "package": ("release","build","bundle","pyproject","setup","package"),
+}
+EDIT_GROUPS = (*EDIT_HINTS, "docs", "code", "other", "mixed", "unknown")
+EDIT_OPS = ("add","update","delete","mixed","unknown")
+
+
+def edit_hint(changes):
+    """One event counts once. Only inspect bounded names already in the event, never open them."""
+    if type(changes) is not list or not 1 <= len(changes) <= 128:
+        return "unknown:unknown"
+    groups,ops=set(),set()
+    for entry in changes:
+        if type(entry) is not dict:
+            return "unknown:unknown"
+        op=entry.get("kind")
+        if type(op) is dict:
+            op=op.get("type")
+        ops.add(op if op in EDIT_OPS[:3] else "unknown")
+        path=entry.get("path")
+        if type(path) is not str or not path or len(path)>2048:
+            groups.add("unknown")
+            continue
+        name=re.split(r"[/\\]",path)[-1].lower()
+        if name.endswith((".md",".rst",".txt")):
+            groups.add("docs")
+            continue
+        words=set(re.split("[^a-z0-9]+",name))
+        fallback="code" if name.endswith((".py",".js",".ts",".rs",".go",".tsx")) else "other"
+        groups.add(next((key for key,terms in EDIT_HINTS.items() if words.intersection(terms)),fallback))
+    return (next(iter(groups)) if len(groups)==1 else "mixed")+":"+(next(iter(ops)) if len(ops)==1 else "mixed")
+
+
 def completed(db, tid, lane, p, t, lead):
     if p.get("thread_id") != tid:
         return
@@ -302,7 +343,8 @@ def completed(db, tid, lane, p, t, lead):
             sync_output(db, tid, lane, item, end, uid)
             observer_output(db,tid,lane,item,end,uid)
     elif kind == "FileChange":
-        mark(db, tid, uid, "file_change", end, int(item.get("status") == "completed"))
+        ok=item.get("status")=="completed"
+        mark(db, tid, uid, "file_change", end, int(ok), edit_hint(item.get("changes")) if ok else None)
 
 
 def action(db, tid, p, t):
