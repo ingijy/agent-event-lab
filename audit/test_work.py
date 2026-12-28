@@ -93,8 +93,11 @@ class Work(unittest.TestCase):
         body=self.meta+f"[领取]({self.claim.name})摘要 `{claim}`。本轮判定 **needs_revision**"
         write(self.reply,body)
         self.assertEqual(self.facts()["exchange"],"revision")
+        self.assertIn("已回件",b.advice("review",self.facts("review"))["next"])
+        self.assertIn("修后同条件回归",b.advice("engine",self.facts())["next"])
         write(self.reply,body.replace("needs_revision","pass"))
         self.assertEqual(self.facts()["exchange"],"replied")
+        self.assertIn("勿重复受理",b.advice("review",self.facts("review"))["next"])
         self.assertIsNone(self.facts()["same_scope_agreement"])
         write(self.reply,body.replace("check/2","check/3"))
         self.assertEqual(self.facts()["exchange"],"verify")
@@ -332,8 +335,10 @@ class Work(unittest.TestCase):
                     self.assertNotIn(fx.LEAK,raw)
                     w=out["work"]
                     self.assertIn("勿重复",w["pair"])
-                    for term in ("通用性",focus,"两款","逐模型","实收"):
+                    for term in ("通用性",focus,"两款","逐模型","实收","试用",
+                                 "核心" if role=="engine" else "反例"):
                         self.assertIn(term,w["quality"])
+                    self.assertIn("证据足够就停止补测",w["cost"])
                     self.assertIn("不降质",w["cost"])
                     self.assertIn("空位不必填",w["cost"])
                     if role=="review":

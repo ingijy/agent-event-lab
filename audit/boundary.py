@@ -374,7 +374,7 @@ def advice(role, facts):
         elif inst=="incomplete" and facts.get("bound_checks")==1:
             step="验装1/2，核在途和原回执，同条件只补缺项"
         elif inst!="checks_passed":
-            step="验装证据不足，核原件。开发按影响测，交付候选再全验"
+            step="原型按风险试用，候选全验，证据不足先核原件"
         elif facts.get("bound_checks")!=2:
             step="验装2/2，先核两份回执是否绑定同包"
         elif not facts.get("delivered"):
@@ -402,19 +402,21 @@ def advice(role, facts):
             pair+="。新送评待核 "+gate
             if step=="验装2/2，同包同条件复用":
                 step="既有验装2/2。新送评先处理预检，勿重跑旧票"
-        goal=("通用性。多源异步增量、插话、改口撤权，查实收首个分歧。独立安装、可换模型、演示同源。"
-              "随改随测，核心回归。相关改动合批，能力变化、关键反例或需独判才送，高风险及时。候选先预检再双验装。")
+        goal=("核心研发优先，尽早从用户入口试用。查插话、改口撤权与实收的首个分歧，改进通用性。"
+              "低风险随用观察，关键风险提前验证，核心改动做回归。合批送评，候选预检后双验装。")
     else:
         step=("沿用原领取与判据，独立核实收、时序与权限，盲题隔离" if state=="claimed" else
               "核本侧已验范围，复用同条件公开检查，保留独立盲测")
         if state=="no_open":
-            step="确认无在途后，按缺口独立补获准公开样本、统一流回放、直接推送量化对照或失败分析。无增益可停"
-        goal=("通用性优先。独立换说法、用户和来源核撤权与实收。多源交错时查插话、改口、错漏。"
-              "同流对直接推送，含失败重试。新旧题分报分母、失败和退步，盲题隔离。")
-    goal+="按需同包同流小测两款获准本地模型，逐模型查退步，缺模型标未测。"
+            step="确认无在途后，可按缺口独立补获准公开样本、统一回放、直接推送对照或计量。无增益可停"
+        elif state in ("replied","revision"):
+            step="已回件，勿重复受理。可独立补回放或计量缺口"
+        goal=("围绕用户试用，独立找会改变判断的反例。换说法、用户或来源看通用性，核插话、撤权与实收。"
+              "新旧题分报分母、错漏与退步，盲题隔离。")
+    goal+="按需同包同流对比两款获准本地模型，逐模型查退步，缺模型标未测。"
     window=facts["interval"]
-    cost=("空位不必填，不降质。先核未结项，传字段差异和定位，仅查画面时看图。"
-          "研发另计，分场景同模型对逐条基线，并发1/2核节省80%及错漏延迟。")
+    cost=("自主选路，证据足够就停止补测。不降质，空位不必填。传差异，仅查画面时看图。"
+          "研发另计，同模型分场景对逐条基线，并发1/2含失败重试核节省80%及错漏延迟。")
     if window:
         delta=window["old_input_delta"]
         if delta and any(r["lost"] or r["new_fail"] for r in delta.values()):
@@ -431,9 +433,9 @@ def advice(role, facts):
 
 def shorter(work,role):
     # A fresh session can hit the cache. Keep the task priority in both paths.
-    focus=("查首个分歧，随改随测，合批送评，候选预检后双验装" if role=="engine" else "独立盲测，同流对直接推送，查插话和错漏")
-    return dict(work,quality=f"通用性。{focus}，按需对两款获准模型逐模型核实收。",
-                cost="不降质，空位不必填。先传差异，仅查画面时看图。")
+    focus=("核心研发，试用查首个分歧，候选预检双验装" if role=="engine" else "独立分析试用反例，盲题隔离")
+    return dict(work,quality=f"{focus}。通用性按需选两款获准模型逐模型核实收。",
+                cost="不降质，证据足够就停止补测，空位不必填。仅查画面时看图。")
 
 
 def emit(result,work=None):

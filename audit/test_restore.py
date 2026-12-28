@@ -38,9 +38,15 @@ class Restore(unittest.TestCase):
         return msg
 
     def test_roles_and_stop(self):
-        self.assertIn("独立评测",self.invoke("review"))
-        self.assertNotIn("工程总控",self.invoke("review"))
-        self.assertIn("工程总控",self.invoke())
+        review,engine=self.invoke("review"),self.invoke()
+        self.assertIn("独立评测",review)
+        self.assertNotIn("工程总控",review)
+        self.assertIn("工程总控",engine)
+        self.assertIn("核心研发",engine)
+        self.assertIn("反例",review)
+        for msg in (engine,review):
+            self.assertIn("试用",msg)
+            self.assertIn("自主",msg)
         for args in [dict(source="resume"),dict(agent_id="child"),dict(session_id=self.ids["review"]),
                      dict(hook_event_name="PostCompact")]:
             self.assertFalse(self.invoke(**args))
