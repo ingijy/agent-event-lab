@@ -44,6 +44,8 @@ class Restore(unittest.TestCase):
         self.assertIn("工程总控",engine)
         self.assertIn("核心研发",engine)
         self.assertIn("反例",review)
+        self.assertIn("保留、简化或重做",engine)
+        self.assertIn("简单方案",review)
         for msg in (engine,review):
             self.assertIn("试用",msg)
             self.assertIn("自主",msg)

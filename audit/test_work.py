@@ -336,7 +336,8 @@ class Work(unittest.TestCase):
                     w=out["work"]
                     self.assertIn("勿重复",w["pair"])
                     for term in ("通用性",focus,"两款","逐模型","实收","试用",
-                                 "核心" if role=="engine" else "反例"):
+                                 "核心" if role=="engine" else "反例",
+                                 "保留、简化或重做" if role=="engine" else "简单方案"):
                         self.assertIn(term,w["quality"])
                     self.assertIn("证据足够就停止补测",w["cost"])
                     self.assertIn("不降质",w["cost"])
