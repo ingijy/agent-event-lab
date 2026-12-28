@@ -407,10 +407,13 @@ def advice(role, facts):
     else:
         step=("沿用原领取与判据，独立核实收、时序与权限，盲题隔离" if state=="claimed" else
               "核本侧已验范围，复用同条件公开检查，保留独立盲测")
-        if state=="no_open":
-            step="确认无在途后，可按缺口独立补获准公开样本、统一回放、直接推送对照或计量。无增益可停"
-        elif state in ("replied","revision"):
-            step="已回件，勿重复受理。可独立补回放或计量缺口"
+        if state=="submitted":
+            step="有新交接，先核权限和在途，及时独立判断是否受理"
+        elif state in ("no_open","replied","revision"):
+            step=("先核无在途。" if state=="no_open" else "已回件，勿重复受理。")
+            step+=("遵守暂停、权限、预算和旧票。无新包不足以休眠。有价值且能独立推进就选一项，"
+                   "如获准公开样本、统一回放、直接推送基线、计量或评分器。"
+                   "新包到时优先核受理。受阻或无增益可停，随原交接留原因和重启条件，勿轮询")
         goal=("独立重审路线。对照可行的简单方案，从试用找改变取舍的反例。换说法或来源核插话、撤权与实收。"
               "新旧题分报分母、错漏与退步，盲题隔离。")
     goal+="通用性按需同包同流比两款获准本地模型，逐模型查退步，缺模型标未测。关键取舍随原交付记选择理由、备选去留及原因、效果和改判条件。"
@@ -765,7 +768,10 @@ def existing_choices(folder,role,profile,match):
         # A malformed source cannot certify that there were no decisions.
         if rows and not safe:
             return None
-        return dict(role=role,origin="receipt" if "ticket" in body else "summary",rows=safe,partial=bool(skipped))
+        choices=dict(role=role,origin="receipt" if "ticket" in body else "summary",rows=safe,partial=bool(skipped))
+        if role=="review" and profile.get("share_wait") is True and "wait" in body:
+            choices["wait"]=progress.wait_note(body["wait"])
+        return choices
     except BAD:
         return None
 

@@ -1,0 +1,30 @@
+name: Observer checks
+on:
+  push:
+    branches: [coordination-observer]
+    paths:
+      - 'audit/**/*.py'
+      - 'audit/release.json'
+      - 'audit/restore.core.json'
+      - 'playbook/**'
+      - '.github/workflows/observer-checks.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: observer-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Replay preference synchronization locally
+        run: python3 -I -B -S -X utf8 playbook/test_sync.py
+      - name: Check candidate manifest and role behavior on synthetic records
+        run: python3 -I -B -S -X utf8 -m unittest discover -s audit

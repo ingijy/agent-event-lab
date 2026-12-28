@@ -729,6 +729,107 @@ def work_record(a,role,ledger,receipt,summaries,choices=None):
     return record
 
 
+def wait_note(row):
+    """An optional, already shareable declaration. Never infer a motive from elapsed time."""
+    try:
+        require(type(row) is dict and set(row)=={"at","reason","resume"},"wait fields")
+        at=iso(row["at"])
+        require(at,"wait time")
+        return dict(at=at,
+                    reason=option(row["reason"],("blocked","no_gain","paused","permission","budget",
+                                                 "capacity","no_package","work_ready")),
+                    resume=option(row["resume"],("input","new_evidence","authorized","budget","capacity","now")))
+    except (ValueError,TypeError,AttributeError,OverflowError,OSError):
+        return None
+
+
+def waiting(lane,choices,since,until):
+    """An observed tool call and a stated reason are deliberately separate evidence."""
+    raw=lane.get("lead_sleep")
+    out={}
+    if raw and since<=iso(raw["at"])<=until:
+        at,done=iso(raw["at"]),iso(raw["returned"])
+        out["call"]=dict(at=at,returned=done if done and at<=done<=until else None)
+    if (type(choices) is dict and choices.get("role")=="review"
+            and choices.get("origin") in ("summary","receipt")):
+        note=wait_note(choices.get("wait"))
+        if note and since<=note["at"]<=until:
+            out["declared"]=note
+    return out
+
+
+def rollout(data,role,target,*,ready=None,since=None):
+    """Check one trusted aggregate without its derived fields. Never a ticket or an authorization."""
+    require(role in native.LANES and data["role"]==role and data["schema"]==1,"scope")
+    require(version(target) and version(data["collector"]),"release")
+    m=data["management"]
+    prefs=m.get("coordination_review") or {}
+    pin=version(ready) or version(prefs.get("ready"))
+    end=iso(data["as_of"])
+    start=max(iso(data["from"]),iso(since) or iso(data["from"]))
+    out=dict(program="different",cycle="unknown",brief="unknown",preference="unknown",
+             results="unknown",decision="unknown",restore="unknown")
+    if role=="review":
+        out.update(wait="unknown",independent="unknown")
+    else:
+        out["install"]="unknown"
+    if data["collector"]!=target or end<start:
+        if end<start:
+            out["program"]="older_sample"
+        return out
+    out["program"]="matched"
+    if pin and prefs.get("read")=="validated" and prefs.get("ready")==pin:
+        out["preference"]="prepared"
+    checked=iso(m.get("role_check_at"))
+    if not checked or not start<=checked<=end:
+        return out
+    out["cycle"]="check_only"
+    if iso(m.get("brief_check_at"))==checked:
+        out["brief"]="check_only"
+    pair=m.get("role_use_pair") or {}
+    stage=iso(pair.get("stage"))
+    if (m.get("role_adopted_collector")==target and iso(pair.get("check"))==checked
+            and stage and checked<stage<=end and audit.version(pair.get("ready"))):
+        out["cycle"]="paired"
+        brief=m.get("brief_pair") or {}
+        if (out["brief"]=="check_only" and iso(brief.get("check"))==checked
+                and iso(brief.get("stage"))==stage):
+            out["brief"]="paired"
+        if out["preference"]=="prepared" and pair["ready"]==pin:
+            out["preference"]="paired"
+    record=data.get("work_record") or {}
+    def current(row):
+        return checked<=iso(row["at"])<=end
+    rows=[r for r in record.get("results") or [] if current(r)]
+    if rows:
+        out["results"]="reported"
+    if any(current(r) for r in (record.get("decisions") or {}).get("recent",[])):
+        out["decision"]="reported"
+    if role=="engine":
+        package=data.get("product") or {}
+        delivered=iso(package.get("delivered"))
+        if (m.get("preflight")=="passed" and m.get("preflight_before_install") is True
+                and package.get("result")=="checks_passed" and package.get("direct_links")==2
+                and delivered and checked<=delivered<=end and checked<=(iso(package.get("sealed")) or "")<=delivered):
+            out["install"]="delivered"
+    else:
+        if any(r.get("open_at_start")==r.get("arrivals")==0 and r.get("cases",0)>0
+               and r.get("kind") in ("replay","dataset","scorer","evaluation")
+               and r.get("started") and checked<=iso(r["started"])<iso(r["at"]) for r in rows):
+            out["independent"]="covered_output"
+        obs=m.get("review_wait") or {}
+        call=obs.get("call")
+        note=wait_note(obs.get("declared"))
+        if call and current(call):
+            out["wait"]="reason_missing"
+            if note and note["at"]==iso(call["at"]):
+                out["wait"]=("review_needed" if note["reason"] in ("work_ready","no_package")
+                             or note["resume"]=="now" else "reason_reported")
+        elif note and current(note):
+            out["wait"]="declaration_only"
+    return out
+
+
 def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None,
             capture=None, regression=None, benefit=None, receipt=None, summaries=None, choices=None, preflight=None, references=None, before_install=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
@@ -786,6 +887,10 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
                     outputs_by_id[n]=dict(n=n,at=iso(event["at"]),collector=event["collector"])
             continue
         if event["collector"]!=release:
+            # A later switch or rollback cannot complete a previous check on this pin.
+            if event["kind"]=="observer_check":
+                seen_check=shown=pin_at_check=None
+                adoption=shown_pair=at_stage=None
             continue
         at=iso(event["at"])
         if event["kind"]=="observer_check" and at and version(event["pin"]):
@@ -883,6 +988,18 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         payload["work_record"]["activity"]=None
         if not fits():
             del payload["work_record"]
+    # Use only retained evidence and spare bytes. No new poll, upload or history eviction.
+    management=payload["management"]
+    if role=="review":
+        observed=waiting(a,choices,payload["from"],when)
+        if observed:
+            management["review_wait"]=observed
+            if not fits():
+                del management["review_wait"]
+    if seen_check:
+        management["rollout"]=rollout(payload,role,release)
+        if not fits():
+            del management["rollout"]
     return payload
 
 

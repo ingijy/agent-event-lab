@@ -299,6 +299,9 @@ def summarize(db, nodes, since):
             waits = [(a,b) for k,a,b,_,_ in acts if k in ("wait","wait_agent","sleep") and b]
             tool_stats.update(action_types)
             if not parent:
+                # A request by this role, never a worker wait or a gap between messages.
+                sleep = next((dict(at=stamp(t),returned=stamp(done) if done and done>=t else None)
+                              for k,t,done,_,_ in reversed(acts) if k=="sleep" and t>=since),None)
                 for kind in ("spawn_agent","followup_task"):
                     req = [a for a in acts if a[0]==kind]
                     after = [a for a in req if a[1]>=since]
@@ -388,7 +391,7 @@ def summarize(db, nodes, since):
                            first=stamp(min((x[0] for x in samples),default=None)),last=stamp(max((x[0] for x in samples),default=None)),
                            models=groups(samples,lambda c:c[2]),efforts=groups(samples,lambda c:c[3]),
                            categories={key:tokens(v) for key,v in buckets.items()},checks=checks,coordination_outputs=policy_outputs,
-                           observed_boundaries=used,edits=edits,
+                           observed_boundaries=used,edits=edits,lead_sleep=sleep,
                            activity_cells=[(t,key,dict(activity[t,key])) for t,key in sorted(activity)],
                            hourly=groups(samples, lambda c:stamp(c[0])[:13]),by_turn_result=by_status,dispatch=issued,
                            child_config=dict(config),spawn_efforts=dict(collections.Counter(v[1] for v in start_info.values())),
