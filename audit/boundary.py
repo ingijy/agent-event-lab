@@ -836,7 +836,7 @@ def optional_reference(root, folder, role, client, result):
     """Best effort after confirmed delivery only. Nothing here enters a ticket or the work brief."""
     try:
         def active():
-            return not (root/"STOP").exists() and not (root/("STOP-"+role)).exists()
+            return not any((root/key).exists() for key in ("STOP","STOP-"+role,"NO-REFERENCES"))
         if (role not in native.LANES or folder!=root/role or result.get("status")!="verified"
                 or not audit.version(result.get("commit")) or not active()):
             return None

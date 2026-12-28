@@ -8,7 +8,7 @@ from pathlib import Path
 
 if str(Path(__file__).resolve().parent) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-from native import LANES, METRICS, stamp, EDIT_GROUPS, EDIT_OPS
+from native import LANES, METRICS, stamp, EDIT_GROUPS, EDIT_OPS, OPERATIONS
 import audit
 
 
@@ -215,6 +215,8 @@ def summarize(db, nodes, since):
         errors = collections.Counter()
         meter = collections.Counter()
         edits={key:dict(incomplete=0,unclassified=0,hints={}) for key in ("lead","children")}
+        # Use the existing, deduplicated local index. One ten-minute cell per actor class.
+        activity=collections.defaultdict(collections.Counter)
         scope = []
         lead = next((x[0] for x in rows if x[1]==side and not x[2]),None)
         if not lead:
@@ -254,6 +256,9 @@ def summarize(db, nodes, since):
             if tid not in nodes:
                 errors["missing_metadata"] += 1
             who = alias[tid]
+            actor="children" if parent else "lead"
+            def cell(t):
+                return activity[t//600000*600000,actor]
             calls = list(db.execute("SELECT ts,turn,model,effort,input,cached,output,reasoning,total FROM usage WHERE tid=? ORDER BY ts",(tid,)))
             samples.extend(calls)
             buckets[cat].extend(calls)
@@ -265,10 +270,13 @@ def summarize(db, nodes, since):
                     all_windows.append((start,end))
                     if parent:
                         worker_windows.append((start,end))
+                        if state in ("completed","failed"):
+                            cell(end)["child_"+state]+=1
                 turns.append(dict(start=stamp(start),end=stamp(end),status=state,reason=why,
                                   usage=tokens([c for c in calls if c[1]==key])))
             for c in calls:
                 scope.append((statuses.get(c[1],"unknown"),c))
+                cell(c[0]).update(calls=1,fresh=c[4]-c[5],output=c[6])
             pending = [t["end"] for t in turns if t["status"]=="completed"]
             local_lag = []
             closed = [end for end, in db.execute("SELECT end FROM turns WHERE tid=? AND result='completed' ORDER BY end",(tid,))]
@@ -283,6 +291,11 @@ def summarize(db, nodes, since):
                 errors["unmatched_receipt"] += abs(len(pending)-len(local_lag))
             acts = list(db.execute("SELECT kind,ts,done,state,aux FROM actions WHERE tid=? ORDER BY ts",(tid,)))
             action_types = collections.Counter(a[0] for a in acts)
+            for k,t,_,state,_ in acts:
+                if k=="spawn_agent" and state=="created":
+                    cell(t)["spawned"]+=1
+                elif k=="followup_task" and state=="accepted":
+                    cell(t)["followup"]+=1
             waits = [(a,b) for k,a,b,_,_ in acts if k in ("wait","wait_agent","sleep") and b]
             tool_stats.update(action_types)
             if not parent:
@@ -313,6 +326,7 @@ def summarize(db, nodes, since):
                     collector,ids=json.loads(v)
                     used.append(dict(at=stamp(t),kind=kind,collector=collector,ids=ids))
                 elif kind == "file_change":
+                    cell(t)["edits" if amount else "incomplete"]+=1
                     side_edits=edits["children" if parent else "lead"]
                     if not amount:
                         side_edits["incomplete"]+=1
@@ -324,8 +338,15 @@ def summarize(db, nodes, since):
                     row=side_edits["hints"].setdefault(hint,dict(last=0))
                     row[op]=row.get(op,0)+1
                     row["last"]=max(t,row["last"])
+                elif kind=="operation_class" and v in OPERATIONS:
+                    cell(t)["cmd_"+v]+=1
                 elif kind == "command":
                     data=json.loads(v)
+                    cell(t)["commands"]+=1
+                    if data[3] is None:
+                        cell(t)["exit_unknown"]+=1
+                    elif data[3]!=0:
+                        cell(t)["nonzero"]+=1
                     commands.append((t,who,data))
                     mm["exit_nonzero"] += int(data[3] not in (None,0))
                     mm["sync_sized_reads"] += int(data[1]=="read" and data[2]>=8000)
@@ -368,6 +389,7 @@ def summarize(db, nodes, since):
                            models=groups(samples,lambda c:c[2]),efforts=groups(samples,lambda c:c[3]),
                            categories={key:tokens(v) for key,v in buckets.items()},checks=checks,coordination_outputs=policy_outputs,
                            observed_boundaries=used,edits=edits,
+                           activity_cells=[(t,key,dict(activity[t,key])) for t,key in sorted(activity)],
                            hourly=groups(samples, lambda c:stamp(c[0])[:13]),by_turn_result=by_status,dispatch=issued,
                            child_config=dict(config),spawn_efforts=dict(collections.Counter(v[1] for v in start_info.values())),
                            local_returns=dict(first=stamp(min(starts)),**footprint) if starts else None,

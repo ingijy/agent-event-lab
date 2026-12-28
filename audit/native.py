@@ -289,6 +289,10 @@ EDIT_OPS = ("add","update","delete","mixed","unknown")
 
 def edit_hint(changes):
     """One event counts once. Only inspect bounded names already in the event, never open them."""
+    # Some native writers emit {path: {type, ...}}. Never use content, diffs or move destinations.
+    if type(changes) is dict and 1 <= len(changes) <= 128:
+        changes=[{"path":path,"kind":detail.get("type")} if type(detail) is dict else None
+                 for path,detail in changes.items()]
     if type(changes) is not list or not 1 <= len(changes) <= 128:
         return "unknown:unknown"
     groups,ops=set(),set()
@@ -311,6 +315,60 @@ def edit_hint(changes):
         fallback="code" if name.endswith((".py",".js",".ts",".rs",".go",".tsx")) else "other"
         groups.add(next((key for key,terms in EDIT_HINTS.items() if words.intersection(terms)),fallback))
     return (next(iter(groups)) if len(groups)==1 else "mixed")+":"+(next(iter(ops)) if len(ops)==1 else "mixed")
+
+
+# Closed operation categories. Never export or retain a command, filename, argument or tool output.
+OPERATIONS=("lookup","test","replay","package","git","script","other")
+
+
+def operation_hint(description):
+    """Classify the first recognizable invocation only. Running a check is not a passing result."""
+    if (type(description) is not list or not 1<=len(description)<=128
+            or any(type(v) is not str for v in description)):
+        return "other"
+    exe=re.split(r"[/\\]",description[0][:1024])[-1].lower()
+    if exe in ("powershell","powershell.exe","pwsh","pwsh.exe"):
+        if len(description)!=3 or description[1].lower()!="-command":
+            return "other"
+        line=description[2][:4096].lstrip()
+        line=re.sub(r"^\[Console\]::OutputEncoding\s*=[^\r\n;]{0,100}[\r\n;]+\s*","",line,flags=re.I)
+    else:
+        line=" ".join([exe]+[arg[:256] for arg in description[1:19]])
+    # Do not search arbitrary script bodies, quoted messages or output for action words.
+    first=re.split(r"[\r\n;|]",line,1)[0].strip().lower()
+    parts=first.split()
+    if not parts:
+        return "other"
+    name=parts[0].removesuffix(".exe")
+    if name in ("get-content","get-childitem","get-item","select-string","rg","cat","type","get-filehash",
+                "test-path","measure-object","get-location","findstr","ls","dir","git-ls-files"):
+        return "lookup"
+    if name=="git":
+        return "git"
+    if name in ("pytest","ctest"):
+        return "test"
+    if name in ("compress-archive","expand-archive","tar","7z"):
+        return "package"
+    if name not in ("python","python3","py","python3.10","python3.11","python3.12"):
+        return "other"
+    if "-c" in parts or "-" in parts:
+        return "script"
+    if "-m" in parts:
+        i=parts.index("-m")+1
+        module=parts[i] if i<len(parts) else ""
+        if module in ("unittest","pytest","doctest","compileall","py_compile"):
+            return "test"
+        if module in ("build","pip","zipfile","venv"):
+            return "package"
+        return "script"
+    script=next((re.split(r"[/\\]",x)[-1] for x in parts[1:] if x.endswith(".py")),"")
+    if "--replay" in parts or script.startswith(("replay_","回放","复播")):
+        return "replay"
+    if "--verify" in parts or script.startswith(("test_","verify_","验装","复验","核对","校验")):
+        return "test"
+    if script.startswith(("build_","打包","封包","制包")):
+        return "package"
+    return "script"
 
 
 def completed(db, tid, lane, p, t, lead):
@@ -339,6 +397,7 @@ def completed(db, tid, lane, p, t, lead):
         out_hash = digest(item["aggregated_output"]) if lane=="engine" and shape=="read" and n>=8000 else None
         data = [sig, shape, n, rc if type(rc) is int else None, out_hash]
         mark(db, tid, uid, "command", end, max(0, end-begin), json.dumps(data))
+        mark(db, tid, uid, "operation_class", end, value=operation_hint(desc))
         if lead:
             sync_output(db, tid, lane, item, end, uid)
             observer_output(db,tid,lane,item,end,uid)

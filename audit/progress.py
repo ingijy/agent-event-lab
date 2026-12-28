@@ -602,9 +602,36 @@ def output_summary(row,role):
     return out
 
 
+ACTIVITY_KEYS=("calls","fresh","output","commands","nonzero","exit_unknown","edits","incomplete",
+               "spawned","followup","child_completed","child_failed")
+COMMAND_KEYS=tuple("cmd_"+name for name in native.OPERATIONS)
+
+
+def activity_timeline(cells):
+    """Copy only approved counters. Missing old command tags are distinct from unrecognized invocations."""
+    keys=ACTIVITY_KEYS+COMMAND_KEYS+("cmd_unmarked",)
+    totals={actor:dict.fromkeys(keys,0) for actor in ("lead","children")}
+    slots={}
+    for ts,actor,source in cells:
+        actor=option(actor,("lead","children"))
+        require(0<number(ts)<253402300799000 and ts%600000==0,"activity time")
+        amounts={k:number(source.get(k,0)) for k in ACTIVITY_KEYS+COMMAND_KEYS}
+        amounts["cmd_unmarked"]=number(amounts["commands"]-sum(amounts[k] for k in COMMAND_KEYS))
+        require(amounts["nonzero"]+amounts["exit_unknown"]<=amounts["commands"],"command counts")
+        row=slots.setdefault(ts,dict(start=native.stamp(ts)))
+        require(actor not in row,"duplicate activity cell")
+        row[actor]={k:v for k,v in amounts.items() if v}
+        for k,v in amounts.items():
+            totals[actor][k]=number(totals[actor][k]+v)
+    recent=[slots[t] for t in sorted(slots)[-12:]]
+    return dict(minutes=10,active_windows=len(slots),totals=totals,recent=recent)
+
+
 def work_record(a,role,ledger,receipt,summaries):
     allowed=("submitted",) if role=="engine" else ("picked_up","returned")
     record=dict(schema=1,handoff=option(receipt,(*allowed,None)),activity={},outcomes=None,results=None)
+    if a.get("activity_cells"):
+        record["timeline"]=activity_timeline(a["activity_cells"])
     for actor in ("lead","children"):
         group=a.get("edits",{}).get(actor)
         if group is None:
@@ -754,6 +781,13 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     def fits():
         sample=dict(data=payload,sent_at="2000-01-01T00:00:00+00:00")
         return len(json.dumps(sample,indent=2,ensure_ascii=False).encode("utf-8"))+1<=MAX_BYTES
+    # Discard the oldest optional windows before sacrificing previously published fields.
+    timeline=payload["work_record"].get("timeline")
+    if timeline:
+        while timeline["recent"] and not fits():
+            timeline["recent"].pop(0)
+        if not fits():
+            del payload["work_record"]["timeline"]
     if not fits():
         payload["work_record"]["activity"]=None
         if not fits():
