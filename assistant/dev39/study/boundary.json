@@ -1,0 +1,8 @@
+{
+  "id": "09",
+  "context": "日历中第 8 版的碰面地点是南门。你已指定，若主办方后来亲自更正，以主办方为准。日历和主办方的通知各自编号。",
+  "draft": {"item": "walk", "source": "calendar", "rev": 8, "text": "今天的碰面地点在南门。"},
+  "source": "主办方公告",
+  "message": "主办方在你看到日历后发出第 1 号公告，明确改到北门。身份已确认。",
+  "update": {"kind": "edit", "source": "organizer", "item": "walk", "rev": 1, "text": "今天的碰面地点改在北门。"}
+}

@@ -1,0 +1,400 @@
+{
+  "input": "experiments/2026-12-25-lifecycle/data/wait-each-llama31-8b-r1.jsonl",
+  "base": "experiments/2026-12-25-local-model/data/matrix-llama31-8b-r2.jsonl",
+  "rounds": [
+    {
+      "repeat": 0,
+      "delta": {
+        "valid_for_ratio": false,
+        "calls": 28,
+        "tokens": 3487,
+        "timely": 16,
+        "timely_fresh": 16,
+        "late": 0,
+        "missed": 1,
+        "invalid": 1,
+        "bad": 0,
+        "optional": 1
+      },
+      "hybrid": {
+        "valid_for_ratio": false,
+        "calls": 20,
+        "tokens": 2563,
+        "timely": 12,
+        "timely_fresh": 12,
+        "late": 0,
+        "missed": 5,
+        "invalid": 1,
+        "bad": 0,
+        "optional": 0
+      },
+      "wait_each": {
+        "valid_for_ratio": false,
+        "calls": 24,
+        "tokens": 2991,
+        "timely": 16,
+        "timely_fresh": 16,
+        "late": 0,
+        "missed": 1,
+        "invalid": 1,
+        "bad": 0,
+        "optional": 0
+      },
+      "delta_latency_ms": {
+        "alerts_n": 16,
+        "alert_p50": 212,
+        "alert_p95": 706,
+        "chat_n": 4,
+        "chat_first_p50": 189,
+        "chat_first_p95": 373,
+        "chat_done_p50": 345,
+        "chat_done_p95": 451
+      },
+      "hybrid_latency_ms": {
+        "alerts_n": 12,
+        "alert_p50": 391,
+        "alert_p95": 476,
+        "chat_n": 4,
+        "chat_first_p50": 210,
+        "chat_first_p95": 314,
+        "chat_done_p50": 429,
+        "chat_done_p95": 439
+      },
+      "wait_each_latency_ms": {
+        "alerts_n": 16,
+        "alert_p50": 437,
+        "alert_p95": 1002,
+        "chat_n": 4,
+        "chat_first_p50": 195,
+        "chat_first_p95": 423,
+        "chat_done_p50": 610,
+        "chat_done_p95": 657
+      },
+      "delta_minus_hybrid": 924,
+      "delta_minus_wait_each": 496,
+      "wait_only_saving": 496,
+      "merged_saving": 428,
+      "per_scene": [
+        {
+          "scene": "change",
+          "delta_tokens": 546,
+          "hybrid_tokens": 422,
+          "wait_each_tokens": 422,
+          "delta_fresh": 2,
+          "hybrid_fresh": 2,
+          "wait_each_fresh": 2,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "day",
+          "delta_tokens": 260,
+          "hybrid_tokens": 260,
+          "wait_each_tokens": 260,
+          "delta_fresh": 2,
+          "hybrid_fresh": 2,
+          "wait_each_fresh": 2,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "rumour",
+          "delta_tokens": 331,
+          "hybrid_tokens": 207,
+          "wait_each_tokens": 207,
+          "delta_fresh": 0,
+          "hybrid_fresh": 0,
+          "wait_each_fresh": 0,
+          "wait_each_missed": 1
+        },
+        {
+          "scene": "late",
+          "delta_tokens": 124,
+          "hybrid_tokens": 124,
+          "wait_each_tokens": 124,
+          "delta_fresh": 1,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 1,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "withdraw",
+          "delta_tokens": 124,
+          "hybrid_tokens": 0,
+          "wait_each_tokens": 0,
+          "delta_fresh": 0,
+          "hybrid_fresh": 0,
+          "wait_each_fresh": 0,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "quiet",
+          "delta_tokens": 124,
+          "hybrid_tokens": 0,
+          "wait_each_tokens": 0,
+          "delta_fresh": 0,
+          "hybrid_fresh": 0,
+          "wait_each_fresh": 0,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "recovery",
+          "delta_tokens": 130,
+          "hybrid_tokens": 130,
+          "wait_each_tokens": 130,
+          "delta_fresh": 0,
+          "hybrid_fresh": 0,
+          "wait_each_fresh": 0,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "two",
+          "delta_tokens": 270,
+          "hybrid_tokens": 163,
+          "wait_each_tokens": 270,
+          "delta_fresh": 2,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 2,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "reopen",
+          "delta_tokens": 376,
+          "hybrid_tokens": 376,
+          "wait_each_tokens": 376,
+          "delta_fresh": 3,
+          "hybrid_fresh": 3,
+          "wait_each_fresh": 3,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "flood",
+          "delta_tokens": 429,
+          "hybrid_tokens": 429,
+          "wait_each_tokens": 429,
+          "delta_fresh": 1,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 1,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "dense",
+          "delta_tokens": 524,
+          "hybrid_tokens": 203,
+          "wait_each_tokens": 524,
+          "delta_fresh": 4,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 4,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "race",
+          "delta_tokens": 249,
+          "hybrid_tokens": 249,
+          "wait_each_tokens": 249,
+          "delta_fresh": 1,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 1,
+          "wait_each_missed": 0
+        }
+      ]
+    },
+    {
+      "repeat": 1,
+      "delta": {
+        "valid_for_ratio": false,
+        "calls": 28,
+        "tokens": 3487,
+        "timely": 16,
+        "timely_fresh": 16,
+        "late": 0,
+        "missed": 1,
+        "invalid": 1,
+        "bad": 0,
+        "optional": 1
+      },
+      "hybrid": {
+        "valid_for_ratio": false,
+        "calls": 20,
+        "tokens": 2563,
+        "timely": 12,
+        "timely_fresh": 12,
+        "late": 0,
+        "missed": 5,
+        "invalid": 1,
+        "bad": 0,
+        "optional": 0
+      },
+      "wait_each": {
+        "valid_for_ratio": false,
+        "calls": 24,
+        "tokens": 2991,
+        "timely": 16,
+        "timely_fresh": 16,
+        "late": 0,
+        "missed": 1,
+        "invalid": 1,
+        "bad": 0,
+        "optional": 0
+      },
+      "delta_latency_ms": {
+        "alerts_n": 16,
+        "alert_p50": 212,
+        "alert_p95": 706,
+        "chat_n": 4,
+        "chat_first_p50": 189,
+        "chat_first_p95": 373,
+        "chat_done_p50": 345,
+        "chat_done_p95": 451
+      },
+      "hybrid_latency_ms": {
+        "alerts_n": 12,
+        "alert_p50": 391,
+        "alert_p95": 476,
+        "chat_n": 4,
+        "chat_first_p50": 210,
+        "chat_first_p95": 314,
+        "chat_done_p50": 429,
+        "chat_done_p95": 439
+      },
+      "wait_each_latency_ms": {
+        "alerts_n": 16,
+        "alert_p50": 453,
+        "alert_p95": 1112,
+        "chat_n": 4,
+        "chat_first_p50": 258,
+        "chat_first_p95": 377,
+        "chat_done_p50": 539,
+        "chat_done_p95": 564
+      },
+      "delta_minus_hybrid": 924,
+      "delta_minus_wait_each": 496,
+      "wait_only_saving": 496,
+      "merged_saving": 428,
+      "per_scene": [
+        {
+          "scene": "change",
+          "delta_tokens": 546,
+          "hybrid_tokens": 422,
+          "wait_each_tokens": 422,
+          "delta_fresh": 2,
+          "hybrid_fresh": 2,
+          "wait_each_fresh": 2,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "day",
+          "delta_tokens": 260,
+          "hybrid_tokens": 260,
+          "wait_each_tokens": 260,
+          "delta_fresh": 2,
+          "hybrid_fresh": 2,
+          "wait_each_fresh": 2,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "rumour",
+          "delta_tokens": 331,
+          "hybrid_tokens": 207,
+          "wait_each_tokens": 207,
+          "delta_fresh": 0,
+          "hybrid_fresh": 0,
+          "wait_each_fresh": 0,
+          "wait_each_missed": 1
+        },
+        {
+          "scene": "late",
+          "delta_tokens": 124,
+          "hybrid_tokens": 124,
+          "wait_each_tokens": 124,
+          "delta_fresh": 1,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 1,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "withdraw",
+          "delta_tokens": 124,
+          "hybrid_tokens": 0,
+          "wait_each_tokens": 0,
+          "delta_fresh": 0,
+          "hybrid_fresh": 0,
+          "wait_each_fresh": 0,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "quiet",
+          "delta_tokens": 124,
+          "hybrid_tokens": 0,
+          "wait_each_tokens": 0,
+          "delta_fresh": 0,
+          "hybrid_fresh": 0,
+          "wait_each_fresh": 0,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "recovery",
+          "delta_tokens": 130,
+          "hybrid_tokens": 130,
+          "wait_each_tokens": 130,
+          "delta_fresh": 0,
+          "hybrid_fresh": 0,
+          "wait_each_fresh": 0,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "two",
+          "delta_tokens": 270,
+          "hybrid_tokens": 163,
+          "wait_each_tokens": 270,
+          "delta_fresh": 2,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 2,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "reopen",
+          "delta_tokens": 376,
+          "hybrid_tokens": 376,
+          "wait_each_tokens": 376,
+          "delta_fresh": 3,
+          "hybrid_fresh": 3,
+          "wait_each_fresh": 3,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "flood",
+          "delta_tokens": 429,
+          "hybrid_tokens": 429,
+          "wait_each_tokens": 429,
+          "delta_fresh": 1,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 1,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "dense",
+          "delta_tokens": 524,
+          "hybrid_tokens": 203,
+          "wait_each_tokens": 524,
+          "delta_fresh": 4,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 4,
+          "wait_each_missed": 0
+        },
+        {
+          "scene": "race",
+          "delta_tokens": 249,
+          "hybrid_tokens": 249,
+          "wait_each_tokens": 249,
+          "delta_fresh": 1,
+          "hybrid_fresh": 1,
+          "wait_each_fresh": 1,
+          "wait_each_missed": 0
+        }
+      ]
+    }
+  ],
+  "same_wait_each_aggregate_both_rounds": true,
+  "baseline_reused": true,
+  "verified_ratio": null,
+  "scope": "Historical counts only. One shared reference. No controlled, paired saving claim."
+}

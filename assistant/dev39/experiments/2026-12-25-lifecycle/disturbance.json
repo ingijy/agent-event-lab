@@ -1,0 +1,99 @@
+{
+  "grid_cells": 288,
+  "notice_count": 474,
+  "optional": 60,
+  "optional_by_key": {
+    "gate": 42,
+    "paper": 18
+  },
+  "notification_delivery_kinds": {
+    "initial": 402,
+    "same_item_update": 72
+  },
+  "optional_delivery_kinds": {
+    "initial": 60
+  },
+  "by_window": {
+    "200": {
+      "rule_first": {
+        "timely_fresh": 138,
+        "expected": 138,
+        "late": 0,
+        "missed": 0,
+        "bad": 0,
+        "optional": 36,
+        "requests": 78
+      },
+      "rule_per_item": {
+        "timely_fresh": 138,
+        "expected": 138,
+        "late": 0,
+        "missed": 0,
+        "bad": 0,
+        "optional": 36,
+        "requests": 78
+      }
+    },
+    "400": {
+      "rule_first": {
+        "timely_fresh": 138,
+        "expected": 138,
+        "late": 0,
+        "missed": 0,
+        "bad": 0,
+        "optional": 6,
+        "requests": 78
+      },
+      "rule_per_item": {
+        "timely_fresh": 138,
+        "expected": 138,
+        "late": 0,
+        "missed": 0,
+        "bad": 0,
+        "optional": 6,
+        "requests": 78
+      }
+    },
+    "800": {
+      "rule_first": {
+        "timely_fresh": 138,
+        "expected": 138,
+        "late": 0,
+        "missed": 0,
+        "bad": 0,
+        "optional": 18,
+        "requests": 78
+      },
+      "rule_per_item": {
+        "timely_fresh": 138,
+        "expected": 138,
+        "late": 0,
+        "missed": 0,
+        "bad": 0,
+        "optional": 0,
+        "requests": 78
+      }
+    }
+  },
+  "shared_flush_minimal": {
+    "rule_first": [
+      [
+        400,
+        "gate",
+        "集合地点为南门"
+      ],
+      [
+        400,
+        "paper",
+        "@我 请确认清单"
+      ]
+    ],
+    "rule_per_item": [
+      [
+        400,
+        "gate",
+        "集合地点为南门"
+      ]
+    ]
+  }
+}

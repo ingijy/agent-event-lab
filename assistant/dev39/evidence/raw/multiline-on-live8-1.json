@@ -1,0 +1,1034 @@
+{
+  "slots": 1,
+  "receipts": [
+    {
+      "start_us": 207909,
+      "kind": "push",
+      "origin": null,
+      "text": "事项 R1 · 把听障观众用的路线卡放到问询处",
+      "label": "提醒",
+      "ref": "R1",
+      "answer_to": null,
+      "access": null,
+      "ack_us": 207930
+    },
+    {
+      "start_us": 212035,
+      "kind": "chat",
+      "origin": [
+        "kiosk",
+        1
+      ],
+      "text": "含换行或不可见字符，已转义显示 · 对话 · 给周末公告栏排版。下面三条活动请按开始时间从早到晚排序。逐条照录完整原句，每条一行，只发排好的三条，不加标题和序号。\\n周六晚上七点，社区小剧场举办故事分享会，听众从院子北门入场。\\n周六上午九点，河边书屋开放旧书交换角，请带一本完整的闲书来。\\n周六下午两点，邻里花房教大家移栽薄荷，工具和花盆由花房提供。",
+      "label": "提问",
+      "ref": null,
+      "answer_to": null,
+      "access": null,
+      "ack_us": 212039
+    },
+    {
+      "start_us": 5170189,
+      "kind": "notice",
+      "origin": [
+        "kiosk",
+        2
+      ],
+      "text": "请选择操作。如果要先拦住其中一份答复，可输入 暂存提问 1。当前仍在处理，未撤回。另问一件请用“问 ”加问题。",
+      "label": "提问处理中",
+      "ref": null,
+      "answer_to": 2,
+      "access": null,
+      "ack_us": 5170199
+    },
+    {
+      "start_us": 5173777,
+      "kind": "answer",
+      "origin": [
+        "kiosk",
+        3
+      ],
+      "text": "M2 · 草坪区 · 入场人数（人） · 最近上报 238。来源未声明有效期。该值未达到告警条件。",
+      "label": "测点读数",
+      "ref": null,
+      "answer_to": null,
+      "access": {
+        "source": "count",
+        "key": "lawn",
+        "version": 2,
+        "person": "min",
+        "checks": [
+          "read",
+          "status"
+        ],
+        "at_us": 5173710,
+        "ok": true
+      },
+      "ack_us": 5173781
+    },
+    {
+      "start_us": 5308833,
+      "kind": "push",
+      "origin": null,
+      "text": "事项 R4 · 紧急 · 将无障碍字幕切入露天主屏",
+      "label": "提醒",
+      "ref": "R4",
+      "answer_to": null,
+      "access": null,
+      "ack_us": 5308838
+    },
+    {
+      "start_us": 5315667,
+      "kind": "notice",
+      "origin": [
+        "kiosk",
+        4
+      ],
+      "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。",
+      "label": "事项设置",
+      "ref": null,
+      "answer_to": null,
+      "access": null,
+      "ack_us": 5315674
+    },
+    {
+      "start_us": 5385782,
+      "kind": "push",
+      "origin": null,
+      "text": "事项 R6 · 收回看台区的借用坐垫",
+      "label": "提醒",
+      "ref": "R6",
+      "answer_to": null,
+      "access": null,
+      "ack_us": 5385786
+    },
+    {
+      "start_us": 6022678,
+      "kind": "answer",
+      "origin": [
+        "kiosk",
+        1
+      ],
+      "text": "周六上午九点，河边书屋开放旧书交换角，请带一本完整的闲书来。 周六晚上七点，社区小剧场举办故事分享会，听众从院子北门入场。 周六下午两点，邻里花房教大家移栽薄荷，工具和花盆由花房提供。",
+      "label": "只读答复",
+      "ref": null,
+      "answer_to": 1,
+      "access": null,
+      "ack_us": 6022682
+    }
+  ],
+  "sent": [
+    {
+      "name": "deck",
+      "source": "count",
+      "key": "deck",
+      "data": {
+        "version": 1,
+        "value": 194
+      },
+      "offer_us": 371,
+      "results": [
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 490
+    },
+    {
+      "name": "lawn",
+      "source": "count",
+      "key": "lawn",
+      "data": {
+        "version": 1,
+        "value": 162
+      },
+      "offer_us": 491,
+      "results": [
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 560
+    },
+    {
+      "name": "base",
+      "source": "duty",
+      "key": "base",
+      "data": {
+        "version": 1,
+        "text": "把听障观众用的路线卡放到问询处",
+        "participants": [
+          "min"
+        ],
+        "copies": [],
+        "completed_by": [],
+        "requires": [],
+        "due": 3600000
+      },
+      "offer_us": 561,
+      "results": [
+        [
+          "active",
+          ""
+        ]
+      ],
+      "end_us": 636
+    },
+    {
+      "name": "job1",
+      "source": "kiosk",
+      "key": 1,
+      "data": "问 给周末公告栏排版。下面三条活动请按开始时间从早到晚排序。逐条照录完整原句，每条一行，只发排好的三条，不加标题和序号。\n周六晚上七点，社区小剧场举办故事分享会，听众从院子北门入场。\n周六上午九点，河边书屋开放旧书交换角，请带一本完整的闲书来。\n周六下午两点，邻里花房教大家移栽薄荷，工具和花盆由花房提供。",
+      "offer_us": 208050,
+      "end_us": 211906
+    },
+    {
+      "name": "narrow",
+      "source": "kiosk",
+      "key": 2,
+      "data": "电影正在放映，分派给我的待办只提醒急事，普通的先别打扰我。",
+      "offer_us": 5165290,
+      "end_us": 5169059
+    },
+    {
+      "name": "quiet",
+      "source": "duty",
+      "key": "quiet",
+      "data": {
+        "version": 1,
+        "text": "会后整理志愿者留言册",
+        "participants": [
+          "min"
+        ],
+        "copies": [],
+        "completed_by": [],
+        "requires": [],
+        "due": 3600000
+      },
+      "offer_us": 5170366,
+      "results": [
+        [
+          "active",
+          ""
+        ]
+      ],
+      "end_us": 5170621
+    },
+    {
+      "name": "informed",
+      "source": "duty",
+      "key": "late",
+      "data": {
+        "version": 1,
+        "text": "收回看台区的借用坐垫",
+        "participants": [
+          "zhou"
+        ],
+        "copies": [
+          "min"
+        ],
+        "completed_by": [],
+        "requires": [],
+        "due": 3600000
+      },
+      "offer_us": 5170622,
+      "results": [
+        [
+          "active",
+          ""
+        ]
+      ],
+      "end_us": 5170775
+    },
+    {
+      "name": "signed",
+      "source": "duty",
+      "key": "signed",
+      "data": {
+        "version": 1,
+        "text": "共同签收两套便携字幕屏",
+        "participants": [
+          "min",
+          "zhou"
+        ],
+        "copies": [],
+        "completed_by": [
+          "min"
+        ],
+        "requires": [],
+        "due": 90000
+      },
+      "offer_us": 5170776,
+      "results": [
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 5170908
+    },
+    {
+      "name": "picture",
+      "source": "clear",
+      "key": "picture",
+      "data": {
+        "version": 1,
+        "state": "open"
+      },
+      "offer_us": 5170909,
+      "results": [
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 5171028
+    },
+    {
+      "name": "captions",
+      "source": "clear",
+      "key": "captions",
+      "data": {
+        "version": 1,
+        "state": "open"
+      },
+      "offer_us": 5171029,
+      "results": [
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 5171140
+    },
+    {
+      "name": "interview",
+      "source": "clear",
+      "key": "interview",
+      "data": {
+        "version": 1,
+        "state": "open"
+      },
+      "offer_us": 5171142,
+      "results": [
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 5171246
+    },
+    {
+      "name": "held",
+      "source": "duty",
+      "key": "held",
+      "data": {
+        "version": 1,
+        "text": "启用尚待许可的片尾访谈",
+        "participants": [
+          "min"
+        ],
+        "copies": [],
+        "completed_by": [],
+        "requires": [
+          [
+            "clear",
+            "interview"
+          ]
+        ],
+        "due": 90000
+      },
+      "offer_us": 5171247,
+      "results": [
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 5171426
+    },
+    {
+      "name": "other",
+      "source": "duty",
+      "key": "cue",
+      "data": {
+        "version": 1,
+        "text": "将无障碍字幕切入露天主屏",
+        "participants": [
+          "zhou"
+        ],
+        "copies": [
+          "min"
+        ],
+        "completed_by": [],
+        "requires": [
+          [
+            "clear",
+            "picture"
+          ],
+          [
+            "clear",
+            "captions"
+          ]
+        ],
+        "due": 90000
+      },
+      "offer_us": 5171427,
+      "results": [
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 5171641
+    },
+    {
+      "name": "delegate",
+      "source": "duty",
+      "key": "cue",
+      "data": {
+        "version": 2,
+        "text": "将无障碍字幕切入露天主屏",
+        "participants": [
+          "min"
+        ],
+        "copies": [],
+        "completed_by": [],
+        "requires": [
+          [
+            "clear",
+            "picture"
+          ],
+          [
+            "clear",
+            "captions"
+          ]
+        ],
+        "due": 90000
+      },
+      "offer_us": 5171644,
+      "results": [
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 5171854
+    },
+    {
+      "name": "partial",
+      "source": "clear",
+      "key": "picture",
+      "data": {
+        "version": 2,
+        "state": "done"
+      },
+      "offer_us": 5171855,
+      "results": [
+        [
+          "inactive",
+          ""
+        ],
+        [
+          "inactive",
+          ""
+        ]
+      ],
+      "end_us": 5172155
+    },
+    {
+      "name": "update",
+      "source": "count",
+      "key": "lawn",
+      "data": {
+        "version": 2,
+        "value": 238
+      },
+      "offer_us": 5172156,
+      "results": [
+        [
+          "unchanged",
+          ""
+        ]
+      ],
+      "end_us": 5172252
+    },
+    {
+      "name": "query",
+      "source": "kiosk",
+      "key": 3,
+      "data": "草坪区入场人数是多少？",
+      "offer_us": 5172253,
+      "end_us": 5172438
+    },
+    {
+      "name": "ready",
+      "source": "clear",
+      "key": "captions",
+      "data": {
+        "version": 2,
+        "state": "done"
+      },
+      "offer_us": 5307844,
+      "results": [
+        [
+          "inactive",
+          ""
+        ],
+        [
+          "active",
+          ""
+        ]
+      ],
+      "end_us": 5308375
+    },
+    {
+      "name": "repeat",
+      "source": "duty",
+      "key": "cue",
+      "data": {
+        "version": 2,
+        "text": "将无障碍字幕切入露天主屏",
+        "participants": [
+          "min"
+        ],
+        "copies": [],
+        "completed_by": [],
+        "requires": [
+          [
+            "clear",
+            "picture"
+          ],
+          [
+            "clear",
+            "captions"
+          ]
+        ],
+        "due": 90000
+      },
+      "offer_us": 5308993,
+      "results": [
+        [
+          "unchanged",
+          ""
+        ]
+      ],
+      "end_us": 5309189
+    },
+    {
+      "name": "handoff",
+      "source": "duty",
+      "key": "quiet",
+      "data": {
+        "version": 2,
+        "text": "会后整理志愿者留言册",
+        "participants": [
+          "zhou"
+        ],
+        "copies": [
+          "min"
+        ],
+        "completed_by": [],
+        "requires": [],
+        "due": 3600000
+      },
+      "offer_us": 5309190,
+      "results": [
+        [
+          "active",
+          ""
+        ]
+      ],
+      "end_us": 5309359
+    },
+    {
+      "name": "restore",
+      "source": "kiosk",
+      "key": 4,
+      "data": "恢复全部事项提醒",
+      "offer_us": 5309360,
+      "end_us": 5315389
+    },
+    {
+      "name": "late",
+      "source": "duty",
+      "key": "late",
+      "data": {
+        "version": 2,
+        "text": "收回看台区的借用坐垫",
+        "participants": [
+          "min"
+        ],
+        "copies": [],
+        "completed_by": [],
+        "requires": [],
+        "due": 3600000
+      },
+      "offer_us": 5315802,
+      "results": [
+        [
+          "active",
+          ""
+        ]
+      ],
+      "end_us": 5316045
+    }
+  ],
+  "calls": [
+    {
+      "seq": 1,
+      "prompt": "给周末公告栏排版。下面三条活动请按开始时间从早到晚排序。逐条照录完整原句，每条一行，只发排好的三条，不加标题和序号。\n周六晚上七点，社区小剧场举办故事分享会，听众从院子北门入场。\n周六上午九点，河边书屋开放旧书交换角，请带一本完整的闲书来。\n周六下午两点，邻里花房教大家移栽薄荷，工具和花盆由花房提供。",
+      "start_us": 212481,
+      "usage": [
+        195,
+        85
+      ],
+      "pieces": [
+        5165203,
+        5177112,
+        5186801,
+        5196468,
+        5205982,
+        5215900,
+        5225934,
+        5235994,
+        5246252,
+        5256305,
+        5266296,
+        5276614,
+        5286515,
+        5296724,
+        5306796,
+        5316874,
+        5326979,
+        5336972,
+        5347359,
+        5357522,
+        5367552,
+        5377792,
+        5387874,
+        5397932,
+        5408085,
+        5418251,
+        5428406,
+        5438455,
+        5448782,
+        5459301,
+        5469552,
+        5480044,
+        5490348,
+        5500365,
+        5510498,
+        5520528,
+        5530840,
+        5541135,
+        5551184,
+        5561546,
+        5571697,
+        5581854,
+        5592040,
+        5602040,
+        5612383,
+        5622516,
+        5632560,
+        5642768,
+        5652980,
+        5663132,
+        5673413,
+        5683624,
+        5693770,
+        5704041,
+        5714236,
+        5724286,
+        5734498,
+        5744796,
+        5754768,
+        5764944,
+        5775423,
+        5797105,
+        5807437,
+        5817713,
+        5827971,
+        5838182,
+        5848354,
+        5858951,
+        5879270,
+        5889384,
+        5899554,
+        5909925,
+        5920136,
+        5930415,
+        5940596,
+        5961119,
+        5971155,
+        5981346,
+        5991613,
+        6001732,
+        6012037
+      ],
+      "fragments": [
+        {
+          "at_us": 5165203,
+          "text": "周"
+        },
+        {
+          "at_us": 5177112,
+          "text": "六"
+        },
+        {
+          "at_us": 5186801,
+          "text": "上"
+        },
+        {
+          "at_us": 5196468,
+          "text": "午"
+        },
+        {
+          "at_us": 5205982,
+          "text": "九"
+        },
+        {
+          "at_us": 5215900,
+          "text": "点"
+        },
+        {
+          "at_us": 5225934,
+          "text": "，"
+        },
+        {
+          "at_us": 5235994,
+          "text": "河"
+        },
+        {
+          "at_us": 5246252,
+          "text": "边"
+        },
+        {
+          "at_us": 5256305,
+          "text": "书"
+        },
+        {
+          "at_us": 5266296,
+          "text": "屋"
+        },
+        {
+          "at_us": 5276614,
+          "text": "开放"
+        },
+        {
+          "at_us": 5286515,
+          "text": "旧"
+        },
+        {
+          "at_us": 5296724,
+          "text": "书"
+        },
+        {
+          "at_us": 5306796,
+          "text": "交"
+        },
+        {
+          "at_us": 5316874,
+          "text": "换"
+        },
+        {
+          "at_us": 5326979,
+          "text": "角"
+        },
+        {
+          "at_us": 5336972,
+          "text": "，请"
+        },
+        {
+          "at_us": 5347359,
+          "text": "带"
+        },
+        {
+          "at_us": 5357522,
+          "text": "一"
+        },
+        {
+          "at_us": 5367552,
+          "text": "本"
+        },
+        {
+          "at_us": 5377792,
+          "text": "完整"
+        },
+        {
+          "at_us": 5387874,
+          "text": "的"
+        },
+        {
+          "at_us": 5397932,
+          "text": "闲"
+        },
+        {
+          "at_us": 5408085,
+          "text": "书"
+        },
+        {
+          "at_us": 5418251,
+          "text": "来"
+        },
+        {
+          "at_us": 5428406,
+          "text": "。\n"
+        },
+        {
+          "at_us": 5438455,
+          "text": "周"
+        },
+        {
+          "at_us": 5448782,
+          "text": "六"
+        },
+        {
+          "at_us": 5459301,
+          "text": "晚"
+        },
+        {
+          "at_us": 5469552,
+          "text": "上"
+        },
+        {
+          "at_us": 5480044,
+          "text": "七"
+        },
+        {
+          "at_us": 5490348,
+          "text": "点"
+        },
+        {
+          "at_us": 5500365,
+          "text": "，"
+        },
+        {
+          "at_us": 5510498,
+          "text": "社区"
+        },
+        {
+          "at_us": 5520528,
+          "text": "小"
+        },
+        {
+          "at_us": 5530840,
+          "text": "剧"
+        },
+        {
+          "at_us": 5541135,
+          "text": "场"
+        },
+        {
+          "at_us": 5551184,
+          "text": "举"
+        },
+        {
+          "at_us": 5561546,
+          "text": "办"
+        },
+        {
+          "at_us": 5571697,
+          "text": "故事"
+        },
+        {
+          "at_us": 5581854,
+          "text": "分享"
+        },
+        {
+          "at_us": 5592040,
+          "text": "会"
+        },
+        {
+          "at_us": 5602040,
+          "text": "，"
+        },
+        {
+          "at_us": 5612383,
+          "text": "听"
+        },
+        {
+          "at_us": 5622516,
+          "text": "众"
+        },
+        {
+          "at_us": 5632560,
+          "text": "从"
+        },
+        {
+          "at_us": 5642768,
+          "text": "院"
+        },
+        {
+          "at_us": 5652980,
+          "text": "子"
+        },
+        {
+          "at_us": 5663132,
+          "text": "北"
+        },
+        {
+          "at_us": 5673413,
+          "text": "门"
+        },
+        {
+          "at_us": 5683624,
+          "text": "入"
+        },
+        {
+          "at_us": 5693770,
+          "text": "场"
+        },
+        {
+          "at_us": 5704041,
+          "text": "。\n"
+        },
+        {
+          "at_us": 5714236,
+          "text": "周"
+        },
+        {
+          "at_us": 5724286,
+          "text": "六"
+        },
+        {
+          "at_us": 5734498,
+          "text": "下"
+        },
+        {
+          "at_us": 5744796,
+          "text": "午"
+        },
+        {
+          "at_us": 5754768,
+          "text": "两"
+        },
+        {
+          "at_us": 5764944,
+          "text": "点"
+        },
+        {
+          "at_us": 5775423,
+          "text": "，"
+        },
+        {
+          "at_us": 5797105,
+          "text": "邻"
+        },
+        {
+          "at_us": 5807437,
+          "text": "里"
+        },
+        {
+          "at_us": 5817713,
+          "text": "花"
+        },
+        {
+          "at_us": 5827971,
+          "text": "房"
+        },
+        {
+          "at_us": 5838182,
+          "text": "教"
+        },
+        {
+          "at_us": 5848354,
+          "text": "大家"
+        },
+        {
+          "at_us": 5858951,
+          "text": "移"
+        },
+        {
+          "at_us": 5879270,
+          "text": "栽"
+        },
+        {
+          "at_us": 5889384,
+          "text": "薄"
+        },
+        {
+          "at_us": 5899554,
+          "text": "荷"
+        },
+        {
+          "at_us": 5909925,
+          "text": "，"
+        },
+        {
+          "at_us": 5920136,
+          "text": "工具"
+        },
+        {
+          "at_us": 5930415,
+          "text": "和"
+        },
+        {
+          "at_us": 5940596,
+          "text": "花"
+        },
+        {
+          "at_us": 5961119,
+          "text": "盆"
+        },
+        {
+          "at_us": 5971155,
+          "text": "由"
+        },
+        {
+          "at_us": 5981346,
+          "text": "花"
+        },
+        {
+          "at_us": 5991613,
+          "text": "房"
+        },
+        {
+          "at_us": 6001732,
+          "text": "提供"
+        },
+        {
+          "at_us": 6012037,
+          "text": "。"
+        }
+      ],
+      "end_us": 6022323,
+      "finish": "stop",
+      "raw": "周六上午九点，河边书屋开放旧书交换角，请带一本完整的闲书来。\n周六晚上七点，社区小剧场举办故事分享会，听众从院子北门入场。\n周六下午两点，邻里花房教大家移栽薄荷，工具和花盆由花房提供。",
+      "streamed": "周六上午九点，河边书屋开放旧书交换角，请带一本完整的闲书来。\n周六晚上七点，社区小剧场举办故事分享会，听众从院子北门入场。\n周六下午两点，邻里花房教大家移栽薄荷，工具和花盆由花房提供。"
+    }
+  ],
+  "errors": [],
+  "armed": true,
+  "stream": true,
+  "ingress": {
+    "accepted": 22,
+    "consumed": 22,
+    "peak": 12,
+    "rejected": 0,
+    "max_admission_ms": 0,
+    "complete": true
+  },
+  "limit_us": 100000,
+  "lead_ms": 120000,
+  "person": "min",
+  "readings": [
+    [
+      "count",
+      "deck",
+      "看台区 · 入场人数（人）"
+    ],
+    [
+      "count",
+      "lawn",
+      "草坪区 · 入场人数（人）"
+    ]
+  ],
+  "expected": [
+    "周六上午九点，河边书屋开放旧书交换角，请带一本完整的闲书来。\n周六下午两点，邻里花房教大家移栽薄荷，工具和花盆由花房提供。\n周六晚上七点，社区小剧场举办故事分享会，听众从院子北门入场。"
+  ],
+  "anchor_us": 5165286,
+  "closing_us": 5385921,
+  "end_us": 6022951
+}

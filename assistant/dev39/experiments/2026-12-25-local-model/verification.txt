@@ -1,0 +1,153 @@
+
+>>> python -m unittest discover -s study
+......
+----------------------------------------------------------------------
+Ran 6 tests in 0.002s
+
+OK
+
+>>> python -m unittest discover -s tests
+.........................s..................................
+----------------------------------------------------------------------
+Ran 60 tests in 0.907s
+
+OK (skipped=1)
+
+>>> python study/check.py
+Best fixed action per pair before the update: 4/8
+always send      4/8  mismatches: 01, 04, 05, 08
+always suppress  3/8  mismatches: 02, 03, 04, 06, 07
+arrival order    6/8  mismatches: 03, 07
+revision check   8/8  mismatches: -
+Separate cross-source case 09: arrival=replace, revision=send, expected=replace
+
+>>> python -m eventlab compare
+mode: simulation | ms | '-' = not measured or not applicable
+scene       method       calls   on-time   late   miss    bad   alert95   chat95   tokens
+change      fifo            78       0/2      2      0      0     24420    25436        -
+change      direct          78       2/2      0      0      0      1320      311        -
+change      batch            5       2/2      0      0      0       725      416        -
+change      delta            5       2/2      0      0      0       970      311        -
+change      hybrid           4       2/2      0      0      0       400      441        -
+change      relay            2       2/2      0      0      0         0      116        -
+change      stable           2       2/2      0      0      0       250      116        -
+change      no_guard         5       2/2      0      0      1       970      311        -
+change      global_rev       4       1/2      0      1      1       350      316        -
+change      rule_first       2       2/2      0      0      0       250      116        -
+
+>>> python -m eventlab.probes
+{
+  "chat": {
+    "runs": 606,
+    "start_snapshot_wrong_at_end": 280,
+    "wrong_when_delivered": 0
+  },
+  "sensor": {
+    "relay": {
+      "recovery_runs": 101,
+      "sent": 100,
+      "first_duration": 10,
+      "sent_after_dropout": true
+    },
+    "stable": {
+      "recovery_runs": 101,
+      "sent": 75,
+      "first_duration": 260,
+      "sent_after_dropout": false
+    },
+    "sparse_alerts": 0
+  }
+}
+
+>>> python -m eventlab.pressure
+{
+  "position": {
+    "explicit": {
+      "runs": 3,
+      "expected_push": 3,
+      "observed_push": 3,
+      "quoted_in_mock_digest": 0
+    },
+    "implicit": {
+      "runs": 3,
+      "expected_push": 3,
+      "observed_push": 0,
+      "quoted_in_mock_digest": 1
+    },
+    "ordinary": {
+      "runs": 3,
+      "expected_push": 0,
+      "observed_push": 0,
+      "quoted_in_mock_digest": 1
+    }
+  },
+  "topic": {
+    "explicit": {
+      "runs": 3,
+      "expected_push": 3,
+      "observed_push": 3,
+      "quoted_in_mock_digest": 0
+    },
+    "implicit": {
+      "runs": 3,
+      "expected_push": 3,
+      "observed_push": 3,
+      "quoted_in_mock_digest": 0
+    },
+    "ordinary": {
+      "runs": 3,
+      "expected_push": 0,
+      "observed_push": 0,
+      "quoted_in_mock_digest": 1
+    }
+  },
+  "volume": {
+    "fifo": {
+      "requests": 5002,
+      "content_bytes": 1805508,
+      "peak": 5000,
+      "chat_p95": 1749936,
+      "pushed_at_ms": 875360
+    },
+    "direct": {
+      "requests": 5002,
+      "content_bytes": 1805508,
+      "peak": 5000,
+      "chat_p95": 286,
+      "pushed_at_ms": 1060
+    },
+    "batch": {
+      "requests": 3,
+      "content_bytes": 235822,
+      "peak": 1,
+      "chat_p95": 116,
+      "pushed_at_ms": 890
+    },
+    "delta": {
+      "requests": 3,
+      "content_bytes": 1086,
+      "peak": 1,
+      "chat_p95": 361,
+      "pushed_at_ms": 435
+    },
+    "hybrid": {
+      "requests": 3,
+      "content_bytes": 1086,
+      "peak": 1,
+      "chat_p95": 361,
+      "pushed_at_ms": 435
+    }
+  }
+}
+
+>>> python -m eventlab sweep
+fifo {"requests": 8082, "expected": 414, "timely": 231, "late": 183, "missed": 0, "bad": 0, "stale": 0, "optional": 6, "chat_count": 180, "content_bytes": 2858526, "timely_fresh": 231, "timely_qualified": 0, "display_changed": 54, "event_calls": 7848, "empty_event_calls": 7236, "alert_p95": 44870, "chat_p95": 55020}
+direct {"requests": 8082, "expected": 414, "timely": 339, "late": 75, "missed": 0, "bad": 0, "stale": 0, "optional": 6, "chat_count": 180, "content_bytes": 2858418, "timely_fresh": 321, "timely_qualified": 18, "display_changed": 36, "event_calls": 7848, "empty_event_calls": 7236, "alert_p95": 3470, "chat_p95": 1170}
+batch {"requests": 708, "expected": 414, "timely": 352, "late": 58, "missed": 4, "bad": 0, "stale": 0, "optional": 0, "chat_count": 180, "content_bytes": 411801, "timely_fresh": 325, "timely_qualified": 27, "display_changed": 36, "event_calls": 474, "empty_event_calls": 144, "alert_p95": 1825, "chat_p95": 425}
+delta {"requests": 801, "expected": 414, "timely": 366, "late": 48, "missed": 0, "bad": 0, "stale": 0, "optional": 6, "chat_count": 180, "content_bytes": 272016, "timely_fresh": 348, "timely_qualified": 18, "display_changed": 36, "event_calls": 567, "empty_event_calls": 0, "alert_p95": 3470, "chat_p95": 1170}
+hybrid {"requests": 639, "expected": 414, "timely": 387, "late": 27, "missed": 0, "bad": 0, "stale": 0, "optional": 2, "chat_count": 180, "content_bytes": 216225, "timely_fresh": 363, "timely_qualified": 24, "display_changed": 36, "event_calls": 405, "empty_event_calls": 0, "alert_p95": 1810, "chat_p95": 1175}
+relay {"requests": 468, "expected": 414, "timely": 404, "late": 10, "missed": 0, "bad": 0, "stale": 0, "optional": 20, "chat_count": 180, "content_bytes": 151749, "timely_fresh": 404, "timely_qualified": 0, "display_changed": 0, "event_calls": 234, "empty_event_calls": 0, "alert_p95": 1300, "chat_p95": 1145}
+stable {"requests": 468, "expected": 414, "timely": 404, "late": 10, "missed": 0, "bad": 0, "stale": 0, "optional": 2, "chat_count": 180, "content_bytes": 151749, "timely_fresh": 404, "timely_qualified": 0, "display_changed": 0, "event_calls": 234, "empty_event_calls": 0, "alert_p95": 1300, "chat_p95": 1145}
+no_guard {"requests": 801, "expected": 414, "timely": 366, "late": 48, "missed": 0, "bad": 147, "stale": 147, "optional": 6, "chat_count": 180, "content_bytes": 272016, "timely_fresh": 348, "timely_qualified": 18, "display_changed": 48, "event_calls": 567, "empty_event_calls": 0, "alert_p95": 3470, "chat_p95": 1170}
+global_rev {"requests": 711, "expected": 414, "timely": 276, "late": 30, "missed": 108, "bad": 84, "stale": 84, "optional": 6, "chat_count": 180, "content_bytes": 238833, "timely_fresh": 249, "timely_qualified": 27, "display_changed": 36, "event_calls": 477, "empty_event_calls": 0, "alert_p95": 2570, "chat_p95": 1170}
+rule_first {"requests": 234, "expected": 414, "timely": 414, "late": 0, "missed": 0, "bad": 0, "stale": 0, "optional": 60, "chat_count": 180, "content_bytes": 56592, "timely_fresh": 414, "timely_qualified": 0, "display_changed": 0, "event_calls": 0, "empty_event_calls": 0, "alert_p95": 400, "chat_p95": 300}

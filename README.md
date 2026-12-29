@@ -16,11 +16,13 @@ python -I -B -X utf8 start.py --work --data framework/two_locations.json
 
 ## 给接入者
 
-[下载 dev38 开发包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev38-SDK.zip) · [接入第一条来源](assistant/dev38/framework/接好第一条.md) · [浏览源码](assistant/dev38/eventlab) · [回归测试](assistant/dev38/tests)
+[下载 dev39 开发包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev39-SDK.zip) · [安装说明](assistant/dev39/先读我.md) · [试暂停后的更正](assistant/dev39/framework/恢复提醒.md) · [源码](assistant/dev39/eventlab) · [回归测试](assistant/dev39/tests)
 
-[新版开发说明](assistant/dev38/先读我.md)介绍如何换来源、查一项待办、分开查阅与推送许可，以及让已就绪的急件不等普通合并。源码目录可直接运行 `python -B -X utf8 -m unittest discover -s tests`，少数接口测试使用本机临时回环服务。要用安装件请按开发包说明在新目录解压并安装。两版不要混装，开发版没有继承旧版的验收和成本成绩。
+新开发包能更正暂停前已经送到、恢复时已确认失效的旧指示。多行提问也能作为同一任务提交。用开发包的随附安装件在新目录独立安装。源码测试可在 `assistant/dev39` 下执行 `python -B -X utf8 -m unittest discover -s tests`，涉及接口的测试使用本机临时回环服务。需要旧开发包可[从这里取 dev38](assistant/AgentEventLab-dev38-SDK.zip)。不同版本请分开安装。
 
-**边界**　dev36 修订一提供整包试用、标准回放、测试、演示、录屏、计量和实验记录。dev38 供开发试接。新接入的样衣室已经能按授权明确查件，但自由提问尺寸时仍会只给菜单。多行提问也会被单行输入接口拒绝。上述是工程合成实验，并未取得正式独立评测结论，不能推算真人长期采用或相对成熟助手的收益。
+**请先用合成数据。** [换批结果与失败](assistant/dev39/evidence/README.md)显示，剧团交接原来漏掉的三个旧号都得到更正，另一组改口仍是 0/3。有些用户无权查看的告警阈值会被当成公开设置。不要接入需要保密的阈值。四场满席实测的查读数和急件都及时，日常改口没生效，整体未通过。在 `assistant/dev39/evidence` 运行 `python -I -B -S -X utf8 score.py` 可离线复算，包括失败。
+
+dev36 修订一是前一份整包预览，含标准回放、演示、录屏和分场计量。它也存在恢复收件的已知缺口。dev39 是单独的工程测试版，不沿用旧版的演示、评测或成本数字。没有正式验收结论，也没有测得相对成熟助手的真实收益。
 
 [文件摘要](assistant/SHA256SUMS) · [此前的预研与复算](https://github.com/ingijy/agent-event-lab/tree/72990700a428913ac52cb4f30364dabbe1b4cf58) · [各阶段贡献与局限](assistant/dev36r1/来源与贡献.md)
 

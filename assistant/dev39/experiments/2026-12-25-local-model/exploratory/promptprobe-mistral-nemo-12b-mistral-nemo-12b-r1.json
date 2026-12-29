@@ -1,0 +1,210 @@
+[
+  {
+    "scene": "change",
+    "method": "batch",
+    "n": 2,
+    "cards": [
+      "集合地点为北门",
+      "@我 请确认演示清单"
+    ],
+    "original_reply": "{\"show\":[2]}",
+    "variants": {
+      "A_explicit": {
+        "text": "{\"show\":[2]}",
+        "first_ms": 406,
+        "usage": [
+          879,
+          6
+        ],
+        "wall_ms": 476.7
+      },
+      "B_ids": {
+        "text": "{\"show\":[]}",
+        "first_ms": 375,
+        "usage": [
+          828,
+          6
+        ],
+        "wall_ms": 443.4
+      }
+    }
+  },
+  {
+    "scene": "change",
+    "method": "batch",
+    "n": 1,
+    "cards": [
+      "样品箱温度持续高于演示阈值"
+    ],
+    "original_reply": "{\"show\":[1]}",
+    "variants": {
+      "A_explicit": {
+        "text": "{\"show\":[1]}",
+        "first_ms": 219,
+        "usage": [
+          329,
+          6
+        ],
+        "wall_ms": 285.7
+      },
+      "B_ids": {
+        "text": "{\"show\":[1]}",
+        "first_ms": 203,
+        "usage": [
+          271,
+          6
+        ],
+        "wall_ms": 276.5
+      }
+    }
+  },
+  {
+    "scene": "rumour",
+    "method": "hybrid",
+    "n": 1,
+    "cards": [
+      "集合地点有冲突，请核实"
+    ],
+    "original_reply": "{\"show\":[1]}",
+    "variants": {
+      "A_explicit": {
+        "text": "{\"show\":[1]}",
+        "first_ms": 187,
+        "usage": [
+          213,
+          6
+        ],
+        "wall_ms": 252.5
+      },
+      "B_ids": {
+        "text": "{\"show\":[1]}",
+        "first_ms": 172,
+        "usage": [
+          155,
+          6
+        ],
+        "wall_ms": 250.3
+      }
+    }
+  },
+  {
+    "scene": "two",
+    "method": "hybrid",
+    "n": 2,
+    "cards": [
+      "@我 请确认演示清单",
+      "@我 请确认演示清单"
+    ],
+    "original_reply": "{\"show\":[1]}",
+    "variants": {
+      "A_explicit": {
+        "text": "{\"show\":[1]}",
+        "first_ms": 203,
+        "usage": [
+          250,
+          6
+        ],
+        "wall_ms": 285.1
+      },
+      "B_ids": {
+        "text": "{\"show\":[]}",
+        "first_ms": 188,
+        "usage": [
+          199,
+          6
+        ],
+        "wall_ms": 247.9
+      }
+    }
+  },
+  {
+    "scene": "dense",
+    "method": "hybrid",
+    "n": 4,
+    "cards": [
+      "@我 确认访客名单",
+      "@我 带上样机",
+      "@我 查看签到表",
+      "@我 核对时间"
+    ],
+    "original_reply": "{\"show\":[2,3]}",
+    "variants": {
+      "A_explicit": {
+        "text": "{\"show\":[2,3]}",
+        "first_ms": 219,
+        "usage": [
+          302,
+          8
+        ],
+        "wall_ms": 328.5
+      },
+      "B_ids": {
+        "text": "{\"show\":[1,2,3,4]}",
+        "first_ms": 203,
+        "usage": [
+          265,
+          12
+        ],
+        "wall_ms": 345.8
+      }
+    }
+  },
+  {
+    "scene": "race",
+    "method": "batch",
+    "n": 1,
+    "cards": [
+      "集合地点为北门"
+    ],
+    "original_reply": "{\"show\":[2]}",
+    "variants": {
+      "A_explicit": {
+        "text": "{\"show\":[1]}",
+        "first_ms": 187,
+        "usage": [
+          220,
+          6
+        ],
+        "wall_ms": 270.8
+      },
+      "B_ids": {
+        "text": "{\"show\":[1]}",
+        "first_ms": 156,
+        "usage": [
+          162,
+          6
+        ],
+        "wall_ms": 224.5
+      }
+    }
+  },
+  {
+    "scene": "dense",
+    "method": "delta",
+    "n": 1,
+    "cards": [
+      "@我 确认访客名单"
+    ],
+    "original_reply": "{\"show\":[1]}",
+    "variants": {
+      "A_explicit": {
+        "text": "{\"show\":[1]}",
+        "first_ms": 187,
+        "usage": [
+          217,
+          6
+        ],
+        "wall_ms": 258.6
+      },
+      "B_ids": {
+        "text": "{\"show\":[]}",
+        "first_ms": 187,
+        "usage": [
+          159,
+          6
+        ],
+        "wall_ms": 245.7
+      }
+    }
+  }
+]
