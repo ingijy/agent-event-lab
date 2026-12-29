@@ -43,6 +43,47 @@ class Source(fx.Fake):
 
 
 class Ideas(unittest.TestCase):
+    def test_flush_and_root_receipt_are_independent(self):
+        folder=self.root/"engine"
+        def snapshot():
+            return b.reference_sync(folder,"engine")
+        self.assertEqual(snapshot()["state"],"absent")
+        self.c.reply=doc("engine",4,5,6,8)
+        self.opening()
+        info=snapshot()
+        self.assertEqual(info,dict(state="current",loaded=8,seen=8,flushed=[4,5,6,8]))
+        data=progress.compact(self.fx.scan(),"engine",fx.READY,references="check_stage",
+                              reference_sync=dict(info,extra="not for upload"))
+        self.assertEqual(data["management"]["reference_sync"],info)
+        self.assertNotIn("reference_output",data["management"])
+        self.assertNotIn("示例正文",audit.canonical(data))
+        self.assertNotIn("optional_reference",self.opening())
+        self.now+=901
+        self.c.reply=subprocess.TimeoutExpired("offline",2)
+        self.opening()
+        self.assertEqual(snapshot(),dict(info,state="timeout"))
+        self.now+=901
+        self.c.reply=doc("engine",5,6,8,9)
+        self.assertEqual([r["n"] for r in self.opening()["optional_reference"]["items"]],[9])
+        self.assertEqual(snapshot()["flushed"],[5,6,8,9])
+        self.assertEqual(b.reference_sync(folder,"review")["state"],"invalid")
+
+    def test_cursor_is_not_proof_and_failure_is_not_a_flush(self):
+        folder=self.root/"engine"
+        native.save(folder/"ideas-check.json",dict(role="engine",at=1,seen=3))
+        native.save(folder/"ideas.json",doc("engine",1,3))
+        self.assertEqual(b.reference_sync(folder,"engine")["flushed"],[])
+        self.c.reply=doc("engine",3,5)
+        with patch.object(b,"emit",side_effect=BrokenPipeError),self.assertRaises(BrokenPipeError):
+            self.opening()
+        info=b.reference_sync(folder,"engine")
+        self.assertEqual(info,dict(state="pending",loaded=5,seen=3,flushed=[]))
+        self.now+=901
+        self.assertEqual(self.opening()["optional_reference"]["items"][0]["n"],5)
+        self.assertEqual(b.reference_sync(folder,"engine")["flushed"],[5])
+        native.save(folder/"ideas-check.json",dict(role="engine",at=1,seen=5,flushed=["bad"]))
+        self.assertEqual(b.reference_sync(folder,"engine")["state"],"invalid")
+
     def setUp(self):
         self.fx=f=fx.Observer()
         self.addCleanup(f.doCleanups)

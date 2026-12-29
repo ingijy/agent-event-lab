@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import sys
+import subprocess
 import sqlite3
 import time
 
@@ -1101,6 +1102,8 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None,*,s
         kwargs["before_install"]=progress.before_install(folder,identity,package,profile.get("preflight_links"))
     kwargs["references"]=("off" if (folder.parent/"NO-REFERENCES").exists() else
                           "check_stage" if profile.get("references_at_check") is True else "stage")
+    if kwargs["references"]!="off":
+        kwargs["reference_sync"]=reference_sync(folder,role)
     kwargs["benefit"]=comparison_source(folder,role,profile,view,package,identity,comparison,facts)
     if stage and profile.get("restore_receipt") is True:
         try:
@@ -1214,8 +1217,32 @@ def reference_doc(doc, role):
     return doc
 
 
+def reference_sync(folder,role):
+    """Local cursor and flush evidence are distinct from observed root command output."""
+    try:
+        path=folder/"ideas-check.json"
+        if not path.exists():
+            return dict(state="absent",seen=0,loaded=0,flushed=[])
+        stamp=audit.decode(small(path,1024))
+        require(stamp["role"]==role and folder.name==role,"scope")
+        local=folder/"ideas.json"
+        doc=reference_doc(audit.decode(small(local,20480)),role) if local.exists() else None
+        high=doc["high"] if doc else 0
+        seen=stamp["seen"]
+        require(type(seen) is int and 0<=seen<=high,"cursor")
+        ids=stamp.get("flushed",[])
+        require(type(ids) is list and len(ids)<=4 and all(
+            type(n) is int and 0<n<=seen for n in ids) and ids==sorted(set(ids)),"ids")
+        return dict(state=progress.option(stamp.get("state","legacy"),
+                    ("legacy","pending","current","timeout","failed")),
+                    loaded=high,seen=seen,flushed=ids)
+    except BAD:
+        return dict(state="invalid",seen=0,loaded=0,flushed=[])
+
+
 def optional_reference(root, folder, role, client, result):
     """Optional display. The two natural boundaries share one throttle and cursor."""
+    pending=None
     try:
         def active():
             return not any((root/key).exists() for key in ("STOP","STOP-"+role,"NO-REFERENCES"))
@@ -1230,6 +1257,7 @@ def optional_reference(root, folder, role, client, result):
         local=folder/"ideas.json"
         require(folder.resolve()==folder and not clock.is_symlink() and not local.is_symlink(),"local only")
         seen=0
+        stamp={}
         if clock.exists():
             stamp=audit.decode(small(clock,1024))
             require(stamp["role"]==role and type(stamp["at"]) is int and type(stamp["seen"]) is int
@@ -1238,7 +1266,12 @@ def optional_reference(root, folder, role, client, result):
                 return None
             seen=stamp["seen"]
         previous=reference_doc(audit.decode(small(local,20480)),role) if local.exists() else None
-        native.save(clock,dict(role=role,at=now,seen=seen))
+        ids=stamp.get("flushed",[])
+        if not (type(ids) is list and len(ids)<=4 and all(
+                type(n) is int and 0<n<=seen for n in ids) and ids==sorted(set(ids))):
+            ids=[]
+        pending=dict(role=role,at=now,seen=seen,state="pending",flushed=ids)
+        native.save(clock,pending)
         if opening:
             client=progress.Client(audit.decode(small(root/"target.json",2048)))
             client.private(brief=True)
@@ -1257,10 +1290,21 @@ def optional_reference(root, folder, role, client, result):
                 "rewritten or restored reference")
         new=[dict(n=r["n"],summary=r["summary"]) for r in doc["items"] if r["n"]>seen]
         native.save(local,doc)
-        if not new or not active():
+        if not active():
             return None
-        return dict(label=native.idea_label(role),items=new),dict(role=role,at=now,seen=doc["high"])
-    except Exception:
+        if not new:
+            native.save(clock,dict(pending,state="current"))
+            return None
+        flushed=(ids+[row["n"] for row in new])[-4:]
+        return dict(label=native.idea_label(role),items=new),dict(
+            pending,seen=doc["high"],state="current",flushed=flushed)
+    except Exception as exc:
+        if pending is not None:
+            try:
+                state="timeout" if isinstance(exc,(TimeoutError,subprocess.TimeoutExpired)) else "failed"
+                native.save(clock,dict(pending,state=state))
+            except BAD:
+                pass
         # A missing file, malformed data or timeout cannot change a verified delivery.
         return None
 

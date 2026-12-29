@@ -981,7 +981,7 @@ def wire(doc):
 
 
 def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None, sources=None, maintenance=None, restored=None,
-            capture=None, regression=None, benefit=None, receipt=None, summaries=None, choices=None, preflight=None, references=None, before_install=None, research=None):
+            capture=None, regression=None, benefit=None, receipt=None, summaries=None, choices=None, preflight=None, references=None, reference_sync=None, before_install=None, research=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
     require(view["schema"] == 1 and version(release), "schema")
@@ -1118,6 +1118,13 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         if before_install is True:
             require(preflight=="passed" and stage["direct_links"]==2,"missing installation evidence")
             payload["management"]["preflight_before_install"]=True
+    if references in ("stage","check_stage") and reference_sync is not None:
+        state=option(reference_sync["state"],("absent","invalid","legacy","pending","current","timeout","failed"))
+        seen,loaded,ids=(reference_sync[k] for k in ("seen","loaded","flushed"))
+        require(type(seen) is int and type(loaded) is int and 0<=seen<=loaded<=999999999
+                and type(ids) is list and len(ids)<=4 and all(type(n) is int and 0<n<=seen for n in ids)
+                and ids==sorted(set(ids)),"invalid reference sync")
+        payload["management"]["reference_sync"]=dict(state=state,seen=seen,loaded=loaded,flushed=ids)
     if outputs_by_id:
         payload["management"]["reference_output"]=[outputs_by_id[n] for n in sorted(outputs_by_id)[-4:]]
     if benefit is not None:
