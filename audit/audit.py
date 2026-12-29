@@ -138,6 +138,20 @@ def observed(report, pin, rule, mode):
     return next((k for k, layout in LAYOUTS.items() if layout == seq), "unrecognized")
 
 
+def diagnosis(item):
+    """Approved finding from the current producer, never a guess based on exit codes."""
+    allowed = {
+        "cause": "policy state ordering routing model context budget capacity timeout permission binding packaging dependency measurement specification environment unavailable unknown",
+        "symptom": "missed late extra wrong_user incorrect blocked stale unauthorized regression mismatch incomplete crash cost unknown",
+        "basis": "replay trace counterexample comparison verification insufficient",
+        "action": "fix revert replace retry investigate accept defer stop unknown",
+    }
+    require(type(item) is dict and set(item)==set(allowed) and
+            all(item[k] in codes.split() for k,codes in allowed.items()), "diagnosis fields")
+    require(item["basis"]!="insufficient" or item["cause"]=="unknown","unsupported cause")
+    return {k:item[k] for k in allowed}
+
+
 def priority_check(choice, expected):
     # Only compare the chosen category if the preferred category was actually eligible.
     if choice is None:
@@ -307,7 +321,17 @@ def operate(db, action, data, report=None):
             validate_call(c)
             cid = (c["scope"], c["id"])
             require(calls.setdefault(cid,c) == c, "conflicting call")
-        signature = fingerprint([data["seq"],result,evidence,report,choice,[calls[k] for k in sorted(calls)]])
+        parts = [data["seq"],result,evidence,report,choice,[calls[k] for k in sorted(calls)]]
+        # Optional, pre-approved codes. Malformed extras must never prevent a normal close.
+        note = None
+        if result == "failure" and "diagnosis" in data:
+            try:
+                note = diagnosis(data["diagnosis"])
+            except ValueError:
+                pass
+            if note:
+                parts.append(note)
+        signature = fingerprint(parts)
         if previous:
             stored = decode(previous)
             require(stored["signature"] == signature, "closed with different evidence")
@@ -336,6 +360,8 @@ def operate(db, action, data, report=None):
                        report_match=actual==rule["options"]["report"] if actual else None,
                        report_digest=fingerprint(report) if report else None, signature=signature,
                        usage=totals(list(calls.values())), flags=flags, same_prior=len(repeats))
+        if note:
+            receipt["diagnosis"] = note
         db.execute("UPDATE tickets SET receipt=? WHERE task=? AND attempt=?", (canonical(receipt), *key))
         return receipt
 

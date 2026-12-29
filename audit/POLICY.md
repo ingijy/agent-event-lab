@@ -41,7 +41,7 @@ python -I -B -S -X utf8 policy.py engine --repo ael-policy-engine --refresh
 
 ## 离线复验
 
-在本地已审查的同一目录放置本版 `policy.py`、`test_policy.py` 和 [62e0685 的 audit.py](https://github.com/ingijy/agent-event-lab/blob/62e0685d676616c460c282790da7fe09ba99b9b2/audit/audit.py)。测试只在指定实验目录下创建合成 Git 仓库及回放数据库，保留复验现场，无需真实线上改动。
+在本地已审查的同一目录放置本版 `policy.py`、`test_policy.py` 和 [同提交的 audit.py](audit.py)。测试只在指定实验目录下创建合成 Git 仓库及回放数据库，保留复验现场，无需真实线上改动。
 
 ~~~sh
 python -I -B -S -X utf8 test_policy.py --fixtures policy-fixtures -v

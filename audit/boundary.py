@@ -764,14 +764,39 @@ def existing_choices(folder,role,profile,match):
             match["digest"]=audit.fingerprint(body)
         else:
             require(body["role"]==role,"summary scope")
-        rows=body["decisions"]
+        bundled=profile.get("share_outcomes") is True
+        if bundled and "decisions" not in body and ("results" in body or "failures" in body):
+            rows=[]
+        else:
+            rows=body["decisions"]
         require(type(rows) is list and len(rows)<=32,"decision source")
         skipped=[]
         safe=progress.decisions(rows,role,skipped=skipped)
         # A malformed source cannot certify that there were no decisions.
-        if rows and not safe:
+        if rows and not safe and not bundled:
             return None
         choices=dict(role=role,origin="receipt" if "ticket" in body else "summary",rows=safe,partial=bool(skipped))
+        if bundled:
+            for key,limit in (("results",3),("failures",8)):
+                if key not in body:
+                    continue
+                items=body[key]
+                if type(items) is not list or len(items)>limit:
+                    choices[key+"_invalid"]=True
+                    continue
+                if key=="failures":
+                    choices[key]=items
+                    continue
+                choices[key]=[]
+                for row in items:
+                    try:
+                        progress.output_summary(row,role)
+                        require(0<native.ms(row["at"])<=int(time.time()*1000),"result timestamp")
+                        choices[key].append(row)
+                    except BAD:
+                        choices["results_invalid"]=True
+            if "decisions" not in body or (rows and not safe):
+                choices["rows"]=None
         if role=="review" and profile.get("share_wait") is True and "wait" in body:
             choices["wait"]=progress.wait_note(body["wait"])
         return choices
@@ -1039,15 +1064,36 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None,*,s
     pending=[]
     match={}
     choices=existing_choices(folder,role,profile,match)
-    ledger=progress.read_tickets(Path(profile["ledger"]),role,pending,report_match=match) if "ledger" in profile else None
+    failures=[]
+    ledger=progress.read_tickets(Path(profile["ledger"]),role,pending,report_match=match,
+                                 failure_rows=failures) if "ledger" in profile else None
     if "digest" in match and not match.get("confirmed"):
         choices=None
     prefs=folder/"preferences.json"
     preference=audit.decode(prefs.read_bytes()) if prefs.is_file() else None
     if preference and preference.get("release")!=release:
         preference=None
+    summaries=existing_results(folder,role,profile)
+    mapped=profile.get("work_sources")
+    detail=choices or {}
+    missing=bool(detail.get("results_invalid") or (mapped is not None and
+                 (type(mapped) is not list or len(summaries or [])<len(mapped))))
+    if "results" in detail:
+        merged=list(summaries or [])
+        known={audit.fingerprint(progress.output_summary(row,role)) for row in merged}
+        for row in detail["results"]:
+            key=audit.fingerprint(progress.output_summary(row,role))
+            if key not in known:
+                merged.append(row)
+                known.add(key)
+        missing |= len(merged)>3
+        summaries=sorted(merged,key=lambda r:native.ms(r["at"]))[-3:]
+    research=dict(role=role,failures=failures,missing=missing,
+                  configured=profile.get("decision_source") is not None,
+                  unbound="digest" in match and not match.get("confirmed"),
+                  bundled=profile.get("share_outcomes") is True)
     kwargs=dict(product=package,ledger=ledger,program=notice,preference=preference,
-                receipt=own_receipt(role,facts),summaries=existing_results(folder,role,profile),
+                receipt=own_receipt(role,facts),summaries=summaries,research=research,
                 choices=choices,
                 capture=facts and facts["trial"],regression=facts and facts["regression"])
     kwargs["preflight"]=identity.get("preflight")

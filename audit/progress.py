@@ -59,7 +59,7 @@ def stats(row):
     return result
 
 
-def read_tickets(path, role, pending=None, *, report_match=None):
+def read_tickets(path, role, pending=None, *, report_match=None, failure_rows=None):
     """Read a trusted standalone ledger without starting a task or guessing a pause."""
     if not path or not path.is_file():
         return None
@@ -71,7 +71,7 @@ def read_tickets(path, role, pending=None, *, report_match=None):
         rows = conn.execute("SELECT pin,rule,state,seq,receipt FROM tickets ORDER BY rowid")
         result = dict(open=0, closed=0, observed_report=0, report_match=0, reuse_hints=0, retry_hints=0, last_pin=None)
         result["outcomes"]={}
-        for pin,rule,state,seq,receipt in rows:
+        for slot,(pin,rule,state,seq,receipt) in enumerate(rows,1):
             identity = audit.task_pin(audit.decode(pin))
             require(identity["role"] == role, "ticket role")
             checkpoint=audit.checkpoint(audit.decode(state))
@@ -89,6 +89,9 @@ def read_tickets(path, role, pending=None, *, report_match=None):
                     counts[r["result"]]=counts.get(r["result"],0)+1
                 if report_match is not None and "digest" in report_match and r.get("report_digest")==report_match["digest"]:
                     report_match["confirmed"]=True
+                if failure_rows is not None and r.get("result")=="failure":
+                    # Local only. Never export keys, digests, names or report bodies.
+                    failure_rows.append((slot,r))
                 result["observed_report"] += int(type(r.get("report_match")) is bool)
                 result["report_match"] += int(r.get("report_match") is True)
                 result["reuse_hints"] += int("check_reuse" in r["flags"])
@@ -646,8 +649,54 @@ REASONS = ("answer_given transferable stale_state ambiguous missed extra wrong_u
 PROBES = "new_source new_model new_user new_wording actual_delivery changed_state revoke overload lower_cost control real_use none unknown other".split()
 STEPS = "compare try adopt change stop recheck".split()
 ALTERNATIVES = "testing deferred rejected replaced undecided".split()
+SITUATIONS = ("new_source changed_recipient ambiguous_request pause resume correction withdrawal "
+              "urgent_arrival duplicate_event stale_context burst foreground interruption "
+              "install integration baseline scoring replay cost other").split()
+INTEGRATION = "considering integrated reproduced deferred rejected reverted unknown".split()
 MEASURES = "missed extra late wrong_user unauthorized completed correct passed changed_core tokens elapsed_ms".split()
 SAMPLES = "synthetic replay self_use user_trial public_input controlled".split()
+
+
+# One pair from the same conditions. Counts are per target or per event as named.
+PAIR_COUNTS = ("due","critical_due","critical_correct_on_time","critical_missed","chat_due",
+               "chat_correct_on_time","missed","late","incorrect","extra","received","correct_on_time")
+PAIR_METRICS = PAIR_COUNTS+("tokens","failed_calls","critical_p95_ms","chat_p95_ms")
+
+
+def paired_effect(item):
+    require(type(item) is dict and set(item)=={"source","baseline","model","concurrency","cases","metrics","metered"},
+            "pair fields")
+    n = number(item["cases"])
+    out = dict(source=option(item["source"],SAMPLES), baseline=option(item["baseline"],("per_event","simple_batch","prior")),
+               model=option(item["model"],("a","b","other","none")), concurrency=number(item["concurrency"]),
+               cases=n, metered=item["metered"])
+    rows=item["metrics"]
+    require(0<n<=10**9 and out["concurrency"] in (1,2) and type(out["metered"]) is bool
+            and type(rows) is list and 0<len(rows)<=len(PAIR_METRICS),"pair scope")
+    values={}
+    for row in rows:
+        require(type(row) is list and len(row)==3 and row[0] in PAIR_METRICS and row[0] not in values,"pair metric")
+        values[row[0]]=[number(v) for v in row[1:]]
+    require(set(PAIR_COUNTS)<=values.keys() and ("tokens" in values)==item["metered"],"pair coverage")
+    for i in range(2):
+        v={key:pair[i] for key,pair in values.items()}
+        require(v["missed"]<=v["due"] and v["received"]==v["due"]-v["missed"]+v["extra"]
+                and v["critical_missed"]<=min(v["critical_due"],v["missed"])
+                and v["critical_correct_on_time"]+v["critical_missed"]<=v["critical_due"]<=v["due"]
+                and v["critical_due"]-v["critical_missed"]<=v["due"]-v["missed"]
+                and v["critical_due"]-v["critical_correct_on_time"]-v["critical_missed"]
+                    <=v["due"]-v["missed"]-v["correct_on_time"]
+                and ("critical_p95_ms" not in v or v["critical_due"]>v["critical_missed"])
+                and v["chat_correct_on_time"]<=v["chat_due"]<=v["due"]
+                and v["chat_due"]-v["chat_correct_on_time"]<=v["due"]-v["correct_on_time"]
+                and ("chat_p95_ms" not in v or (v["chat_due"]>0 and v["due"]>v["missed"]))
+                and max(v["critical_correct_on_time"],v["chat_correct_on_time"])<=v["correct_on_time"]
+                and v["correct_on_time"]+max(v["incorrect"],v["late"])<=v["due"]-v["missed"]
+                <=v["correct_on_time"]+v["incorrect"]+v["late"],"inconsistent pair")
+    for key in ("due","critical_due","chat_due"):
+        require(values[key][0]==values[key][1],"changed population")
+    out["metrics"]=[[k,*values[k]] for k in PAIR_METRICS if k in values]
+    return out
 
 
 def decisions(rows, role, *, skipped=None):
@@ -657,13 +706,16 @@ def decisions(rows, role, *, skipped=None):
     unique_rows={}
     for row in rows:
         try:
-            require(type(row) is dict and set(row)<={"at","issue","step","pick","why","vs","probe","measure","archive","prior"},"keys")
+            require(type(row) is dict and set(row)<={"at","issue","step","pick","why","vs","probe","measure","archive","prior","effect","situation","integration"},"keys")
             at=native.ms(row["at"])
             require(0<at<=int(datetime.datetime.now(datetime.timezone.utc).timestamp()*1000),"timestamp")
             out={"at":native.stamp(at)}
             for k,codes in (("issue",ISSUES),("step",STEPS),("pick",ROUTES),("why",REASONS),("probe",PROBES)):
                 require(row[k] in codes,"label")
                 out[k]=row[k]
+            for k,codes in (("situation",SITUATIONS),("integration",INTEGRATION)):
+                if k in row:
+                    out[k]=option(row[k],codes)
             vs=row.get("vs",[])
             require(type(vs) is list and len(vs)<=4,"options")
             seen={row["pick"]}
@@ -681,6 +733,9 @@ def decisions(rows, role, *, skipped=None):
             if "archive" in row:
                 require(re.fullmatch(r"[0-9a-f]{64}",row["archive"]),"package")
                 out["archive"]=row["archive"]
+            if "effect" in row:
+                require("archive" in out and out["archive"]!="0"*64, "unbound pair")
+                out["effect"]=paired_effect(row["effect"])
             if "measure" in row:
                 m=row["measure"]
                 require(type(m) is list and len(m)==4,"observation")
@@ -694,6 +749,49 @@ def decisions(rows, role, *, skipped=None):
             if skipped is not None:
                 skipped.append(True)
     return sorted(unique_rows.values(),key=lambda x:(x["at"],audit.fingerprint(x)))
+
+
+def failure_summary(local, notes):
+    """Join only on the complete local receipt AND evidence. No temporal attribution."""
+    linked={}
+    invalid=False
+    for item in notes:
+        try:
+            require(type(item) is dict and set(item)=={"receipt","evidence","diagnosis"},"note fields")
+            key=(item["receipt"],item["evidence"])
+            require(all(re.fullmatch("[a-f0-9]{64}",v) for v in key),"reference")
+            note=audit.diagnosis(item["diagnosis"])
+            if key in linked and linked[key]!=note:
+                invalid=True
+                linked[key]=None
+            else:
+                linked[key]=note
+        except (ValueError,TypeError,KeyError):
+            invalid=True
+    recent=[]
+    for slot,r in local:
+        key=(audit.fingerprint(r),r["evidence"])
+        prior=r.get("same_prior")
+        row=dict(slot=number(slot),purpose=option(r["ticket"]["purpose"],PURPOSES),
+                 same_prior=number(prior) if prior is not None else None,
+                 report=r.get("report_digest") is not None,cause="unknown",origin="none")
+        old=linked.pop(key,False)
+        current=None
+        if "diagnosis" in r:
+            try:
+                current=audit.diagnosis(r["diagnosis"])
+            except ValueError:
+                invalid=True
+        if old is None or (old and current and old!=current):
+            row["origin"]="conflict"
+            invalid=True
+        elif current or old:
+            row.update(current or old,origin="receipt" if current else "linked_summary")
+        recent.append(row)
+    # Keep linked findings even if another failure occurred before this stage.
+    ranked=sorted(recent,key=lambda row:(row["origin"]!="none",row["slot"]))
+    keep={r["slot"]:r for r in recent[-2:]+ranked[-4:]}
+    return [keep[k] for k in sorted(keep)],bool(invalid or linked or len(keep)<len(recent))
 
 
 def work_record(a,role,ledger,receipt,summaries,choices=None):
@@ -874,8 +972,16 @@ def observed_work(a,checked):
     return dict(out,start=checked,through=iso(w["through"]))
 
 
+def wire(doc):
+    # Preserve the readable form when it fits. Whitespace never outranks evidence.
+    raw=(json.dumps(doc,indent=2,sort_keys=True,ensure_ascii=False,allow_nan=False)+"\n").encode()
+    if len(raw)>MAX_BYTES and "evidence_links" in doc["data"]["management"]:
+        raw=(audit.canonical(doc)+"\n").encode()
+    return raw
+
+
 def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None, sources=None, maintenance=None, restored=None,
-            capture=None, regression=None, benefit=None, receipt=None, summaries=None, choices=None, preflight=None, references=None, before_install=None):
+            capture=None, regression=None, benefit=None, receipt=None, summaries=None, choices=None, preflight=None, references=None, before_install=None, research=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
     require(view["schema"] == 1 and version(release), "schema")
@@ -1019,8 +1125,8 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     # The optional record must never push an otherwise deliverable stage over the old limit.
     def fits():
         sample=dict(data=payload,sent_at="2000-01-01T00:00:00+00:00")
-        return len(json.dumps(sample,indent=2,ensure_ascii=False).encode("utf-8"))+1<=MAX_BYTES
-    # Reserve space ahead of optional timelines, never remove primary outcomes.
+        return len(wire(sample))<=MAX_BYTES
+    # Reserve space ahead of optional timelines.
     additions={}
     if restored and native.ms(payload["from"])<=restored["at"]*1000<=native.ms(when):
         additions["restore_output"]=restore_output(restored,role)
@@ -1033,14 +1139,61 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
     if observed:
         additions["behavior"]=observed
     payload["management"].update(additions)
-    # Keep earlier counters intact. Never displace an existing timeline for a new note.
+    if sources is not None:
+        additions["sources"]=source_receipt(sources)
+        require(role=="engine" or additions["sources"]["public"]!="verified","role isolation")
+        payload["management"]["sources"]=additions["sources"]
+    record=payload["work_record"]
+    links=None
+    if research and research["role"]==role:
+        source=choices if choices and choices["role"]==role else {}
+        finding=record.get("decisions")
+        state=("unmatched" if research["unbound"] else
+               "partial" if source.get("partial") else
+               "available" if finding and finding["available"] else "empty" if finding else
+               "unavailable" if research["configured"] else "not_configured")
+        try:
+            failures,partial=failure_summary(research["failures"],source.get("failures",[]))
+        except (TypeError,ValueError,KeyError,RecursionError,OverflowError):
+            failures,partial=[],True
+        if failures:
+            record["failures"]=failures
+        links=dict(decisions=state,results="partial" if research["missing"] else
+                   "available" if summaries else "empty" if summaries==[] else
+                   "unmatched" if research["bundled"] and research["unbound"] else
+                   "unavailable" if research["bundled"] and research["configured"] else "not_configured",
+                   failures="no_ledger" if ledger is None else "partial" if partial or source.get("failures_invalid")
+                   else "unknown_cause" if any(r["cause"]=="unknown" for r in failures)
+                   else "available" if failures else "none", bundled=research["bundled"])
+        additions["evidence_links"]=links
+        payload["management"]["evidence_links"]=links
+    # Prefer dated findings and primary receipts over the oldest activity windows.
+    # Evict optional entries before the original envelope, retaining the newest
+    # comparison whenever possible. Never remove parts of one paired observation.
+    timeline=record.get("timeline")
+    if research and timeline:
+        while timeline["recent"] and not fits():
+            timeline["recent"].pop(0)
     notes=payload["work_record"].get("decisions")
     if notes is not None:
-        while notes["recent"] and not fits():
+        while len(notes["recent"])>1 and not fits():
             notes["recent"].pop(0)
+            if links:
+                links["decisions"]="partial"
+        if research and not fits() and timeline:
+            payload["work_record"].pop("timeline",None)
         if not fits():
             del payload["work_record"]["decisions"]
-    # Discard the oldest optional windows before sacrificing previously published fields.
+            if links:
+                links["decisions"]="trimmed"
+    if not fits() and record.get("failures"):
+        while record["failures"] and not fits():
+            record["failures"].pop(0)
+            if links:
+                links["failures"]="trimmed"
+        if not record["failures"]:
+            del record["failures"]
+    # Earlier callers without the new research profile retain their previous size policy.
     timeline=payload["work_record"].get("timeline")
     if timeline:
         while timeline["recent"] and not fits():
@@ -1051,6 +1204,9 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         payload["work_record"]["activity"]=None
         if not fits():
             del payload["work_record"]
+    if "work_record" not in payload and links:
+        payload["management"].pop("evidence_links",None)
+        additions.pop("evidence_links",None)
     if not fits():
         for key in reversed(additions):
             del payload["management"][key]
@@ -1058,11 +1214,6 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
                 break
     # Use only retained evidence and spare bytes. No new poll, upload or history eviction.
     management=payload["management"]
-    if sources is not None:
-        management["sources"]=source_receipt(sources)
-        require(role=="engine" or management["sources"]["public"]!="verified","role isolation")
-        if not fits():
-            del management["sources"]
     if role=="review":
         observed=waiting(a,choices,payload["from"],when)
         if observed:
@@ -1192,7 +1343,7 @@ def publish(client, view, role, release, *, previous_hash=None, previous_blob=No
     if "comparison" in check:
         check["comparison"]=dict(check["comparison"],answer=[])
     require(json.dumps(check,ensure_ascii=False,allow_nan=False).isascii(),"unapproved text")
-    raw=(json.dumps(doc,indent=2,sort_keys=True,ensure_ascii=False,allow_nan=False)+"\n").encode("utf-8")
+    raw=wire(doc)
     require(len(raw)<=MAX_BYTES and b"\\" not in raw and b"://" not in raw,"unexpected export")
     path="management/"+role+".metrics.json"
     body=dict(message="Update verified progress metrics / "+role+" [skip ci]",branch=BRANCH,content=base64.b64encode(raw).decode())

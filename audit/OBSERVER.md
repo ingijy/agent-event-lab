@@ -323,8 +323,58 @@ python -I -B -S -X utf8 audit/rollout.py TARGET --ready PREFERENCE --since ISO_T
 
 - `at` 为带时区的实际记录时间。问题、阶段、当前方案、选择依据、改判时要复查什么分别为 `issue / step / pick / why / probe`。可选 `vs` 最多四组，每组为备选、状态、理由。区分在试、暂缓、拒绝、替换与未定。无备选记录不等于没有比较。可选 `prior` 仅指向本侧此前记录时间，相同时间有多个可能对象须另核原件。可选 `archive` 仅填获准共享的候选包完整 SHA-256，不填其他标识。
 - 可选 `measure` 为来源类别、指标、数值、分母。次数按场景计算，tokens 与 elapsed_ms 为这一组的总量，分母为实际场景数。没有实测不填。来源和条目由本侧陈述，未因此独立验证。代码集合见 [progress.py](progress.py) 的 ISSUES 至 SAMPLES。未知原因用 unknown，未涵盖的方向用 other，具体依据留在原交接，不能为了归类改变研究。只映射原交付中明确说明的内容。
-- `work_record.decisions` 的 origin 为 receipt 或 summary。available 是本次来源中有效去重条数，recent 最多八项，超出原传输上限先缩短本项。partial 表明有条目未纳入。两次上报按角色与规范化条目去重，不累加快照。缺失、无权限、错版、全无效或过大时不作已有记录的结论。缺少总体结果、质量基线或可比输入时也不能由片段推断效果。
+- `work_record.decisions` 的 origin 为 receipt 或 summary。available 是本次来源中有效去重条数，recent 最多八项，正常阶段超限时先压缩排版与旧活动窗口，再缩短旧取舍。partial 表明有条目未纳入。两次上报按角色与规范化条目去重，不累加快照。缺失、无权限、错版、全无效或过大时不作已有记录的结论。缺少总体结果、质量基线或可比输入时也不能由片段推断效果。
 - [合成测试](test_decisions.py)覆盖原报告、回执不符、分侧阶段汇总、后续复核、重复发送、异常来源和容量。只随原 preview 或 stage 处理，原有暂停、权限、私有性核实、发送回读和重试条件不变。回退时移除本侧映射，保留已交付历史。关闭映射不恢复任何任务。
+
+## 让研究结论与失败随原交付可查
+
+沿用每侧原来获准的生成程序和私有阶段出口。只映射本侧已经形成的可共享结论。原负责人决定选题、路线与取舍。保留未判、否决、退步和无收益，禁止把试验说成采纳。不采集对话、思维过程、工单名、盲题、题解、原始信号或对方记录，不从活动文件名猜测动机。不要求日报、补跑或逐命令记录。
+
+### 一份汇总接入
+
+1. 先按[首次准备与换版](#首次准备与换版)核对安装。实际生产者和采集者可能位于不同目录，分别核验。保留旧票、原有 work_sources 和 decision_source。已有合格的本侧阶段 JSON 时，复用其生成器、原子写入和持久化。选择单一写入者，核实范围后在本侧 local.json 指向该文件并启用 share_outcomes。例如以下两项为局部合并。切勿把配置示例覆盖到现有文件。
+
+~~~json
+{"decision_source":"current.json","share_outcomes":true}
+~~~
+
+2. 在选定汇总里沿用上节 decisions。可另带本侧 results 数组，每一项使用上文 [output_summary](progress.py) 接受的字段，含 role、kind、at、cases。与固定映射按规范化结果去重后最多取最新三项。旧来源不启用 share_outcomes 时不会自动读新增数组。工单报告仍需原报告全文摘要与已结票相符。若来源易覆盖，复用持久阶段汇总，保留上次有效研究结论及其原始时间。用同一结果的修订替代旧记录时保留前后证据。以下仅为合成形状。
+
+~~~json
+{"role":"engine","decisions":[
+  {"at":"2025-01-01T00:00:03Z","situation":"resume","issue":"preference","step":"recheck",
+   "pick":"outcome_check","why":"missed","vs":[["reply_check","replaced","incomplete"]],
+   "integration":"reproduced","probe":"new_wording","measure":["synthetic","missed",1,4]}
+],"results":[
+  {"role":"engine","kind":"regression","topic":"delivery","at":"2025-01-01T00:00:03Z",
+   "source":"synthetic","cases":4,"passed":3,"failed":1,"missed":1}
+]}
+~~~
+
+3. situation 表示触发场景，integration 表示本次子任务结果的处理。都是可选的本侧声明。只有实际关联才写。实际对照可给该项决策加 archive 与 effect，用已审查的 [replay_pair.py](replay_pair.py) 对原有 compare 返回值调用下例。工具单独核准，不在六模块自动安装内。只对已核过的同模型、同输入、同环境、同参数、同判据两组使用。两款模型用本轮固定的 a、b 区分，映射留本机。换模型或并发分项记录。其他工具依同一结构映射真实结果，无法对齐就保留原来的单项观测。不要上传 compare 原文。
+
+~~~python
+# result 为已核的回放对象，row 为原交付的一项选择。模型代号与来源由本侧据实选定。
+pair = replay_pair.owner_effect(result, source="synthetic", model="a")
+assert row.get("archive", pair["archive"]) == pair["archive"]
+row.update(pair)
+~~~
+
+4. metrics 每行依次为指标、基线值、候选值。cases 是本对照输入事件数，due 是应收目标数，不能互换。每事件调用模型的对照记为 per_event。只有两臂独立用量账与调用一致才传 tokens；计入失败与重试。关键与前台的 P95 按匹配目标首次实收统计，漏收另列。缺任一臂可用时延就省略该项。extra 含重复或非目标收件，不能直接当作误扰率。total 节省须与质量一起判断。汇总校验的是结构、一致性和分母，不能独立证明原件真实或两侧同一批输入。
+
+### 失败归因
+
+- 有可信原因时，在获准的新失败 finish 原事件附可选 diagnosis，例如 `{"cause":"state","symptom":"missed","basis":"replay","action":"fix"}`。含义依次是原因、表现、证据类别与处理选择，取值见 [diagnosis](audit.py)。依据不足用 insufficient 与 unknown。新字段参与原有幂等校验。不要改老工单或重放 finish。确认生产者实际加载了相同版本的工单模块。没有独立工单库不新建。
+- 历史调查只用本侧已批准的票据和原件。可单独审查 [inspect_failures.py](inspect_failures.py) 后在独立检出目录执行。限确认只追加、顺序连续的同一个 live 账本，历史范围只有正式 work 的成功和失败。选一个全结锚点与之后恰有一个在途的截点，再核实后两次采样都无在途，每次新增一个已结失败且无其他结单。参数的两个数分别为该截点已结数和失败数。可带多份指定的本侧原件。工具不枚举目录，输出仅留本机。退出 0 仅表示位置唯一、所给原件覆盖两票（未给文件时只定位），3 有歧义，4 原件不全。其余异常先查连续性与授权。证据摘要匹配只证明文件身份。
+
+~~~sh
+python -I -B -S -X utf8 audit/inspect_failures.py LEDGER --role engine --before CLOSED FAILED --anchor EARLIER_CLOSED EARLIER_FAILED --evidence FIRST_FILE --evidence SECOND_FILE
+~~~
+
+- 核过原件及首个分歧后，可在本侧已批准的阶段汇总加 failures 数组，最多八项。每项仅含 receipt、evidence、diagnosis，前两项分别取本机工具返回的回执指纹和凭证摘要。两者必须同时匹配本侧故障，原始指纹不外传。关联存在冲突时输出 unknown，禁止凭时间猜测。对未找到的原因说明缺什么，不能用最新包或最接近的报错补全。
+- 云端 work_record.failures 的 slot 从 1 起，按创建顺序，不能当结单顺序。优先保留最近创建的失败与已归因项。same_prior 为相同工作、结果与证据的历史次数，不是原因相同的证明。report 为是否带结构化报告。origin 为 receipt、linked_summary、none 或 conflict。
+- 先在本侧隔离副本校验改动，再核原 preview 和正常 stage 的私库回读。management.evidence_links 分别标记 decisions、results、failures，区分 not_configured、unavailable、unmatched、empty、partial、trimmed、unknown_cause、no_ledger、none、available。缺失字段保留未知。24 KiB 上限不变，必要时压缩 JSON 排版并先缩短旧活动窗口。只核历史时可单独回读原始提交。值为 available 只证明有相应资料，时间、范围和收益另核。
+- 工程端保留受信摘要校验。若允许分步，单独完成校验，失败即停，直接以安装根为工作目录，让原会话独立运行上文标准 check 和 stage。不得为配对移除保护。如果原子校验无法拆开，保留现状，配对继续标未知。不要为了制造回执启动原会话。
 
 ## 压缩后恢复
 

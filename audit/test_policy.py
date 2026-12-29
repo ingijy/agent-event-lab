@@ -21,8 +21,8 @@ def local(name):
     path = HERE / (name + ".py")
     if name == "audit":
         raw = path.read_bytes().replace(b"\r\n", b"\n")
-        if hashlib.sha256(raw).hexdigest() != "55861c654fa25710962f4f53e8c9a417ac4db63c961abd0960168cf29ddc5b6b":
-            raise ValueError("Run next to reviewed audit.py (62e0685)")
+        if hashlib.sha256(raw).hexdigest() != "011dcd26312e97effcfaff86f96c66eb10580e70957793a40918e8241496ee08":
+            raise ValueError("Run next to reviewed audit.py (owner findings)")
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

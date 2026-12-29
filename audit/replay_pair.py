@@ -95,6 +95,7 @@ def measure(arm, run, stream, targets, slots):
     require(peak <= slots, "observed concurrency exceeds setup")
 
     issues, first_seen, delays, chats = [], set(), [], []
+    critical_delays = []
     hits = critical_hits = critical_missed = chat_hits = 0
     for row in sorted(run["receipts"], key=lambda r: count(r["at_ms"])):
         i, to, at = count(row["event"]), name(row["to"]), row["at_ms"]
@@ -107,6 +108,8 @@ def measure(arm, run, stream, targets, slots):
         first_seen.add(key)
         delay = at - stream[i]["at_ms"]
         delays.append(delay)
+        if targets[key]["critical"]:
+            critical_delays.append(delay)
         if stream[i]["kind"] == "chat":
             chats.append(delay)
         if at > targets[key]["by_ms"]:
@@ -122,6 +125,7 @@ def measure(arm, run, stream, targets, slots):
         issues.append((i, to, "missed"))
     waits = [t-stream[i]["at_ms"] for i,t in first_calls.items()]
     return dict(calls=len(calls), meter_matched=meter is not None, failed_calls=failed, first_call_delay=latency(waits),
+                critical_latency=latency(critical_delays),
                 critical_correct_on_time=critical_hits, input=incoming, output=outgoing,
                 tokens=incoming + outgoing, peak_observed=peak, due=len(targets),
                 critical_due=sum(t["critical"] for t in targets.values()), critical_missed=critical_missed,
@@ -164,6 +168,28 @@ def compare(events, expected, direct, candidate):
                 saved_tokens=saved, saved_fraction=saved/a["tokens"] if a["tokens"] else None,
                 new_failures=sorted((after-before).elements()),
                 absent_failures=sorted((before-after).elements()))
+
+
+def owner_effect(result, *, source, model):
+    """Project one approved compare() result. Never export participants, failures or stream IDs."""
+    require(result["baseline"]=="per_event_model" and source in
+            ("synthetic","replay","self_use","user_trial","public_input","controlled")
+            and model in ("a","b","other","none"),"comparison scope")
+    cfg=result["condition"]
+    arms=result["direct"],result["candidate"]
+    fields=["due","critical_due","critical_correct_on_time","critical_missed","chat_due",
+            "chat_correct_on_time","missed","late","incorrect","extra","received","correct_on_time","failed_calls"]
+    metered=all(x["meter_matched"] is True for x in arms)
+    if metered:
+        fields.append("tokens")
+    metrics=[[k,*(count(arm[k]) for arm in arms)] for k in fields]
+    for topic in ("critical","chat"):
+        times=[x[topic+"_latency"]["p95_ms"] for x in arms]
+        if None not in times:
+            metrics.append([topic+"_p95_ms",*map(count,times)])
+    require(re.fullmatch("[0-9a-f]{64}",cfg["archive"]) and count(cfg["slots"]) in (1,2),"pair identity")
+    return dict(archive=cfg["archive"],effect=dict(baseline="per_event",model=model,source=source,
+                concurrency=cfg["slots"],cases=count(result["events"]),metrics=metrics,metered=metered))
 
 
 def unique(pairs):
