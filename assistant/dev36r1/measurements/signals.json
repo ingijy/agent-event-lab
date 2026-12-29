@@ -1,0 +1,26 @@
+{
+  "person": "me",
+  "lead_ms": 500,
+  "feeds": {"scale": {}, "oxygen": {}, "labels": {}, "mail": {}},
+  "watches": {
+    "scale": {"comparison": ">", "bound": 105, "caption": "单袋净重（克）"},
+    "oxygen": {"comparison": ">", "bound": 4, "caption": "袋内残氧率（%）"},
+    "labels": {"comparison": ">", "bound": 60, "caption": "待印标签数（张）"}
+  },
+  "device_watches": ["scale", "oxygen"],
+  "readings": [
+    ["scale", "north", "北线 · 单袋净重（克）"],
+    ["scale", "south", "南线 · 单袋净重（克）"],
+    ["oxygen", "sample", "抽检台 · 袋内残氧率（%）"],
+    ["labels", "local", "本机 · 待印标签数（张）"]
+  ],
+  "batches": [
+    [
+      {"source": "scale", "key": "south", "row": {"version": 1, "value": 103}},
+      {"source": "labels", "key": "local", "row": {"version": 1, "value": 17}},
+      {"source": "scale", "key": "north", "row": {"version": 1, "value": 101}},
+      {"source": "oxygen", "key": "sample", "row": {"version": 1, "value": 2}},
+      {"source": "mail", "key": "shift1", "row": {"version": 1, "participants": ["me"], "text": "主题：茶叶分装交接。北线的单袋净重由周师傅复核，南线的单袋净重由何师傅复核。两条线的抽检单请分开装订。"}}
+    ]
+  ]
+}

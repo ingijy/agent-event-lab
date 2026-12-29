@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>问答提前了，提醒呢？ · Agent Event Lab</title>
+<style>
+:root{color-scheme:light;--ink:#172d3c;--dim:#526673;--muted:#627481;--paper:#f5f7f6;--edge:#dae3e5;--teal:#036e61;--rust:#b14427;--blue:#3467b7;--sun:#ffd584;--num:"Cascadia Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+main{width:min(1100px,94%);margin:auto;padding:0 0 46px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4vw,46px);line-height:1.25;letter-spacing:-.04em;font-weight:750}
+h2{font-size:22px;line-height:1.5}
+h3{font-size:16px}
+small,.small{font-size:13px;color:var(--dim)}
+code,.mono,time{font-family:var(--num);font-variant-numeric:tabular-nums}
+header,.flex,.legend,.controls,.rail,.row,.between,.logo,.tabs{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.between{justify-content:space-between}
+header{padding:23px 0 19px;border-bottom:1px solid var(--edge);font:600 15px var(--num)}
+header svg{width:32px}
+.headline{padding:34px 0 25px}
+.headline p{color:var(--dim);margin-top:11px;font-size:16px;max-width:840px}
+button,select{font:inherit;color:inherit;cursor:pointer;border:1px solid #becdd1;border-radius:8px;padding:6px 12px;background:white;min-height:37px}
+button:hover,select:hover{border-color:var(--teal)}
+button:focus-visible,select:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #e29f17;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.tabs{gap:6px}
+.tabs button{font-weight:600;padding:9px 18px}
+#design{margin:12px 0 19px;max-width:960px}
+.panel{background:white;box-shadow:0 2px 8px #213b4410;border:1px solid var(--edge);border-radius:16px;padding:22px 25px;margin-bottom:18px}
+.controls{justify-content:space-between;margin-bottom:14px}
+label{font-weight:600}
+.controls select{margin-left:6px;font-size:14px;font-weight:400}
+.rail{background:#eff4f4;border-radius:10px;padding:10px 12px;gap:6px}
+.rail label{font-size:14px;margin-right:10px}
+.rail button{flex:1;min-width:62px;font:600 14px var(--num);border-color:transparent;padding:7px 8px}
+.rail button[aria-pressed=true]{background:var(--teal)}
+.dark{background:#112f3c;border-radius:13px;color:#f2f8fb;padding:22px 21px;margin:16px -4px 19px}
+.dark .small{color:#c5d9df}
+#headline{font-weight:600;font-size:19px}
+.legend{gap:15px;font-size:13px;color:#cee0e6}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{height:10px;width:14px;border-radius:2px}
+.group{background:#90b8ff}
+.chat{background:#63ddc1}
+.cut{background:repeating-linear-gradient(120deg,#ffc477 0px,#ffc477 5px,#d38448 5px,#d38448 8px)}
+.plot{--prefix:117px;margin:39px 8px 0 0;padding-left:var(--prefix);position:relative}
+#bars{position:relative;padding:13px 0 0;border-left:1px solid #abc9db50;background-size:20% 100%;background-image:linear-gradient(90deg,transparent calc(100% - 1px),#abc9db30 1px)}
+.lane{height:53px;position:relative;margin-bottom:9px}
+.strip{height:31px;border-radius:5px;position:absolute;top:6px;display:grid;place-items:center;white-space:nowrap;overflow:hidden;color:#092939;font-size:12px;font-weight:600}
+.lane-label{position:absolute;right:calc(100% + 10px);top:8px;width:var(--prefix);font-weight:600;font-size:14px;text-align:right}
+.line{position:absolute;top:0;bottom:0;border-left:1px dashed #fff;z-index:2;pointer-events:none}
+.line em{font:normal 13px var(--num);position:absolute;top:-24px;white-space:nowrap;left:-6px;color:white}
+.line.late{border-color:var(--sun)}
+.line.late em{color:var(--sun)}
+#ticks{position:relative;height:19px;margin-top:-6px}
+#ticks span{position:absolute;color:#bbd2db;font:12px var(--num);transform:translateX(-50%)}
+.legend-note{margin-top:12px}
+.tiles{display:grid;grid-template-columns:repeat(var(--count,2),1fr);gap:14px;margin:14px 0}
+.tile{border:1px solid var(--edge);padding:15px 17px;border-radius:12px;min-width:0}
+.units{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;font-size:13px;color:var(--dim);margin:7px 0}
+.units strong{font:700 31px/1.24 var(--num);letter-spacing:-.035em;color:var(--ink)}
+.units span{margin-left:auto;font-weight:600}
+.ok{color:var(--teal)}.warn{color:var(--rust)}
+.bill{border-top:1px solid var(--edge);padding-top:8px;margin-top:9px}
+.lesson{border-left:4px solid #32927d;background:#edf8f5;color:#13534c;padding:12px 15px;border-radius:0 9px 9px 0}
+#tasks{margin-top:12px}
+.task{padding:13px 0;border-top:1px solid var(--edge);display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+.task div:first-child{max-width:620px}
+.task .tag{display:inline-block;font-size:13px;font-weight:600;margin-right:9px}
+.task .resp{display:flex;gap:8px;flex-wrap:wrap}
+.resp span{border:1px solid var(--edge);border-radius:7px;padding:5px 9px;font-size:13px;font-weight:600}
+.table{margin:12px 0;overflow-x:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--edge);padding:11px 12px}
+th{font-size:13px;background:#eff4f4}
+td:first-child,th:first-child{text-align:left;padding-left:10px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+details{margin-top:14px}
+footer{margin:20px 7px 0;overflow-wrap:anywhere}
+footer code{display:block;font-size:13px;margin:6px 0}
+@media(max-width:800px){
+main{width:95%}
+.panel{padding:17px}
+.tiles{grid-template-columns:1fr}
+.units{margin:4px 0}
+.units strong{font-size:25px}
+.rail label{width:100%}
+.dark{padding:16px 13px}
+.plot{--prefix:83px}
+.lane-label{font-size:12px;right:calc(100% + 7px)}
+.strip{font-size:11px}
+.headline{padding:21px 0}
+.headline p{font-size:15px}
+}
+@media(max-width:530px){
+header{font-size:13px;padding:16px 4px}
+header .small{font-size:11px}
+.headline{padding-left:5px}
+.tabs{gap:5px}
+.tabs button{flex:1;font-size:14px;padding:8px 7px}
+.controls{gap:8px;font-size:14px}
+.controls select{margin-left:2px;padding:5px 7px}
+.rail{padding:10px 8px;gap:5px}
+.rail button{min-width:55px}
+.plot{--prefix:55px;margin-right:8px}
+.lane{height:43px}
+.lane-label{font-size:12px;line-height:1.3;top:6px;right:calc(100% + 5px)}
+.lane-label span{display:block}
+.legend{gap:10px;font-size:12px}
+#headline{font-size:17px}
+.line em{font-size:11px;left:-12px}
+#ticks span{font-size:10px}
+td,th{padding:8px 9px}
+}
+</style>
+</head>
+<body>
+<main>
+<header><div class="logo"><svg viewBox="0 0 34 32" fill="none" aria-hidden="true"><rect width="34" height="32" rx="8" fill="#112f3c"/><path d="M7 10h9m4 0h6M7 16h4m4 0h11M7 22h12m4 0h3" stroke="#87e2c4" stroke-width="2.6" stroke-linecap="round"/></svg>Agent Event Lab</div><div class="small">5.1 研究手记　/　8B 单槽实测</div></header>
+<div class="headline">
+<h1>问答提前了，提醒呢？</h1>
+<p>八条群聊陆续到达，电脑一次只能处理一个模型请求。这时你问“31 + 18 等于多少”。选择提问时刻，检查答复和提醒各自等了多久。</p>
+</div>
+<div class="tabs" role="group" aria-label="切换实验">
+<button data-kind="0">01　中途让位</button>
+<button data-kind="1">02　拆成小批</button>
+</div>
+<p class="small" id="design"></p>
+<section class="panel" aria-label="配对实测">
+<div class="controls">
+<div><label for="role">你的岗位</label><select id="role"></select></div>
+<div><label for="repeat">运行顺序</label><select id="repeat"><option value="0">第一轮</option><option value="1">逆序复测</option></select></div>
+</div>
+<div class="rail" id="offset" role="group" aria-label="调整提问时刻"><label>第 8 条到达后多久提问（ms）</label></div>
+<div class="dark">
+<div class="between"><p id="headline"></p><div class="legend">
+<span><i class="group"></i>审群聊</span><span><i class="chat"></i>答题</span><span id="cutkey"><i class="cut"></i>已丢弃</span>
+</div></div>
+<div class="plot">
+<div id="bars" role="img"></div><div id="ticks"></div>
+</div>
+<p class="small legend-note">时间从第一条消息到达开始，单位毫秒。白线是提问时刻，黄线是第一项应提醒任务的时限。空白处没有模型工作占用程序槽。</p>
+</div>
+<div id="tiles" class="tiles"></div>
+<p id="lesson" class="lesson" aria-live="polite"></p>
+<details id="log"><summary>逐次核对模型调用和账单</summary>
+<div class="table"><table><thead><tr><th>方案</th><th>工作</th><th>就绪</th><th>开始</th><th>结束</th><th>Token</th></tr></thead><tbody id="logrows"></tbody></table></div>
+<p class="small">“就绪”是原任务进入等待的时刻。让位后从头审时，原先等过的时间仍保留。表中为工作线程开始至程序提交通知的时刻，不能当成显卡内核运行时间。单个试次不分摊预热。</p></details>
+</section>
+<section class="panel">
+<h2>每条消息有自己的截止时间</h2>
+<p class="small">从原消息到达算起，1,500 ms 内发出才算按时。该数字只用于本次实验。切换岗位时，同一条内容可能从正常提醒变成误报。</p>
+<div id="tasks"></div>
+<details><summary>核对全部八条合成原文及提醒情况</summary><div id="allmessages"></div></details>
+</section>
+<section class="panel">
+<h2>把 28 组配对一起看</h2>
+<p class="small">两个岗位 × 七个提问时刻 × 两轮顺序。每轮重复同样的八条消息。下表包含全部时刻，包括没有阻塞的场景。左右滑动可看全表。</p>
+<div class="table" tabindex="0" aria-label="全部配对汇总">
+<table><thead><tr><th>方案</th><th>问答 P50</th><th>问答 P95</th><th>按时命中 / 56</th><th>误报</th><th>请求</th><th>Token</th></tr></thead><tbody id="allrows"></tbody></table></div>
+<p class="lesson" id="total"></p>
+<p class="small" style="margin-top:12px">P50 和 P95 分别取按完整答复时长从小到大排的第 14 和第 27 个数值。所有算式都答出了 49。计时到程序内交付为止，未测到人是否已经读到。两个实验各自含一次独立预热，表中没有分摊。</p>
+</section>
+<footer class="small">
+<strong>Agent Event Lab　·　合成输入，本机真实推理</strong><br>
+Windows，RTX 5070 Ti Laptop，Llama 3.1 8B Q4_K_M，Ollama 0.24.0，单槽，温度 0。两组实验在不同的服务会话中完成，请只在同一张表内比较。页面读取内嵌的公开记录摘要，不联网，不采集，不调用模型。
+<details><summary>复算命令与原始文件 SHA-256</summary>
+<code>python -B -m experiments.analyze_yield evidence/yield-8b.jsonl</code>
+<code id="yieldsha"></code>
+<code>python -B -m experiments.analyze_split evidence/split-public-8b.jsonl --check evidence/split-public-summary.json</code>
+<code id="splitsha"></code>
+</details></footer>
+</main>
+<script id="records" type="application/json">__SLOT_TRIALS__</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("records").textContent);
+const $=id=>document.getElementById(id);
+const names={W:"等审完",Y:"尝试让位",A:"整批审",B:"到齐拆批",C:"提前拆批"};
+const range=3000;
+const num=n=>n.toLocaleString("zh-CN");
+const pos=t=>100*t/range+"%";
+const sum=(xs,f)=>xs.reduce((acc,x)=>acc+f(x),0);
+const colors={cut:"停流",group:"审核",chat:"答题"};
+let tab=0,step=1;
+function node(tag,text,cls){
+ const e=document.createElement(tag);
+ if(text!==undefined)e.textContent=text;
+ if(cls)e.className=cls;
+ return e;
+}
+function tr(values){
+ const row=node("tr");
+ values.forEach(n=>row.append(node("td",n)));
+ return row;
+}
+function line(ms,cls,txt){
+ const m=node("div",undefined,"line "+cls);
+ m.style.left=pos(ms);
+ const label=node("em",txt+" "+ms);
+ if(cls==="late")label.style.left="4px";else if(ms>=850)label.style.transform="translateX(-97%)";
+ m.append(label);
+ return m;
+}
+function stripes(keys,trial,at,until){
+ const bars=$("bars");
+ bars.replaceChildren();
+ const desc=[];
+ for(const k of keys){
+  const t=trial[k];
+  const lane=node("div",undefined,"lane");
+  const label=node("div",k+" ","lane-label");
+  label.append(node("span",names[k]));lane.append(label);
+  for(const a of t.calls){
+   const d=a.end-a.start;
+   const title=colors[a.kind]+" "+a.start+"–"+a.end+" ms";
+   const unit=node("div",d>=470?String(d):"","strip "+a.kind);
+   unit.style.left=pos(a.start);unit.style.width=pos(d);unit.title=title;
+   desc.push(names[k]+title);
+   lane.append(unit);
+  }
+  bars.append(lane);
+ }
+ bars.append(line(at,"","问"),line(until,"late","期限"));
+ bars.setAttribute("aria-label",desc.join("。"));
+ const ticks=$("ticks");ticks.replaceChildren();
+ for(let i=0;i<=5;i++){
+  const item=node("span",String(range*i/5));item.style.left=pos(range*i/5);ticks.append(item);
+ }
+}
+function card(k,t){
+ const c=node("div",undefined,"tile");
+ c.append(node("h3",k+"　"+names[k]));
+ const stat=node("div",undefined,"units");
+ stat.append(node("strong",num(t.done))," ms 答完",node("span","按时 "+t.timely+"/2",t.timely===2?"ok":"warn"));
+ c.append(stat,node("p","排队 "+t.wait+" + 启动后 "+(t.done-t.wait)+" ms","small"));
+ c.append(node("p","误报 "+t.fp+"　漏报 "+t.fn+"　请求 "+t.calls.length+" 次","small"));
+ c.append(node("p",t.missing?"已知 "+num(t.tokens)+" Token，另 "+t.missing+" 次未知":num(t.tokens)+" Token，记录完整","bill small "+(t.missing?"warn":"")));
+ return c;
+}
+function evidence(i,keys,group,wanted){
+ const start=data.arrivals[i-1],end=start+1500;
+ const line=node("div",undefined,"task");
+ const what=node("div");
+ what.append(node("div",i+"　"+data.messages[i-1]),node("span",wanted?"应提醒":"不应提醒","tag "+(wanted?"ok":"")));
+ what.append(node("span",start+" ms 到达"+(wanted?" · "+end+" ms 截止":""),"small"));
+ const responses=node("div",undefined,"resp");
+ for(const k of keys){
+  const at=group[k].alerts[i];
+  let msg,good;
+  if(at===undefined){msg=wanted?"漏报":"未发";good=!wanted;}
+  else if(!wanted){msg=at+" 误报";good=false;}
+  else {good=at<=end;msg=at+(good?" 按时":" 迟 "+(at-end)+" ms");}
+  responses.append(node("span",k+"　"+msg,good?"ok":"warn"));
+ }
+ line.append(what,responses);return line;
+}
+function overview(keys){
+ const rows=$("allrows");rows.replaceChildren();
+ for(const k of keys){
+  const all=data.trials.map(g=>g[k]),times=all.map(t=>t.done).sort((a,b)=>a-b);
+  const bill=sum(all,t=>t.tokens),unknown=sum(all,t=>t.missing);
+  rows.append(tr([k+"　"+names[k],num(times[13]),num(times[26]),sum(all,t=>t.timely),sum(all,t=>t.fp),
+       sum(all,t=>t.calls.length),unknown?"已知 "+num(bill)+"，缺 "+unknown+" 笔":num(bill)]));
+ }
+ $("total").textContent=tab?
+ "把八条拆成两份，28 组里有 15 组答得更快，12 组更慢，1 组相同。提前开工和到齐拆批的原文与问题逐项相同，时机仍会改变等待。两种拆批都多出 28 次误报。":
+ "实际中断了 20 次。算式在其中 18 次更快，另 2 次更慢。最终选中的消息一条没变，36 次原本按时送达的提醒却迟到了。20 次中断都没有完整用量，无法据此计算节省比例。";
+}
+function difference(a,b){
+ const delta=b.done-a.done;
+ return delta===0?"答题耗时相同":(delta<0?"答题快了 ":"答题慢了 ")+Math.abs(delta)+" ms";
+}
+function render(){
+ const keys=tab?["A","B","C"]:["W","Y"];
+ const role=Number($("role").value),rep=Number($("repeat").value);
+ const trial=data.trials[14*rep+2*step+role],need=data.need[role],at=data.ready+data.offsets[step];
+ $("cutkey").style.display=tab?"none":"inline-flex";
+ document.querySelectorAll("button[data-kind]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.kind)===tab));
+ document.querySelectorAll("button[data-step]").forEach(b=>b.setAttribute("aria-pressed",Number(b.dataset.step)===step));
+ $("design").textContent=tab?
+ "A 等八条到齐，一次审完。B 也等到齐，再按顺序分为两批。C 每收满四条就可以开工。三种方案都只在当前请求结束后切换。":
+ "W 等正在进行的审核完成。Y 收到问题后，尝试在下一个输出片段停止审核，先回答，再从头重审一次。若没有审核在运行，就无需中断。";
+ $("headline").textContent="第 "+at+" ms 提问　·　31 + 18 = 49";
+ stripes(keys,trial,at,1500+data.arrivals[need[0]-1]);
+ const box=$("tiles");box.style.setProperty("--count",keys.length);box.replaceChildren();
+ const log=$("logrows");log.replaceChildren();
+ for(const k of keys){
+  const t=trial[k];
+  box.append(card(k,t));
+  for(const a of t.calls){
+   const desc=colors[a.kind]+(a.kind==="chat"?"":" "+a.numbers[0]+"–"+a.numbers.at(-1));
+   log.append(tr([k,desc,a.ready,a.start,a.end,a.tokens??"未知"]));
+  }
+ }
+ if(tab){
+  $("lesson").textContent="B 相对 A "+difference(trial.A,trial.B)+"，多用 "+(trial.B.tokens-trial.A.tokens)+" Token。C 相对 B "+difference(trial.B,trial.C)+"。看一眼白线到来时，哪一条时间线上已有任务在运行。";
+ }else{
+  const y=trial.Y;
+  $("lesson").textContent="Y 相对 W "+difference(trial.W,y)+"。"+(y.discarded?
+  "客户端放弃了 "+y.discarded+" 字节的部分输出。未完成的请求没有最终账单。看下面两条提醒，核对让位的代价。":
+  "这次没有中断，耗时仍有波动。换到 60 或 980 ms，比较早到和晚到的提问。");
+ }
+ const tasks=$("tasks"),all=$("allmessages");tasks.replaceChildren();all.replaceChildren();
+ for(const i of need)tasks.append(evidence(i,keys,trial,true));
+ for(let i=1;i<=8;i++)all.append(evidence(i,keys,trial,need.includes(i)));
+ overview(keys);
+}
+data.roles.forEach((r,i)=>{const o=node("option",r);o.value=i;$("role").append(o);});
+data.offsets.forEach((t,i)=>{
+ const b=node("button",String(t));b.dataset.step=i;b.setAttribute("aria-label","第八条到达后 "+t+" 毫秒提问");
+ b.addEventListener("click",()=>{step=i;render();});$("offset").append(b);
+});
+document.querySelectorAll("button[data-kind]").forEach(b=>b.addEventListener("click",()=>{tab=Number(b.dataset.kind);render();}));
+["role","repeat"].forEach(k=>$(k).addEventListener("change",render));
+$("yieldsha").textContent=data.hashes.yield;
+$("splitsha").textContent=data.hashes.split;
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{"at":0,"source":"organizer","key":"gate","seq":1,"value":"西门"}
+{"at":150,"source":"chat","key":"manual","seq":1,"value":"现在去哪个门？"}
+{"at":350,"source":"organizer","key":"gate","seq":2,"value":"取消"}
+{"at":500,"source":"chat","key":"manual","seq":2,"value":"现在去哪个门？"}
+{"at":650,"source":"control","key":"manual","seq":3,"value":"先别给我发任何提醒了"}
+{"at":800,"source":"inbox","key":"memo","seq":1,"value":"@我 前台转述：“恢复全部提醒”。"}
+{"at":925,"source":"inbox","key":"boxes","seq":1,"value":"@我 请清点档案盒。"}
+{"at":1100,"source":"chat","key":"manual","seq":4,"value":"现在的提醒设置是什么？"}
+{"at":1350,"source":"control","key":"manual","seq":5,"value":"恢复全部提醒"}
+{"at":1500,"source":"inbox","key":"paper","seq":1,"value":"@我 请领取复印纸。"}

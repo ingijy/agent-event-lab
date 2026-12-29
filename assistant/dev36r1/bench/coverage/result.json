@@ -1,0 +1,1644 @@
+{
+  "version": "dev7-console-1",
+  "new_model_calls": 0,
+  "scenes": [
+    "quiet",
+    "desk",
+    "mixed",
+    "rush"
+  ],
+  "input": {
+    "quiet": {
+      "inbox": 2,
+      "chat": 3,
+      "control": 2
+    },
+    "desk": {
+      "inbox": 4,
+      "chat": 3,
+      "control": 2
+    },
+    "mixed": {
+      "organizer": 1,
+      "inbox": 4,
+      "group": 1,
+      "chat": 3,
+      "proof_as_inbox": 2,
+      "screen": 1,
+      "control": 2,
+      "probe": 8
+    },
+    "rush": {
+      "organizer": 1,
+      "inbox": 4,
+      "group": 9,
+      "chat": 3,
+      "proof_as_inbox": 2,
+      "screen": 1,
+      "control": 2,
+      "probe": 8
+    }
+  },
+  "overlap": {
+    "quiet": {
+      "arrivals": 2,
+      "unique": 2,
+      "shared_with_earlier": 0
+    },
+    "desk": {
+      "arrivals": 4,
+      "unique": 4,
+      "shared_with_earlier": 2
+    },
+    "mixed": {
+      "arrivals": 17,
+      "unique": 17,
+      "shared_with_earlier": 4
+    },
+    "rush": {
+      "arrivals": 25,
+      "unique": 24,
+      "shared_with_earlier": 17
+    }
+  },
+  "demo_value_matches": [
+    {
+      "demo": "1",
+      "channel": "machine",
+      "key": "proof-b",
+      "demo_ms": 165,
+      "bench_ms": [
+        1490,
+        1490
+      ],
+      "code_or_ocr": 23
+    },
+    {
+      "demo": "1",
+      "channel": "screen",
+      "key": "gate",
+      "demo_ms": 698,
+      "bench_ms": [
+        1700,
+        1700
+      ],
+      "code_or_ocr": "windows"
+    },
+    {
+      "demo": "2",
+      "channel": "machine",
+      "key": "proof-a",
+      "demo_ms": 180,
+      "bench_ms": [
+        1550,
+        1550
+      ],
+      "code_or_ocr": 0
+    },
+    {
+      "demo": "2",
+      "channel": "screen",
+      "key": "gate",
+      "demo_ms": 375,
+      "bench_ms": [
+        1700,
+        1700
+      ],
+      "code_or_ocr": "cache"
+    }
+  ],
+  "profiles": {
+    "s1": {
+      "raw": {
+        "calls": {
+          "inbox": 14,
+          "chat": 4,
+          "organizer": 2,
+          "group": 10,
+          "proof_as_inbox": 4,
+          "screen": 2,
+          "probe": 16
+        },
+        "tokens": {
+          "inbox": 1792,
+          "chat": 332,
+          "organizer": 236,
+          "group": 1232,
+          "proof_as_inbox": 528,
+          "screen": 242,
+          "probe": 1766
+        },
+        "context": {
+          "此前地点": 4,
+          "关注词": 10,
+          "前两次读数": 16,
+          "prior_values": 26
+        }
+      },
+      "spread": {
+        "quiet": {
+          "max_ms": 12.7393,
+          "line": 7
+        },
+        "desk": {
+          "max_ms": 14.5891,
+          "line": 1
+        },
+        "mixed": {
+          "max_ms": 14.8088,
+          "line": 16
+        },
+        "rush": {
+          "max_ms": 13.959,
+          "line": 26
+        }
+      },
+      "max_lag_ms": 15.9415,
+      "methods": {
+        "raw": {
+          "first_push": {
+            "absent": 4
+          },
+          "local_written_while_busy": 4,
+          "local_written_while_full": 4,
+          "local_max_after_admission_ms": 4.2027,
+          "direct_arrived_full": 4,
+          "direct_to_call_ms": [
+            216.7444,
+            211.717,
+            276.617,
+            142.482
+          ],
+          "direct_written_ms": [
+            371.9828,
+            382.6456,
+            398.0859,
+            311.7805
+          ],
+          "direct_tokens": [
+            83,
+            83,
+            83,
+            83
+          ],
+          "quoted": 9,
+          "previews": 3,
+          "total_tokens": 6128
+        },
+        "raw_batch": {
+          "first_push": {
+            "absent": 2,
+            "after_answer": 2
+          },
+          "local_written_while_busy": 3,
+          "local_written_while_full": 3,
+          "local_max_after_admission_ms": 0.4603,
+          "direct_arrived_full": 2,
+          "direct_to_call_ms": [
+            0.4425,
+            0.3739,
+            5.0917,
+            37.4266
+          ],
+          "direct_written_ms": [
+            146.6801,
+            157.2619,
+            175.1748,
+            201.9475
+          ],
+          "direct_tokens": [
+            83,
+            83,
+            83,
+            83
+          ],
+          "quoted": 9,
+          "previews": 3,
+          "total_tokens": 3951
+        },
+        "rule_first": {
+          "first_push": {
+            "before_question": 4
+          },
+          "local_written_while_busy": 0,
+          "local_written_while_full": 0,
+          "local_max_after_admission_ms": 0.375,
+          "direct_arrived_full": 0,
+          "direct_to_call_ms": [
+            0.7057,
+            1.166,
+            0.58,
+            0.5225
+          ],
+          "direct_written_ms": [
+            149.0838,
+            320.2067,
+            137.379,
+            163.566
+          ],
+          "direct_tokens": [
+            83,
+            83,
+            83,
+            83
+          ],
+          "quoted": 9,
+          "previews": 3,
+          "total_tokens": 332
+        },
+        "focus": {
+          "first_push": {
+            "before_question": 4
+          },
+          "local_written_while_busy": 0,
+          "local_written_while_full": 0,
+          "local_max_after_admission_ms": 0.3589,
+          "direct_arrived_full": 0,
+          "direct_to_call_ms": [
+            0.6735,
+            0.5044,
+            0.6623,
+            0.7366
+          ],
+          "direct_written_ms": [
+            401.7735,
+            290.19,
+            337.6098,
+            146.8239
+          ],
+          "direct_tokens": [
+            83,
+            83,
+            83,
+            83
+          ],
+          "quoted": 9,
+          "previews": 3,
+          "total_tokens": 332
+        }
+      },
+      "trials": {
+        "quiet": {
+          "raw": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 15.8054,
+                "after_admission_ms": 4.2027
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 11.3151,
+                "after_admission_ms": 0.2206
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 0,
+                "after_plan_ms": 374.2527,
+                "after_admission_ms": 371.9828,
+                "to_call_ms": 216.7444,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 0,
+            "max_lag_ms": 11.6027,
+            "event_calls": 2,
+            "tokens": 339,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0,
+            "by_source": {
+              "calls": {
+                "inbox": 2,
+                "chat": 1
+              },
+              "tokens": {
+                "inbox": 256,
+                "chat": 83
+              },
+              "context": {}
+            }
+          },
+          "raw_batch": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 2.5336,
+                "after_admission_ms": 0.2448
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 14.0905,
+                "after_admission_ms": 0.2681
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 152.4657,
+                "after_admission_ms": 146.6801,
+                "to_call_ms": 0.4425,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 1,
+            "max_lag_ms": 13.8224,
+            "event_calls": 2,
+            "tokens": 339,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "rule_first": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 6.7406,
+                "after_admission_ms": 0.2079
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 9.2758,
+                "after_admission_ms": 0.2809
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 156.6975,
+                "after_admission_ms": 149.0838,
+                "to_call_ms": 0.7057,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 2,
+            "max_lag_ms": 12.0672,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "focus": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 3.0438,
+                "after_admission_ms": 0.3279
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 5.4615,
+                "after_admission_ms": 0.2728
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 416.7827,
+                "after_admission_ms": 401.7735,
+                "to_call_ms": 0.6735,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 3,
+            "max_lag_ms": 15.427,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          }
+        },
+        "desk": {
+          "raw_batch": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 9.6301,
+                "after_admission_ms": 0.4603
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 7.2295,
+                "after_admission_ms": 0.3625
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 166.1245,
+                "after_admission_ms": 157.2619,
+                "to_call_ms": 0.3739,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 4,
+            "max_lag_ms": 13.0167,
+            "event_calls": 4,
+            "tokens": 595,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "rule_first": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 10.2787,
+                "after_admission_ms": 0.2567
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 13.1698,
+                "after_admission_ms": 0.2122
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 332.9248,
+                "after_admission_ms": 320.2067,
+                "to_call_ms": 1.166,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 5,
+            "max_lag_ms": 14.696,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "focus": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 7.3642,
+                "after_admission_ms": 0.3589
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 11.2776,
+                "after_admission_ms": 0.2751
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 294.49,
+                "after_admission_ms": 290.19,
+                "to_call_ms": 0.5044,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 6,
+            "max_lag_ms": 14.967,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "raw": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 2.7478,
+                "after_admission_ms": 0.3166
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 3.1195,
+                "after_admission_ms": 0.3538
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 0,
+                "after_plan_ms": 391.2088,
+                "after_admission_ms": 382.6456,
+                "to_call_ms": 211.717,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 7,
+            "max_lag_ms": 8.5632,
+            "event_calls": 4,
+            "tokens": 595,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0,
+            "by_source": {
+              "calls": {
+                "inbox": 4,
+                "chat": 1
+              },
+              "tokens": {
+                "inbox": 512,
+                "chat": 83
+              },
+              "context": {}
+            }
+          }
+        },
+        "mixed": {
+          "rule_first": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 4.4917,
+                "after_admission_ms": 0.2356
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 6.6975,
+                "after_admission_ms": 0.2553
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 144.1435,
+                "after_admission_ms": 137.379,
+                "to_call_ms": 0.58,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 8,
+            "max_lag_ms": 15.8142,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 1,
+            "quoted": 1,
+            "replays": 0
+          },
+          "focus": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 6.9925,
+                "after_admission_ms": 0.2028
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 8.703,
+                "after_admission_ms": 0.1703
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 349.7612,
+                "after_admission_ms": 337.6098,
+                "to_call_ms": 0.6623,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 9,
+            "max_lag_ms": 15.7634,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 1,
+            "quoted": 1,
+            "replays": 0
+          },
+          "raw": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 7.244,
+                "after_admission_ms": 0.4116
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 9.5886,
+                "after_admission_ms": 0.2707
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 0,
+                "after_plan_ms": 411.2439,
+                "after_admission_ms": 398.0859,
+                "to_call_ms": 276.617,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 10,
+            "max_lag_ms": 15.4761,
+            "event_calls": 17,
+            "tokens": 2107,
+            "previews": 1,
+            "quoted": 1,
+            "replays": 0,
+            "by_source": {
+              "calls": {
+                "organizer": 1,
+                "inbox": 4,
+                "group": 1,
+                "proof_as_inbox": 2,
+                "screen": 1,
+                "probe": 8,
+                "chat": 1
+              },
+              "tokens": {
+                "organizer": 118,
+                "inbox": 512,
+                "group": 126,
+                "proof_as_inbox": 264,
+                "screen": 121,
+                "probe": 883,
+                "chat": 83
+              },
+              "context": {
+                "此前地点": 2,
+                "关注词": 1,
+                "前两次读数": 8,
+                "prior_values": 13
+              }
+            }
+          },
+          "raw_batch": {
+            "first_push": "after_answer",
+            "questions": [
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 3.801,
+                "after_admission_ms": 0.3541
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 8.9538,
+                "after_admission_ms": 0.201
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 0,
+                "after_plan_ms": 176.239,
+                "after_admission_ms": 175.1748,
+                "to_call_ms": 5.0917,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 11,
+            "max_lag_ms": 15.4546,
+            "event_calls": 7,
+            "tokens": 1330,
+            "previews": 1,
+            "quoted": 1,
+            "replays": 0
+          }
+        },
+        "rush": {
+          "focus": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 12.6757,
+                "after_admission_ms": 0.2677
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 11.3105,
+                "after_admission_ms": 0.2007
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 162.1515,
+                "after_admission_ms": 146.8239,
+                "to_call_ms": 0.7366,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 12,
+            "max_lag_ms": 15.3276,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 2,
+            "quoted": 8,
+            "replays": 1
+          },
+          "raw": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 14.2652,
+                "after_admission_ms": 0.3533
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 3.1611,
+                "after_admission_ms": 0.7358
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 0,
+                "after_plan_ms": 319.0018,
+                "after_admission_ms": 311.7805,
+                "to_call_ms": 142.482,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 13,
+            "max_lag_ms": 14.648,
+            "event_calls": 25,
+            "tokens": 3087,
+            "previews": 2,
+            "quoted": 8,
+            "replays": 1,
+            "by_source": {
+              "calls": {
+                "organizer": 1,
+                "inbox": 4,
+                "group": 9,
+                "proof_as_inbox": 2,
+                "screen": 1,
+                "probe": 8,
+                "chat": 1
+              },
+              "tokens": {
+                "organizer": 118,
+                "inbox": 512,
+                "group": 1106,
+                "proof_as_inbox": 264,
+                "screen": 121,
+                "probe": 883,
+                "chat": 83
+              },
+              "context": {
+                "此前地点": 2,
+                "关注词": 9,
+                "前两次读数": 8,
+                "prior_values": 13
+              }
+            }
+          },
+          "raw_batch": {
+            "first_push": "after_answer",
+            "questions": [
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 15.2434,
+                "after_admission_ms": 0.3583
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 1.0413,
+                "after_admission_ms": 0.3239
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 0,
+                "after_plan_ms": 207.6366,
+                "after_admission_ms": 201.9475,
+                "to_call_ms": 37.4266,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 14,
+            "max_lag_ms": 15.9415,
+            "event_calls": 8,
+            "tokens": 1687,
+            "previews": 2,
+            "quoted": 8,
+            "replays": 1
+          },
+          "rule_first": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 11.9165,
+                "after_admission_ms": 0.2806
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 7.7024,
+                "after_admission_ms": 0.375
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 170.9883,
+                "after_admission_ms": 163.566,
+                "to_call_ms": 0.5225,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 15,
+            "max_lag_ms": 14.8887,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 2,
+            "quoted": 8,
+            "replays": 1
+          }
+        }
+      }
+    },
+    "s2": {
+      "raw": {
+        "calls": {
+          "inbox": 14,
+          "chat": 4,
+          "organizer": 2,
+          "group": 10,
+          "proof_as_inbox": 4,
+          "screen": 2,
+          "probe": 16
+        },
+        "tokens": {
+          "inbox": 1792,
+          "chat": 332,
+          "organizer": 236,
+          "group": 1232,
+          "proof_as_inbox": 528,
+          "screen": 242,
+          "probe": 1766
+        },
+        "context": {
+          "此前地点": 4,
+          "关注词": 10,
+          "前两次读数": 16,
+          "prior_values": 26
+        }
+      },
+      "spread": {
+        "quiet": {
+          "max_ms": 14.858,
+          "line": 7
+        },
+        "desk": {
+          "max_ms": 15.202,
+          "line": 6
+        },
+        "mixed": {
+          "max_ms": 11.9844,
+          "line": 14
+        },
+        "rush": {
+          "max_ms": 15.2663,
+          "line": 10
+        }
+      },
+      "max_lag_ms": 16.3893,
+      "methods": {
+        "raw": {
+          "first_push": {
+            "absent": 4
+          },
+          "local_written_while_busy": 4,
+          "local_written_while_full": 1,
+          "local_max_after_admission_ms": 0.9798,
+          "direct_arrived_full": 1,
+          "direct_to_call_ms": [
+            0.6217,
+            0.6088,
+            0.3719,
+            71.6384
+          ],
+          "direct_written_ms": [
+            259.1833,
+            247.7164,
+            225.7716,
+            295.3434
+          ],
+          "direct_tokens": [
+            83,
+            83,
+            83,
+            83
+          ],
+          "quoted": 9,
+          "previews": 3,
+          "total_tokens": 6128
+        },
+        "raw_batch": {
+          "first_push": {
+            "absent": 2,
+            "after_answer": 2
+          },
+          "local_written_while_busy": 2,
+          "local_written_while_full": 0,
+          "local_max_after_admission_ms": 0.4077,
+          "direct_arrived_full": 2,
+          "direct_to_call_ms": [
+            0.3145,
+            0.4547,
+            146.1781,
+            48.5
+          ],
+          "direct_written_ms": [
+            130.8116,
+            161.9552,
+            334.4788,
+            215.4452
+          ],
+          "direct_tokens": [
+            83,
+            83,
+            83,
+            83
+          ],
+          "quoted": 9,
+          "previews": 3,
+          "total_tokens": 3951
+        },
+        "rule_first": {
+          "first_push": {
+            "before_question": 4
+          },
+          "local_written_while_busy": 0,
+          "local_written_while_full": 0,
+          "local_max_after_admission_ms": 3.4636,
+          "direct_arrived_full": 0,
+          "direct_to_call_ms": [
+            0.7764,
+            0.7609,
+            0.4464,
+            0.7653
+          ],
+          "direct_written_ms": [
+            154.6395,
+            150.1691,
+            143.0086,
+            180.8702
+          ],
+          "direct_tokens": [
+            83,
+            83,
+            83,
+            83
+          ],
+          "quoted": 9,
+          "previews": 3,
+          "total_tokens": 332
+        },
+        "focus": {
+          "first_push": {
+            "before_question": 4
+          },
+          "local_written_while_busy": 0,
+          "local_written_while_full": 0,
+          "local_max_after_admission_ms": 0.5522,
+          "direct_arrived_full": 0,
+          "direct_to_call_ms": [
+            0.6158,
+            0.5678,
+            0.5865,
+            0.6122
+          ],
+          "direct_written_ms": [
+            337.358,
+            372.9054,
+            143.6182,
+            407.0084
+          ],
+          "direct_tokens": [
+            83,
+            83,
+            83,
+            83
+          ],
+          "quoted": 9,
+          "previews": 3,
+          "total_tokens": 332
+        }
+      },
+      "trials": {
+        "rush": {
+          "rule_first": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 3.7702,
+                "after_admission_ms": 3.4636
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 12.1213,
+                "after_admission_ms": 0.246
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 189.738,
+                "after_admission_ms": 180.8702,
+                "to_call_ms": 0.7653,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 0,
+            "max_lag_ms": 13.7595,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 2,
+            "quoted": 8,
+            "replays": 1
+          },
+          "focus": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 3.3068,
+                "after_admission_ms": 0.5522
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 6.0373,
+                "after_admission_ms": 0.5188
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 421.6456,
+                "after_admission_ms": 407.0084,
+                "to_call_ms": 0.6122,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 1,
+            "max_lag_ms": 16.3375,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 2,
+            "quoted": 8,
+            "replays": 1
+          },
+          "raw": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 2,
+                "active_through_write": 2,
+                "after_plan_ms": 11.4116,
+                "after_admission_ms": 0.9798
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 12.8506,
+                "after_admission_ms": 0.7028
+              },
+              {
+                "active_events": 2,
+                "active_through_write": 0,
+                "after_plan_ms": 304.174,
+                "after_admission_ms": 295.3434,
+                "to_call_ms": 71.6384,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 2,
+            "max_lag_ms": 15.604,
+            "event_calls": 25,
+            "tokens": 3087,
+            "previews": 2,
+            "quoted": 8,
+            "replays": 1,
+            "by_source": {
+              "calls": {
+                "organizer": 1,
+                "inbox": 4,
+                "group": 9,
+                "proof_as_inbox": 2,
+                "screen": 1,
+                "probe": 8,
+                "chat": 1
+              },
+              "tokens": {
+                "organizer": 118,
+                "inbox": 512,
+                "group": 1106,
+                "proof_as_inbox": 264,
+                "screen": 121,
+                "probe": 883,
+                "chat": 83
+              },
+              "context": {
+                "此前地点": 2,
+                "关注词": 9,
+                "前两次读数": 8,
+                "prior_values": 13
+              }
+            }
+          },
+          "raw_batch": {
+            "first_push": "after_answer",
+            "questions": [
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 7.5614,
+                "after_admission_ms": 0.4077
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 9.9898,
+                "after_admission_ms": 0.218
+              },
+              {
+                "active_events": 2,
+                "active_through_write": 0,
+                "after_plan_ms": 217.6729,
+                "after_admission_ms": 215.4452,
+                "to_call_ms": 48.5,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 3,
+            "max_lag_ms": 16.2559,
+            "event_calls": 8,
+            "tokens": 1687,
+            "previews": 2,
+            "quoted": 8,
+            "replays": 1
+          }
+        },
+        "mixed": {
+          "focus": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 12.6364,
+                "after_admission_ms": 0.2968
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 3.8196,
+                "after_admission_ms": 0.1769
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 144.9974,
+                "after_admission_ms": 143.6182,
+                "to_call_ms": 0.5865,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 4,
+            "max_lag_ms": 14.945,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 1,
+            "quoted": 1,
+            "replays": 0
+          },
+          "raw": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 13.0234,
+                "after_admission_ms": 0.245
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 5.1245,
+                "after_admission_ms": 0.2406
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 0,
+                "after_plan_ms": 232.279,
+                "after_admission_ms": 225.7716,
+                "to_call_ms": 0.3719,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 5,
+            "max_lag_ms": 16.3893,
+            "event_calls": 17,
+            "tokens": 2107,
+            "previews": 1,
+            "quoted": 1,
+            "replays": 0,
+            "by_source": {
+              "calls": {
+                "organizer": 1,
+                "inbox": 4,
+                "group": 1,
+                "proof_as_inbox": 2,
+                "screen": 1,
+                "probe": 8,
+                "chat": 1
+              },
+              "tokens": {
+                "organizer": 118,
+                "inbox": 512,
+                "group": 126,
+                "proof_as_inbox": 264,
+                "screen": 121,
+                "probe": 883,
+                "chat": 83
+              },
+              "context": {
+                "此前地点": 2,
+                "关注词": 1,
+                "前两次读数": 8,
+                "prior_values": 13
+              }
+            }
+          },
+          "raw_batch": {
+            "first_push": "after_answer",
+            "questions": [
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 15.1081,
+                "after_admission_ms": 0.3116
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 9.3204,
+                "after_admission_ms": 0.1728
+              },
+              {
+                "active_events": 2,
+                "active_through_write": 0,
+                "after_plan_ms": 344.5449,
+                "after_admission_ms": 334.4788,
+                "to_call_ms": 146.1781,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 6,
+            "max_lag_ms": 14.9743,
+            "event_calls": 7,
+            "tokens": 1330,
+            "previews": 1,
+            "quoted": 1,
+            "replays": 0
+          },
+          "rule_first": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 4.3747,
+                "after_admission_ms": 0.273
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 13.4891,
+                "after_admission_ms": 0.1721
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 144.6129,
+                "after_admission_ms": 143.0086,
+                "to_call_ms": 0.4464,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 7,
+            "max_lag_ms": 15.9945,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 1,
+            "quoted": 1,
+            "replays": 0
+          }
+        },
+        "desk": {
+          "raw": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 15.0952,
+                "after_admission_ms": 0.3492
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 14.6705,
+                "after_admission_ms": 0.565
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 0,
+                "after_plan_ms": 260.0631,
+                "after_admission_ms": 247.7164,
+                "to_call_ms": 0.6088,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 8,
+            "max_lag_ms": 14.746,
+            "event_calls": 4,
+            "tokens": 595,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0,
+            "by_source": {
+              "calls": {
+                "inbox": 4,
+                "chat": 1
+              },
+              "tokens": {
+                "inbox": 512,
+                "chat": 83
+              },
+              "context": {}
+            }
+          },
+          "raw_batch": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 2.3053,
+                "after_admission_ms": 0.268
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 0.5927,
+                "after_admission_ms": 0.3496
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 170.8686,
+                "after_admission_ms": 161.9552,
+                "to_call_ms": 0.4547,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 9,
+            "max_lag_ms": 12.8753,
+            "event_calls": 4,
+            "tokens": 595,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "rule_first": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 9.3188,
+                "after_admission_ms": 0.252
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 15.6897,
+                "after_admission_ms": 0.2446
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 156.414,
+                "after_admission_ms": 150.1691,
+                "to_call_ms": 0.7609,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 10,
+            "max_lag_ms": 15.4451,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "focus": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 14.2815,
+                "after_admission_ms": 0.2543
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 0.996,
+                "after_admission_ms": 0.2292
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 386.1487,
+                "after_admission_ms": 372.9054,
+                "to_call_ms": 0.5678,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 11,
+            "max_lag_ms": 14.0272,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          }
+        },
+        "quiet": {
+          "raw_batch": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 3.0332,
+                "after_admission_ms": 0.3475
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 2.5165,
+                "after_admission_ms": 0.2113
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 144.6202,
+                "after_admission_ms": 130.8116,
+                "to_call_ms": 0.3145,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 12,
+            "max_lag_ms": 14.5734,
+            "event_calls": 2,
+            "tokens": 339,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "rule_first": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 5.9854,
+                "after_admission_ms": 0.2494
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 15.8216,
+                "after_admission_ms": 0.281
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 170.4219,
+                "after_admission_ms": 154.6395,
+                "to_call_ms": 0.7764,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 13,
+            "max_lag_ms": 15.7824,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "focus": {
+            "first_push": "before_question",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 2.6343,
+                "after_admission_ms": 0.262
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 13.0318,
+                "after_admission_ms": 0.1893
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 345.4027,
+                "after_admission_ms": 337.358,
+                "to_call_ms": 0.6158,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 14,
+            "max_lag_ms": 12.8425,
+            "event_calls": 0,
+            "tokens": 83,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0
+          },
+          "raw": {
+            "first_push": "absent",
+            "questions": [
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 2.5842,
+                "after_admission_ms": 0.353
+              },
+              {
+                "active_events": 0,
+                "active_through_write": 0,
+                "after_plan_ms": 4.8762,
+                "after_admission_ms": 0.2696
+              },
+              {
+                "active_events": 1,
+                "active_through_write": 1,
+                "after_plan_ms": 260.1077,
+                "after_admission_ms": 259.1833,
+                "to_call_ms": 0.6217,
+                "chat_tokens": 83
+              }
+            ],
+            "n": 15,
+            "max_lag_ms": 14.8159,
+            "event_calls": 2,
+            "tokens": 339,
+            "previews": 0,
+            "quoted": 0,
+            "replays": 0,
+            "by_source": {
+              "calls": {
+                "inbox": 2,
+                "chat": 1
+              },
+              "tokens": {
+                "inbox": 256,
+                "chat": 83
+              },
+              "context": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

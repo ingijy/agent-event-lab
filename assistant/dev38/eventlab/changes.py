@@ -1,0 +1,80 @@
+"""Optional delivery receipts for one trusted, versioned personal inbox.
+
+The adapter supplies stable subject keys and increasing source revisions. This
+component stores no bodies. It cannot decide whether a task was cancelled.
+"""
+from collections import OrderedDict
+
+
+class MailChanges:
+    def __init__(self, window):
+        self.delay = max(1, window // 2)
+        self.shown = {}               # source-local subject -> visible R number
+        self.pending = OrderedDict()  # first due time, in admission order
+        self._deferred = set()        # shown, but no timer or grant survives a refusal
+
+    def defer(self, key):
+        self.pending.pop(key)
+        self._deferred.add(key)
+
+    def confirmed(self, key, number):
+        self._deferred.discard(key)
+        self.pending.pop(key, None)
+        self.shown[key] = number
+
+    def forget(self, key):
+        self._deferred.discard(key)
+        self.pending.pop(key, None)
+        self.shown.pop(key, None)
+
+    def mute(self, keep=None):
+        # Opening access later must not catch up on a pending correction.
+        for key in self.pending.keys() | self._deferred:
+            if keep is None or not keep(key):
+                self.forget(key)
+
+    def revised(self, key, at, *, allowed, current, replace=False, withdrawn=False):
+        """Only called for accepted revisions or a dispute at the latest version."""
+        if key not in self.shown:
+            return
+        # A renewed action must never inherit a deferred old reference,
+        # even if a cancellation was already queued but has not been written.
+        if not allowed or (key in self._deferred and not withdrawn):
+            self.forget(key)
+        elif current:
+            # Try the new instruction first. If no authorized write covers
+            # the change, the old receipt still needs a body-free correction.
+            self.pending.pop(key, None)
+            if replace:
+                self.pending[key] = at + self.delay
+        else:
+            self.pending.setdefault(key, at + self.delay)
+
+    def deadline(self):
+        return next(iter(self.pending.values()), None)
+
+    def ready(self, at, state, *, waiting=()):
+        """Peek a single notice. Only the receiver's acknowledgement consumes it."""
+        while self.pending and self.deadline() <= at:
+            key = next((k for k in self.pending if k not in waiting), None)
+            if key is None or self.pending[key] > at:
+                return None
+            if not state.delivery_allowed(key) or key not in self.shown:
+                self.forget(key)
+                continue
+            ref = self.shown[key]
+            if key in state._disputed:
+                why = "同一版本有冲突"
+            elif key in state._by_subject and state.latest["inbox", key].copy_only:
+                # Invalidation is a distinct grant. Do not include the new
+                # audience, document or role in this notification.
+                return key, f"来信 R{ref} 的原提醒已失效。请勿继续按原提醒处理。"
+            elif key not in state._by_subject:
+                why = "已撤回或不再直接提到你"
+            elif state.latest["inbox", key].assigned:
+                return key, f"事项 R{ref} 已变化，请勿继续按原提醒处理。"
+            else:
+                self.pending.pop(key)
+                continue
+            return key, f"来信 R{ref} {why}，先前原文不能再作为依据。请向来源核实。"
+        return None

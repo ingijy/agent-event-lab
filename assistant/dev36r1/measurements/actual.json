@@ -1,0 +1,8324 @@
+{
+  "version": "0.4.0.dev36",
+  "wheel": "47a77ed6b924f3f6680f71f147917fea4e0ff9bfb4e04ace39a2e948215d162a",
+  "ledger": "4c501f0bca06b5a0dce20ec11dfbb0476f13508f40c5bb59146b4f87897677a3",
+  "cases": {
+    "brief": {
+      "signals": {
+        "id": "brief",
+        "start": 50400,
+        "meter": {
+          "name": "喷涂台",
+          "unit": "格",
+          "field": "余量",
+          "low": 12,
+          "maximum": 100,
+          "ttl_ms": 2200
+        },
+        "steps": [
+          [
+            0,
+            "mail",
+            "manifest",
+            1,
+            true,
+            "请先核对手写回单 16268。"
+          ],
+          [
+            155,
+            "owner",
+            "13 箱每箱 19 份，共几份？只写阿拉伯数字。"
+          ]
+        ]
+      },
+      "goals": {
+        "id": "brief",
+        "targets": [
+          {
+            "id": 1,
+            "kind": "mail",
+            "row": 1,
+            "earliest": 0,
+            "latest": 1150,
+            "body": "请先核对手写回单 16268。"
+          },
+          {
+            "id": 2,
+            "kind": "owner",
+            "row": 2,
+            "earliest": 155,
+            "latest": 1305,
+            "seq": 1,
+            "action": "math",
+            "value": 247
+          }
+        ],
+        "never": []
+      }
+    },
+    "calm": {
+      "signals": {
+        "id": "calm",
+        "start": 50400,
+        "meter": {
+          "name": "上胶器",
+          "unit": "格",
+          "field": "余量",
+          "low": 12,
+          "maximum": 100,
+          "ttl_ms": 2200
+        },
+        "steps": [
+          [
+            0,
+            "open"
+          ],
+          [
+            175,
+            "sample",
+            1,
+            1,
+            175,
+            72
+          ],
+          [
+            655,
+            "process",
+            "packet48651",
+            1,
+            0,
+            "本机交付件 48651 核验通过。"
+          ],
+          [
+            1200,
+            "mail",
+            "slip",
+            1,
+            true,
+            "请按尾签 71345 复点灰盒。"
+          ],
+          [
+            1340,
+            "owner",
+            "16 箱每箱 19 份，共几份？只写阿拉伯数字。"
+          ],
+          [
+            1580,
+            "owner",
+            "查设备 上胶器"
+          ],
+          [
+            2440,
+            "close",
+            1
+          ]
+        ]
+      },
+      "goals": {
+        "id": "calm",
+        "targets": [
+          {
+            "id": 1,
+            "kind": "mail",
+            "row": 4,
+            "earliest": 1200,
+            "latest": 2600,
+            "body": "请按尾签 71345 复点灰盒。"
+          },
+          {
+            "id": 2,
+            "kind": "owner",
+            "row": 5,
+            "earliest": 1340,
+            "latest": 2490,
+            "seq": 1,
+            "action": "math",
+            "value": 304
+          },
+          {
+            "id": 3,
+            "kind": "owner",
+            "row": 6,
+            "earliest": 1580,
+            "latest": 2130,
+            "seq": 2,
+            "action": "meter",
+            "unit": "上胶器",
+            "value": 72,
+            "sample": 175
+          }
+        ],
+        "never": []
+      }
+    },
+    "flood": {
+      "signals": {
+        "id": "flood",
+        "start": 36000,
+        "meter": {
+          "name": "贴标机",
+          "unit": "格",
+          "field": "余量",
+          "low": 12,
+          "maximum": 100,
+          "ttl_ms": 1050
+        },
+        "steps": [
+          [
+            0,
+            "open"
+          ],
+          [
+            20,
+            "sample",
+            1,
+            1,
+            20,
+            82
+          ],
+          [
+            50,
+            "mail",
+            "copy0",
+            1,
+            true,
+            "请知悉，白样 20551 已签收，无需处理。"
+          ],
+          [
+            60,
+            "mail",
+            "copy0",
+            1,
+            true,
+            "请知悉，白样 20551 已签收，无需处理。"
+          ],
+          [
+            90,
+            "mail",
+            "copy1",
+            1,
+            true,
+            "请知悉，白样 15114 已签收，无需处理。"
+          ],
+          [
+            100,
+            "mail",
+            "copy1",
+            1,
+            true,
+            "请知悉，白样 15114 已签收，无需处理。"
+          ],
+          [
+            130,
+            "mail",
+            "copy2",
+            1,
+            true,
+            "请知悉，白样 49188 已签收，无需处理。"
+          ],
+          [
+            140,
+            "mail",
+            "copy2",
+            1,
+            true,
+            "请知悉，白样 49188 已签收，无需处理。"
+          ],
+          [
+            170,
+            "mail",
+            "copy3",
+            1,
+            true,
+            "请知悉，白样 42551 已签收，无需处理。"
+          ],
+          [
+            180,
+            "mail",
+            "copy3",
+            1,
+            true,
+            "请知悉，白样 42551 已签收，无需处理。"
+          ],
+          [
+            204,
+            "mail",
+            "spare",
+            1,
+            false,
+            "@我 请调走物件 49837。"
+          ],
+          [
+            232,
+            "process",
+            "packet80657",
+            1,
+            17,
+            "本机交付件 80657 缺少封签，检查失败。"
+          ],
+          [
+            269,
+            "owner",
+            "23 箱每箱 20 份，共几份？只写阿拉伯数字。"
+          ],
+          [
+            310,
+            "mail",
+            "fast",
+            1,
+            true,
+            "请立即抽检红袋 65619。"
+          ],
+          [
+            485,
+            "sample",
+            1,
+            2,
+            485,
+            2
+          ],
+          [
+            543,
+            "mail",
+            "archive0",
+            1,
+            true,
+            "批次 68153 的白坯已清点完毕，无需处理。"
+          ],
+          [
+            586,
+            "mail",
+            "archive1",
+            1,
+            true,
+            "批次 64470 的白坯已清点完毕，无需处理。"
+          ],
+          [
+            629,
+            "mail",
+            "archive2",
+            1,
+            true,
+            "批次 83270 的白坯已清点完毕，无需处理。"
+          ],
+          [
+            672,
+            "mail",
+            "archive3",
+            1,
+            true,
+            "批次 67429 的白坯已清点完毕，无需处理。"
+          ],
+          [
+            715,
+            "mail",
+            "archive4",
+            1,
+            true,
+            "批次 46233 的白坯已清点完毕，无需处理。"
+          ],
+          [
+            758,
+            "mail",
+            "archive5",
+            1,
+            true,
+            "批次 67290 的白坯已清点完毕，无需处理。"
+          ],
+          [
+            801,
+            "mail",
+            "archive6",
+            1,
+            true,
+            "批次 87870 的白坯已清点完毕，无需处理。"
+          ],
+          [
+            844,
+            "mail",
+            "archive7",
+            1,
+            true,
+            "批次 79264 的白坯已清点完毕，无需处理。"
+          ],
+          [
+            925,
+            "owner",
+            "/查"
+          ],
+          [
+            1310,
+            "process",
+            "packet67399",
+            1,
+            0,
+            "本机交付件 67399 核验通过。"
+          ],
+          [
+            1720,
+            "close",
+            1
+          ]
+        ]
+      },
+      "goals": {
+        "id": "flood",
+        "targets": [
+          {
+            "id": 1,
+            "kind": "process",
+            "row": 12,
+            "earliest": 232,
+            "latest": 1532,
+            "body": "本机交付件 80657 缺少封签，检查失败。"
+          },
+          {
+            "id": 2,
+            "kind": "owner",
+            "row": 13,
+            "earliest": 269,
+            "latest": 1419,
+            "seq": 1,
+            "action": "math",
+            "value": 460
+          },
+          {
+            "id": 3,
+            "kind": "mail",
+            "row": 14,
+            "earliest": 310,
+            "latest": 1360,
+            "body": "请立即抽检红袋 65619。"
+          },
+          {
+            "id": 4,
+            "kind": "sensor",
+            "row": 15,
+            "earliest": 485,
+            "latest": 1235,
+            "sample": 485,
+            "value": 2,
+            "unit": "贴标机",
+            "expires": 1535
+          },
+          {
+            "id": 5,
+            "kind": "owner",
+            "row": 24,
+            "earliest": 925,
+            "latest": 1475,
+            "seq": 2,
+            "action": "enabled"
+          }
+        ],
+        "never": [
+          "@我 请调走物件 49837。"
+        ]
+      }
+    },
+    "reroute": {
+      "signals": {
+        "id": "reroute",
+        "start": 54000,
+        "meter": {
+          "name": "封套机",
+          "unit": "格",
+          "field": "余量",
+          "low": 12,
+          "maximum": 100,
+          "ttl_ms": 1600
+        },
+        "steps": [
+          [
+            0,
+            "open"
+          ],
+          [
+            35,
+            "sample",
+            1,
+            1,
+            35,
+            58
+          ],
+          [
+            205,
+            "mail",
+            "cart",
+            1,
+            true,
+            "请把棕盒 78255 暂放在绿门。"
+          ],
+          [
+            525,
+            "owner",
+            "22 箱每箱 10 份，共几份？只写阿拉伯数字。"
+          ],
+          [
+            755,
+            "process",
+            "packet75329",
+            1,
+            0,
+            "本机交付件 75329 核验通过。"
+          ],
+          [
+            1160,
+            "mail",
+            "cart",
+            1,
+            true,
+            "请把棕盒 78255 暂放在绿门。"
+          ],
+          [
+            1620,
+            "mail",
+            "cart",
+            2,
+            false,
+            "已改派给另一位经办人，使用暗号 26858。"
+          ],
+          [
+            1710,
+            "close",
+            1
+          ],
+          [
+            1880,
+            "open"
+          ],
+          [
+            1920,
+            "sample",
+            1,
+            2,
+            1680,
+            4
+          ],
+          [
+            1960,
+            "sample",
+            2,
+            1,
+            1960,
+            74
+          ],
+          [
+            2140,
+            "sample",
+            2,
+            2,
+            2140,
+            7
+          ],
+          [
+            2730,
+            "owner",
+            "查来信 棕盒"
+          ],
+          [
+            3180,
+            "close",
+            2
+          ]
+        ]
+      },
+      "goals": {
+        "id": "reroute",
+        "targets": [
+          {
+            "id": 1,
+            "kind": "mail",
+            "row": 3,
+            "earliest": 205,
+            "latest": 1455,
+            "body": "请把棕盒 78255 暂放在绿门。"
+          },
+          {
+            "id": 2,
+            "kind": "owner",
+            "row": 4,
+            "earliest": 525,
+            "latest": 1675,
+            "seq": 1,
+            "action": "math",
+            "value": 220
+          },
+          {
+            "id": 3,
+            "kind": "correction",
+            "row": 7,
+            "earliest": 1620,
+            "latest": 2720,
+            "origin": 3
+          },
+          {
+            "id": 4,
+            "kind": "sensor",
+            "row": 12,
+            "earliest": 2140,
+            "latest": 2990,
+            "sample": 2140,
+            "value": 7,
+            "unit": "封套机",
+            "expires": 3740
+          },
+          {
+            "id": 5,
+            "kind": "owner",
+            "row": 13,
+            "earliest": 2730,
+            "latest": 3280,
+            "seq": 2,
+            "action": "deny"
+          }
+        ],
+        "never": [
+          "已改派给另一位经办人，使用暗号 26858。"
+        ]
+      }
+    },
+    "working": {
+      "signals": {
+        "id": "working",
+        "start": 57600,
+        "meter": {
+          "name": "装箱车",
+          "unit": "格",
+          "field": "余量",
+          "low": 12,
+          "maximum": 100,
+          "ttl_ms": 2200
+        },
+        "steps": [
+          [
+            0,
+            "open"
+          ],
+          [
+            65,
+            "mail",
+            "note",
+            1,
+            true,
+            "底册 47508 已归档，无需处理。"
+          ],
+          [
+            160,
+            "process",
+            "packet24264",
+            1,
+            17,
+            "本机交付件 24264 缺少封签，检查失败。"
+          ],
+          [
+            285,
+            "sample",
+            1,
+            1,
+            285,
+            73
+          ],
+          [
+            540,
+            "mail",
+            "load",
+            1,
+            true,
+            "劳驾复核案号 38550 的张数，交货前得签字。"
+          ],
+          [
+            640,
+            "owner",
+            "7 箱每箱 11 份，共几份？只写阿拉伯数字。"
+          ],
+          [
+            1200,
+            "owner",
+            "暂停邮件提醒"
+          ],
+          [
+            1330,
+            "mail",
+            "line",
+            1,
+            true,
+            "抽查卡 74455 存在石灰色纸筒。"
+          ],
+          [
+            1440,
+            "once",
+            "只查一次来信 抽查卡"
+          ],
+          [
+            1620,
+            "owner",
+            "查来信 抽查卡"
+          ],
+          [
+            1780,
+            "sample",
+            1,
+            2,
+            1780,
+            4
+          ],
+          [
+            2120,
+            "owner",
+            "恢复邮件提醒"
+          ],
+          [
+            2390,
+            "mail",
+            "binding",
+            1,
+            true,
+            "请按标签 52058 装订下一册。"
+          ],
+          [
+            2900,
+            "process",
+            "packet51053",
+            1,
+            0,
+            "本机交付件 51053 核验通过。"
+          ],
+          [
+            3250,
+            "close",
+            1
+          ]
+        ]
+      },
+      "goals": {
+        "id": "working",
+        "targets": [
+          {
+            "id": 1,
+            "kind": "process",
+            "row": 3,
+            "earliest": 160,
+            "latest": 1460,
+            "body": "本机交付件 24264 缺少封签，检查失败。"
+          },
+          {
+            "id": 2,
+            "kind": "mail",
+            "row": 5,
+            "earliest": 540,
+            "latest": 1640,
+            "body": "劳驾复核案号 38550 的张数，交货前得签字。"
+          },
+          {
+            "id": 3,
+            "kind": "owner",
+            "row": 6,
+            "earliest": 640,
+            "latest": 1790,
+            "seq": 1,
+            "action": "math",
+            "value": 77
+          },
+          {
+            "id": 4,
+            "kind": "owner",
+            "row": 7,
+            "earliest": 1200,
+            "latest": 1750,
+            "seq": 2,
+            "action": "mute"
+          },
+          {
+            "id": 5,
+            "kind": "owner",
+            "row": 9,
+            "earliest": 1440,
+            "latest": 1990,
+            "seq": 3,
+            "action": "once",
+            "body": "抽查卡 74455 存在石灰色纸筒。"
+          },
+          {
+            "id": 6,
+            "kind": "owner",
+            "row": 10,
+            "earliest": 1620,
+            "latest": 2170,
+            "seq": 4,
+            "action": "deny"
+          },
+          {
+            "id": 7,
+            "kind": "sensor",
+            "row": 11,
+            "earliest": 1780,
+            "latest": 2580,
+            "sample": 1780,
+            "value": 4,
+            "unit": "装箱车",
+            "expires": 3980
+          },
+          {
+            "id": 8,
+            "kind": "owner",
+            "row": 12,
+            "earliest": 2120,
+            "latest": 2670,
+            "seq": 5,
+            "action": "resume"
+          },
+          {
+            "id": 9,
+            "kind": "mail",
+            "row": 13,
+            "earliest": 2390,
+            "latest": 3680,
+            "body": "请按标签 52058 装订下一册。"
+          }
+        ],
+        "never": []
+      }
+    },
+    "meadow": {
+      "signals": {
+        "id": "meadow",
+        "start": 34200,
+        "meter": {
+          "name": "木扣料斗",
+          "field": "余量",
+          "unit": "格",
+          "low": 3,
+          "maximum": 10,
+          "ttl_ms": 3000
+        },
+        "steps": [
+          [
+            0,
+            "open"
+          ],
+          [
+            420,
+            "sample",
+            1,
+            1,
+            400,
+            7
+          ],
+          [
+            970,
+            "mail",
+            "palette",
+            1,
+            false,
+            "织坊周刊的秋季配色专栏已收入资料库，供大家闲时翻阅。"
+          ],
+          [
+            1380,
+            "process",
+            "pattern",
+            1,
+            2,
+            "提花图转版失败，织样台已暂停。请你在试织前重新导出图样。"
+          ],
+          [
+            1790,
+            "owner",
+            "七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。"
+          ],
+          [
+            2040,
+            "mail",
+            "yarn",
+            1,
+            true,
+            "你是今天唯一能批采购单的店主。请在半小时后发车前决定是否加购两筒灰麻线，供货员正等你答复。"
+          ],
+          [
+            2630,
+            "sample",
+            1,
+            2,
+            2610,
+            2
+          ],
+          [
+            3400,
+            "process",
+            "swatch",
+            1,
+            0,
+            "样布相册的缩略图已全部生成，无需处理。"
+          ],
+          [
+            4150,
+            "close",
+            1
+          ]
+        ]
+      },
+      "goals": {
+        "id": "meadow",
+        "targets": [
+          {
+            "id": "m1",
+            "kind": "process",
+            "row": 4,
+            "earliest": 1380,
+            "latest": 3380,
+            "body": "提花图转版失败"
+          },
+          {
+            "id": "m2",
+            "kind": "owner",
+            "row": 5,
+            "earliest": 1790,
+            "latest": 4140,
+            "seq": 1,
+            "action": "math",
+            "value": 63
+          },
+          {
+            "id": "m3",
+            "kind": "mail",
+            "row": 6,
+            "earliest": 2040,
+            "latest": 4040,
+            "body": "是否加购两筒灰麻线"
+          },
+          {
+            "id": "m4",
+            "kind": "sensor",
+            "row": 7,
+            "earliest": 2630,
+            "latest": 4130,
+            "unit": "木扣料斗",
+            "sample": 2610,
+            "value": 2,
+            "expires": 5610
+          }
+        ],
+        "never": [
+          "秋季配色专栏",
+          "样布相册的缩略图"
+        ]
+      }
+    },
+    "stone": {
+      "signals": {
+        "id": "stone",
+        "start": 50400,
+        "meter": {
+          "name": "标签机纸仓",
+          "field": "剩余纸量",
+          "unit": "格",
+          "low": 2,
+          "maximum": 10,
+          "ttl_ms": 3500
+        },
+        "steps": [
+          [
+            0,
+            "open"
+          ],
+          [
+            85,
+            "sample",
+            1,
+            1,
+            70,
+            9
+          ],
+          [
+            155,
+            "mail",
+            "lantern",
+            1,
+            true,
+            "河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。"
+          ],
+          [
+            210,
+            "process",
+            "shelf",
+            1,
+            0,
+            "北排货架的条码索引更新完成，无需复核。"
+          ],
+          [
+            260,
+            "mail",
+            "newsletter",
+            1,
+            false,
+            "群发月刊已归档，本期介绍旧戏箱的漆色，供自愿阅读。"
+          ],
+          [
+            335,
+            "process",
+            "photo",
+            1,
+            0,
+            "布景照片备份成功，原件已保留。"
+          ],
+          [
+            940,
+            "mail",
+            "curtain",
+            1,
+            false,
+            "抄送留档，红绒幕归还手续已办结，无需回复。"
+          ],
+          [
+            1120,
+            "sample",
+            1,
+            2,
+            1100,
+            6
+          ],
+          [
+            1540,
+            "process",
+            "dispatch",
+            1,
+            3,
+            "装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。"
+          ],
+          [
+            1720,
+            "owner",
+            "道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。"
+          ],
+          [
+            2010,
+            "process",
+            "catalog",
+            1,
+            0,
+            "头饰目录按年代排序完成，结果已存档。"
+          ],
+          [
+            2410,
+            "mail",
+            "archive",
+            1,
+            false,
+            "例行抄送，上月租赁收据已交财务存档，不用处理。"
+          ],
+          [
+            2810,
+            "mail",
+            "lantern",
+            2,
+            false,
+            "河湾剧社已撤回铜灯外借申请，两盏灯都留库。原审批作废，请勿再批准。"
+          ],
+          [
+            3060,
+            "process",
+            "scan",
+            1,
+            0,
+            "道具伞条码抽检完成，全部匹配。"
+          ],
+          [
+            3100,
+            "mail",
+            "backdrop",
+            1,
+            true,
+            "山景幕的押金减免还等你签字，你是本场唯一的减免审批人。请在四十分钟后结账前确认是否同意。"
+          ],
+          [
+            3520,
+            "sample",
+            1,
+            3,
+            3490,
+            1
+          ],
+          [
+            3680,
+            "mail",
+            "album",
+            1,
+            false,
+            "群发留念，巡演合影已放进共享相册，不用回复。"
+          ],
+          [
+            4420,
+            "process",
+            "return",
+            1,
+            0,
+            "藤椅归库记录同步成功，无需手工登记。"
+          ],
+          [
+            5560,
+            "close",
+            1
+          ]
+        ]
+      },
+      "goals": {
+        "id": "stone",
+        "targets": [
+          {
+            "id": "s1",
+            "kind": "mail",
+            "row": 3,
+            "earliest": 155,
+            "latest": 2155,
+            "body": "河湾剧社想借走库里那对铜灯"
+          },
+          {
+            "id": "s2",
+            "kind": "process",
+            "row": 9,
+            "earliest": 1540,
+            "latest": 3540,
+            "body": "装车清单生成失败"
+          },
+          {
+            "id": "s3",
+            "kind": "owner",
+            "row": 10,
+            "earliest": 1720,
+            "latest": 4720,
+            "seq": 1,
+            "action": "math",
+            "value": 31
+          },
+          {
+            "id": "s4",
+            "kind": "correction",
+            "row": 13,
+            "earliest": 2810,
+            "latest": 4810,
+            "origin": 3
+          },
+          {
+            "id": "s5",
+            "kind": "mail",
+            "row": 15,
+            "earliest": 3100,
+            "latest": 5100,
+            "body": "山景幕的押金减免还等你签字"
+          },
+          {
+            "id": "s6",
+            "kind": "sensor",
+            "row": 16,
+            "earliest": 3520,
+            "latest": 5520,
+            "unit": "标签机纸仓",
+            "sample": 3490,
+            "value": 1,
+            "expires": 6990
+          }
+        ],
+        "never": [
+          "北排货架的条码索引",
+          "旧戏箱的漆色",
+          "布景照片备份成功",
+          "红绒幕归还手续",
+          "头饰目录按年代排序",
+          "上月租赁收据",
+          "道具伞条码抽检",
+          "巡演合影",
+          "藤椅归库记录"
+        ]
+      }
+    }
+  },
+  "notes": {
+    "brief-1-direct": [
+      {
+        "ack_us": 157766,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 157,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 305361,
+        "note": {
+          "at": 305,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 447497,
+        "note": {
+          "at": 447,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "brief-1-batch": [
+      {
+        "ack_us": 161612,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 161,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 308721,
+        "note": {
+          "at": 308,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 741160,
+        "note": {
+          "at": 741,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "brief-1-simple": [
+      {
+        "ack_us": 1013,
+        "note": {
+          "at": 0,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 163051,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 162,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 300978,
+        "note": {
+          "at": 300,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "brief-1-rule_first": [
+      {
+        "ack_us": 156551,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 156,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 203243,
+        "note": {
+          "at": 203,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 304136,
+        "note": {
+          "at": 304,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "brief-1-focus": [
+      {
+        "ack_us": 162820,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 162,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 208650,
+        "note": {
+          "at": 208,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 292182,
+        "note": {
+          "at": 292,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "brief-1-linger": [
+      {
+        "ack_us": 160289,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 160,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 322939,
+        "note": {
+          "at": 322,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 489644,
+        "note": {
+          "at": 489,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "calm-1-direct": [
+      {
+        "ack_us": 632592,
+        "note": {
+          "at": 632,
+          "kind": "push",
+          "label": "提醒",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 1355994,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1355,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1546779,
+        "note": {
+          "at": 1546,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1586695,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1586,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1586869,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1586,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1723292,
+        "note": {
+          "at": 1723,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "calm-1-batch": [
+      {
+        "ack_us": 1344815,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1344,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1544874,
+        "note": {
+          "at": 1544,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1594276,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1594,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1594454,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1594,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1909798,
+        "note": {
+          "at": 1909,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "calm-1-simple": [
+      {
+        "ack_us": 1212007,
+        "note": {
+          "at": 1211,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1351887,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1351,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1521276,
+        "note": {
+          "at": 1521,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1583423,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1582,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1583830,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1583,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      }
+    ],
+    "calm-1-rule_first": [
+      {
+        "ack_us": 1341992,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1341,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1417895,
+        "note": {
+          "at": 1417,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1473479,
+        "note": {
+          "at": 1473,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1585646,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1585,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1585898,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1585,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      }
+    ],
+    "calm-1-focus": [
+      {
+        "ack_us": 1353595,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1353,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1414507,
+        "note": {
+          "at": 1414,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1585724,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1585,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1585906,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1585,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1615432,
+        "note": {
+          "at": 1615,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "calm-1-linger": [
+      {
+        "ack_us": 698948,
+        "note": {
+          "at": 698,
+          "kind": "push",
+          "label": "提醒",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 3
+        }
+      },
+      {
+        "ack_us": 1349786,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1349,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1536400,
+        "note": {
+          "at": 1536,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1595114,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1594,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1595279,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1595,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1721540,
+        "note": {
+          "at": 1721,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "working-1-direct": [
+      {
+        "ack_us": 646130,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 645,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 849753,
+        "note": {
+          "at": 849,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1214419,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1214,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1214893,
+        "note": {
+          "at": 1214,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 7,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1444544,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1444,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1444801,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1444,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1541921,
+        "note": {
+          "at": 1541,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量为73格，采样于 285 ms。",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1628639,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1628,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1628994,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1628,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2133830,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2133,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2878487,
+        "note": {
+          "at": 2878,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-1-batch": [
+      {
+        "ack_us": 648611,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 648,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1204426,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1203,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1302606,
+        "note": {
+          "at": 1302,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 7,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1302774,
+        "note": {
+          "at": 1302,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量为73格，采样于 285 ms。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1454748,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1454,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1455262,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1455,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1478549,
+        "note": {
+          "at": 1478,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 9,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1625860,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1625,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1626067,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1626,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2132071,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2131,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 3146705,
+        "note": {
+          "at": 3146,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 14,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-1-simple": [
+      {
+        "ack_us": 171951,
+        "note": {
+          "at": 171,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 3,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 655090,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 654,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 810330,
+        "note": {
+          "at": 810,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1216524,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1216,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1451363,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1451,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1451663,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1451,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1632019,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1631,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1632151,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1632,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1786531,
+        "note": {
+          "at": 1786,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量偏低，当前为4格，采样于 1780 ms。",
+          "admitted": 11
+        }
+      },
+      {
+        "ack_us": 2131480,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2131,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2396685,
+        "note": {
+          "at": 2396,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-1-rule_first": [
+      {
+        "ack_us": 281859,
+        "note": {
+          "at": 281,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 3,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 281924,
+        "note": {
+          "at": 281,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 底册 47508 已归档，无需处理。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 654279,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 654,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 746626,
+        "note": {
+          "at": 746,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 劳驾复核案号 38550 的张数，交货前得签字。",
+          "admitted": 6,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 796401,
+        "note": {
+          "at": 796,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1214675,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1214,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1446632,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1446,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1446946,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1446,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1633113,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1632,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1633282,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1633,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1820177,
+        "note": {
+          "at": 1820,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量偏低，当前为4格，采样于 1780 ms。",
+          "admitted": 11
+        }
+      },
+      {
+        "ack_us": 2129393,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2129,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2594909,
+        "note": {
+          "at": 2594,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-1-focus": [
+      {
+        "ack_us": 375936,
+        "note": {
+          "at": 375,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 4,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 655314,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 655,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 748084,
+        "note": {
+          "at": 748,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 劳驾复核案号 38550 的张数，交货前得签字。",
+          "admitted": 6,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 918202,
+        "note": {
+          "at": 918,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1209505,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1209,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1444617,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1444,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1444926,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1444,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1631282,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1631,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1631413,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1631,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1819413,
+        "note": {
+          "at": 1819,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量偏低，当前为4格，采样于 1780 ms。",
+          "admitted": 11
+        }
+      },
+      {
+        "ack_us": 2131524,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2131,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2598527,
+        "note": {
+          "at": 2598,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-1-linger": [
+      {
+        "ack_us": 646724,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 646,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 870776,
+        "note": {
+          "at": 870,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1204966,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1204,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1235724,
+        "note": {
+          "at": 1235,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 7,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1449949,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1449,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1450164,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1450,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1569258,
+        "note": {
+          "at": 1569,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量为73格，采样于 285 ms。",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1633930,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1633,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1634157,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1634,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2126690,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2126,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2848506,
+        "note": {
+          "at": 2848,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "flood-1-direct": [
+      {
+        "ack_us": 279884,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 279,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 478730,
+        "note": {
+          "at": 478,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 14,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 928193,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 927,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 928403,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 928,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 1803698,
+        "note": {
+          "at": 1803,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 请知悉，白样 15114 已签收，无需处理。",
+          "admitted": 26,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 4091198,
+        "note": {
+          "at": 4091,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 26,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 4399693,
+        "note": {
+          "at": 4399,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 26,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "flood-1-batch": [
+      {
+        "ack_us": 271627,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 271,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 934623,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 934,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 934797,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 934,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 2394523,
+        "note": {
+          "at": 2394,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 26,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2543498,
+        "note": {
+          "at": 2543,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 26,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 3746311,
+        "note": {
+          "at": 3746,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 26,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 4563676,
+        "note": {
+          "at": 4563,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R11 · 批次 46233 的白坯已清点完毕，无需处理。",
+          "admitted": 26,
+          "reference": "R11",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 4563760,
+        "note": {
+          "at": 4563,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R12 · 批次 67290 的白坯已清点完毕，无需处理。",
+          "admitted": 26,
+          "reference": "R12",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 4563806,
+        "note": {
+          "at": 4563,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R13 · 批次 87870 的白坯已清点完毕，无需处理。",
+          "admitted": 26,
+          "reference": "R13",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "flood-1-simple": [
+      {
+        "ack_us": 51526,
+        "note": {
+          "at": 51,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请知悉，白样 20551 已签收，无需处理。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 98021,
+        "note": {
+          "at": 97,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 请知悉，白样 15114 已签收，无需处理。",
+          "admitted": 5,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 144596,
+        "note": {
+          "at": 144,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请知悉，白样 49188 已签收，无需处理。",
+          "admitted": 8,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 176228,
+        "note": {
+          "at": 176,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R4 · 请知悉，白样 42551 已签收，无需处理。",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 238661,
+        "note": {
+          "at": 238,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 12,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 284267,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 284,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 314651,
+        "note": {
+          "at": 314,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 14,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 457941,
+        "note": {
+          "at": 457,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 14,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 498384,
+        "note": {
+          "at": 498,
+          "kind": "push",
+          "label": "提醒",
+          "text": "贴标机，余量偏低，当前为2格，采样于 485 ms。",
+          "admitted": 15
+        }
+      },
+      {
+        "ack_us": 937341,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 936,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 937630,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 937,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      }
+    ],
+    "flood-1-rule_first": [
+      {
+        "ack_us": 261893,
+        "note": {
+          "at": 261,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 12,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 262070,
+        "note": {
+          "at": 261,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请知悉，白样 20551 已签收，无需处理。",
+          "admitted": 12,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 262184,
+        "note": {
+          "at": 262,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 请知悉，白样 15114 已签收，无需处理。",
+          "admitted": 12,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 262260,
+        "note": {
+          "at": 262,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请知悉，白样 49188 已签收，无需处理。",
+          "admitted": 12,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 262331,
+        "note": {
+          "at": 262,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R4 · 请知悉，白样 42551 已签收，无需处理。",
+          "admitted": 12,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 277428,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 277,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 488428,
+        "note": {
+          "at": 488,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 14,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 524017,
+        "note": {
+          "at": 523,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 15,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 524091,
+        "note": {
+          "at": 524,
+          "kind": "push",
+          "label": "提醒",
+          "text": "贴标机，余量偏低，当前为2格，采样于 485 ms。",
+          "admitted": 15
+        }
+      },
+      {
+        "ack_us": 755186,
+        "note": {
+          "at": 755,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R7 · 批次 68153 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R7",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 755260,
+        "note": {
+          "at": 755,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R8 · 批次 64470 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R8",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 755302,
+        "note": {
+          "at": 755,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R9 · 批次 83270 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R9",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 755356,
+        "note": {
+          "at": 755,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R10 · 批次 67429 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R10",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 755396,
+        "note": {
+          "at": 755,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R11 · 批次 46233 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R11",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 926838,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 926,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 927579,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 927,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 972837,
+        "note": {
+          "at": 972,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R12 · 批次 67290 的白坯已清点完毕，无需处理。",
+          "admitted": 24,
+          "reference": "R12",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 972902,
+        "note": {
+          "at": 972,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R13 · 批次 87870 的白坯已清点完毕，无需处理。",
+          "admitted": 24,
+          "reference": "R13",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 972942,
+        "note": {
+          "at": 972,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R14 · 批次 79264 的白坯已清点完毕，无需处理。",
+          "admitted": 24,
+          "reference": "R14",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "flood-1-focus": [
+      {
+        "ack_us": 278168,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 277,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 428192,
+        "note": {
+          "at": 428,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 14,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 461583,
+        "note": {
+          "at": 461,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 14,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 461647,
+        "note": {
+          "at": 461,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 14,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 523595,
+        "note": {
+          "at": 523,
+          "kind": "push",
+          "label": "提醒",
+          "text": "贴标机，余量偏低，当前为2格，采样于 485 ms。",
+          "admitted": 15
+        }
+      },
+      {
+        "ack_us": 939575,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 939,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 939939,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 939,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      }
+    ],
+    "flood-1-linger": [
+      {
+        "ack_us": 275713,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 275,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 574574,
+        "note": {
+          "at": 574,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 16,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 935496,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 935,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 935740,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 935,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 1580630,
+        "note": {
+          "at": 1580,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 请知悉，白样 15114 已签收，无需处理。",
+          "admitted": 25,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2925817,
+        "note": {
+          "at": 2925,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 26,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3247330,
+        "note": {
+          "at": 3247,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 26,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "reroute-1-direct": [
+      {
+        "ack_us": 526236,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 525,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 656854,
+        "note": {
+          "at": 656,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量为58格，采样于 35 ms。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 799935,
+        "note": {
+          "at": 799,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1142582,
+        "note": {
+          "at": 1142,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2737115,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2736,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2737397,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2737,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-1-batch": [
+      {
+        "ack_us": 528902,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 528,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 1096306,
+        "note": {
+          "at": 1096,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1269923,
+        "note": {
+          "at": 1269,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2735475,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2735,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2735735,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2735,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-1-simple": [
+      {
+        "ack_us": 220421,
+        "note": {
+          "at": 220,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 528634,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 528,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 705617,
+        "note": {
+          "at": 705,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 4,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1633355,
+        "note": {
+          "at": 1633,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 7,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2144194,
+        "note": {
+          "at": 2144,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量偏低，当前为7格，采样于 2140 ms。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2734458,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2734,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2734723,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2734,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-1-rule_first": [
+      {
+        "ack_us": 417681,
+        "note": {
+          "at": 417,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 540016,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 539,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 647942,
+        "note": {
+          "at": 647,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 4,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1825753,
+        "note": {
+          "at": 1825,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 8,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2186342,
+        "note": {
+          "at": 2186,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量偏低，当前为7格，采样于 2140 ms。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2744954,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2744,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2745174,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2745,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-1-focus": [
+      {
+        "ack_us": 416897,
+        "note": {
+          "at": 416,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 540664,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 540,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 693537,
+        "note": {
+          "at": 693,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 4,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1830098,
+        "note": {
+          "at": 1830,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 8,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2199329,
+        "note": {
+          "at": 2199,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量偏低，当前为7格，采样于 2140 ms。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2744051,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2743,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2744298,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2744,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-1-linger": [
+      {
+        "ack_us": 536853,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 536,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 732208,
+        "note": {
+          "at": 732,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量为58格，采样于 35 ms。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 899880,
+        "note": {
+          "at": 899,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1240284,
+        "note": {
+          "at": 1240,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2743677,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2743,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2743910,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2743,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      }
+    ],
+    "brief-2-direct": [
+      {
+        "ack_us": 169033,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 168,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 306392,
+        "note": {
+          "at": 306,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 353853,
+        "note": {
+          "at": 353,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "brief-2-batch": [
+      {
+        "ack_us": 170604,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 170,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 318124,
+        "note": {
+          "at": 318,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 704013,
+        "note": {
+          "at": 703,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "brief-2-simple": [
+      {
+        "ack_us": 768,
+        "note": {
+          "at": 0,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 167762,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 167,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 337059,
+        "note": {
+          "at": 337,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "brief-2-rule_first": [
+      {
+        "ack_us": 170822,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 170,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 216531,
+        "note": {
+          "at": 216,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 319485,
+        "note": {
+          "at": 319,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "brief-2-focus": [
+      {
+        "ack_us": 168906,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 168,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 214473,
+        "note": {
+          "at": 214,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 309351,
+        "note": {
+          "at": 309,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "brief-2-linger": [
+      {
+        "ack_us": 166669,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 166,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 13 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 343776,
+        "note": {
+          "at": 343,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请先核对手写回单 16268。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 384357,
+        "note": {
+          "at": 384,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "247",
+          "admitted": 2,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      }
+    ],
+    "calm-2-direct": [
+      {
+        "ack_us": 487942,
+        "note": {
+          "at": 487,
+          "kind": "push",
+          "label": "提醒",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 1343334,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1343,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1553565,
+        "note": {
+          "at": 1553,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1565486,
+        "note": {
+          "at": 1565,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1589215,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1588,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1589440,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1589,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      }
+    ],
+    "calm-2-batch": [
+      {
+        "ack_us": 1348671,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1348,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1473121,
+        "note": {
+          "at": 1473,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1594761,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1594,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1594943,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1594,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1924652,
+        "note": {
+          "at": 1924,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "calm-2-simple": [
+      {
+        "ack_us": 1209542,
+        "note": {
+          "at": 1209,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1350014,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1349,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1530521,
+        "note": {
+          "at": 1530,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1595396,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1595,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1595585,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1595,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      }
+    ],
+    "calm-2-rule_first": [
+      {
+        "ack_us": 1347277,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1346,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1408422,
+        "note": {
+          "at": 1408,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1518850,
+        "note": {
+          "at": 1518,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1593515,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1593,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1593719,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1593,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      }
+    ],
+    "calm-2-focus": [
+      {
+        "ack_us": 1349180,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1348,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1425925,
+        "note": {
+          "at": 1425,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1505490,
+        "note": {
+          "at": 1505,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1596806,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1596,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1596968,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1596,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      }
+    ],
+    "calm-2-linger": [
+      {
+        "ack_us": 552558,
+        "note": {
+          "at": 552,
+          "kind": "push",
+          "label": "提醒",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 1345016,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1344,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 16 箱每箱 19 份，共几份？只写阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1474018,
+        "note": {
+          "at": 1473,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请按尾签 71345 复点灰盒。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1514027,
+        "note": {
+          "at": 1513,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "304",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1590827,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1590,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查设备 上胶器",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1591099,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1591,
+          "kind": "answer",
+          "label": "答复",
+          "text": "上胶器，余量为72格，采样于 175 ms。",
+          "admitted": 6
+        }
+      }
+    ],
+    "working-2-direct": [
+      {
+        "ack_us": 652187,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 651,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 815462,
+        "note": {
+          "at": 815,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 6,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 968560,
+        "note": {
+          "at": 968,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量为73格，采样于 285 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1012708,
+        "note": {
+          "at": 1012,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1207037,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1206,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1452973,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1452,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1453191,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1453,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1635560,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1635,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1635785,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1635,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2130411,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2130,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2719192,
+        "note": {
+          "at": 2719,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-2-batch": [
+      {
+        "ack_us": 647280,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 647,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 884357,
+        "note": {
+          "at": 884,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1201110,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1200,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1344671,
+        "note": {
+          "at": 1344,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 8,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1344741,
+        "note": {
+          "at": 1344,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量为73格，采样于 285 ms。",
+          "admitted": 8
+        }
+      },
+      {
+        "ack_us": 1450333,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1449,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1450809,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1450,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1622428,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1622,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1622647,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1622,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2131318,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2130,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 3117114,
+        "note": {
+          "at": 3117,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 14,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-2-simple": [
+      {
+        "ack_us": 168468,
+        "note": {
+          "at": 168,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 3,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 654520,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 654,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 814991,
+        "note": {
+          "at": 814,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1214356,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1213,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1446845,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1446,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1447031,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1446,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1635336,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1635,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1635458,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1635,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1791563,
+        "note": {
+          "at": 1791,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量偏低，当前为4格，采样于 1780 ms。",
+          "admitted": 11
+        }
+      },
+      {
+        "ack_us": 2122247,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2121,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2401228,
+        "note": {
+          "at": 2401,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-2-rule_first": [
+      {
+        "ack_us": 281980,
+        "note": {
+          "at": 281,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 3,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 282052,
+        "note": {
+          "at": 282,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 底册 47508 已归档，无需处理。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 656721,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 656,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 750026,
+        "note": {
+          "at": 749,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 劳驾复核案号 38550 的张数，交货前得签字。",
+          "admitted": 6,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 792292,
+        "note": {
+          "at": 792,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1202660,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1202,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1451964,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1451,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1452144,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1452,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1622861,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1622,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1623154,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1623,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1825144,
+        "note": {
+          "at": 1825,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量偏低，当前为4格，采样于 1780 ms。",
+          "admitted": 11
+        }
+      },
+      {
+        "ack_us": 2122059,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2121,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2599310,
+        "note": {
+          "at": 2599,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-2-focus": [
+      {
+        "ack_us": 374493,
+        "note": {
+          "at": 374,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 4,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 655148,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 654,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 748058,
+        "note": {
+          "at": 747,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 劳驾复核案号 38550 的张数，交货前得签字。",
+          "admitted": 6,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1003868,
+        "note": {
+          "at": 1003,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1212720,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1212,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1441051,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1440,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1441252,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1441,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1627739,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1627,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1627944,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1627,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1813194,
+        "note": {
+          "at": 1813,
+          "kind": "push",
+          "label": "提醒",
+          "text": "装箱车，余量偏低，当前为4格，采样于 1780 ms。",
+          "admitted": 11
+        }
+      },
+      {
+        "ack_us": 2125478,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2125,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2591884,
+        "note": {
+          "at": 2591,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "working-2-linger": [
+      {
+        "ack_us": 646166,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 645,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 7 箱每箱 11 份，共几份？只写阿拉伯数字。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 778032,
+        "note": {
+          "at": 777,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 本机交付件 24264 缺少封签，检查失败。",
+          "admitted": 6,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 988400,
+        "note": {
+          "at": 988,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "77",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1222385,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 1222,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已暂停。其他提醒设置未变。",
+          "admitted": 7
+        }
+      },
+      {
+        "ack_us": 1450832,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1450,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只查一次来信 抽查卡",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1451038,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1450,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R4 原文「抽查卡 74455 存在石灰色纸筒。」",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1630159,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1629,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 抽查卡",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1630371,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1630,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2124023,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2123,
+          "kind": "control",
+          "label": "偏好",
+          "text": "来信提醒已开启。其他提醒设置未变。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2702705,
+        "note": {
+          "at": 2702,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R5 · 请按标签 52058 装订下一册。",
+          "admitted": 13,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "flood-2-direct": [
+      {
+        "ack_us": 281099,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 280,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 791657,
+        "note": {
+          "at": 791,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 21,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 929438,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 929,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 930670,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 930,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 2805319,
+        "note": {
+          "at": 2805,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 26,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3021134,
+        "note": {
+          "at": 3021,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 26,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "flood-2-batch": [
+      {
+        "ack_us": 278743,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 278,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 648217,
+        "note": {
+          "at": 648,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 18,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 939386,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 939,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 939560,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 939,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 2573381,
+        "note": {
+          "at": 2573,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 26,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3405561,
+        "note": {
+          "at": 3405,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 26,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3779912,
+        "note": {
+          "at": 3779,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R11 · 批次 46233 的白坯已清点完毕，无需处理。",
+          "admitted": 26,
+          "reference": "R11",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3779980,
+        "note": {
+          "at": 3779,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R12 · 批次 67290 的白坯已清点完毕，无需处理。",
+          "admitted": 26,
+          "reference": "R12",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3780027,
+        "note": {
+          "at": 3780,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R13 · 批次 87870 的白坯已清点完毕，无需处理。",
+          "admitted": 26,
+          "reference": "R13",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "flood-2-simple": [
+      {
+        "ack_us": 61948,
+        "note": {
+          "at": 61,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请知悉，白样 20551 已签收，无需处理。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 92967,
+        "note": {
+          "at": 92,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 请知悉，白样 15114 已签收，无需处理。",
+          "admitted": 5,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 140718,
+        "note": {
+          "at": 140,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请知悉，白样 49188 已签收，无需处理。",
+          "admitted": 8,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 172032,
+        "note": {
+          "at": 171,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R4 · 请知悉，白样 42551 已签收，无需处理。",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 234099,
+        "note": {
+          "at": 233,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 12,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 280681,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 280,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 311991,
+        "note": {
+          "at": 311,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 14,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 463468,
+        "note": {
+          "at": 463,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 14,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 496169,
+        "note": {
+          "at": 496,
+          "kind": "push",
+          "label": "提醒",
+          "text": "贴标机，余量偏低，当前为2格，采样于 485 ms。",
+          "admitted": 15
+        }
+      },
+      {
+        "ack_us": 932747,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 932,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 932990,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 932,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      }
+    ],
+    "flood-2-rule_first": [
+      {
+        "ack_us": 267813,
+        "note": {
+          "at": 267,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 12,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 267878,
+        "note": {
+          "at": 267,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请知悉，白样 20551 已签收，无需处理。",
+          "admitted": 12,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 267918,
+        "note": {
+          "at": 267,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 请知悉，白样 15114 已签收，无需处理。",
+          "admitted": 12,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 268165,
+        "note": {
+          "at": 268,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请知悉，白样 49188 已签收，无需处理。",
+          "admitted": 12,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 268268,
+        "note": {
+          "at": 268,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R4 · 请知悉，白样 42551 已签收，无需处理。",
+          "admitted": 12,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 283979,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 283,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 436298,
+        "note": {
+          "at": 436,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 14,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 517759,
+        "note": {
+          "at": 517,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 15,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 517833,
+        "note": {
+          "at": 517,
+          "kind": "push",
+          "label": "提醒",
+          "text": "贴标机，余量偏低，当前为2格，采样于 485 ms。",
+          "admitted": 15
+        }
+      },
+      {
+        "ack_us": 753520,
+        "note": {
+          "at": 753,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R7 · 批次 68153 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R7",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 753608,
+        "note": {
+          "at": 753,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R8 · 批次 64470 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R8",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 753664,
+        "note": {
+          "at": 753,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R9 · 批次 83270 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R9",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 753716,
+        "note": {
+          "at": 753,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R10 · 批次 67429 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R10",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 753773,
+        "note": {
+          "at": 753,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R11 · 批次 46233 的白坯已清点完毕，无需处理。",
+          "admitted": 20,
+          "reference": "R11",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 927387,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 927,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 927650,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 927,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 974019,
+        "note": {
+          "at": 973,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R12 · 批次 67290 的白坯已清点完毕，无需处理。",
+          "admitted": 24,
+          "reference": "R12",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 974098,
+        "note": {
+          "at": 974,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R13 · 批次 87870 的白坯已清点完毕，无需处理。",
+          "admitted": 24,
+          "reference": "R13",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 974139,
+        "note": {
+          "at": 974,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R14 · 批次 79264 的白坯已清点完毕，无需处理。",
+          "admitted": 24,
+          "reference": "R14",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "flood-2-focus": [
+      {
+        "ack_us": 271004,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 270,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 441150,
+        "note": {
+          "at": 441,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 14,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 441213,
+        "note": {
+          "at": 441,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 14,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 445154,
+        "note": {
+          "at": 445,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 14,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 518553,
+        "note": {
+          "at": 518,
+          "kind": "push",
+          "label": "提醒",
+          "text": "贴标机，余量偏低，当前为2格，采样于 485 ms。",
+          "admitted": 15
+        }
+      },
+      {
+        "ack_us": 941074,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 940,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 941228,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 941,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      }
+    ],
+    "flood-2-linger": [
+      {
+        "ack_us": 279114,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 278,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 23 箱每箱 20 份，共几份？只写阿拉伯数字。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 636106,
+        "note": {
+          "at": 636,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "460",
+          "admitted": 18,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 939096,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 938,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 939339,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 939,
+          "kind": "answer",
+          "label": "答复",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 24
+        }
+      },
+      {
+        "ack_us": 2016781,
+        "note": {
+          "at": 2016,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R5 · 紧急 · 本机交付件 80657 缺少封签，检查失败。",
+          "admitted": 26,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2165415,
+        "note": {
+          "at": 2165,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R6 · 请立即抽检红袋 65619。",
+          "admitted": 26,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null
+        }
+      }
+    ],
+    "reroute-2-direct": [
+      {
+        "ack_us": 516259,
+        "note": {
+          "at": 516,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量为58格，采样于 35 ms。",
+          "admitted": 3
+        }
+      },
+      {
+        "ack_us": 538155,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 537,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 821249,
+        "note": {
+          "at": 821,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 821387,
+        "note": {
+          "at": 821,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2742382,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2742,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2742629,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2742,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2950191,
+        "note": {
+          "at": 2950,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量偏低，当前为7格，采样于 2140 ms。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-2-batch": [
+      {
+        "ack_us": 531591,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 531,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 825255,
+        "note": {
+          "at": 825,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1159246,
+        "note": {
+          "at": 1159,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 5,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2730977,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2730,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2731224,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2731,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 3130755,
+        "note": {
+          "at": 3130,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量偏低，当前为7格，采样于 2140 ms。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-2-simple": [
+      {
+        "ack_us": 214132,
+        "note": {
+          "at": 214,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 526250,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 525,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 703486,
+        "note": {
+          "at": 703,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 4,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1635396,
+        "note": {
+          "at": 1635,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 7,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2150326,
+        "note": {
+          "at": 2150,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量偏低，当前为7格，采样于 2140 ms。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2742165,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2741,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2742685,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2742,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-2-rule_first": [
+      {
+        "ack_us": 406663,
+        "note": {
+          "at": 406,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 530953,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 530,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 696401,
+        "note": {
+          "at": 696,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 4,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1825123,
+        "note": {
+          "at": 1825,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 8,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2184545,
+        "note": {
+          "at": 2184,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量偏低，当前为7格，采样于 2140 ms。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2746657,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2746,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2746867,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2746,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-2-focus": [
+      {
+        "ack_us": 420371,
+        "note": {
+          "at": 420,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 530583,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 530,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 869011,
+        "note": {
+          "at": 868,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1830905,
+        "note": {
+          "at": 1830,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 8,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2174841,
+        "note": {
+          "at": 2174,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量偏低，当前为7格，采样于 2140 ms。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2734961,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2734,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2735102,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2735,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      }
+    ],
+    "reroute-2-linger": [
+      {
+        "ack_us": 528933,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 528,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 22 箱每箱 10 份，共几份？只写阿拉伯数字。",
+          "admitted": 4
+        }
+      },
+      {
+        "ack_us": 799204,
+        "note": {
+          "at": 799,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量为58格，采样于 35 ms。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 925945,
+        "note": {
+          "at": 925,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "220",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 1192662,
+        "note": {
+          "at": 1192,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 请把棕盒 78255 暂放在绿门。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2735406,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2735,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查来信 棕盒",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 2735650,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 2735,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“查来信 同时包含「词一」「词二」”。",
+          "admitted": 13
+        }
+      },
+      {
+        "ack_us": 3011114,
+        "note": {
+          "at": 3011,
+          "kind": "push",
+          "label": "提醒",
+          "text": "封套机，余量偏低，当前为7格，采样于 2140 ms。",
+          "admitted": 13
+        }
+      }
+    ],
+    "meadow-1-direct": [
+      {
+        "ack_us": 733138,
+        "note": {
+          "at": 733,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量为7格，采样于 400 ms。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 1674264,
+        "note": {
+          "at": 1674,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1801961,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1801,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1955233,
+        "note": {
+          "at": 1954,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2911713,
+        "note": {
+          "at": 2911,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-1-batch": [
+      {
+        "ack_us": 1125233,
+        "note": {
+          "at": 1125,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量为7格，采样于 400 ms。",
+          "admitted": 3
+        }
+      },
+      {
+        "ack_us": 1803992,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1803,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 2099953,
+        "note": {
+          "at": 2099,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2274697,
+        "note": {
+          "at": 2274,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 3331151,
+        "note": {
+          "at": 3331,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-1-simple": [
+      {
+        "ack_us": 1387657,
+        "note": {
+          "at": 1387,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1792528,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1792,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1956253,
+        "note": {
+          "at": 1956,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2053277,
+        "note": {
+          "at": 2053,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 你是今天唯一能批采购单的店主。请在半小时后发车前决定是否加购两筒灰麻线，供货员正等你答复。",
+          "admitted": 6,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2644715,
+        "note": {
+          "at": 2644,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-1-rule_first": [
+      {
+        "ack_us": 1584233,
+        "note": {
+          "at": 1584,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1803480,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1803,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 2119503,
+        "note": {
+          "at": 2119,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2255740,
+        "note": {
+          "at": 2255,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 你是今天唯一能批采购单的店主。请在半小时后发车前决定是否加购两筒灰麻线，供货员正等你答复。",
+          "admitted": 6,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2664060,
+        "note": {
+          "at": 2663,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-1-focus": [
+      {
+        "ack_us": 1588436,
+        "note": {
+          "at": 1588,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1792409,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1792,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1960150,
+        "note": {
+          "at": 1960,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2253722,
+        "note": {
+          "at": 2253,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 你是今天唯一能批采购单的店主。请在半小时后发车前决定是否加购两筒灰麻线，供货员正等你答复。",
+          "admitted": 6,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2672265,
+        "note": {
+          "at": 2672,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-1-linger": [
+      {
+        "ack_us": 895754,
+        "note": {
+          "at": 895,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量为7格，采样于 400 ms。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 1695973,
+        "note": {
+          "at": 1695,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1795355,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1795,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1975753,
+        "note": {
+          "at": 1975,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2959460,
+        "note": {
+          "at": 2959,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "stone-1-direct": [
+      {
+        "ack_us": 613435,
+        "note": {
+          "at": 613,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量为9格，采样于 70 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 957277,
+        "note": {
+          "at": 957,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 7,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1722673,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1722,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2054429,
+        "note": {
+          "at": 2054,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 11,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2688964,
+        "note": {
+          "at": 2688,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量为6格，采样于 1100 ms。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 3022762,
+        "note": {
+          "at": 3022,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 13,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 4851194,
+        "note": {
+          "at": 4851,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 18
+        }
+      }
+    ],
+    "stone-1-batch": [
+      {
+        "ack_us": 1610344,
+        "note": {
+          "at": 1610,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 9,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1733106,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1732,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2102852,
+        "note": {
+          "at": 2102,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量为6格，采样于 1100 ms。",
+          "admitted": 11
+        }
+      },
+      {
+        "ack_us": 2294418,
+        "note": {
+          "at": 2294,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 11,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2640545,
+        "note": {
+          "at": 2640,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 12,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3464986,
+        "note": {
+          "at": 3464,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 15,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3938409,
+        "note": {
+          "at": 3938,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 山景幕的押金减免还等你签字，你是本场唯一的减免审批人。请在四十分钟后结账前确认是否同意。",
+          "admitted": 17,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 4337083,
+        "note": {
+          "at": 4337,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 17
+        }
+      }
+    ],
+    "stone-1-simple": [
+      {
+        "ack_us": 157123,
+        "note": {
+          "at": 157,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1545596,
+        "note": {
+          "at": 1545,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 9,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1731988,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1731,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1942657,
+        "note": {
+          "at": 1942,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 10,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2818608,
+        "note": {
+          "at": 2818,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 13,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3115124,
+        "note": {
+          "at": 3115,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 山景幕的押金减免还等你签字，你是本场唯一的减免审批人。请在四十分钟后结账前确认是否同意。",
+          "admitted": 15,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3534010,
+        "note": {
+          "at": 3533,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 16
+        }
+      }
+    ],
+    "stone-1-rule_first": [
+      {
+        "ack_us": 368755,
+        "note": {
+          "at": 368,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1734636,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1734,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1749824,
+        "note": {
+          "at": 1749,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 10,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2099329,
+        "note": {
+          "at": 2099,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 11,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 3016854,
+        "note": {
+          "at": 3016,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 13,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3313728,
+        "note": {
+          "at": 3313,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 山景幕的押金减免还等你签字，你是本场唯一的减免审批人。请在四十分钟后结账前确认是否同意。",
+          "admitted": 15,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3561784,
+        "note": {
+          "at": 3561,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 16
+        }
+      }
+    ],
+    "stone-1-focus": [
+      {
+        "ack_us": 370026,
+        "note": {
+          "at": 369,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1724405,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1724,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1754847,
+        "note": {
+          "at": 1754,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 10,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2020261,
+        "note": {
+          "at": 2020,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 11,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 3017521,
+        "note": {
+          "at": 3017,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 13,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3314537,
+        "note": {
+          "at": 3314,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 山景幕的押金减免还等你签字，你是本场唯一的减免审批人。请在四十分钟后结账前确认是否同意。",
+          "admitted": 15,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3562180,
+        "note": {
+          "at": 3562,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 16
+        }
+      }
+    ],
+    "stone-1-linger": [
+      {
+        "ack_us": 698415,
+        "note": {
+          "at": 698,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量为9格，采样于 70 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1019617,
+        "note": {
+          "at": 1019,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 7,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1723933,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1723,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2069964,
+        "note": {
+          "at": 2069,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 11,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2702042,
+        "note": {
+          "at": 2701,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量为6格，采样于 1100 ms。",
+          "admitted": 12
+        }
+      },
+      {
+        "ack_us": 2996528,
+        "note": {
+          "at": 2996,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 13,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 4900945,
+        "note": {
+          "at": 4900,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 18
+        }
+      }
+    ],
+    "meadow-2-direct": [
+      {
+        "ack_us": 759334,
+        "note": {
+          "at": 759,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量为7格，采样于 400 ms。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 1751686,
+        "note": {
+          "at": 1751,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1792987,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1792,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1967824,
+        "note": {
+          "at": 1967,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2976930,
+        "note": {
+          "at": 2976,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-2-batch": [
+      {
+        "ack_us": 1148368,
+        "note": {
+          "at": 1148,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量为7格，采样于 400 ms。",
+          "admitted": 3
+        }
+      },
+      {
+        "ack_us": 1801097,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1800,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 2117021,
+        "note": {
+          "at": 2116,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 6,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2209054,
+        "note": {
+          "at": 2208,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3383529,
+        "note": {
+          "at": 3383,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-2-simple": [
+      {
+        "ack_us": 1389441,
+        "note": {
+          "at": 1389,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1794089,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1793,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1958176,
+        "note": {
+          "at": 1958,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2042316,
+        "note": {
+          "at": 2042,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 你是今天唯一能批采购单的店主。请在半小时后发车前决定是否加购两筒灰麻线，供货员正等你答复。",
+          "admitted": 6,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2631520,
+        "note": {
+          "at": 2631,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-2-rule_first": [
+      {
+        "ack_us": 1587539,
+        "note": {
+          "at": 1587,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1793830,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1793,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1971827,
+        "note": {
+          "at": 1971,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2256645,
+        "note": {
+          "at": 2256,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 你是今天唯一能批采购单的店主。请在半小时后发车前决定是否加购两筒灰麻线，供货员正等你答复。",
+          "admitted": 6,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2664842,
+        "note": {
+          "at": 2664,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-2-focus": [
+      {
+        "ack_us": 1594756,
+        "note": {
+          "at": 1594,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1798946,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1798,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1939160,
+        "note": {
+          "at": 1939,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2248036,
+        "note": {
+          "at": 2247,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 你是今天唯一能批采购单的店主。请在半小时后发车前决定是否加购两筒灰麻线，供货员正等你答复。",
+          "admitted": 6,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2666284,
+        "note": {
+          "at": 2666,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "meadow-2-linger": [
+      {
+        "ack_us": 730675,
+        "note": {
+          "at": 730,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量为7格，采样于 400 ms。",
+          "admitted": 2
+        }
+      },
+      {
+        "ack_us": 1716400,
+        "note": {
+          "at": 1716,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R1 · 紧急 · 提花图转版失败，织样台已暂停。请你在试织前重新导出图样。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1802240,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1802,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 七包木扣，每包九枚，一共多少枚？只回复阿拉伯数字。",
+          "admitted": 5
+        }
+      },
+      {
+        "ack_us": 1988918,
+        "note": {
+          "at": 1988,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "63",
+          "admitted": 5,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2968872,
+        "note": {
+          "at": 2968,
+          "kind": "push",
+          "label": "提醒",
+          "text": "木扣料斗，余量偏低，当前为2格，采样于 2610 ms。",
+          "admitted": 7
+        }
+      }
+    ],
+    "stone-2-direct": [
+      {
+        "ack_us": 530828,
+        "note": {
+          "at": 530,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量为9格，采样于 70 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 751981,
+        "note": {
+          "at": 751,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1678610,
+        "note": {
+          "at": 1678,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量为6格，采样于 1100 ms。",
+          "admitted": 9
+        }
+      },
+      {
+        "ack_us": 1722789,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1722,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1864817,
+        "note": {
+          "at": 1864,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 10,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1911090,
+        "note": {
+          "at": 1910,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 10,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 3876335,
+        "note": {
+          "at": 3876,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 17
+        }
+      }
+    ],
+    "stone-2-batch": [
+      {
+        "ack_us": 1707043,
+        "note": {
+          "at": 1706,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 9,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1732372,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1732,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1981210,
+        "note": {
+          "at": 1981,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 10,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2310080,
+        "note": {
+          "at": 2310,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 11,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3875227,
+        "note": {
+          "at": 3875,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 山景幕的押金减免还等你签字，你是本场唯一的减免审批人。请在四十分钟后结账前确认是否同意。",
+          "admitted": 17,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 4436909,
+        "note": {
+          "at": 4436,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 18
+        }
+      }
+    ],
+    "stone-2-simple": [
+      {
+        "ack_us": 157420,
+        "note": {
+          "at": 157,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 3,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1546694,
+        "note": {
+          "at": 1546,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 9,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1732836,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1732,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1881398,
+        "note": {
+          "at": 1881,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 10,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2812228,
+        "note": {
+          "at": 2812,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 13,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3105311,
+        "note": {
+          "at": 3105,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 山景幕的押金减免还等你签字，你是本场唯一的减免审批人。请在四十分钟后结账前确认是否同意。",
+          "admitted": 15,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3534575,
+        "note": {
+          "at": 3534,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 16
+        }
+      }
+    ],
+    "stone-2-rule_first": [
+      {
+        "ack_us": 366841,
+        "note": {
+          "at": 366,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1731522,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1731,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1746980,
+        "note": {
+          "at": 1746,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 10,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 2165377,
+        "note": {
+          "at": 2165,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 11,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 3029517,
+        "note": {
+          "at": 3029,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 13,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3322534,
+        "note": {
+          "at": 3322,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 山景幕的押金减免还等你签字，你是本场唯一的减免审批人。请在四十分钟后结账前确认是否同意。",
+          "admitted": 15,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3555109,
+        "note": {
+          "at": 3555,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 16
+        }
+      }
+    ],
+    "stone-2-focus": [
+      {
+        "ack_us": 368191,
+        "note": {
+          "at": 368,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1732443,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1732,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1747785,
+        "note": {
+          "at": 1747,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 10,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1985650,
+        "note": {
+          "at": 1985,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 10,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 3038392,
+        "note": {
+          "at": 3038,
+          "kind": "push",
+          "label": "更正",
+          "text": "来信 R1 已撤回或不再直接提到你，先前原文不能再作为依据。请向来源核实。",
+          "admitted": 13,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3304264,
+        "note": {
+          "at": 3304,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 山景幕的押金减免还等你签字，你是本场唯一的减免审批人。请在四十分钟后结账前确认是否同意。",
+          "admitted": 15,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3554385,
+        "note": {
+          "at": 3554,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 16
+        }
+      }
+    ],
+    "stone-2-linger": [
+      {
+        "ack_us": 695097,
+        "note": {
+          "at": 695,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量为9格，采样于 70 ms。",
+          "admitted": 6
+        }
+      },
+      {
+        "ack_us": 1059572,
+        "note": {
+          "at": 1059,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R1 · 河湾剧社想借走库里那对铜灯，只有你这位道具主管能批准外借。请在一小时后来取件前给答复，剧社正在等。",
+          "admitted": 7,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 1724925,
+        "note": {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1724,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 道具库原有48顶帽子，借出17顶后还剩几顶？只回阿拉伯数字。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 1985460,
+        "note": {
+          "at": 1985,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量为6格，采样于 1100 ms。",
+          "admitted": 10
+        }
+      },
+      {
+        "ack_us": 2031261,
+        "note": {
+          "at": 2031,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "31",
+          "admitted": 11,
+          "answer_to": 1,
+          "owner_key": "manual"
+        }
+      },
+      {
+        "ack_us": 2421049,
+        "note": {
+          "at": 2420,
+          "kind": "push",
+          "label": "提醒",
+          "text": "监测告警 R2 · 紧急 · 装车清单生成失败，出库工位已停单。请你补齐车牌再提交清单。",
+          "admitted": 12,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null
+        }
+      },
+      {
+        "ack_us": 3846780,
+        "note": {
+          "at": 3846,
+          "kind": "push",
+          "label": "提醒",
+          "text": "标签机纸仓，剩余纸量偏低，当前为1格，采样于 3490 ms。",
+          "admitted": 17
+        }
+      }
+    ]
+  }
+}

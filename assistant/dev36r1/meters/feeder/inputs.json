@@ -1,0 +1,16 @@
+{
+  "format": "device-sample/1",
+  "bindings": {
+    "feed": {"name":"喂食器","field":"余粮","unit":"克","max":500,"low":25,"ttl_ms":100}
+  },
+  "cases": {
+    "feeder": {"end_ms":160,"events":[
+      [0,"open","feed",1],
+      [20,"sample","feed",1,1,10,18],
+      [60,"sample","feed",1,2,55,501],
+      [70,"sample","feed",1,3,75,64],
+      [109,"ask","查设备 喂食器"],
+      [110,"ask","查设备 喂食器"]
+    ]}
+  }
+}

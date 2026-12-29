@@ -1,0 +1,10 @@
+{"at":0,"generation":1,"key":"rec","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":0,"value":null}
+{"at":5,"issued":5,"key":"manual","seq":2,"source":"control","value":"只提醒设备异常"}
+{"at":10,"issued":10,"key":"manual","seq":3,"source":"control","value":"接下来1秒暂停所有提醒"}
+{"at":30,"generation":1,"key":"rec","operation":"sample","sample_ms":30,"seq":1,"source":"device","submitted":30,"value":3}
+{"at":90,"issued":90,"key":"manual","seq":5,"source":"chat","value":"主录音机现在还剩多少？"}
+{"at":160,"issued":160,"key":"manual","seq":6,"source":"control","value":"解除临时暂停"}
+{"at":200,"generation":1,"key":"rec","operation":"sample","sample_ms":200,"seq":2,"source":"device","submitted":200,"value":3}
+{"at":280,"generation":1,"key":"rec","operation":"sample","sample_ms":280,"seq":3,"source":"device","submitted":280,"value":12}
+{"at":360,"generation":1,"key":"rec","operation":"sample","sample_ms":360,"seq":4,"source":"device","submitted":360,"value":3}
+{"at":430,"issued":430,"key":"manual","seq":10,"source":"chat","value":"主录音机现在还剩多少？"}

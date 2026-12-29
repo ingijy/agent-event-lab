@@ -1,0 +1,65 @@
+{
+  "person": "lead",
+  "feeds": {
+    "build": {
+      "columns": {
+        "version": "n",
+        "text": "body"
+      }
+    },
+    "other": {
+      "columns": {
+        "version": "n",
+        "text": "body"
+      }
+    }
+  },
+  "watches": {},
+  "lead_ms": 0,
+  "batches": [
+    [
+      {
+        "source": "other",
+        "key": "same",
+        "row": {
+          "n": 1,
+          "body": "彩页签印已退到旧系统。"
+        }
+      }
+    ],
+    [
+      {
+        "source": "build",
+        "key": "same",
+        "row": {
+          "n": 1,
+          "body": "彩页签印已出样，十四点前可核对。"
+        }
+      }
+    ],
+    [
+      {
+        "source": "build",
+        "key": "same",
+        "row": {
+          "n": 2,
+          "body": "这份任务取消了。"
+        }
+      }
+    ],
+    [
+      {
+        "source": "build",
+        "key": "new",
+        "row": {
+          "n": 1,
+          "body": "彩页签印已改明早九点。"
+        }
+      }
+    ]
+  ],
+  "labels": {
+    "build": "构建流",
+    "other": "其他流"
+  }
+}
