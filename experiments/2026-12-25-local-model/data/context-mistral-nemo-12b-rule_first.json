@@ -1,0 +1,84 @@
+{
+  "status": "ok",
+  "wall_ms": 3070.0,
+  "notifications": [
+    {
+      "at": 390,
+      "key": "urgent",
+      "text": "@我 样机演示提前，请到场",
+      "display": "@我 样机演示提前，请到场",
+      "route": "rule_window"
+    }
+  ],
+  "chats": [
+    {
+      "at": 190,
+      "wait": 13,
+      "first": 169,
+      "done": 247,
+      "question": "有新消息吗？",
+      "answer": "没有新消息。",
+      "substituted": false,
+      "at_start": "地点尚未确认。未收到探头数据。"
+    }
+  ],
+  "calls": [
+    {
+      "kind": "chat",
+      "ready": 190,
+      "start": 203,
+      "end": 437,
+      "bytes": 196,
+      "usage": [
+        65,
+        6
+      ],
+      "items": 1
+    },
+    {
+      "kind": "digest",
+      "ready": 2015,
+      "start": 2015,
+      "end": 3062,
+      "bytes": 484,
+      "usage": [
+        244,
+        55
+      ],
+      "items": 8
+    }
+  ],
+  "invalid": 0,
+  "raw": [
+    {
+      "kind": "chat",
+      "ready": 190,
+      "prompt_bytes": 196,
+      "messages_bytes": 196,
+      "card_count": 0,
+      "event_count": 1,
+      "text": "没有新消息。",
+      "usage": [
+        65,
+        6
+      ],
+      "first_ms": 156,
+      "wall_ms": 234.7
+    },
+    {
+      "kind": "digest",
+      "ready": 2015,
+      "prompt_bytes": 484,
+      "messages_bytes": 484,
+      "card_count": 0,
+      "event_count": 8,
+      "text": "这是一个群聊样本，包含8条消息，每条消息都以\"group\"开头，后跟消息ID和发送时间，内容为\"展台进度\"加上连续的数字。",
+      "usage": [
+        244,
+        55
+      ],
+      "first_ms": 219,
+      "wall_ms": 1047.9
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>谁在占用模型？ · 单槽时序实验</title>
+<style>
+:root {--ink:#142d36;--sub:#51666b;--paper:#f5f5ef;--card:#fffefa;--line:#d5ded8;--accent:#006855;
+ --deep:#10333c;--mint:#7de0b8;--amber:#fbb261;--blue:#8fb8ef;--num:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.65 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif}
+main{width:min(1090px,92%);margin:auto;padding:0 0 44px}
+button,select,input{font:inherit}button,summary,select,input[type=range]{cursor:pointer}
+button,select{color:inherit;background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:14px;font-weight:600}
+button:hover{background:#e5eee6}button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+:focus-visible{outline:3px solid #f29642;outline-offset:3px}
+strong,b{font-weight:650} h1,h2,h3,p{margin:0}
+h1{font-size:clamp(32px,4vw,50px);letter-spacing:-.035em;line-height:1.25;margin-bottom:9px}
+h2{font-size:clamp(21px,2.6vw,28px);line-height:1.4;letter-spacing:-.02em}
+p{color:var(--sub)}small,.meta,.minor{font-size:13px;color:var(--sub)}.mono,time,.value{font-family:var(--num);font-variant-numeric:tabular-nums}
+.head,.flex,.switch,.legend,.line,.split,.title{display:flex;align-items:center;gap:10px}
+.head,.split,.title{justify-content:space-between}.head{padding:19px 0;border-bottom:1px solid var(--line);font-size:13px}
+.brand{font-weight:700;letter-spacing:.02em}.brand svg{width:32px;height:30px}.head .mono{color:var(--accent);font-size:12px;letter-spacing:.06em}
+.intro{margin:32px 0 25px}.intro p{max-width:750px;line-height:1.7}
+.switch{gap:5px;flex-wrap:wrap}.switch button{min-width:83px}
+.title{flex-wrap:wrap;margin:12px 0 16px}.section{margin-top:36px}.eyebrow{font:600 12px var(--num);color:var(--accent);letter-spacing:.05em;margin-bottom:7px}
+.label{color:var(--sub);font-size:14px;margin-right:6px}
+.chart{background:var(--deep);border-radius:18px;padding:24px 30px;color:#fdfffb;box-shadow:0 5px 13px #193e3d0c}
+.chart .minor,.chart p{color:#bfd3d5}.chart p{font-size:14px}
+.headstat{font-size:24px;line-height:1.4;margin:4px 0}.headstat span{font-weight:700;color:var(--mint)}
+.chart .question{font-size:14px;letter-spacing:.01em;color:#bfd3d5}
+.legend{flex-wrap:wrap;font-size:12px;color:#c8dcdf;gap:14px}
+.legend b{display:inline-block;margin-right:6px;width:10px;height:10px;border-radius:2px}.sum{background:var(--blue)}.wait{background:repeating-linear-gradient(125deg,var(--amber) 0px 4px,#d3934d 4px 6px)}.answer{background:var(--mint)}
+.plot{position:relative;margin:27px 0 9px 111px;user-select:none}
+.lane{height:42px;border-top:1px solid #ffffff20;position:relative}
+.lane label{position:absolute;left:-111px;top:10px;color:#c4d7d9;font-size:13px}
+.lane:nth-child(3){margin-top:12px}
+.bar{height:21px;position:absolute;top:10px;border-radius:3px;min-width:2px}
+.tick,.cursor,.arrived{position:absolute;top:-2px;bottom:0;width:1px;background:#ffffff18;pointer-events:none}
+.tick time{position:absolute;top:-22px;font-size:12px;transform:translateX(-50%);color:#a7c4c7}
+.cursor{background:white;z-index:4;box-shadow:0 0 0 2px #ffffff17}
+.cursor:before{content:"";position:absolute;left:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:white}
+.arrived{border-left:1px dashed #e3f5f8aa;background:none;z-index:2}
+.marker{position:absolute;top:14px;width:13px;height:13px;transform:rotate(45deg) translate(-4px,4px);border-radius:2px;background:#edeff2}
+.chart input{accent-color:var(--mint);width:100%;margin:0;min-width:70px}
+.seek{display:grid;grid-template-columns:95px 1fr;gap:7px;align-items:center;margin:17px -7px 18px 0}
+.seek time{font-size:15px}.chart button{border-color:#588186;color:white;padding:6px 11px;font-size:13px}
+.chart button:hover{background:#27525b}
+.now{padding-top:14px;border-top:1px solid #ffffff26;display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.now div{font-size:14px}.now strong{color:var(--mint);margin-right:9px}.jump{flex-wrap:wrap;gap:6px}
+.wrap{flex-wrap:wrap}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.card,.panel{border:1px solid var(--line);border-radius:14px;padding:20px 22px;background:var(--card)}
+.card h3{font-size:17px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;line-height:1.4;margin:14px 0}
+.value{display:block;color:var(--ink);font-size:22px;font-weight:700}.secondary{color:var(--accent)}
+summary{font-size:14px;color:var(--accent);font-weight:600;padding:5px 0}details[open] summary{margin-bottom:6px}
+.quote{overflow-wrap:anywhere;font-size:14px;color:var(--ink);padding-left:13px;border-left:3px solid var(--line);margin:8px 0}
+.note{font-size:14px;color:var(--sub);margin:10px 0}.panel p{font-size:15px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:20px}.step{border-top:1px solid var(--line);padding-top:12px}
+.step b{font-size:15px}.step .mono{font-size:20px;color:var(--accent);display:block;font-weight:650}
+ol{margin:8px 0;padding:0;list-style:none}.line{font-size:14px;padding:5px 0;align-items:baseline}
+.line time{font-size:13px;color:var(--accent);min-width:66px}
+.why{background:#e7efe7;padding:14px 18px;border-radius:9px;margin-top:18px}
+footer{padding-top:16px;border-top:1px solid var(--line);margin-top:30px;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+@media(max-width:740px){
+ main{width:92%}.desk{display:none}.head{padding:12px 0}.intro{margin:24px 0 20px}.intro p{font-size:15px}
+ .chart,.panel,.card{padding:16px}.chart .split,.title{align-items:flex-start;flex-wrap:wrap}
+ .headstat{font-size:20px}.plot{margin:32px 6px 8px 79px}.lane label{left:-80px;font-size:12px}
+ .tick time{font-size:11px}.now,.cards,.steps{grid-template-columns:1fr}.now{gap:4px}
+ .chart .now div,.chart button,.legend,.switch button{font-size:13px}.seek{grid-template-columns:70px 1fr;margin-right:0}
+ .seek time{font-size:13px}.switch button{min-width:0;padding:8px 12px}.value{font-size:20px}.meta{font-size:12px}
+ .brand{font-size:13px}.label{font-size:13px}.kpis small{font-size:12px}.section{margin-top:30px}
+}
+@media(max-width:380px){.kpis{grid-template-columns:repeat(2,1fr)}.legend{gap:7px}.tiny{display:none}}
+.now{margin-top:13px}
+#guard .switch{margin:18px 0 10px}
+.score{display:grid;grid-template-columns:155px minmax(100px,1fr) 100px 110px;gap:18px;font-size:14px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.score .gauge{display:flex;gap:8px;align-items:center}
+.gauge b{display:block;height:14px;background-color:#246e80;border-radius:3px;max-width:calc(100% - 65px)}
+.score:last-child .gauge b{background-color:#be6a30}
+.score small{font:14px var(--num);color:var(--ink)}.score label{font-size:13px;color:var(--sub)}
+.score strong{font-size:14px}
+#guardChoice{width:min(100%,490px);padding:9px 3px}
+@media(max-width:740px){
+ .score{display:grid;grid-template-columns:1fr 1fr;gap:5px}.score .gauge{grid-column:1/-1;grid-row:2}
+ .score strong{grid-column:1/-1}.score .gauge b{height:10px}
+}
+</style>
+</head>
+<body>
+<main>
+<header class="head"><div class="flex brand">
+<svg viewBox="0 0 32 30" fill="none" aria-hidden="true"><rect x="0" y="1" width="30" height="28" rx="7" fill="#10333c"/><path d="M6 10h9m3 0h6M6 15h3m3 0h12M6 20h12m3 0h3" stroke="#7de0b8" stroke-width="2.2" stroke-linecap="round"/></svg>
+Agent Event Lab <span class="desk"> / &nbsp; 课题 5.1</span></div>
+<div class="mono">8B &nbsp;·&nbsp; 1 SLOT<span class="desk"> &nbsp;·&nbsp; LOCAL REPLAY</span></div></header>
+<section class="intro">
+<h1>谁在占用模型？</h1>
+<p>群聊汇总刚开始，你问了一个算式。电脑一次只能运行一个请求。把两次实机回放对齐，看看时间花在了排队还是计算上。</p>
+</section>
+<div class="title">
+ <div class="switch" role="group" aria-label="群聊条数"><span class="label">群聊突发</span>
+ <button data-size="8">8 条</button><button data-size="5000">5,000 条</button></div>
+ <div class="switch" role="group" aria-label="同输入回放配对"><span class="label">同流配对</span>
+ <button data-pair="0">第一组</button><button data-pair="1">第二组</button></div>
+</div>
+<section class="chart" aria-label="实测时间线">
+<div class="split">
+ <div><div id="at" class="question"></div><div id="headline" class="headstat"></div></div>
+ <div class="legend"><span><b class="sum"></b>写摘要</span><span><b class="wait"></b>等模型</span><span><b class="answer"></b>答题</span></div>
+</div>
+<div style="height:15px"></div>
+<div id="plot" class="plot" role="img"></div>
+<div class="seek"><time id="stamp"></time><input id="seek" type="range" min="1900" max="3000" value="2310" step="1" aria-label="在本次实测中定位毫秒"></div>
+<div class="split">
+ <div class="flex jump"><button type="button" id="step0">提问入站</button><button id="step1">B 答完</button><button id="step2">A 答完</button></div>
+ <p class="minor">白虚线标记提问时刻 <span class="tiny"> · 滑动查看过程</span></p>
+</div>
+<div class="now"><div><strong>A</strong><span id="nowA"></span></div><div><strong>B</strong><span id="nowB"></span></div></div>
+</section>
+<p id="pairInfo" class="note"></p>
+<div class="cards" id="cards"></div>
+<p class="note" id="tradeoff"></p>
+<section class="section panel">
+ <div class="eyebrow">01 &nbsp; / &nbsp; INPUT ORDER</div>
+ <div class="title"><h2>读得更快，会少看到什么？</h2><button id="jump">定位到相差 1 毫秒的例子</button></div>
+ <p id="inbox"></p>
+ <div class="steps" id="prefix" style="margin-top:18px"></div>
+ <p class="why" id="explain"></p>
+</section>
+<section class="section panel">
+ <div class="eyebrow">02 &nbsp; / &nbsp; SOURCE TIME</div>
+ <h2>较晚读完的截图，能覆盖新公告吗？</h2>
+ <p class="note">这个窗口展示实际采集轮。五个来源独立投递。系统 OCR 读取一张公开样图，其他来源使用合成脚本。</p>
+ <div class="steps">
+  <div class="step"><b>采集时先后发生了什么</b><ol id="calendar"></ol></div>
+  <div class="step"><b>程序实际发出的提醒</b><ol id="alerts"></ol></div>
+ </div>
+ <p id="caption" class="why"></p>
+</section>
+<section class="section panel" id="guard">
+ <div class="eyebrow">03 &nbsp; / &nbsp; SAME TASKS</div>
+ <h2>如果保留摘要，推迟它有用吗？</h2>
+ <p class="note">另一组实测中，模型仍要写摘要。A 立即排队，F 固定等 350 毫秒。G 看到最近半秒有人提问，就等 700 毫秒，否则不等。三种策略依次运行，使用相同的预定输入，实际入站有少量偏差。</p>
+ <div class="switch" role="group" aria-label="追问与上次提问的关系">
+  <button data-shape="all">全部</button><button data-shape="aligned">刚提问后早到</button><button data-shape="inverse">刚提问后晚到</button>
+ </div>
+ <p id="condition" class="note"></p>
+ <div id="scores" aria-live="polite"></div>
+ <p class="minor">条形越短，前台任务平均越快。P95 表示按时长从小到大排列后，第一个覆盖至少 95% 记录的数值。受阻次数按前台请求入站时模型正在写摘要计。</p>
+ <p id="swing" class="why"></p>
+ <details style="margin-top:14px">
+  <summary>检查某一次的实测数值</summary>
+  <label for="guardChoice" class="minor">方向为脚本的播放顺序。偏移从计划汇总时刻起算。</label><br>
+  <select id="guardChoice"></select><div id="guardRows" style="margin:10px 0"></div>
+  <p id="guardText" class="minor"></p>
+ </details>
+</section>
+<footer>
+<b>如何核对</b>　录制于 2026 年 12 月 25 日。Windows · RTX 5070 Ti Laptop · Ollama 0.24.0 · Llama 3.1 8B Q4_K_M。单槽，非抢占。
+<span id="footer"></span> 时间按进程内交付计，0 毫秒可能只是低于计时分辨率。页面只重放保存的记录，不采集、不联网、不运行模型。<br>
+<details><summary>核对文件和复算命令</summary>
+<div class="mono">python -B -m experiments.analyze_live evidence/live-8b.jsonl --check evidence/live-summary.json</div>
+<div class="mono" id="dataHash"></div>
+<div class="mono">python -B -m experiments.analyze_guard evidence/guard-8b.jsonl --check evidence/guard-summary.json</div>
+<div class="mono" id="guardHash"></div></details>
+</footer>
+</main>
+<script id="records" type="application/json">__MEASURED_TRACES__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("records").textContent);
+const num=n=>n.toLocaleString("zh-CN");
+const ms=n=>n+" ms";
+function node(tag,text,cls=""){
+ const e=document.createElement(tag);
+ if(text!==undefined)e.textContent=text;
+ if(cls)e.className=cls;
+ return e;
+}
+function line(t,text){
+ const li=node("li",undefined,"line");
+ li.append(node("time",ms(t)),node("span",text));return li;
+}
+let size="5000", pair=0, a, b;
+const lo=1900,hi=3000;
+const scale=val=>100*(val-lo)/(hi-lo)+"%";
+function pos(e,start,end){
+ e.style.left=scale(start);
+ if(end!==undefined)e.style.width=(end-start)*100/(hi-lo)+"%";
+ return e;
+}
+function draw(){
+ const plot=$("plot");plot.replaceChildren();
+ plot.setAttribute("aria-label","A 等待 "+ms(a.wait)+"，B 等待 "+ms(b.wait)+"。下方表格列出全部时间。");
+ const lanes=["A　写摘要","A　答题","B　预览","B　答题"].map(label=>{
+   const l=node("div",undefined,"lane");l.append(node("label",label));return l;
+ });
+ plot.append(...lanes);
+ for(let t of [1900,2200,2500,2800,3000]){
+   let tick=pos(node("div",undefined,"tick"),t);
+   tick.append(node("time",t));plot.append(tick);
+ }
+ const bar=(l,cls,start,end)=>lanes[l].append(pos(node("div",undefined,"bar "+cls),start,end));
+ bar(0,"sum",a.digestStart,a.digestAt);
+ lanes[2].append(pos(node("div",undefined,"marker"),b.digestAt));
+ [a,b].forEach((r,i)=>{
+   bar(2*i+1,"wait",r.at,r.at+r.wait);
+   bar(2*i+1,"answer",r.at+r.wait,r.at+r.done);
+ });
+ plot.append(pos(node("div",undefined,"arrived"),a.at));
+ const cur=node("div",undefined,"cursor");cur.id="cursor";plot.append(cur);
+}
+function state(r,t){
+ const diff=t-r.at;
+ if(diff<0){
+  if(r.arm==="A"&&t>=r.digestStart&&t<r.digestAt)return "摘要占用模型，用户还未提问";
+  return t>=r.digestAt?"已展示原文，用户还未提问":"等待群聊窗口结束";
+ }
+ if(diff<r.wait)return (t<r.digestAt&&r.arm==="A"?"摘要未结束，":"")+"已排队 "+ms(diff);
+ if(diff<r.first)return "正在答题，还未返回首段";
+ if(diff<r.done)return "已返回首段，答复尚未结束";
+ return "已回答「"+r.answer+"」，用时 "+ms(r.done);
+}
+function seek(t){
+ $("seek").value=t;$("stamp").textContent=ms(t);$("cursor").style.left=scale(t);
+ $("nowA").textContent=state(a,t);$("nowB").textContent=state(b,t);
+}
+function card(r){
+ const area=node("article",undefined,"card");
+ area.append(node("h3",r.arm==="A"?"A　模型写群聊摘要":"B　直接展示最近原文"));
+ const k=node("div",undefined,"kpis");
+ for(const [label,val] of [["排队 ms",r.wait],["首段 ms",r.first],["完整 ms",r.done],["总 Token",num(r.tokens)]]){
+   const el=node("div");
+   el.append(node("small",label),node("span",val,"value"+(label==="完整 ms"?" secondary":"")));k.append(el);
+ }
+ const detail=node("details");
+ detail.append(node("summary","查看群聊输出与两条答复"),node("p",r.digest,"quote"),
+ node("p",ms(r.at+r.done)+" · 37 + 16　"+r.answer,"quote"),
+ node("p",ms(r.gate.at+r.gate.done)+" · "+r.gate.question+"　"+r.gate.answer,"quote"));
+ area.append(k,detail);return area;
+}
+function renderPrefix(){
+ const q=a.check,u=b.check;
+ $("inbox").textContent="“有新消息吗？”在 "+ms(q.at)+" 入站，来信在 "+ms(q.inbox)+" 入站。来信是第 "+num(q.letter)+" 个输入。";
+ $("prefix").replaceChildren(...[a,b].map(r=>{
+  const s=node("div",undefined,"step"),c=r.check;
+  s.append(node("b",r.arm+"　已处理 "+num(c.total)+" 个输入"),
+   node("span",ms(c.end)+" 交付","mono"),node("p",c.answer,"quote"));return s;
+ }));
+ $("explain").textContent=q.seen!==u.seen?
+   "A 答复时，来信还没有进入系统。B 稍晚答复，已经看到来信。两次最终都有单独的提醒。只按答案里有没有“样机”打分，会错判其中一次。":
+   q.inbox===q.at?"同一毫秒内，来信先进入，提问随后进入。只看时间戳，分不清这两件事的先后。这里还保留了接收次序。":
+   "两次提问都早于来信入站，答复都晚于来信入站。答复使用交付前已处理的状态。点右上按钮可看另一组。";
+}
+function render(){
+ const g=data.groups[size], pairRows=g.pairs[pair];
+ [a,b]=[...pairRows].sort((x,y)=>x.arm.localeCompare(y.arm));
+ for(const e of document.querySelectorAll("[data-size]"))e.setAttribute("aria-pressed",String(e.dataset.size===size));
+ for(const e of document.querySelectorAll("[data-pair]"))e.setAttribute("aria-pressed",String(Number(e.dataset.pair)===pair));
+ $("at").textContent=ms(a.at)+"　收到提问　37 + 16 等于几？";
+ $("headline").replaceChildren("这一次，B 提前 ",node("span",ms(a.done-b.done))," 答完");
+ draw();seek(b.at+b.done);
+ $("pairInfo").textContent="执行顺序 "+pairRows.map(r=>r.arm).join(" → ")+"，沿用同一份 "+num(g.source.ingress.accepted)+" 项入站记录。菱形标记原文预览。耗时从用户请求入站算，Token 包含整轮任务。";
+ $("cards").replaceChildren(card(a),card(b));
+ $("tradeoff").textContent="两种方案都答出 53。A 把 8 条样本交给模型。B 省掉了写摘要的请求，直接展示最近 8 条，另有 "+num(Number(size)-8)+" 条未展示。功能发生了变化，这组数字不能证明同等质量下的加速。";
+ renderPrefix();
+ const c=g.captured;
+ $("calendar").replaceChildren(line(0,"日历样图显示南门"),line(g.gate,"主办方公告改为北门"),
+  line(g.source.image_ms,"较早的日历样图完成 OCR 并入站"),line(c.gate.at+c.gate.done,"再次问路，答复为“"+c.gate.answer+"”"));
+ $("alerts").replaceChildren(...c.deliveries.map(x=>line(x.at,x.text)));
+ $("caption").textContent="采集采用 "+c.arm+"。入口同时待处理最多 "+g.source.ingress.peak+" 项，拒收 "+g.source.ingress.rejected+" 项。公告的来源时间更晚，迟到的截图没有把北门改回南门。";
+}
+document.querySelectorAll("[data-size]").forEach(e=>e.onclick=()=>{size=e.dataset.size;render()});
+document.querySelectorAll("[data-pair]").forEach(e=>e.onclick=()=>{pair=Number(e.dataset.pair);render()});
+$("seek").oninput=e=>seek(Number(e.target.value));
+$("step0").onclick=()=>seek(a.at);
+$("step1").onclick=()=>seek(b.at+b.done);
+$("step2").onclick=()=>seek(a.at+a.done);
+$("jump").onclick=()=>{size="5000";pair=0;render();$("inbox").scrollIntoView({block:"center"})};
+$("footer").textContent="前两节共两次采集、八次回放，含预热 "+data.bill.calls+" 次请求，"+num(data.bill.known)+" Token。第三节另计 "+data.guard.total.calls+" 次请求和 "+num(data.guard.total.known)+" Token，包含一次预热。";
+$("dataHash").textContent="SHA-256　"+data.digest;
+$("guardHash").textContent="SHA-256　"+data.guard.sha256;
+const guard=data.guard;
+function single(){
+ const item=guard.comparisons[Number($("guardChoice").value)];
+ $("guardRows").replaceChildren(...["A","F","G"].map((arm,i)=>{
+   const delivery=item.done[i]===null?"未送达":ms(item.done[i]);
+   const delay=item.digest[i]===null?"未送达":ms(item.digest[i]);
+   return node("p",arm+"　前台 "+delivery+"，摘要 "+delay+"，"+(item.blocked[i]?"入站时模型正写摘要":"没有撞上正在写的摘要")+"。","note");
+ }));
+ $("guardText").textContent="核对模型输入后，前台和摘要的内容都逐项匹配。三次前台原始回答"+(item.same_reply[0]?"一致":"有差别")+"，摘要原文"+(item.same_reply[1]?"一致":"有差别")+"。一致性不代表答案正确。";
+}
+function condition(key){
+ const labels={all:"早到和晚到的组合各一半。前台任务包含算式和主办方通知，两轮重复同一组条件。",aligned:"近期提过问时，新任务早到。近期没有提问时，新任务晚到。",inverse:"近期提过问时，新任务晚到。近期没有提问时，新任务早到。"};
+ const names={A:"A　立即排队",F:"F　固定等待",G:"G　按近期提问等待"};
+ for(const e of document.querySelectorAll("[data-shape]"))e.setAttribute("aria-pressed",String(e.dataset.shape===key));
+ $("condition").textContent=labels[key]+" 前三个到达间隔为 60、280、480 毫秒，后三个为 760、980、1,240 毫秒。";
+ const scores=$("scores");scores.replaceChildren();
+ for(const [arm,label] of Object.entries(names)){
+   const r=guard.arms[arm][key],d=r.done,bar=node("div",undefined,"gauge");
+   const row=node("div",undefined,"score"),length=node("b");
+   length.style.width="calc((100% - 76px) * "+d.mean/800+")";
+   bar.append(length,node("small",ms(Math.round(d.mean))));
+   row.append(node("strong",label),bar,node("label","P95　"+ms(d.p95)),node("label","受阻　"+r.blocked+" / "+r.count));scores.append(row);
+ }
+ const a=guard.arms.A[key],g=guard.arms.G[key],delta=g.done.mean-a.done.mean;
+ $("swing").textContent="与立即排队相比，按近期提问等待让前台平均"+(delta>0?"慢":"快")+"了 "+ms(Math.round(Math.abs(delta)))+"。摘要自身平均耗时从 "+ms(Math.round(a.digest.mean))+" 变成 "+ms(Math.round(g.digest.mean))+"。换一种到达关系，结论可能反转。这里只检验合成负载。";
+ const select=$("guardChoice");select.replaceChildren();
+ guard.comparisons.forEach((x,i)=>{
+   if(key!=="all"&&x.aligned!==(key==="aligned"))return;
+   const label=[x.direction==="forward"?"正序":"倒序",(x.kind==="chat"?"算式":"公告"),x.recent?"刚提问":"较早提问","偏移 "+ms(x.offset)].join(" · ");
+   select.add(new Option(label,i));
+ });
+ single();
+}
+$("guardChoice").onchange=single;
+document.querySelectorAll("[data-shape]").forEach(e=>e.onclick=()=>condition(e.dataset.shape));
+condition("all");
+render();
+</script>
+</body>
+</html>

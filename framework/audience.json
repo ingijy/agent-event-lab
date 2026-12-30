@@ -1,0 +1,84 @@
+{
+  "person": "lian",
+  "feeds": {
+    "restoration": {
+      "columns": {
+        "version": "edition",
+        "text": "brief",
+        "participants": "responsible",
+        "copies": "readers",
+        "state": "status"
+      }
+    }
+  },
+  "watches": {},
+  "lead_ms": 0,
+  "batches": [
+    [
+      {
+        "source": "restoration",
+        "key": "panel5",
+        "row": {
+          "edition": 1,
+          "brief": "请经办人将灯箱的遮光卡放入展具柜。",
+          "responsible": [
+            "sang"
+          ],
+          "readers": [
+            "lian"
+          ],
+          "status": "open"
+        }
+      }
+    ],
+    [
+      {
+        "source": "restoration",
+        "key": "panel5",
+        "row": {
+          "edition": 2,
+          "brief": "请经办人将灯箱的遮光卡放入展具柜。",
+          "responsible": [
+            "lian"
+          ],
+          "readers": [
+            "sang"
+          ],
+          "status": "open"
+        }
+      }
+    ],
+    [
+      {
+        "source": "restoration",
+        "key": "panel5",
+        "row": {
+          "edition": 3,
+          "brief": "请经办人将灯箱的遮光卡放入展具柜。",
+          "responsible": [
+            "sang"
+          ],
+          "readers": [
+            "lian"
+          ],
+          "status": "open"
+        }
+      }
+    ],
+    [
+      {
+        "source": "restoration",
+        "key": "panel5",
+        "row": {
+          "edition": 4,
+          "brief": "请经办人将灯箱的遮光卡放入展具柜。",
+          "responsible": [
+            "sang"
+          ],
+          "readers": [],
+          "status": "cancelled"
+        }
+      }
+    ]
+  ]
+}

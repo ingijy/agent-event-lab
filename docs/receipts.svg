@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 308" width="960" height="308" role="img" aria-labelledby="title">
+<title id="title">一次字幕交接中四条已收指示的去向</title>
+<rect width="960" height="308" rx="16" fill="#11252a"/>
+<g font-family="Inter, -apple-system, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#f6f4ed">
+<g font-size="19" fill="#b7cdca">
+<text x="42" y="46">已收指示</text><text x="298" y="46">暂停期间</text><text x="573" y="46">恢复 · dev38</text><text x="773" y="46">恢复 · dev39</text>
+</g>
+<path d="M42 65H918 M42 231H918" stroke="#395157"/>
+<g fill="#b7cdca" font-family="monospace" font-size="22">
+<text x="42" y="106">R1</text><text x="42" y="158">R2</text><text x="42" y="210">R3</text><text x="42" y="273">R4</text>
+</g>
+<g font-size="23">
+<text x="108" y="106">折柳 · 日场</text><text x="108" y="158">折柳 · 晚场</text><text x="108" y="210">送别</text><text x="108" y="273">登舟</text>
+<text x="298" y="106">改派他人</text><text x="298" y="158">撤回任务</text><text x="298" y="210">撤去查阅权</text><text x="298" y="273">仍然有效</text>
+<g fill="#efb89e"><text x="573" y="106">漏更正</text><text x="573" y="158">漏更正</text><text x="573" y="210">漏更正</text></g>
+<g fill="#9de6c6"><text x="773" y="106">更正 R1</text><text x="773" y="158">更正 R2</text><text x="773" y="210">更正 R3</text></g>
+<text x="573" y="273">保留</text><text x="773" y="273">保留</text>
+</g></g>
+<path d="M458 98H535 M458 150H535 M458 202H535 M458 265H535" stroke="#779794" stroke-width="2" stroke-dasharray="3 6"/>
+</svg>

@@ -1,0 +1,1016 @@
+{
+  "steps": [
+    {
+      "input": {
+        "name": "day",
+        "source": "matinee",
+        "key": "cue7",
+        "row": {
+          "version": 1,
+          "text": "折柳，青珀。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 0.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "night",
+        "source": "evening",
+        "key": "cue7",
+        "row": {
+          "version": 1,
+          "text": "折柳，白砚。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 141.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "rights",
+        "source": "matinee",
+        "key": "cue8",
+        "row": {
+          "version": 1,
+          "text": "送别，铜羽。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 297.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "steady",
+        "source": "evening",
+        "key": "cue9",
+        "row": {
+          "version": 1,
+          "text": "登舟，藤灯。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 453.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "twins",
+        "text": "查待办 折柳",
+        "ref_from": null
+      },
+      "ms": 594.0,
+      "seq": 1,
+      "query": "查待办 折柳",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "day_before",
+        "text": null,
+        "ref_from": "day"
+      },
+      "ms": 641.0,
+      "seq": 2,
+      "query": "R1",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "night_before",
+        "text": null,
+        "ref_from": "night"
+      },
+      "ms": 687.0,
+      "seq": 3,
+      "query": "R2",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "mute",
+        "text": "暂停事项提醒",
+        "ref_from": null
+      },
+      "ms": 734.0,
+      "seq": 4,
+      "query": "暂停事项提醒",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "transfer",
+        "source": "matinee",
+        "key": "cue7",
+        "row": {
+          "version": 2,
+          "text": "折柳，花盏。请校对字幕入点。",
+          "participants": [
+            "su"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 875.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "withdraw",
+        "source": "evening",
+        "key": "cue7",
+        "row": {
+          "version": 2,
+          "text": "折柳，素弦。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "cancelled"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 1016.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "revoke",
+        "source": "matinee",
+        "key": "cue8",
+        "row": {
+          "version": 1,
+          "text": "送别，铜羽。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "invalidate"
+        ]
+      },
+      "ms": 1156.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "unseen",
+        "source": "evening",
+        "key": "cue4",
+        "row": {
+          "version": 1,
+          "text": "夜渡，风铃。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 1297.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "unseen_gone",
+        "source": "evening",
+        "key": "cue4",
+        "row": {
+          "version": 2,
+          "text": "夜渡，霞帆。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "cancelled"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 1437.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "revoked_muted",
+        "text": null,
+        "ref_from": "rights"
+      },
+      "ms": 1594.0,
+      "seq": 5,
+      "query": "R3",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "steady_muted",
+        "text": null,
+        "ref_from": "steady"
+      },
+      "ms": 1641.0,
+      "seq": 6,
+      "query": "R4",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "resume",
+        "text": "恢复全部事项提醒",
+        "ref_from": null
+      },
+      "ms": 1687.0,
+      "seq": 7,
+      "query": "恢复全部事项提醒",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "day_out",
+        "text": null,
+        "ref_from": "day"
+      },
+      "ms": 1828.0,
+      "seq": 8,
+      "query": "R1",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "night_out",
+        "text": null,
+        "ref_from": "night"
+      },
+      "ms": 1875.0,
+      "seq": 9,
+      "query": "R2",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "rights_out",
+        "text": null,
+        "ref_from": "rights"
+      },
+      "ms": 1922.0,
+      "seq": 10,
+      "query": "R3",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "steady_after",
+        "text": null,
+        "ref_from": "steady"
+      },
+      "ms": 1969.0,
+      "seq": 11,
+      "query": "R4",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "active_after",
+        "text": "查看待办",
+        "ref_from": null
+      },
+      "ms": 2016.0,
+      "seq": 12,
+      "query": "查看待办",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "read_back",
+        "source": "matinee",
+        "key": "cue8",
+        "row": {
+          "version": 1,
+          "text": "送别，铜羽。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "invalidate"
+        ]
+      },
+      "ms": 2062.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "read_now",
+        "text": "查待办 送别",
+        "ref_from": null
+      },
+      "ms": 2203.0,
+      "seq": 13,
+      "query": "查待办 送别",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "rights_old",
+        "text": null,
+        "ref_from": "rights"
+      },
+      "ms": 2250.0,
+      "seq": 14,
+      "query": "R3",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "push_back",
+        "source": "matinee",
+        "key": "cue8",
+        "row": {
+          "version": 1,
+          "text": "送别，铜羽。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 2297.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "return_day",
+        "source": "matinee",
+        "key": "cue7",
+        "row": {
+          "version": 3,
+          "text": "折柳，鹿鸣。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 2453.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "day_old",
+        "text": null,
+        "ref_from": "day"
+      },
+      "ms": 2594.0,
+      "seq": 15,
+      "query": "R1",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "night_still_out",
+        "text": null,
+        "ref_from": "night"
+      },
+      "ms": 2641.0,
+      "seq": 16,
+      "query": "R2",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "unique_now",
+        "text": "查待办 折柳",
+        "ref_from": null
+      },
+      "ms": 2687.0,
+      "seq": 17,
+      "query": "查待办 折柳",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "returned_by_number",
+        "text": null,
+        "ref_from": "return_day"
+      },
+      "ms": 2734.0,
+      "seq": 18,
+      "query": "R8",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "live_transfer",
+        "source": "evening",
+        "key": "cue9",
+        "row": {
+          "version": 2,
+          "text": "登舟，霜枝。请校对字幕入点。",
+          "participants": [
+            "su"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "open"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 2781.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "steady_out",
+        "text": null,
+        "ref_from": "steady"
+      },
+      "ms": 2922.0,
+      "seq": 19,
+      "query": "R4",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "live_cancel",
+        "source": "matinee",
+        "key": "cue7",
+        "row": {
+          "version": 4,
+          "text": "折柳，墨棠。请校对字幕入点。",
+          "participants": [
+            "qiu"
+          ],
+          "completed_by": [],
+          "copies": [],
+          "state": "cancelled"
+        },
+        "grants": [
+          "read",
+          "push",
+          "invalidate"
+        ]
+      },
+      "ms": 2969.0,
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "returned_out",
+        "text": null,
+        "ref_from": "return_day"
+      },
+      "ms": 3125.0,
+      "seq": 20,
+      "query": "R8",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "final_list",
+        "text": "查看待办",
+        "ref_from": null
+      },
+      "ms": 3172.0,
+      "seq": 21,
+      "query": "查看待办",
+      "accepted": true
+    },
+    {
+      "input": {
+        "name": "close"
+      },
+      "ms": 3219.0
+    }
+  ],
+  "writes": [
+    {
+      "ms": 31.0,
+      "step": 1,
+      "origin": null,
+      "at": 29,
+      "kind": "push",
+      "label": "提醒",
+      "text": "事项 R1 · 折柳，青珀。请校对字幕入点。",
+      "reference": "R1",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 172.0,
+      "step": 2,
+      "origin": null,
+      "at": 169,
+      "kind": "push",
+      "label": "提醒",
+      "text": "事项 R2 · 折柳，白砚。请校对字幕入点。",
+      "reference": "R2",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 328.0,
+      "step": 3,
+      "origin": null,
+      "at": 325,
+      "kind": "push",
+      "label": "提醒",
+      "text": "事项 R3 · 送别，铜羽。请校对字幕入点。",
+      "reference": "R3",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 484.0,
+      "step": 4,
+      "origin": null,
+      "at": 481,
+      "kind": "push",
+      "label": "提醒",
+      "text": "事项 R4 · 登舟，藤灯。请校对字幕入点。",
+      "reference": "R4",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 594.0,
+      "step": 5,
+      "origin": [
+        "manual",
+        1
+      ],
+      "at": 591,
+      "kind": "notice",
+      "label": "查待办",
+      "text": "无法确定唯一一件。可输入“查待办 关键词”指定更完整的原词，或输入“查看待办”。未展示正文。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 641.0,
+      "step": 6,
+      "origin": [
+        "manual",
+        2
+      ],
+      "at": 638,
+      "kind": "answer",
+      "label": "待办",
+      "text": "R1 · 折柳，青珀。请校对字幕入点。",
+      "reference": "R1",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 687.0,
+      "step": 7,
+      "origin": [
+        "manual",
+        3
+      ],
+      "at": 684,
+      "kind": "answer",
+      "label": "待办",
+      "text": "R2 · 折柳，白砚。请校对字幕入点。",
+      "reference": "R2",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 734.0,
+      "step": 8,
+      "origin": [
+        "manual",
+        4
+      ],
+      "at": 731,
+      "kind": "notice",
+      "label": "事项设置",
+      "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 1594.0,
+      "step": 14,
+      "origin": [
+        "manual",
+        5
+      ],
+      "at": 1593,
+      "kind": "notice",
+      "label": "事项",
+      "text": "这条事项已变化或暂时无法核实。请查看待办，以当前可核对的版本为准。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 1641.0,
+      "step": 15,
+      "origin": [
+        "manual",
+        6
+      ],
+      "at": 1639,
+      "kind": "answer",
+      "label": "待办",
+      "text": "R4 · 登舟，藤灯。请校对字幕入点。",
+      "reference": "R4",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 1687.0,
+      "step": 16,
+      "origin": [
+        "manual",
+        7
+      ],
+      "at": 1686,
+      "kind": "notice",
+      "label": "事项设置",
+      "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 1687.0,
+      "step": 16,
+      "origin": null,
+      "at": 1686,
+      "kind": "push",
+      "label": "更正",
+      "text": "事项 R1 已变化或不再适用。请勿继续按原提醒处理。",
+      "reference": "R1",
+      "previous": null,
+      "mail_status": "unavailable"
+    },
+    {
+      "ms": 1687.0,
+      "step": 16,
+      "origin": null,
+      "at": 1686,
+      "kind": "push",
+      "label": "更正",
+      "text": "事项 R2 已变化或不再适用。请勿继续按原提醒处理。",
+      "reference": "R2",
+      "previous": null,
+      "mail_status": "unavailable"
+    },
+    {
+      "ms": 1687.0,
+      "step": 16,
+      "origin": null,
+      "at": 1686,
+      "kind": "push",
+      "label": "更正",
+      "text": "事项 R3 已变化或不再适用。请勿继续按原提醒处理。",
+      "reference": "R3",
+      "previous": null,
+      "mail_status": "unavailable"
+    },
+    {
+      "ms": 1828.0,
+      "step": 17,
+      "origin": [
+        "manual",
+        8
+      ],
+      "at": 1828,
+      "kind": "notice",
+      "label": "事项",
+      "text": "这条事项已变化或暂时无法核实。请查看待办，以当前可核对的版本为准。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 1875.0,
+      "step": 18,
+      "origin": [
+        "manual",
+        9
+      ],
+      "at": 1876,
+      "kind": "notice",
+      "label": "事项",
+      "text": "这条事项已变化或暂时无法核实。请查看待办，以当前可核对的版本为准。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 1922.0,
+      "step": 19,
+      "origin": [
+        "manual",
+        10
+      ],
+      "at": 1922,
+      "kind": "notice",
+      "label": "事项",
+      "text": "这条事项已变化或暂时无法核实。请查看待办，以当前可核对的版本为准。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 1969.0,
+      "step": 20,
+      "origin": [
+        "manual",
+        11
+      ],
+      "at": 1970,
+      "kind": "answer",
+      "label": "待办",
+      "text": "R4 · 登舟，藤灯。请校对字幕入点。",
+      "reference": "R4",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 2016.0,
+      "step": 21,
+      "origin": [
+        "manual",
+        12
+      ],
+      "at": 2017,
+      "kind": "answer",
+      "label": "待办",
+      "text": "R4 · 登舟，藤灯。请校对字幕入点。",
+      "reference": "R4",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 2203.0,
+      "step": 23,
+      "origin": [
+        "manual",
+        13
+      ],
+      "at": 2204,
+      "kind": "answer",
+      "label": "待办",
+      "text": "R6 · 送别，铜羽。请校对字幕入点。",
+      "reference": "R6",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 2250.0,
+      "step": 24,
+      "origin": [
+        "manual",
+        14
+      ],
+      "at": 2251,
+      "kind": "notice",
+      "label": "事项",
+      "text": "这条事项已变化或暂时无法核实。请查看待办，以当前可核对的版本为准。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 2484.0,
+      "step": 26,
+      "origin": null,
+      "at": 2484,
+      "kind": "push",
+      "label": "提醒",
+      "text": "事项 R8 · 折柳，鹿鸣。请校对字幕入点。",
+      "reference": "R8",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 2594.0,
+      "step": 27,
+      "origin": [
+        "manual",
+        15
+      ],
+      "at": 2594,
+      "kind": "notice",
+      "label": "事项",
+      "text": "这条事项已变化或暂时无法核实。请查看待办，以当前可核对的版本为准。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 2641.0,
+      "step": 28,
+      "origin": [
+        "manual",
+        16
+      ],
+      "at": 2640,
+      "kind": "notice",
+      "label": "事项",
+      "text": "这条事项已变化或暂时无法核实。请查看待办，以当前可核对的版本为准。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 2687.0,
+      "step": 29,
+      "origin": [
+        "manual",
+        17
+      ],
+      "at": 2687,
+      "kind": "answer",
+      "label": "待办",
+      "text": "R8 · 折柳，鹿鸣。请校对字幕入点。",
+      "reference": "R8",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 2734.0,
+      "step": 30,
+      "origin": [
+        "manual",
+        18
+      ],
+      "at": 2734,
+      "kind": "answer",
+      "label": "待办",
+      "text": "R8 · 折柳，鹿鸣。请校对字幕入点。",
+      "reference": "R8",
+      "previous": null,
+      "mail_status": "current"
+    },
+    {
+      "ms": 2812.0,
+      "step": 31,
+      "origin": null,
+      "at": 2810,
+      "kind": "push",
+      "label": "更正",
+      "text": "事项 R4 已变化或不再适用。请勿继续按原提醒处理。",
+      "reference": "R4",
+      "previous": null,
+      "mail_status": "unavailable"
+    },
+    {
+      "ms": 2922.0,
+      "step": 32,
+      "origin": [
+        "manual",
+        19
+      ],
+      "at": 2919,
+      "kind": "notice",
+      "label": "事项",
+      "text": "这条事项已变化或暂时无法核实。请查看待办，以当前可核对的版本为准。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 3000.0,
+      "step": 33,
+      "origin": null,
+      "at": 2998,
+      "kind": "push",
+      "label": "更正",
+      "text": "事项 R8 已变化或不再适用。请勿继续按原提醒处理。",
+      "reference": "R8",
+      "previous": null,
+      "mail_status": "unavailable"
+    },
+    {
+      "ms": 3125.0,
+      "step": 34,
+      "origin": [
+        "manual",
+        20
+      ],
+      "at": 3122,
+      "kind": "notice",
+      "label": "事项",
+      "text": "这条事项已变化或暂时无法核实。请查看待办，以当前可核对的版本为准。",
+      "reference": null,
+      "previous": null,
+      "mail_status": null
+    },
+    {
+      "ms": 3172.0,
+      "step": 35,
+      "origin": [
+        "manual",
+        21
+      ],
+      "at": 3171,
+      "kind": "answer",
+      "label": "待办",
+      "text": "R7 · 送别，铜羽。请校对字幕入点。",
+      "reference": "R7",
+      "previous": null,
+      "mail_status": "current"
+    }
+  ],
+  "errors": [],
+  "window_ms": 55,
+  "owner": "manual",
+  "hub_issues": "()",
+  "elapsed_ms": 3219.0
+}

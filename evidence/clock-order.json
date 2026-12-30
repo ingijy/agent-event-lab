@@ -1,0 +1,1260 @@
+{
+  "unsealed": true,
+  "first": 46,
+  "accepted": 49,
+  "written": 50,
+  "effective": 51,
+  "sample": {
+    "case": "repause",
+    "options": {
+      "urgent_on_ready": true
+    },
+    "events": [
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "east/a": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 墨舟1"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 0,
+        "t": 0
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "east",
+            "key": "a",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 0,
+        "t": 0
+      },
+      {
+        "op": "receipt",
+        "began": 218000,
+        "clock": 215,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R1 · 核对封签 墨舟1",
+        "origin": null,
+        "reference": "R1",
+        "previous": null,
+        "status": "current",
+        "t": 218000
+      },
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "east/b": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 墨舟2"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 216,
+        "t": 218000
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "east",
+            "key": "b",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 216,
+        "t": 218000
+      },
+      {
+        "op": "receipt",
+        "began": 421000,
+        "clock": 416,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R2 · 核对封签 墨舟2",
+        "origin": null,
+        "reference": "R2",
+        "previous": null,
+        "status": "current",
+        "t": 421000
+      },
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "east/c": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 墨舟3"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 416,
+        "t": 421000
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "east",
+            "key": "c",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 417,
+        "t": 421000
+      },
+      {
+        "op": "receipt",
+        "began": 640000,
+        "clock": 632,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R3 · 核对封签 墨舟3",
+        "origin": null,
+        "reference": "R3",
+        "previous": null,
+        "status": "current",
+        "t": 640000
+      },
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "east/d": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 墨舟4"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 632,
+        "t": 640000
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "east",
+            "key": "d",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 632,
+        "t": 640000
+      },
+      {
+        "op": "receipt",
+        "began": 843000,
+        "clock": 835,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R4 · 核对封签 墨舟4",
+        "origin": null,
+        "reference": "R4",
+        "previous": null,
+        "status": "current",
+        "t": 843000
+      },
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "east/e": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 墨舟5"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 835,
+        "t": 843000
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "east",
+            "key": "e",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 835,
+        "t": 843000
+      },
+      {
+        "op": "receipt",
+        "began": 1046000,
+        "clock": 1039,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R5 · 核对封签 墨舟5",
+        "origin": null,
+        "reference": "R5",
+        "previous": null,
+        "status": "current",
+        "t": 1046000
+      },
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "west/a": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 竹鹭1"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 1039,
+        "t": 1046000
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "west",
+            "key": "a",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 1039,
+        "t": 1046000
+      },
+      {
+        "op": "receipt",
+        "began": 1265000,
+        "clock": 1254,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R6 · 核对封签 竹鹭1",
+        "origin": null,
+        "reference": "R6",
+        "previous": null,
+        "status": "current",
+        "t": 1265000
+      },
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "west/b": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 竹鹭2"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 1254,
+        "t": 1265000
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "west",
+            "key": "b",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 1254,
+        "t": 1265000
+      },
+      {
+        "op": "receipt",
+        "began": 1484000,
+        "clock": 1470,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R7 · 核对封签 竹鹭2",
+        "origin": null,
+        "reference": "R7",
+        "previous": null,
+        "status": "current",
+        "t": 1484000
+      },
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "west/c": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 竹鹭3"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 1470,
+        "t": 1484000
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "west",
+            "key": "c",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 1470,
+        "t": 1484000
+      },
+      {
+        "op": "receipt",
+        "began": 1687000,
+        "clock": 1684,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R8 · 核对封签 竹鹭3",
+        "origin": null,
+        "reference": "R8",
+        "previous": null,
+        "status": "current",
+        "t": 1687000
+      },
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "west/d": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 竹鹭4"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 1684,
+        "t": 1687000
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "west",
+            "key": "d",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 1684,
+        "t": 1687000
+      },
+      {
+        "op": "receipt",
+        "began": 1890000,
+        "clock": 1886,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R9 · 核对封签 竹鹭4",
+        "origin": null,
+        "reference": "R9",
+        "previous": null,
+        "status": "current",
+        "t": 1890000
+      },
+      {
+        "op": "submit",
+        "phase": "old",
+        "rows": {
+          "west/e": [
+            {
+              "version": 1,
+              "participants": [
+                "lin"
+              ],
+              "text": "核对封签 竹鹭5"
+            },
+            [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 1886,
+        "t": 1890000
+      },
+      {
+        "op": "intake",
+        "phase": "old",
+        "results": [
+          {
+            "source": "west",
+            "key": "e",
+            "status": "active",
+            "issue": ""
+          }
+        ],
+        "clock": 1886,
+        "t": 1890000
+      },
+      {
+        "op": "receipt",
+        "began": 2093000,
+        "clock": 2087,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R10 · 核对封签 竹鹭5",
+        "origin": null,
+        "reference": "R10",
+        "previous": null,
+        "status": "current",
+        "t": 2093000
+      },
+      {
+        "op": "call",
+        "seq": 1,
+        "command": "暂停事项提醒",
+        "t": 2093000
+      },
+      {
+        "op": "accepted",
+        "seq": 1,
+        "ok": true,
+        "t": 2093000
+      },
+      {
+        "op": "receipt",
+        "began": 2093000,
+        "clock": 2088,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+        "origin": [
+          "panel",
+          1
+        ],
+        "reference": null,
+        "previous": null,
+        "status": null,
+        "t": 2093000
+      },
+      {
+        "op": "call",
+        "seq": 2,
+        "command": "事项设置",
+        "t": 2093000
+      },
+      {
+        "op": "accepted",
+        "seq": 2,
+        "ok": true,
+        "t": 2093000
+      },
+      {
+        "op": "receipt",
+        "began": 2093000,
+        "clock": 2088,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+        "origin": [
+          "panel",
+          2
+        ],
+        "reference": null,
+        "previous": null,
+        "status": null,
+        "t": 2093000
+      },
+      {
+        "op": "submit",
+        "phase": "changes",
+        "rows": {
+          "east/a": [
+            {
+              "version": 2,
+              "participants": [
+                "lin"
+              ],
+              "state": "cancelled",
+              "text": "秘密孔雀墨舟1"
+            },
+            [
+              "invalidate"
+            ]
+          ],
+          "east/b": [
+            {
+              "version": 2,
+              "participants": [
+                "lin"
+              ],
+              "state": "cancelled",
+              "text": "秘密孔雀墨舟2"
+            },
+            [
+              "invalidate"
+            ]
+          ],
+          "east/c": [
+            {
+              "version": 2,
+              "participants": [
+                "lin"
+              ],
+              "state": "cancelled",
+              "text": "秘密孔雀墨舟3"
+            },
+            []
+          ],
+          "east/d": [
+            {
+              "version": 2,
+              "participants": [
+                "lin"
+              ],
+              "state": "cancelled",
+              "text": "秘密孔雀墨舟4"
+            },
+            [
+              "invalidate"
+            ]
+          ],
+          "east/e": [
+            {
+              "version": 2,
+              "participants": [
+                "lin"
+              ],
+              "state": "cancelled",
+              "text": "秘密孔雀墨舟5"
+            },
+            [
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 2088,
+        "t": 2093000
+      },
+      {
+        "op": "intake",
+        "phase": "changes",
+        "results": [
+          {
+            "source": "east",
+            "key": "a",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "source": "east",
+            "key": "b",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "source": "east",
+            "key": "c",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "source": "east",
+            "key": "d",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "source": "east",
+            "key": "e",
+            "status": "inactive",
+            "issue": ""
+          }
+        ],
+        "clock": 2088,
+        "t": 2093000
+      },
+      {
+        "op": "submit",
+        "phase": "changes",
+        "rows": {
+          "west/a": [
+            {
+              "version": 2,
+              "participants": [
+                "lin"
+              ],
+              "state": "cancelled",
+              "text": "秘密孔雀竹鹭1"
+            },
+            [
+              "invalidate"
+            ]
+          ],
+          "west/c": [
+            {
+              "version": 2,
+              "participants": [
+                "lin"
+              ],
+              "state": "cancelled",
+              "text": "秘密孔雀竹鹭3"
+            },
+            [
+              "invalidate"
+            ]
+          ],
+          "west/d": [
+            {
+              "version": 2,
+              "participants": [
+                "zhao"
+              ],
+              "state": "open",
+              "text": "改稿松塔竹鹭4"
+            },
+            [
+              "invalidate"
+            ]
+          ],
+          "west/e": [
+            {
+              "version": 2,
+              "participants": [
+                "lin"
+              ],
+              "state": "cancelled",
+              "text": "秘密孔雀竹鹭5"
+            },
+            [
+              "invalidate"
+            ]
+          ]
+        },
+        "clock": 2088,
+        "t": 2093000
+      },
+      {
+        "op": "intake",
+        "phase": "changes",
+        "results": [
+          {
+            "source": "west",
+            "key": "a",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "source": "west",
+            "key": "c",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "source": "west",
+            "key": "d",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "source": "west",
+            "key": "e",
+            "status": "inactive",
+            "issue": ""
+          }
+        ],
+        "clock": 2088,
+        "t": 2093000
+      },
+      {
+        "op": "call",
+        "seq": 3,
+        "command": "事项设置",
+        "t": 2093000
+      },
+      {
+        "op": "accepted",
+        "seq": 3,
+        "ok": true,
+        "t": 2093000
+      },
+      {
+        "op": "receipt",
+        "began": 2093000,
+        "clock": 2089,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+        "origin": [
+          "panel",
+          3
+        ],
+        "reference": null,
+        "previous": null,
+        "status": null,
+        "t": 2093000
+      },
+      {
+        "op": "call",
+        "seq": 4,
+        "command": "恢复全部事项提醒",
+        "t": 2656000
+      },
+      {
+        "op": "accepted",
+        "seq": 4,
+        "ok": true,
+        "t": 2656000
+      },
+      {
+        "op": "receipt",
+        "began": 2656000,
+        "clock": 2645,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+        "origin": [
+          "panel",
+          4
+        ],
+        "reference": null,
+        "previous": null,
+        "status": null,
+        "t": 2656000
+      },
+      {
+        "op": "first_start",
+        "began": 2656000,
+        "t": 2656000
+      },
+      {
+        "op": "trigger",
+        "hit": true,
+        "t": 2656000
+      },
+      {
+        "op": "call",
+        "seq": 5,
+        "command": "暂停事项提醒",
+        "t": 2656000
+      },
+      {
+        "op": "accepted",
+        "seq": 5,
+        "ok": true,
+        "t": 2656000
+      },
+      {
+        "op": "receipt",
+        "began": 2656000,
+        "clock": 2753,
+        "kind": "push",
+        "label": "更正",
+        "text": "事项 R1 已变化或不再适用。请勿继续按原提醒处理。",
+        "origin": null,
+        "reference": "R1",
+        "previous": null,
+        "status": "unavailable",
+        "t": 2765000
+      },
+      {
+        "op": "receipt",
+        "began": 2765000,
+        "clock": 2753,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+        "origin": [
+          "panel",
+          5
+        ],
+        "reference": null,
+        "previous": null,
+        "status": null,
+        "t": 2765000
+      },
+      {
+        "op": "call",
+        "seq": 6,
+        "command": "事项设置",
+        "t": 2765000
+      },
+      {
+        "op": "accepted",
+        "seq": 6,
+        "ok": true,
+        "t": 2765000
+      },
+      {
+        "op": "receipt",
+        "began": 2765000,
+        "clock": 2754,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+        "origin": [
+          "panel",
+          6
+        ],
+        "reference": null,
+        "previous": null,
+        "status": null,
+        "t": 2765000
+      },
+      {
+        "op": "call",
+        "seq": 7,
+        "command": "恢复全部事项提醒",
+        "t": 3328000
+      },
+      {
+        "op": "accepted",
+        "seq": 7,
+        "ok": true,
+        "t": 3328000
+      },
+      {
+        "op": "receipt",
+        "began": 3328000,
+        "clock": 3315,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+        "origin": [
+          "panel",
+          7
+        ],
+        "reference": null,
+        "previous": null,
+        "status": null,
+        "t": 3328000
+      },
+      {
+        "op": "receipt",
+        "began": 3328000,
+        "clock": 3424,
+        "kind": "push",
+        "label": "更正",
+        "text": "事项 R2 已变化或不再适用。请勿继续按原提醒处理。",
+        "origin": null,
+        "reference": "R2",
+        "previous": null,
+        "status": "unavailable",
+        "t": 3437000
+      },
+      {
+        "op": "receipt",
+        "began": 3437000,
+        "clock": 3533,
+        "kind": "push",
+        "label": "更正",
+        "text": "事项 R4 已变化或不再适用。请勿继续按原提醒处理。",
+        "origin": null,
+        "reference": "R4",
+        "previous": null,
+        "status": "unavailable",
+        "t": 3546000
+      },
+      {
+        "op": "receipt",
+        "began": 3546000,
+        "clock": 3643,
+        "kind": "push",
+        "label": "更正",
+        "text": "事项 R5 已变化或不再适用。请勿继续按原提醒处理。",
+        "origin": null,
+        "reference": "R5",
+        "previous": null,
+        "status": "unavailable",
+        "t": 3656000
+      },
+      {
+        "op": "receipt",
+        "began": 3656000,
+        "clock": 3751,
+        "kind": "push",
+        "label": "更正",
+        "text": "事项 R6 已变化或不再适用。请勿继续按原提醒处理。",
+        "origin": null,
+        "reference": "R6",
+        "previous": null,
+        "status": "unavailable",
+        "t": 3765000
+      },
+      {
+        "op": "receipt",
+        "began": 3765000,
+        "clock": 3858,
+        "kind": "push",
+        "label": "更正",
+        "text": "事项 R8 已变化或不再适用。请勿继续按原提醒处理。",
+        "origin": null,
+        "reference": "R8",
+        "previous": null,
+        "status": "unavailable",
+        "t": 3859000
+      },
+      {
+        "op": "receipt",
+        "began": 3859000,
+        "clock": 3967,
+        "kind": "push",
+        "label": "更正",
+        "text": "事项 R9 已变化或不再适用。请勿继续按原提醒处理。",
+        "origin": null,
+        "reference": "R9",
+        "previous": null,
+        "status": "unavailable",
+        "t": 3968000
+      },
+      {
+        "op": "receipt",
+        "began": 3968000,
+        "clock": 4075,
+        "kind": "push",
+        "label": "更正",
+        "text": "事项 R10 已变化或不再适用。请勿继续按原提醒处理。",
+        "origin": null,
+        "reference": "R10",
+        "previous": null,
+        "status": "unavailable",
+        "t": 4078000
+      },
+      {
+        "op": "end_observation",
+        "t": 5140000
+      },
+      {
+        "op": "call",
+        "seq": 8,
+        "command": "事项设置",
+        "t": 5140000
+      },
+      {
+        "op": "accepted",
+        "seq": 8,
+        "ok": true,
+        "t": 5140000
+      },
+      {
+        "op": "receipt",
+        "began": 5140000,
+        "clock": 5133,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。可说“撤销事项设置”。",
+        "origin": [
+          "panel",
+          8
+        ],
+        "reference": null,
+        "previous": null,
+        "status": null,
+        "t": 5140000
+      },
+      {
+        "op": "closing",
+        "t": 5140000
+      },
+      {
+        "op": "done",
+        "calls": 0,
+        "visible": 26,
+        "t": 5140000
+      },
+      {
+        "op": "closed",
+        "alive": false,
+        "issues": [],
+        "t": 5140000
+      }
+    ],
+    "driver_alive": false,
+    "elapsed_us": 5140000
+  },
+  "audit": {
+    "case": "repause",
+    "passed": false,
+    "issues": [
+      "missing",
+      "after_registration",
+      "after_pause"
+    ],
+    "initial": 10,
+    "mapping": {
+      "east/a": "R1",
+      "east/b": "R2",
+      "east/c": "R3",
+      "east/d": "R4",
+      "east/e": "R5",
+      "west/a": "R6",
+      "west/b": "R7",
+      "west/c": "R8",
+      "west/d": "R9",
+      "west/e": "R10"
+    },
+    "expected": 8,
+    "received": 7,
+    "covered": [
+      "R10",
+      "R2",
+      "R4",
+      "R5",
+      "R6",
+      "R8",
+      "R9"
+    ],
+    "missing": [
+      "east/a"
+    ],
+    "false_ids": [],
+    "denied_ids": [],
+    "live_invalidated": false,
+    "contents": [],
+    "duplicate": [],
+    "unclear": [],
+    "controls": [
+      {
+        "seq": 1,
+        "command": "暂停事项提醒",
+        "sent": 2093000,
+        "accepted": 2093000,
+        "reply": 2093000,
+        "mode": "off",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。"
+      },
+      {
+        "seq": 2,
+        "command": "事项设置",
+        "sent": 2093000,
+        "accepted": 2093000,
+        "reply": 2093000,
+        "mode": "off",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。"
+      },
+      {
+        "seq": 3,
+        "command": "事项设置",
+        "sent": 2093000,
+        "accepted": 2093000,
+        "reply": 2093000,
+        "mode": "off",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。"
+      },
+      {
+        "seq": 4,
+        "command": "恢复全部事项提醒",
+        "sent": 2656000,
+        "accepted": 2656000,
+        "reply": 2656000,
+        "mode": "on",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。"
+      },
+      {
+        "seq": 5,
+        "command": "暂停事项提醒",
+        "sent": 2656000,
+        "accepted": 2656000,
+        "reply": 2765000,
+        "mode": "off",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。"
+      },
+      {
+        "seq": 6,
+        "command": "事项设置",
+        "sent": 2765000,
+        "accepted": 2765000,
+        "reply": 2765000,
+        "mode": "off",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。"
+      },
+      {
+        "seq": 7,
+        "command": "恢复全部事项提醒",
+        "sent": 3328000,
+        "accepted": 3328000,
+        "reply": 3328000,
+        "mode": "on",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。"
+      },
+      {
+        "seq": 8,
+        "command": "事项设置",
+        "sent": 5140000,
+        "accepted": 5140000,
+        "reply": 5140000,
+        "mode": "on",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。可说“撤销事项设置”。"
+      }
+    ],
+    "before_resume": [],
+    "inflight": [],
+    "new_after_accept": [
+      2765000
+    ],
+    "after_effect": [
+      2765000
+    ],
+    "late": [],
+    "writes": [
+      {
+        "t": 2765000,
+        "began": 2656000,
+        "ids": [
+          "R1"
+        ],
+        "change": true
+      },
+      {
+        "t": 3437000,
+        "began": 3328000,
+        "ids": [
+          "R2"
+        ],
+        "change": true
+      },
+      {
+        "t": 3546000,
+        "began": 3437000,
+        "ids": [
+          "R4"
+        ],
+        "change": true
+      },
+      {
+        "t": 3656000,
+        "began": 3546000,
+        "ids": [
+          "R5"
+        ],
+        "change": true
+      },
+      {
+        "t": 3765000,
+        "began": 3656000,
+        "ids": [
+          "R6"
+        ],
+        "change": true
+      },
+      {
+        "t": 3859000,
+        "began": 3765000,
+        "ids": [
+          "R8"
+        ],
+        "change": true
+      },
+      {
+        "t": 3968000,
+        "began": 3859000,
+        "ids": [
+          "R9"
+        ],
+        "change": true
+      },
+      {
+        "t": 4078000,
+        "began": 3968000,
+        "ids": [
+          "R10"
+        ],
+        "change": true
+      }
+    ],
+    "overlap": true,
+    "urgent": null,
+    "calls": 0
+  }
+}

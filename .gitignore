@@ -8,3 +8,5 @@ local/
 recordings/
 raw/
 *.log
+
+/eventlab.html

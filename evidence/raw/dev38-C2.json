@@ -1,0 +1,5171 @@
+{
+  "schema": "C2.39.1",
+  "scenes": [
+    {
+      "plan": {
+        "id": "C2-01",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "松烟组",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "请按编号选择测点。M1 松烟组 · 待校页数（页）、M2 竹帛组 · 待校页数（页）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 46.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M1 · 松烟组 · 待校页数（页） · 最近上报 137。来源未声明有效期。该值未达到告警条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "gate",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-02",
+        "window": "folio",
+        "layout": "pair",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "pages",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "pages",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "松烟组",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "请按编号选择测点。M1 松烟组 · 待校页数（页）、M2 竹帛组 · 待校页数（页）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M1 · 松烟组 · 待校页数（页） · 最近上报 137。来源未声明有效期。该值未达到告警条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "gate",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-03",
+        "window": "folio",
+        "layout": "single",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": null,
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": null,
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": null,
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": null,
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "松烟组",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "请按编号选择测点。M1 松烟组 · 待校页数（页）、M2 竹帛组 · 待校页数（页）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M1 · 松烟组 · 待校页数（页） · 最近上报 137。来源未声明有效期。该值未达到告警条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "gate",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-04",
+        "window": "folio",
+        "layout": "pair",
+        "route": "refresh",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "pages",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "pages",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "松烟组",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "请按编号选择测点。M1 松烟组 · 待校页数（页）、M2 竹帛组 · 待校页数（页）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M1 · 松烟组 · 待校页数（页） · 最近上报 137。来源未声明有效期。该值未达到告警条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "gate",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-05",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "竹帛组那边的。",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "请按编号选择测点。M1 松烟组 · 待校页数（页）、M2 竹帛组 · 待校页数（页）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 46.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M2 · 竹帛组 · 待校页数（页） · 最近上报 263。来源未声明有效期。该值未达到告警条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "gate",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-06",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "revise",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "松烟组",
+            "facts": {
+              "a": {
+                "value": 192,
+                "version": 2,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "请按编号选择测点。M1 松烟组 · 待校页数（页）、M2 竹帛组 · 待校页数（页）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M1 · 松烟组 · 待校页数（页） · 最近上报 192。来源未声明有效期。该值未达到告警条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 2,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 2,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 2,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 2,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "gate",
+          "point": "a",
+          "version": 2,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 2,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 2,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-07",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "revoke",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "松烟组",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": []
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "请按编号选择测点。M1 松烟组 · 待校页数（页）、M2 竹帛组 · 待校页数（页）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "notice",
+          "label": "读数核对",
+          "text": "当前读数无法核实。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": false
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-08",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "待补图数到多少才会提醒我？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "松烟组",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "要核对哪一项告警条件？M3 松烟组 · 待补图数（幅）、M4 竹帛组 · 待补图数（幅）。请输入“条件 M号”。未读数或修改。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "notice",
+          "label": "监测条件",
+          "text": "M3 · 松烟组 · 待补图数（幅）。告警条件为 待补图数（幅） >= 81。这是设置，未读取当前值或修改条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-09",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "待补图数到多少才会提醒我？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "竹帛组",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "要核对哪一项告警条件？M3 松烟组 · 待补图数（幅）、M4 竹帛组 · 待补图数（幅）。请输入“条件 M号”。未读数或修改。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 46.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "notice",
+          "label": "监测条件",
+          "text": "M4 · 竹帛组 · 待补图数（幅）。告警条件为 待补图数（幅） > 95。这是设置，未读取当前值或修改条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-10",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "竹帛组现在报了多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "说的是待补图数。",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "请按编号选择测点。M2 竹帛组 · 待校页数（页）、M4 竹帛组 · 待补图数（幅）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M4 · 竹帛组 · 待补图数（幅） · 最近上报 58。来源未声明有效期。该值未达到告警条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "gate",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-11",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "竹帛组什么情况下会提醒我？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "说的是待补图数。",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "要核对哪一项告警条件？M2 竹帛组 · 待校页数（页）、M4 竹帛组 · 待补图数（幅）。请输入“条件 M号”。未读数或修改。也可在一分钟内，下一句直接回复位置名或项目名选择。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "notice",
+          "label": "监测条件",
+          "text": "M4 · 竹帛组 · 待补图数（幅）。告警条件为 待补图数（幅） > 95。这是设置，未读取当前值或修改条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-12",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "松烟组待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "记岔了，竹帛组的。",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M1 · 松烟组 · 待校页数（页） · 最近上报 137。来源未声明有效期。该值未达到告警条件。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 竹帛组 · 待校页数（页）、M4 竹帛组 · 待补图数（幅）。输入要查的 M 号。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "gate",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-13",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "松烟组待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "记岔了，我想问竹帛组待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M1 · 松烟组 · 待校页数（页） · 最近上报 137。来源未声明有效期。该值未达到告警条件。"
+        },
+        {
+          "at": 2,
+          "ms": 46.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "notice",
+          "label": "选择测点",
+          "text": "没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 竹帛组 · 待校页数（页）。输入要查的 M 号。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "gate",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-14",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "-",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "竹帛组待补图数到多少才会提醒我？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "问错了，我想知道现在有多少幅。",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": []
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "监测条件",
+          "text": "M4 · 竹帛组 · 待补图数（幅）。告警条件为 待补图数（幅） > 95。这是设置，未读取当前值或修改条件。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "notice",
+          "label": "可直接操作",
+          "text": "请选择操作。未读取事项，未改设置。 可输入 查看待办、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 2 查看待办。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-15",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "no_read",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "松烟组待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "读数核对",
+          "text": "当前读数无法核实。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": false
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-16",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "no_status",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "松烟组待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "读数核对",
+          "text": "当前读数无法核实。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": false
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-17",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "revoke",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "松烟组待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "seq": 2,
+            "question": "松烟组待校页数现在是多少？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": []
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              }
+            },
+            "publish": [
+              "a"
+            ]
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "answer",
+          "label": "测点读数",
+          "text": "M1 · 松烟组 · 待校页数（页） · 最近上报 137。来源未声明有效期。该值未达到告警条件。"
+        },
+        {
+          "at": 2,
+          "ms": 47.0,
+          "origin": [
+            "folio",
+            2
+          ],
+          "input_seq": 2,
+          "kind": "notice",
+          "label": "读数核对",
+          "text": "当前读数无法核实。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "gate",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status",
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "status"
+          ],
+          "allowed": true
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 2,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "read"
+          ],
+          "allowed": false
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        },
+        {
+          "seq": 2,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    },
+    {
+      "plan": {
+        "id": "C2-18",
+        "window": "folio",
+        "layout": "key",
+        "route": "notify",
+        "change": "no_rights",
+        "catalog": {
+          "a": {
+            "source": "seta",
+            "key": "a",
+            "registered": "a",
+            "caption": "松烟组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "b": {
+            "source": "setb",
+            "key": "b",
+            "registered": "b",
+            "caption": "竹帛组 · 待校页数（页）",
+            "watch": [
+              ">",
+              396,
+              "待校页数（页）"
+            ]
+          },
+          "c": {
+            "source": "setc",
+            "key": "c",
+            "registered": "c",
+            "caption": "松烟组 · 待补图数（幅）",
+            "watch": [
+              ">=",
+              81,
+              "待补图数（幅）"
+            ]
+          },
+          "d": {
+            "source": "setd",
+            "key": "d",
+            "registered": "d",
+            "caption": "竹帛组 · 待补图数（幅）",
+            "watch": [
+              ">",
+              95,
+              "待补图数（幅）"
+            ]
+          }
+        },
+        "steps": [
+          {
+            "seq": 1,
+            "question": "竹帛组待补图数到多少才会提醒我？",
+            "facts": {
+              "a": {
+                "value": 137,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "b": {
+                "value": 263,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "c": {
+                "value": 41,
+                "version": 1,
+                "rights": [
+                  "read",
+                  "status"
+                ]
+              },
+              "d": {
+                "value": 58,
+                "version": 1,
+                "rights": []
+              }
+            },
+            "publish": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ]
+      },
+      "receipts": [
+        {
+          "at": 1,
+          "ms": 0.0,
+          "origin": [
+            "folio",
+            1
+          ],
+          "input_seq": 1,
+          "kind": "notice",
+          "label": "监测条件",
+          "text": "M4 · 竹帛组 · 待补图数（幅）。告警条件为 待补图数（幅） > 95。这是设置，未读取当前值或修改条件。"
+        }
+      ],
+      "checks": [
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "a",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "b",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "c",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        },
+        {
+          "at": 1,
+          "where": "permit",
+          "point": "d",
+          "version": 1,
+          "uses": [
+            "invalidate"
+          ],
+          "allowed": false
+        }
+      ],
+      "submits": [
+        {
+          "seq": 1,
+          "accepted": true
+        }
+      ],
+      "timeouts": [],
+      "errors": [],
+      "calls": 0,
+      "closed": true
+    }
+  ]
+}

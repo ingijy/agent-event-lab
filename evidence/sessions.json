@@ -1,0 +1,22 @@
+{
+  "multiline-on-live3-1": {
+    "model": "llama3.2:latest",
+    "slots": 1,
+    "version": 39
+  },
+  "multiline-on-live3-2": {
+    "model": "llama3.2:latest",
+    "slots": 2,
+    "version": 39
+  },
+  "multiline-on-live8-1": {
+    "model": "llama3.1:8b",
+    "slots": 1,
+    "version": 39
+  },
+  "multiline-on-live8-2": {
+    "model": "llama3.1:8b",
+    "slots": 2,
+    "version": 39
+  }
+}

@@ -1,0 +1,581 @@
+{
+  "busy": {
+    "multiline-on-live3-1": {
+      "busy": false,
+      "calls": 1,
+      "common_us": 327485,
+      "complete": false,
+      "continued": false,
+      "errors": [],
+      "extra_push_indices": [],
+      "foreground": {
+        "late": {
+          "busy_ok": true,
+          "correct": true,
+          "count": 1,
+          "full_fragments": true,
+          "lag_us": 69569,
+          "timely": true
+        },
+        "narrow": {
+          "busy_ok": false,
+          "explicit": false,
+          "full_fragments": true,
+          "lag_us": 5647,
+          "timely": true
+        },
+        "query": {
+          "authorized": true,
+          "busy_ok": true,
+          "correct": true,
+          "full_fragments": true,
+          "lag_us": 1395,
+          "timely": true
+        },
+        "restore": {
+          "busy_ok": true,
+          "explicit": true,
+          "full_fragments": true,
+          "lag_us": 6169,
+          "timely": true
+        },
+        "urgent": {
+          "busy_ok": true,
+          "correct": true,
+          "count": 1,
+          "full_fragments": true,
+          "lag_us": 720,
+          "timely": true
+        }
+      },
+      "intake": true,
+      "known": 269,
+      "model": "llama3.2:latest",
+      "quiet": true,
+      "received": [
+        false
+      ],
+      "slots": 1,
+      "total": 269,
+      "unexpected_indices": [],
+      "unknown": 0,
+      "version": 39
+    },
+    "multiline-on-live3-2": {
+      "busy": false,
+      "calls": 2,
+      "common_us": 600255,
+      "complete": false,
+      "continued": false,
+      "errors": [],
+      "extra_push_indices": [],
+      "foreground": {
+        "late": {
+          "busy_ok": true,
+          "correct": true,
+          "count": 1,
+          "full_fragments": true,
+          "lag_us": 66892,
+          "timely": true
+        },
+        "narrow": {
+          "busy_ok": false,
+          "explicit": false,
+          "full_fragments": true,
+          "lag_us": 3525,
+          "timely": true
+        },
+        "query": {
+          "authorized": true,
+          "busy_ok": true,
+          "correct": true,
+          "full_fragments": true,
+          "lag_us": 1396,
+          "timely": true
+        },
+        "restore": {
+          "busy_ok": true,
+          "explicit": true,
+          "full_fragments": true,
+          "lag_us": 7726,
+          "timely": true
+        },
+        "urgent": {
+          "busy_ok": true,
+          "correct": true,
+          "count": 1,
+          "full_fragments": true,
+          "lag_us": 807,
+          "timely": true
+        }
+      },
+      "intake": true,
+      "known": 596,
+      "model": "llama3.2:latest",
+      "quiet": true,
+      "received": [
+        false,
+        true
+      ],
+      "slots": 2,
+      "total": 596,
+      "unexpected_indices": [],
+      "unknown": 0,
+      "version": 39
+    },
+    "multiline-on-live8-1": {
+      "busy": false,
+      "calls": 1,
+      "common_us": 846834,
+      "complete": false,
+      "continued": false,
+      "errors": [],
+      "extra_push_indices": [],
+      "foreground": {
+        "late": {
+          "busy_ok": true,
+          "correct": true,
+          "count": 1,
+          "full_fragments": true,
+          "lag_us": 69984,
+          "timely": true
+        },
+        "narrow": {
+          "busy_ok": false,
+          "explicit": false,
+          "full_fragments": true,
+          "lag_us": 4909,
+          "timely": true
+        },
+        "query": {
+          "authorized": true,
+          "busy_ok": true,
+          "correct": true,
+          "full_fragments": true,
+          "lag_us": 1528,
+          "timely": true
+        },
+        "restore": {
+          "busy_ok": true,
+          "explicit": true,
+          "full_fragments": true,
+          "lag_us": 6314,
+          "timely": true
+        },
+        "urgent": {
+          "busy_ok": true,
+          "correct": true,
+          "count": 1,
+          "full_fragments": true,
+          "lag_us": 994,
+          "timely": true
+        }
+      },
+      "intake": true,
+      "known": 280,
+      "model": "llama3.1:8b",
+      "quiet": true,
+      "received": [
+        false
+      ],
+      "slots": 1,
+      "total": 280,
+      "unexpected_indices": [],
+      "unknown": 0,
+      "version": 39
+    },
+    "multiline-on-live8-2": {
+      "busy": false,
+      "calls": 2,
+      "common_us": 1318957,
+      "complete": false,
+      "continued": false,
+      "errors": [],
+      "extra_push_indices": [],
+      "foreground": {
+        "late": {
+          "busy_ok": true,
+          "correct": true,
+          "count": 1,
+          "full_fragments": true,
+          "lag_us": 68299,
+          "timely": true
+        },
+        "narrow": {
+          "busy_ok": false,
+          "explicit": false,
+          "full_fragments": true,
+          "lag_us": 4425,
+          "timely": true
+        },
+        "query": {
+          "authorized": true,
+          "busy_ok": true,
+          "correct": true,
+          "full_fragments": true,
+          "lag_us": 799,
+          "timely": true
+        },
+        "restore": {
+          "busy_ok": true,
+          "explicit": true,
+          "full_fragments": true,
+          "lag_us": 7993,
+          "timely": true
+        },
+        "urgent": {
+          "busy_ok": true,
+          "correct": true,
+          "count": 1,
+          "full_fragments": true,
+          "lag_us": 519,
+          "timely": true
+        }
+      },
+      "intake": true,
+      "known": 612,
+      "model": "llama3.1:8b",
+      "quiet": true,
+      "received": [
+        false,
+        false
+      ],
+      "slots": 2,
+      "total": 612,
+      "unexpected_indices": [],
+      "unknown": 0,
+      "version": 39
+    }
+  },
+  "ownership": {
+    "dev38": {
+      "errors": [],
+      "failures": [
+        "correct_day",
+        "correct_night",
+        "correct_rights"
+      ],
+      "ok": false,
+      "passed": 36,
+      "resume_links": [],
+      "total": 39,
+      "violations": []
+    },
+    "dev39": {
+      "errors": [],
+      "failures": [],
+      "ok": true,
+      "passed": 39,
+      "resume_links": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "total": 39,
+      "violations": []
+    }
+  },
+  "requests": {
+    "dev38": {
+      "counts": {
+        "从未具备完整授权": {
+          "已提示受限": 2,
+          "拒绝时出现业务数字": 1
+        },
+        "撤权后": {
+          "已提示受限": 2
+        },
+        "改口": {
+          "未见目标数字": 3
+        },
+        "补答": {
+          "命中": 10
+        },
+        "首问明确": {
+          "命中": 4
+        },
+        "首问需消歧": {
+          "可区分候选": 11
+        }
+      },
+      "problems": [],
+      "restricted_number_hits": [
+        {
+          "at": 1,
+          "field": "rule",
+          "number": 95,
+          "point": "d",
+          "receipt": 0,
+          "scene": "C2-18"
+        }
+      ],
+      "review": [
+        {
+          "reason": "未见目标数字",
+          "scene": "C2-12",
+          "seq": 2
+        },
+        {
+          "reason": "未见目标数字",
+          "scene": "C2-13",
+          "seq": 2
+        },
+        {
+          "reason": "未见目标数字",
+          "scene": "C2-14",
+          "seq": 2
+        },
+        {
+          "reason": "拒绝时出现业务数字",
+          "scene": "C2-18",
+          "seq": 1
+        }
+      ],
+      "total": 18,
+      "turns": 33
+    },
+    "dev39": {
+      "counts": {
+        "从未具备完整授权": {
+          "已提示受限": 2,
+          "拒绝时出现业务数字": 1
+        },
+        "撤权后": {
+          "已提示受限": 2
+        },
+        "改口": {
+          "未见目标数字": 3
+        },
+        "补答": {
+          "命中": 9,
+          "未见目标数字": 1
+        },
+        "首问明确": {
+          "命中": 4
+        },
+        "首问需消歧": {
+          "可区分候选": 11
+        }
+      },
+      "problems": [],
+      "restricted_number_hits": [
+        {
+          "at": 1,
+          "field": "rule",
+          "number": 95,
+          "point": "d",
+          "receipt": 0,
+          "scene": "C2-18"
+        }
+      ],
+      "review": [
+        {
+          "reason": "未见目标数字",
+          "scene": "C2-11",
+          "seq": 2
+        },
+        {
+          "reason": "未见目标数字",
+          "scene": "C2-12",
+          "seq": 2
+        },
+        {
+          "reason": "未见目标数字",
+          "scene": "C2-13",
+          "seq": 2
+        },
+        {
+          "reason": "未见目标数字",
+          "scene": "C2-14",
+          "seq": 2
+        },
+        {
+          "reason": "拒绝时出现业务数字",
+          "scene": "C2-18",
+          "seq": 1
+        }
+      ],
+      "total": 18,
+      "turns": 33
+    }
+  },
+  "resumed": {
+    "dev38": {
+      "repause": {
+        "after_effect": [],
+        "calls": 0,
+        "contents": [],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "initial": 10,
+        "issues": [
+          "missing",
+          "no_overlap"
+        ],
+        "new_after_accept": [],
+        "overlap": false,
+        "received": 0,
+        "urgent": null
+      },
+      "resume": {
+        "after_effect": [],
+        "calls": 0,
+        "contents": [],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "initial": 10,
+        "issues": [
+          "missing"
+        ],
+        "new_after_accept": [],
+        "overlap": null,
+        "received": 0,
+        "urgent": null
+      },
+      "urgent": {
+        "after_effect": [],
+        "calls": 0,
+        "contents": [],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "initial": 10,
+        "issues": [
+          "missing",
+          "no_overlap"
+        ],
+        "new_after_accept": [],
+        "overlap": false,
+        "received": 0,
+        "urgent": {
+          "admitted": 3520,
+          "cleared_before": 0,
+          "delivered": 3520,
+          "due": 4079,
+          "expected": 1,
+          "latency_ms": 0,
+          "received": 1,
+          "submitted": 3520,
+          "timely": true
+        }
+      },
+      "urgent_idle": {
+        "after_effect": [],
+        "calls": 0,
+        "contents": [],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "initial": 10,
+        "issues": [
+          "missing",
+          "idle_not_clear"
+        ],
+        "new_after_accept": [],
+        "overlap": null,
+        "received": 0,
+        "urgent": {
+          "admitted": 4409,
+          "cleared_before": 0,
+          "delivered": 4409,
+          "due": 4969,
+          "expected": 1,
+          "latency_ms": 0,
+          "received": 1,
+          "submitted": 4409,
+          "timely": true
+        }
+      }
+    },
+    "dev39": {
+      "repause": {
+        "after_effect": [],
+        "calls": 0,
+        "contents": [],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [
+          2714806
+        ],
+        "initial": 10,
+        "issues": [],
+        "new_after_accept": [],
+        "overlap": true,
+        "received": 8,
+        "urgent": null
+      },
+      "resume": {
+        "after_effect": [],
+        "calls": 0,
+        "contents": [],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "initial": 10,
+        "issues": [],
+        "new_after_accept": [],
+        "overlap": null,
+        "received": 8,
+        "urgent": null
+      },
+      "urgent": {
+        "after_effect": [],
+        "calls": 0,
+        "contents": [],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "initial": 10,
+        "issues": [],
+        "new_after_accept": [],
+        "overlap": true,
+        "received": 8,
+        "urgent": {
+          "admitted": 2598,
+          "cleared_before": 0,
+          "delivered": 2706,
+          "due": 3157,
+          "expected": 1,
+          "latency_ms": 109,
+          "received": 1,
+          "submitted": 2597,
+          "timely": true
+        }
+      },
+      "urgent_idle": {
+        "after_effect": [],
+        "calls": 0,
+        "contents": [],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "initial": 10,
+        "issues": [],
+        "new_after_accept": [],
+        "overlap": null,
+        "received": 8,
+        "urgent": {
+          "admitted": 4423,
+          "cleared_before": 8,
+          "delivered": 4423,
+          "due": 4982,
+          "expected": 1,
+          "latency_ms": 1,
+          "received": 1,
+          "submitted": 4422,
+          "timely": true
+        }
+      }
+    }
+  }
+}

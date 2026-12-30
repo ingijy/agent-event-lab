@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>同一条群聊，换个岗位还要提醒吗？ · Agent Event Lab</title>
+<style>
+:root{--bg:#f3f5f2;--ink:#182c30;--soft:#546768;--line:#d5dfdb;--white:#fff;--teal:#006859;--mint:#d8f2e6;--orange:#a33d12;--sand:#fff0df;--shadow:0 8px 28px #12352f08}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px/1.65 "Segoe UI","Microsoft YaHei UI",sans-serif;color:var(--ink)}
+main,header,footer{max-width:1200px;margin:auto;padding:0 28px}
+header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+header strong{display:flex;align-items:center;gap:10px;font-size:18px;letter-spacing:-.3px}
+svg{display:block}
+.small,small,footer{font-size:13px;color:var(--soft)}
+.mono,.num,code,.eyebrow{font-family:Consolas,"Microsoft YaHei UI",monospace;font-variant-numeric:tabular-nums}
+.eyebrow{font-weight:650;color:var(--teal);font-size:12px;letter-spacing:1.7px;margin:0 0 9px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(24px,3.1vw,40px);letter-spacing:-1.2px;line-height:1.28;margin-bottom:12px}
+h2{font-size:19px}h3{font-size:15px}
+.intro{padding:36px 0 27px;display:flex;align-items:flex-end;justify-content:space-between;gap:25px}
+.intro p:last-child{color:var(--soft);max-width:760px}
+button,select{font:inherit;font-size:14px;font-weight:550;border-radius:10px;cursor:pointer;color:var(--ink);border:1px solid var(--line);padding:9px 14px;background:white}
+button:hover,select:hover{border-color:var(--teal);background:#eff8f4}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #3384dc;outline-offset:2px}
+button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true],.primary{background:var(--teal);color:white;border-color:var(--teal)}
+.primary:hover{background:#07534a}
+.pill{font-size:12px;padding:3px 10px;border-radius:20px;background:var(--mint);color:#085549;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--teal);display:inline-block}
+.stack,.bar,.actions,.switch{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar,.actions{justify-content:space-between}
+.actions{gap:14px;margin-bottom:18px}
+.switch{background:#e5eae8;padding:4px;border-radius:13px;gap:3px}
+.switch button{padding:7px 15px;border:1px solid transparent;background:transparent;color:var(--soft)}
+.switch button[aria-pressed=true]{color:var(--ink);background:white;box-shadow:0 1px 4px #24382d12;border-color:#dce4e0}
+.shell{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:18px;align-items:stretch}
+.panel{border:1px solid var(--line);background:var(--white);border-radius:18px;box-shadow:var(--shadow);padding:24px}
+.message{display:flex;flex-direction:column;gap:20px}
+.msgid{display:flex;gap:12px;align-items:center}
+.stamp{background:var(--mint);color:var(--teal);border-radius:13px;display:grid;place-items:center;width:44px;height:44px;font-weight:750;font-size:19px}
+blockquote{margin:0;min-height:100px;font-size:clamp(21px,2.1vw,27px);font-weight:600;line-height:1.5;letter-spacing:-.4px;display:flex;align-items:center;text-wrap:pretty}
+.choice{display:flex;gap:8px}
+.choice button{flex:1;padding:13px 8px}
+.choice button[data-vote=no][aria-pressed=true]{background:#2d4249;border-color:#2d4249}
+.choice button[data-vote=unsure][aria-pressed=true]{background:#825528;border-color:#825528}
+.hint{padding:11px 14px;font-size:13px;background:#f3f6f4;border-radius:10px;color:#425b57}
+#advance{margin-top:auto;padding-top:15px;border-top:1px solid var(--line)}
+aside{display:flex;flex-direction:column;gap:18px}
+#numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+#numbers button{position:relative;padding:6px 0 8px;border:1px solid var(--line);font-family:Consolas,monospace;font-size:16px;min-height:46px}
+#numbers button[aria-current=true]{box-shadow:0 0 0 2px var(--teal);border-color:white;font-weight:750}
+#numbers button[data-v=yes],#numbers button[data-v=ok]{background:var(--mint);color:var(--teal)}
+#numbers button[data-v=no]{background:#e0e7ea}
+#numbers button[data-v=unsure],#numbers button[data-v=error],.warn{background:var(--sand);color:var(--orange)}
+#numbers button[data-v=late]{background:#f4ebcd;color:#714d1c}
+#numbers button small{font-size:10px;display:block;font-family:"Microsoft YaHei UI",sans-serif;color:inherit}
+.rule{font-size:14px;color:var(--soft)}
+#export{margin-top:auto}
+#export button{width:100%;margin-bottom:8px}
+#verdict{border-radius:12px;background:#eff6f3;padding:16px;display:grid;gap:8px}
+#verdict.error{background:var(--sand)}
+#verdict strong{font-size:18px}
+#reply{font-size:13px;white-space:pre-wrap;word-break:break-word;background:#183635;border-radius:9px;color:#e7fff4;padding:12px;display:block;margin-top:10px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-size:14px;font-weight:600}
+details p{padding-top:7px}
+#results{margin-top:18px}
+select{padding:8px 10px;font-size:14px}
+.tablewrap{overflow:auto;margin:14px 0}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:12px 12px;border-bottom:1px solid #e7ece9}
+th{font-weight:500;font-size:13px;color:var(--soft);background:#f5f7f5}
+td{font-size:15px}
+td:first-child,th:first-child{text-align:left}
+tr.sel{background:#eef9f4}
+td button{background:transparent;border:none;padding:4px 8px}
+td .cost{display:flex;gap:12px;align-items:center;justify-content:flex-end}
+.track{height:8px;background:#e5ede9;width:94px;border-radius:4px;overflow:hidden}
+.track i{display:block;background:#42897b;height:100%}
+td:last-child{color:var(--teal)}
+#takeaway{margin-bottom:13px}
+#filters{margin-bottom:18px}
+#filters strong{font-size:14px}
+footer{padding:24px 28px 42px}
+footer p{margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:880px){.shell{grid-template-columns:1fr}.intro{align-items:start;flex-direction:column;gap:12px}.intro p:last-child{font-size:14px}.actions{align-items:start}.panel{padding:18px}#numbers{grid-template-columns:repeat(6,1fr)}.msgid{gap:8px}blockquote{min-height:70px}.intro{padding:24px 0 18px}}
+@media(max-width:570px){main,header,footer{padding-left:15px;padding-right:15px}header{height:62px}header strong{font-size:16px}.hide-sm{display:none}.switch button{font-size:13px;padding:7px 10px}.choice button{font-size:14px}.message{gap:15px}.actions{gap:11px}#advance button{padding:9px 13px}#filters .stack{gap:7px}select{padding:8px 6px}.panel{border-radius:14px;padding:15px}#filters{margin-bottom:11px}td,th{padding:9px 8px}.track{width:54px}header svg{width:28px}.hint{font-size:13px}#numbers button{min-height:46px}}
+@media(max-width:720px){
+ h1 span{display:block}.tablewrap{overflow:visible}
+ table,tbody{display:block}thead{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+ tbody{display:grid;gap:10px}tr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 4px;border:1px solid var(--line);border-radius:13px;padding:9px}
+ tr.sel{border-color:#82bbab}td{display:block;border:none;padding:0;font-size:14px;text-align:center}
+ td:first-child{grid-column:1/-1}td:not(:first-child)::before{content:attr(data-label);display:block;color:var(--soft);font-size:11px}
+ td .cost{justify-content:center}.track{display:none}td button{font-size:14px;padding:5px 10px}
+}
+</style></head>
+<body>
+<header><strong><svg aria-hidden="true" width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#006859"/><path d="M6 18h6l3-9 5 17 3-8h5" fill="none" stroke="#cef9da" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Agent Event Lab</strong><div class="stack"><span class="small hide-sm">预研 06　/　公开教学集</span><span class="pill"><i class="dot"></i>离线回放</span></div></header>
+<main>
+<section class="intro"><div><p class="eyebrow">PERSONAL AGENT　/　5.1</p>
+<h1>同一条群聊，<span>换个岗位还要提醒吗？</span></h1>
+<p>你只有一个岗位。12 条群消息在 330 毫秒内到达，模型一次只能处理一个请求。先判断哪些事值得打断你，再看两个本地模型如何选择。</p></div></section>
+<div class="actions">
+<div class="stack"><strong>我的岗位</strong><div class="switch" id="roles"></div></div>
+<div class="switch" aria-label="模式"><button id="voteMode" aria-pressed="true">先做判断</button><button id="showMode" aria-pressed="false">看实测对照</button></div>
+</div>
+<div class="bar" id="filters" hidden>
+<div class="stack"><label>模型 <select id="model"><option value="8b">Llama 3.1 · 8B</option><option value="3b">Llama 3.2 · 3B</option></select></label><label>输出 <select id="format"><option value="vote">逐条是或否</option><option value="index">选中序号</option></select></label></div>
+<label>策略 <select id="policy"><option value="each">逐条送模</option><option value="window">固定窗口</option><option value="ready">空闲即取</option><option value="screen">先筛再审</option></select></label>
+</div>
+<section class="shell">
+<article class="panel message">
+<div class="bar"><div class="msgid"><div id="stamp" class="stamp mono"></div><div><h3>项目协作群</h3><div class="small mono" id="ts"></div></div></div><span class="pill" id="roleLabel"></span></div>
+<blockquote id="body" aria-live="polite"></blockquote>
+<div id="voting"><div class="choice">
+<button data-vote="yes">要提醒</button><button data-vote="no">不用提醒</button><button data-vote="unsure">信息不足</button></div></div>
+<div id="verdict" hidden aria-live="polite"><strong id="decision"></strong><p id="explain"></p><p class="small" id="judge"></p><details><summary>查看模型原始选择</summary><code id="reply"></code></details></div>
+<div class="hint" id="tip">按你自己的标准选择。切换岗位时，两份判断分开保存。</div>
+<div class="bar" id="advance"><button id="prev">← 上一条</button><span class="small mono" id="where"></span><button class="primary" id="next">下一条 →</button></div>
+</article>
+<aside class="panel">
+<div class="bar"><h2 id="navTitle">消息进度</h2><span class="small" id="count"></span></div>
+<div id="numbers"></div>
+<div><h3 id="ruleTitle">哪些消息与你有关？</h3><p class="rule" id="rule"></p></div>
+<div id="export"><button id="save" disabled>导出我的判断</button><p id="localNote" class="small">页面不联网。判断只留在当前页面，刷新前请导出。文件不含姓名、消息正文或设备信息。</p></div>
+</aside></section>
+<section id="results" class="panel" hidden>
+<div class="bar"><h2>同一岗位下的四种选择</h2><span class="small">点策略名称查看对应消息　·　单位为毫秒</span></div>
+<div class="tablewrap"><table><thead><tr><th>策略</th><th>按时 / 应报</th><th>迟报</th><th>漏报</th><th>误报</th><th>调用</th><th>对话 P95</th><th>总 Token</th><th>较逐条节省</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="hint" id="takeaway"></p>
+<details><summary>实验怎么做，数字能说明什么？</summary>
+<p>两种职责收到同一批 12 条合成消息，各自回放一次。模型为本机 Ollama 上的 Q4_K_M 量化版本，GPU 为 RTX 5070 Ti Laptop，客户端和服务各限制为 1 个并发请求。数据是事先记录的真实调用，切换选项只回看记录。</p>
+<p>用户在 190 与 590 毫秒各问一次集合地点。对话 P95 取两次完整回复中较慢的一次。总 Token 包含两次对话和所有审核，排除独立预热和空载测量。按时指从消息到达算起 1,500 毫秒以内发出正确原文。这是实验约定。</p>
+<p>序号协议列出应提醒的消息，逐条协议要求为批内每一项给出是或否。两者的输出指令、生成约束和长度一同变化。参考答案由 AI 制作，不能代替你的偏好。这里展示教学集，与单独保留的迁移样本分开。</p>
+</details></section>
+</main>
+<footer>Agent Event Lab　/　合成群聊 · 本机实测 · 2026-12-25<p>只用于研究判断与资源消耗。没有连接真实聊天、读取个人数据或向外发送提醒。</p></footer>
+<script type="application/json" id="dataset">__PUBLIC_DATA__</script>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const D = JSON.parse($("dataset").textContent), N = D.messages.length;
+const votes = D.profiles.map(()=>Array(N).fill(null)), exposed = D.profiles.map(()=>false);
+const names = {yes:"要提醒",no:"不用提醒",unsure:"信息不足"}, labels={each:"逐条送模",window:"固定窗口",ready:"空闲即取",screen:"先筛再审"};
+const routes = {each:"每个到达的消息都获得一次模型审核。",window:"从第一条起最多等待 240 毫秒，积满 8 条提前送审。",ready:"模型空闲就立即取走已到达的最多 8 条，忙时让消息在队列中自然合并。",screen:"先按直接提及和岗位关键词筛选，仅把候选消息交给固定窗口审核。"};
+let role=0, idx=1, show=false;
+const pad=i=>String(i+1).padStart(2,"0");
+function el(tag,text){const node=document.createElement(tag); if(text!==undefined)node.textContent=text; return node}
+function btn(txt,fn){const b=el("button",txt); b.onclick=fn;return b}
+function press(b,v){b.setAttribute("aria-pressed",String(v))}
+function current(m=$("policy").value,r=role){return D.trials[[r,$("model").value,$("format").value,m].join("-")]}
+function outcome(i,trial=current()){
+ const ref=D.need[role].includes(i), t=trial.decisions[i].alert;
+ if(t===null)return ref?["漏报","error"]:["静默","ok"];
+ if(!ref)return ["误报","error"];
+ return t-i*30<=1500?["按时","ok"]:["迟报","late"];
+}
+function choose(i){idx=i;render()}
+function table(){
+ const m=$("policy").value, base=current("each").tokens, b=$("scores");
+ b.replaceChildren();
+ for(const code of Object.keys(labels)){
+  const row=el("tr"), v=current(code), first=el("td"), name=btn(labels[code],()=>{$("policy").value=code;render()});
+  press(name,m===code);if(m===code)row.className="sel";
+  first.append(name);row.append(first);
+  for(const n of [v.timely+" / "+D.need[role].length,v.late,v.missed,v.fp,v.calls,v.chat_p95])row.append(el("td",n));
+  const td=el("td"),cost=el("div"),track=el("div"),bar=el("i");
+  track.className="track";cost.className="cost";bar.style.width=Math.min(100,100*v.tokens/base)+"%";
+  track.append(bar);cost.append(track,el("span",v.tokens.toLocaleString("en-US")));td.append(cost);row.append(td);
+  row.append(el("td",code==="each"?"基线":((1-v.tokens/base)*100).toFixed(1)+"%"));
+  const heads=document.querySelectorAll("thead th");
+  Array.from(row.children).forEach((cell,j)=>cell.dataset.label=heads[j].textContent);
+  b.append(row);
+ }
+ const v=current(), cost=base-v.tokens;
+ $("takeaway").textContent=routes[m]+" "+(m==="each"?"逐条组为本岗位的比较基准。":"相对逐条组，"+(cost>=0?"少用 ":"多用 ")+Math.abs(cost)+" 个 Token。")+
+    "这组应报 "+D.need[role].length+" 次，按时 "+v.timely+" 次，迟报 "+v.late+" 次，漏报 "+v.missed+" 次，另有 "+v.fp+" 次误报。";
+}
+function render(){
+ if(show)exposed[role]=true;
+ Array.from($("roles").children).forEach((b,i)=>press(b,i===role));
+ press($("showMode"),show);press($("voteMode"),!show);
+ $("filters").hidden=$("results").hidden=$("verdict").hidden=!show;$("voting").hidden=show;
+ $("roleLabel").textContent="只负责"+D.profiles[role];
+ $("stamp").textContent=pad(idx); $("ts").textContent="到达时间　+"+idx*30+" ms";
+ $("body").textContent=D.messages[idx]; $("where").textContent=pad(idx)+" / "+N;
+ $("prev").disabled=idx===0; $("next").textContent=idx===N-1?"回到开头":"下一条 →";
+ const pick=votes[role][idx]?.value;
+ document.querySelectorAll("[data-vote]").forEach(b=>press(b,b.dataset.vote===pick));
+ const tally=votes[role].filter(Boolean).length;
+ $("navTitle").textContent=show?"逐条核对":"消息进度";
+ $("count").textContent=show?labels[$("policy").value]:"已判断 "+tally+" / "+N;
+ $("numbers").replaceChildren();
+ for(let i=0;i<N;i++){
+  const value=votes[role][i]?.value;
+  const [text,kind]=show?outcome(i):[names[value]||"未判断",value||"empty"];
+  const b=btn(pad(i),()=>choose(i));b.dataset.v=kind;
+  b.setAttribute("aria-current",String(i===idx)); b.setAttribute("aria-label","第 "+(i+1)+" 条，"+text);
+  b.append(el("small",text));$("numbers").append(b);
+ }
+ $("save").disabled=!votes.flat().some(Boolean);
+ $("ruleTitle").textContent=show?"参考标准":"哪些消息与你有关？";
+ $("rule").textContent="只有明确要求你本人或你负责的岗位完成一件尚未办理的事，才需要提醒。普通播报、他人承诺、已完成或取消的事可以略过。";
+ if(!show){
+  $("tip").textContent=pick?"你选了“"+names[pick]+"”。可以改选，也可以切到另一个岗位判断同一条。":"在不同岗位下分别判断。点击右侧题号可直接跳转，你也可以随时查看实测对照。";
+  return;
+ }
+ const v=current(), item=v.decisions[idx], [tag,style]=outcome(idx), need=D.need[role].includes(idx);
+ $("verdict").className=style==="ok"?"":"error";
+ $("decision").textContent=tag+"　·　"+(item.alert===null?"没有发出提醒":"到达后 "+(item.alert-idx*30)+" 毫秒发出");
+ $("judge").textContent="合成参考判断　"+(need?"要提醒":"不用提醒")+"　 /　你的判断　"+(names[pick]||"未作答");
+ $("explain").textContent=item.in_batch?("该消息是本批 "+item.batch+" 条中的第 "+item.in_batch+" 条。这一次请求用掉 "+item.tokens+" 个 Token。"):"被规则提前筛掉，模型没有看到这条消息。";
+ $("reply").textContent=item.in_batch?("请求开始 +"+item.start_ms+" ms　返回 +"+item.end_ms+" ms\n"+item.reply):"无审核请求";
+ $("verdict").querySelector("details").open=false;
+ const other=1-role, there=current($("policy").value,other).decisions[idx];
+ $("tip").textContent="切换到"+D.profiles[other]+"岗位，同一条消息"+(there.alert===null?"不会发出提醒。":"会发出提醒。")+"该岗位的合成参考判断为“"+(D.need[other].includes(idx)?"要提醒":"不用提醒")+"”。";
+ exposed[other]=true;table();
+}
+D.profiles.forEach((p,i)=>$("roles").append(btn(p,()=>{role=i;render()})));
+document.querySelectorAll("[data-vote]").forEach(b=>b.onclick=()=>{
+ votes[role][idx]={value:b.dataset.vote,after_reveal:exposed[role]};render()
+});
+$("showMode").onclick=()=>{show=true;render()};$("voteMode").onclick=()=>{show=false;render()};
+$("next").onclick=()=>choose((idx+1)%N);$("prev").onclick=()=>choose(Math.max(idx-1,0));
+for(const id of ["policy","model","format"])$(id).onchange=render;
+$("save").onclick=()=>{
+ const entries=[];
+ votes.forEach((row,p)=>row.forEach((choice,i)=>{if(choice)entries.push({profile:p+1,message:i+1,...choice})}));
+ const out={version:1,public_input:D.digest,entries};
+ const blob=new Blob([JSON.stringify(out,null,2)],{type:"application/json"});
+ const a=el("a");a.href=URL.createObjectURL(blob);a.download="eventlab-judgments.json";
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ $("localNote").textContent="已请求浏览器下载 "+entries.length+" 条判断。只保存在本机，分享前请检查文件。"
+};
+render();
+</script>
+</body></html>
