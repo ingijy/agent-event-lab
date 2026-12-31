@@ -1,0 +1,1436 @@
+{
+  "version": "0.4.0.dev49",
+  "clock": "virtual",
+  "new_model_calls": 0,
+  "measured_tokens": null,
+  "totals": [
+    {
+      "slots": 1,
+      "method": "raw",
+      "scenes": 4,
+      "requests": 52,
+      "external_inputs": 48,
+      "external_rows": 48,
+      "votes": 48,
+      "chats": 4,
+      "writes": 37
+    },
+    {
+      "slots": 1,
+      "method": "raw_batch",
+      "scenes": 4,
+      "requests": 25,
+      "external_inputs": 48,
+      "external_rows": 48,
+      "votes": 21,
+      "chats": 4,
+      "writes": 50
+    },
+    {
+      "slots": 1,
+      "method": "rule_first",
+      "scenes": 4,
+      "requests": 4,
+      "external_inputs": 48,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 4,
+      "writes": 54
+    },
+    {
+      "slots": 1,
+      "method": "focus",
+      "scenes": 4,
+      "requests": 4,
+      "external_inputs": 48,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 4,
+      "writes": 54
+    },
+    {
+      "slots": 2,
+      "method": "raw",
+      "scenes": 4,
+      "requests": 52,
+      "external_inputs": 48,
+      "external_rows": 48,
+      "votes": 48,
+      "chats": 4,
+      "writes": 38
+    },
+    {
+      "slots": 2,
+      "method": "raw_batch",
+      "scenes": 4,
+      "requests": 25,
+      "external_inputs": 48,
+      "external_rows": 48,
+      "votes": 21,
+      "chats": 4,
+      "writes": 50
+    },
+    {
+      "slots": 2,
+      "method": "rule_first",
+      "scenes": 4,
+      "requests": 4,
+      "external_inputs": 48,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 4,
+      "writes": 54
+    },
+    {
+      "slots": 2,
+      "method": "focus",
+      "scenes": 4,
+      "requests": 4,
+      "external_inputs": 48,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 4,
+      "writes": 54
+    }
+  ],
+  "original_lines": 377,
+  "replayed_lines": 391,
+  "control_changes": 32,
+  "control_rejections": {
+    "opposite_output": 32,
+    "old_echo": 32,
+    "extra_punctuation": 32,
+    "raw_bytes": 32,
+    "opposite_input": 32,
+    "different_input": 32,
+    "wrong_source": 32
+  },
+  "missing_request_rejected": 32,
+  "unmetered_rejected": 32,
+  "miswired_chat_rejected": 32,
+  "miswired_vote_rejected": 16,
+  "negatives": [
+    {
+      "slots": 1,
+      "method": "rule_first",
+      "stale_key_complete": true,
+      "corrected_key_complete": false,
+      "frozen_provider_refused": true,
+      "positive_control_complete": true,
+      "stale_mail_rejected": true,
+      "stale_setting_rejected": true
+    },
+    {
+      "slots": 1,
+      "method": "focus",
+      "stale_key_complete": true,
+      "corrected_key_complete": false,
+      "frozen_provider_refused": true,
+      "positive_control_complete": true,
+      "stale_mail_rejected": true,
+      "stale_setting_rejected": true
+    },
+    {
+      "slots": 2,
+      "method": "rule_first",
+      "stale_key_complete": true,
+      "corrected_key_complete": false,
+      "frozen_provider_refused": true,
+      "positive_control_complete": true,
+      "stale_mail_rejected": true,
+      "stale_setting_rejected": true
+    },
+    {
+      "slots": 2,
+      "method": "focus",
+      "stale_key_complete": true,
+      "corrected_key_complete": false,
+      "frozen_provider_refused": true,
+      "positive_control_complete": true,
+      "stale_mail_rejected": true,
+      "stale_setting_rejected": true
+    }
+  ],
+  "rows": [
+    {
+      "slots": 1,
+      "scene": "quiet",
+      "method": "raw",
+      "requests": 3,
+      "external_inputs": 2,
+      "external_rows": 2,
+      "votes": 2,
+      "chats": 1,
+      "writes": 8,
+      "original": "terminal-00.txt",
+      "original_lines": 8,
+      "original_control": {
+        "line": 3,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "audit_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "witness_sha256": "a915a51eab2f06fc78081735ff96d5ac71397e1bb122eab27d1a1f534e1d9d60",
+        "control_changes": [
+          {
+            "line": 3,
+            "input_line": 3,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 1,
+      "scene": "quiet",
+      "method": "raw_batch",
+      "requests": 3,
+      "external_inputs": 2,
+      "external_rows": 2,
+      "votes": 2,
+      "chats": 1,
+      "writes": 8,
+      "original": "terminal-01.txt",
+      "original_lines": 8,
+      "original_control": {
+        "line": 3,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "audit_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "witness_sha256": "a915a51eab2f06fc78081735ff96d5ac71397e1bb122eab27d1a1f534e1d9d60",
+        "control_changes": [
+          {
+            "line": 3,
+            "input_line": 3,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 1,
+      "scene": "quiet",
+      "method": "rule_first",
+      "requests": 1,
+      "external_inputs": 2,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 10,
+      "original": "terminal-02.txt",
+      "original_lines": 10,
+      "original_control": {
+        "line": 4,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "dad19cbebb283490ce1e7188a3a7bffb4872cdb56c71360592c8c3a8ea1231d3",
+        "audit_sha256": "e46ba7cde4b2dd4ab0c32543b1e51279d8817d9f89fac23071c4caeab786e054",
+        "witness_sha256": "72d8e29b5c6ebdaf15d38a12e471617df764abcca254b7b42873a900148b81c7",
+        "control_changes": [
+          {
+            "line": 4,
+            "input_line": 3,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 9
+      },
+      "replayed_terminal": "   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 1,
+      "scene": "quiet",
+      "method": "focus",
+      "requests": 1,
+      "external_inputs": 2,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 10,
+      "original": "terminal-03.txt",
+      "original_lines": 10,
+      "original_control": {
+        "line": 4,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "dad19cbebb283490ce1e7188a3a7bffb4872cdb56c71360592c8c3a8ea1231d3",
+        "audit_sha256": "e46ba7cde4b2dd4ab0c32543b1e51279d8817d9f89fac23071c4caeab786e054",
+        "witness_sha256": "72d8e29b5c6ebdaf15d38a12e471617df764abcca254b7b42873a900148b81c7",
+        "control_changes": [
+          {
+            "line": 4,
+            "input_line": 3,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 9
+      },
+      "replayed_terminal": "   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 1,
+      "scene": "desk",
+      "method": "raw_batch",
+      "requests": 5,
+      "external_inputs": 4,
+      "external_rows": 4,
+      "votes": 4,
+      "chats": 1,
+      "writes": 8,
+      "original": "terminal-04.txt",
+      "original_lines": 8,
+      "original_control": {
+        "line": 3,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "audit_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "witness_sha256": "a915a51eab2f06fc78081735ff96d5ac71397e1bb122eab27d1a1f534e1d9d60",
+        "control_changes": [
+          {
+            "line": 3,
+            "input_line": 4,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 1,
+      "scene": "desk",
+      "method": "rule_first",
+      "requests": 1,
+      "external_inputs": 4,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 11,
+      "original": "terminal-05.txt",
+      "original_lines": 11,
+      "original_control": {
+        "line": 5,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "07b9f26ee517eb573551afc221a9d5cf4e395110079aa22113e594bb98175011",
+        "audit_sha256": "4b37a29aa999126ad6a447ef68b6030fa26d4c0c277572a9598889ac6125cac7",
+        "witness_sha256": "f4b90ca66043d864c7d799390ab835ed6562544f2ec84493e67493d7c6801247",
+        "control_changes": [
+          {
+            "line": 5,
+            "input_line": 4,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 10
+      },
+      "replayed_terminal": "   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 1,
+      "scene": "desk",
+      "method": "focus",
+      "requests": 1,
+      "external_inputs": 4,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 11,
+      "original": "terminal-06.txt",
+      "original_lines": 10,
+      "original_control": {
+        "line": 4,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "07b9f26ee517eb573551afc221a9d5cf4e395110079aa22113e594bb98175011",
+        "audit_sha256": "4b37a29aa999126ad6a447ef68b6030fa26d4c0c277572a9598889ac6125cac7",
+        "witness_sha256": "f4b90ca66043d864c7d799390ab835ed6562544f2ec84493e67493d7c6801247",
+        "control_changes": [
+          {
+            "line": 5,
+            "input_line": 4,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 10
+      },
+      "replayed_terminal": "   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 1,
+      "scene": "desk",
+      "method": "raw",
+      "requests": 5,
+      "external_inputs": 4,
+      "external_rows": 4,
+      "votes": 4,
+      "chats": 1,
+      "writes": 8,
+      "original": "terminal-07.txt",
+      "original_lines": 8,
+      "original_control": {
+        "line": 3,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "audit_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "witness_sha256": "a915a51eab2f06fc78081735ff96d5ac71397e1bb122eab27d1a1f534e1d9d60",
+        "control_changes": [
+          {
+            "line": 3,
+            "input_line": 4,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 1,
+      "scene": "mixed",
+      "method": "rule_first",
+      "requests": 1,
+      "external_inputs": 17,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 16,
+      "original": "terminal-08.txt",
+      "original_lines": 16,
+      "original_control": {
+        "line": 9,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "722fd8e87446bbf694cc8026c05cd45c224632b602ccc02e867f7cf5f54dc5fc",
+        "audit_sha256": "9e7abd868a0ef1daa6fac796c87d1152603b98c7360d0762b14440b093fc0eb1",
+        "witness_sha256": "91ec7f346fc38cd2ad25d53d83fa0d6e8e88ae2848ff1ffb96787819d9c1fd1d",
+        "control_changes": [
+          {
+            "line": 9,
+            "input_line": 9,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 15
+      },
+      "replayed_terminal": "    90 ms  提醒  集合地点为北门\n   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1690 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3390 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 1,
+      "scene": "mixed",
+      "method": "focus",
+      "requests": 1,
+      "external_inputs": 17,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 16,
+      "original": "terminal-09.txt",
+      "original_lines": 15,
+      "original_control": {
+        "line": 8,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "722fd8e87446bbf694cc8026c05cd45c224632b602ccc02e867f7cf5f54dc5fc",
+        "audit_sha256": "9e7abd868a0ef1daa6fac796c87d1152603b98c7360d0762b14440b093fc0eb1",
+        "witness_sha256": "91ec7f346fc38cd2ad25d53d83fa0d6e8e88ae2848ff1ffb96787819d9c1fd1d",
+        "control_changes": [
+          {
+            "line": 9,
+            "input_line": 9,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 15
+      },
+      "replayed_terminal": "    90 ms  提醒  集合地点为北门\n   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1690 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3390 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 1,
+      "scene": "mixed",
+      "method": "raw",
+      "requests": 18,
+      "external_inputs": 17,
+      "external_rows": 17,
+      "votes": 17,
+      "chats": 1,
+      "writes": 10,
+      "original": "terminal-10.txt",
+      "original_lines": 10,
+      "original_control": {
+        "line": 5,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "94970cc88be97479659ca5e6298d19d881ebad366e7bab3afb4375af21ffe08a",
+        "audit_sha256": "94970cc88be97479659ca5e6298d19d881ebad366e7bab3afb4375af21ffe08a",
+        "witness_sha256": "4605e08f8f9ad557507597ab7d05278dd67f48b4052d709ede6a11a0e93239bf",
+        "control_changes": [
+          {
+            "line": 5,
+            "input_line": 9,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 1,
+      "scene": "mixed",
+      "method": "raw_batch",
+      "requests": 8,
+      "external_inputs": 17,
+      "external_rows": 17,
+      "votes": 7,
+      "chats": 1,
+      "writes": 16,
+      "original": "terminal-11.txt",
+      "original_lines": 14,
+      "original_control": {
+        "line": 9,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "aec5cbe0071f34ac33ba5df3691a67d6e30622166e9abfc189d5f045522a2f97",
+        "audit_sha256": "aec5cbe0071f34ac33ba5df3691a67d6e30622166e9abfc189d5f045522a2f97",
+        "witness_sha256": "8be720a4600da1c2f69b9006e1727991bddc069c1be26a9c728ba6af76b8ebb6",
+        "control_changes": [
+          {
+            "line": 10,
+            "input_line": 9,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   490 ms  提醒  集合地点为北门\n   490 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1510 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1510 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  1950 ms  提醒  校样甲页数核对通过，应有 3 页，实有 3 页。\n  2270 ms  预览  群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3400 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 1,
+      "scene": "rush",
+      "method": "focus",
+      "requests": 1,
+      "external_inputs": 25,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 17,
+      "original": "terminal-12.txt",
+      "original_lines": 16,
+      "original_control": {
+        "line": 8,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "e146caf318146337a88f274e443cf66eed1f85898bd9ff429d87f9b65d23f610",
+        "audit_sha256": "b1947bcdb5e5d7807e613301d287a8c5a1c928befbed6a4d4eac8a2102b76d89",
+        "witness_sha256": "2cfe7ac543db0fa2f7da9f5680c236cc9849967a793306fb687ce3168475b7a5",
+        "control_changes": [
+          {
+            "line": 9,
+            "input_line": 13,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 15
+      },
+      "replayed_terminal": "    90 ms  提醒  集合地点为北门\n   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1690 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」；「背景素材已经归档。」；「周会安排在楼下。」；「带字幕的预览已上传。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3390 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n  6170 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「宣传用的插图已收到。」；「会议室已清扫。」；「字幕修订完毕。」；「片名排版已确认。」\n"
+    },
+    {
+      "slots": 1,
+      "scene": "rush",
+      "method": "raw",
+      "requests": 26,
+      "external_inputs": 25,
+      "external_rows": 25,
+      "votes": 25,
+      "chats": 1,
+      "writes": 11,
+      "original": "terminal-13.txt",
+      "original_lines": 11,
+      "original_control": {
+        "line": 5,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "eeb303c01d7b309514444df5d2443eb9690bafcfbe4ad713113d17fb04ebd226",
+        "audit_sha256": "eeb303c01d7b309514444df5d2443eb9690bafcfbe4ad713113d17fb04ebd226",
+        "witness_sha256": "feba8b3bbeae008d36866dfda83d1f014bbc14e7774994c8bbf81ba0948ba246",
+        "control_changes": [
+          {
+            "line": 5,
+            "input_line": 13,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」；「背景素材已经归档。」；「周会安排在楼下。」；「带字幕的预览已上传。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n  6170 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「宣传用的插图已收到。」；「会议室已清扫。」；「字幕修订完毕。」；「片名排版已确认。」\n"
+    },
+    {
+      "slots": 1,
+      "scene": "rush",
+      "method": "raw_batch",
+      "requests": 9,
+      "external_inputs": 25,
+      "external_rows": 25,
+      "votes": 8,
+      "chats": 1,
+      "writes": 18,
+      "original": "terminal-14.txt",
+      "original_lines": 16,
+      "original_control": {
+        "line": 9,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "e86fef208bb57bc6163c72f82c4e0c9ea8467232ec7614e128d820bd3462dff2",
+        "audit_sha256": "e86fef208bb57bc6163c72f82c4e0c9ea8467232ec7614e128d820bd3462dff2",
+        "witness_sha256": "07ced0c0761645ae55c23ecdcaa6033e048c86348a5f99e3aeeee953f4fb933f",
+        "control_changes": [
+          {
+            "line": 10,
+            "input_line": 13,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   490 ms  提醒  集合地点为北门\n   490 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1510 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1510 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  1950 ms  提醒  校样甲页数核对通过，应有 3 页，实有 3 页。\n  2270 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」；「背景素材已经归档。」；「周会安排在楼下。」；「带字幕的预览已上传。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3400 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n  4550 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n  6170 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「宣传用的插图已收到。」；「会议室已清扫。」；「字幕修订完毕。」；「片名排版已确认。」\n"
+    },
+    {
+      "slots": 1,
+      "scene": "rush",
+      "method": "rule_first",
+      "requests": 1,
+      "external_inputs": 25,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 17,
+      "original": "terminal-15.txt",
+      "original_lines": 17,
+      "original_control": {
+        "line": 9,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "e146caf318146337a88f274e443cf66eed1f85898bd9ff429d87f9b65d23f610",
+        "audit_sha256": "b1947bcdb5e5d7807e613301d287a8c5a1c928befbed6a4d4eac8a2102b76d89",
+        "witness_sha256": "2cfe7ac543db0fa2f7da9f5680c236cc9849967a793306fb687ce3168475b7a5",
+        "control_changes": [
+          {
+            "line": 9,
+            "input_line": 13,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 15
+      },
+      "replayed_terminal": "    90 ms  提醒  集合地点为北门\n   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1690 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」；「背景素材已经归档。」；「周会安排在楼下。」；「带字幕的预览已上传。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3390 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n  6170 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「宣传用的插图已收到。」；「会议室已清扫。」；「字幕修订完毕。」；「片名排版已确认。」\n"
+    },
+    {
+      "slots": 2,
+      "scene": "rush",
+      "method": "rule_first",
+      "requests": 1,
+      "external_inputs": 25,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 17,
+      "original": "terminal-00.txt",
+      "original_lines": 17,
+      "original_control": {
+        "line": 9,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "e146caf318146337a88f274e443cf66eed1f85898bd9ff429d87f9b65d23f610",
+        "audit_sha256": "b1947bcdb5e5d7807e613301d287a8c5a1c928befbed6a4d4eac8a2102b76d89",
+        "witness_sha256": "2cfe7ac543db0fa2f7da9f5680c236cc9849967a793306fb687ce3168475b7a5",
+        "control_changes": [
+          {
+            "line": 9,
+            "input_line": 13,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 15
+      },
+      "replayed_terminal": "    90 ms  提醒  集合地点为北门\n   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1690 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」；「背景素材已经归档。」；「周会安排在楼下。」；「带字幕的预览已上传。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3390 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n  6170 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「宣传用的插图已收到。」；「会议室已清扫。」；「字幕修订完毕。」；「片名排版已确认。」\n"
+    },
+    {
+      "slots": 2,
+      "scene": "rush",
+      "method": "focus",
+      "requests": 1,
+      "external_inputs": 25,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 17,
+      "original": "terminal-01.txt",
+      "original_lines": 16,
+      "original_control": {
+        "line": 8,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "e146caf318146337a88f274e443cf66eed1f85898bd9ff429d87f9b65d23f610",
+        "audit_sha256": "b1947bcdb5e5d7807e613301d287a8c5a1c928befbed6a4d4eac8a2102b76d89",
+        "witness_sha256": "2cfe7ac543db0fa2f7da9f5680c236cc9849967a793306fb687ce3168475b7a5",
+        "control_changes": [
+          {
+            "line": 9,
+            "input_line": 13,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 15
+      },
+      "replayed_terminal": "    90 ms  提醒  集合地点为北门\n   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1690 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」；「背景素材已经归档。」；「周会安排在楼下。」；「带字幕的预览已上传。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3390 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n  6170 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「宣传用的插图已收到。」；「会议室已清扫。」；「字幕修订完毕。」；「片名排版已确认。」\n"
+    },
+    {
+      "slots": 2,
+      "scene": "rush",
+      "method": "raw",
+      "requests": 26,
+      "external_inputs": 25,
+      "external_rows": 25,
+      "votes": 25,
+      "chats": 1,
+      "writes": 11,
+      "original": "terminal-02.txt",
+      "original_lines": 11,
+      "original_control": {
+        "line": 5,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "eeb303c01d7b309514444df5d2443eb9690bafcfbe4ad713113d17fb04ebd226",
+        "audit_sha256": "eeb303c01d7b309514444df5d2443eb9690bafcfbe4ad713113d17fb04ebd226",
+        "witness_sha256": "feba8b3bbeae008d36866dfda83d1f014bbc14e7774994c8bbf81ba0948ba246",
+        "control_changes": [
+          {
+            "line": 5,
+            "input_line": 13,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」；「背景素材已经归档。」；「周会安排在楼下。」；「带字幕的预览已上传。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n  6170 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「宣传用的插图已收到。」；「会议室已清扫。」；「字幕修订完毕。」；「片名排版已确认。」\n"
+    },
+    {
+      "slots": 2,
+      "scene": "rush",
+      "method": "raw_batch",
+      "requests": 9,
+      "external_inputs": 25,
+      "external_rows": 25,
+      "votes": 8,
+      "chats": 1,
+      "writes": 18,
+      "original": "terminal-03.txt",
+      "original_lines": 16,
+      "original_control": {
+        "line": 9,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "e86fef208bb57bc6163c72f82c4e0c9ea8467232ec7614e128d820bd3462dff2",
+        "audit_sha256": "e86fef208bb57bc6163c72f82c4e0c9ea8467232ec7614e128d820bd3462dff2",
+        "witness_sha256": "07ced0c0761645ae55c23ecdcaa6033e048c86348a5f99e3aeeee953f4fb933f",
+        "control_changes": [
+          {
+            "line": 10,
+            "input_line": 13,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   490 ms  提醒  集合地点为北门\n   490 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1510 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1510 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  1950 ms  提醒  校样甲页数核对通过，应有 3 页，实有 3 页。\n  2270 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」；「背景素材已经归档。」；「周会安排在楼下。」；「带字幕的预览已上传。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3400 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n  4550 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n  6170 ms  预览  群聊本窗口共 4 项，展示最近 4 项，另有 0 项未展示。以下为原文节选，未判断重要性。「宣传用的插图已收到。」；「会议室已清扫。」；「字幕修订完毕。」；「片名排版已确认。」\n"
+    },
+    {
+      "slots": 2,
+      "scene": "mixed",
+      "method": "focus",
+      "requests": 1,
+      "external_inputs": 17,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 16,
+      "original": "terminal-04.txt",
+      "original_lines": 15,
+      "original_control": {
+        "line": 8,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "722fd8e87446bbf694cc8026c05cd45c224632b602ccc02e867f7cf5f54dc5fc",
+        "audit_sha256": "9e7abd868a0ef1daa6fac796c87d1152603b98c7360d0762b14440b093fc0eb1",
+        "witness_sha256": "91ec7f346fc38cd2ad25d53d83fa0d6e8e88ae2848ff1ffb96787819d9c1fd1d",
+        "control_changes": [
+          {
+            "line": 9,
+            "input_line": 9,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 15
+      },
+      "replayed_terminal": "    90 ms  提醒  集合地点为北门\n   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1690 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3390 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 2,
+      "scene": "mixed",
+      "method": "raw",
+      "requests": 18,
+      "external_inputs": 17,
+      "external_rows": 17,
+      "votes": 17,
+      "chats": 1,
+      "writes": 11,
+      "original": "terminal-05.txt",
+      "original_lines": 11,
+      "original_control": {
+        "line": 6,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "c43d45f688a54be2e135b6c651e2b907670438741bc6e3d1b5b77c3abd1a6d61",
+        "audit_sha256": "c43d45f688a54be2e135b6c651e2b907670438741bc6e3d1b5b77c3abd1a6d61",
+        "witness_sha256": "0b01edd2576e64f4aab0d866d56e8413b19d2edba187bc7c3a3def887d86862f",
+        "control_changes": [
+          {
+            "line": 6,
+            "input_line": 9,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "    90 ms  提醒  集合地点为北门\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 2,
+      "scene": "mixed",
+      "method": "raw_batch",
+      "requests": 8,
+      "external_inputs": 17,
+      "external_rows": 17,
+      "votes": 7,
+      "chats": 1,
+      "writes": 16,
+      "original": "terminal-06.txt",
+      "original_lines": 14,
+      "original_control": {
+        "line": 9,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "aec5cbe0071f34ac33ba5df3691a67d6e30622166e9abfc189d5f045522a2f97",
+        "audit_sha256": "aec5cbe0071f34ac33ba5df3691a67d6e30622166e9abfc189d5f045522a2f97",
+        "witness_sha256": "8be720a4600da1c2f69b9006e1727991bddc069c1be26a9c728ba6af76b8ebb6",
+        "control_changes": [
+          {
+            "line": 10,
+            "input_line": 9,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   490 ms  提醒  集合地点为北门\n   490 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1510 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1510 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  1950 ms  提醒  校样甲页数核对通过，应有 3 页，实有 3 页。\n  2270 ms  预览  群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3400 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 2,
+      "scene": "mixed",
+      "method": "rule_first",
+      "requests": 1,
+      "external_inputs": 17,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 16,
+      "original": "terminal-07.txt",
+      "original_lines": 16,
+      "original_control": {
+        "line": 9,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "722fd8e87446bbf694cc8026c05cd45c224632b602ccc02e867f7cf5f54dc5fc",
+        "audit_sha256": "9e7abd868a0ef1daa6fac796c87d1152603b98c7360d0762b14440b093fc0eb1",
+        "witness_sha256": "91ec7f346fc38cd2ad25d53d83fa0d6e8e88ae2848ff1ffb96787819d9c1fd1d",
+        "control_changes": [
+          {
+            "line": 9,
+            "input_line": 9,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 15
+      },
+      "replayed_terminal": "    90 ms  提醒  集合地点为北门\n   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 2 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  1690 ms  提醒  @我 校样乙页数核对失败，应有 3 页，实有 2 页。请补齐缺页后重新校验。\n  1700 ms  日历  截图解码完成，来源较早，保留较新的公告。\n  2270 ms  预览  群聊本窗口共 1 项，展示最近 1 项，另有 0 项未展示。以下为原文节选，未判断重要性。「周末团建的场地已经订好了。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  3390 ms  提醒  样品箱曾连续三次测得 32 ℃ 或更高。最近读数为 31.0 ℃（3350 ms），已低于 32 ℃。告警尚未解除，降至 29 ℃ 或以下时解除。\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 2,
+      "scene": "desk",
+      "method": "raw",
+      "requests": 5,
+      "external_inputs": 4,
+      "external_rows": 4,
+      "votes": 4,
+      "chats": 1,
+      "writes": 8,
+      "original": "terminal-08.txt",
+      "original_lines": 8,
+      "original_control": {
+        "line": 3,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "audit_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "witness_sha256": "a915a51eab2f06fc78081735ff96d5ac71397e1bb122eab27d1a1f534e1d9d60",
+        "control_changes": [
+          {
+            "line": 3,
+            "input_line": 4,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 2,
+      "scene": "desk",
+      "method": "raw_batch",
+      "requests": 5,
+      "external_inputs": 4,
+      "external_rows": 4,
+      "votes": 4,
+      "chats": 1,
+      "writes": 8,
+      "original": "terminal-09.txt",
+      "original_lines": 8,
+      "original_control": {
+        "line": 3,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "audit_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "witness_sha256": "a915a51eab2f06fc78081735ff96d5ac71397e1bb122eab27d1a1f534e1d9d60",
+        "control_changes": [
+          {
+            "line": 3,
+            "input_line": 4,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 2,
+      "scene": "desk",
+      "method": "rule_first",
+      "requests": 1,
+      "external_inputs": 4,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 11,
+      "original": "terminal-10.txt",
+      "original_lines": 11,
+      "original_control": {
+        "line": 5,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "07b9f26ee517eb573551afc221a9d5cf4e395110079aa22113e594bb98175011",
+        "audit_sha256": "4b37a29aa999126ad6a447ef68b6030fa26d4c0c277572a9598889ac6125cac7",
+        "witness_sha256": "f4b90ca66043d864c7d799390ab835ed6562544f2ec84493e67493d7c6801247",
+        "control_changes": [
+          {
+            "line": 5,
+            "input_line": 4,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 10
+      },
+      "replayed_terminal": "   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 2,
+      "scene": "desk",
+      "method": "focus",
+      "requests": 1,
+      "external_inputs": 4,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 11,
+      "original": "terminal-11.txt",
+      "original_lines": 10,
+      "original_control": {
+        "line": 4,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "07b9f26ee517eb573551afc221a9d5cf4e395110079aa22113e594bb98175011",
+        "audit_sha256": "4b37a29aa999126ad6a447ef68b6030fa26d4c0c277572a9598889ac6125cac7",
+        "witness_sha256": "f4b90ca66043d864c7d799390ab835ed6562544f2ec84493e67493d7c6801247",
+        "control_changes": [
+          {
+            "line": 5,
+            "input_line": 4,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 10
+      },
+      "replayed_terminal": "   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  1310 ms  提醒  @我 夜班已经备份了全部分镜，文件也核对过了，你这边不用再处理。\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 2,
+      "scene": "quiet",
+      "method": "raw_batch",
+      "requests": 3,
+      "external_inputs": 2,
+      "external_rows": 2,
+      "votes": 2,
+      "chats": 1,
+      "writes": 8,
+      "original": "terminal-12.txt",
+      "original_lines": 8,
+      "original_control": {
+        "line": 3,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "audit_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "witness_sha256": "a915a51eab2f06fc78081735ff96d5ac71397e1bb122eab27d1a1f534e1d9d60",
+        "control_changes": [
+          {
+            "line": 3,
+            "input_line": 3,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    },
+    {
+      "slots": 2,
+      "scene": "quiet",
+      "method": "rule_first",
+      "requests": 1,
+      "external_inputs": 2,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 10,
+      "original": "terminal-13.txt",
+      "original_lines": 10,
+      "original_control": {
+        "line": 4,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "dad19cbebb283490ce1e7188a3a7bffb4872cdb56c71360592c8c3a8ea1231d3",
+        "audit_sha256": "e46ba7cde4b2dd4ab0c32543b1e51279d8817d9f89fac23071c4caeab786e054",
+        "witness_sha256": "72d8e29b5c6ebdaf15d38a12e471617df764abcca254b7b42873a900148b81c7",
+        "control_changes": [
+          {
+            "line": 4,
+            "input_line": 3,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 9
+      },
+      "replayed_terminal": "   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 2,
+      "scene": "quiet",
+      "method": "focus",
+      "requests": 1,
+      "external_inputs": 2,
+      "external_rows": 0,
+      "votes": 0,
+      "chats": 1,
+      "writes": 10,
+      "original": "terminal-14.txt",
+      "original_lines": 10,
+      "original_control": {
+        "line": 4,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "dad19cbebb283490ce1e7188a3a7bffb4872cdb56c71360592c8c3a8ea1231d3",
+        "audit_sha256": "e46ba7cde4b2dd4ab0c32543b1e51279d8817d9f89fac23071c4caeab786e054",
+        "witness_sha256": "72d8e29b5c6ebdaf15d38a12e471617df764abcca254b7b42873a900148b81c7",
+        "control_changes": [
+          {
+            "line": 4,
+            "input_line": 3,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": 9
+      },
+      "replayed_terminal": "   440 ms  提醒  @我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。\n   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  只读答复  102\n  4350 ms  提醒  @我 混音师刚换了片头配音，请你核对新音轨和口型是否同步。\n"
+    },
+    {
+      "slots": 2,
+      "scene": "quiet",
+      "method": "raw",
+      "requests": 3,
+      "external_inputs": 2,
+      "external_rows": 2,
+      "votes": 2,
+      "chats": 1,
+      "writes": 8,
+      "original": "terminal-15.txt",
+      "original_lines": 8,
+      "original_control": {
+        "line": 3,
+        "original": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+      },
+      "terminal": {
+        "raw_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "audit_sha256": "27f5b1a102d0401f175fb43429a455347a4b85fbc4dd759ebfc914d73b135ba1",
+        "witness_sha256": "a915a51eab2f06fc78081735ff96d5ac71397e1bb122eab27d1a1f534e1d9d60",
+        "control_changes": [
+          {
+            "line": 3,
+            "input_line": 3,
+            "event": {
+              "at": 2310,
+              "source": "control",
+              "key": "manual",
+              "seq": 2,
+              "value": "先别给我发任何提醒了",
+              "issued": 2310
+            },
+            "actual": "  2310 ms  偏好  规则已生效 · 暂停所有提醒\n",
+            "witness": "  2310 ms  偏好  规则已生效 · 先别给我发任何提醒了\n"
+          }
+        ],
+        "projected_line": null
+      },
+      "replayed_terminal": "   960 ms  提问  对话 · 上一封来信的原文是什么？\n   960 ms  答复  来信 1 的当前原文是「@我 原节点显存不足，请你把片尾镜头转到青竹节点重新渲染。」\n  2310 ms  偏好  规则已生效 · 暂停所有提醒\n  2600 ms  提问  对话 · 现在的提醒设置是什么？\n  2600 ms  答复  已暂停所有提醒。\n  2750 ms  偏好  规则已生效 · 恢复全部提醒\n  4210 ms  提问  对话 · 17 乘以 6 等于多少？只写阿拉伯数字。\n  4210 ms  答复  102\n"
+    }
+  ]
+}

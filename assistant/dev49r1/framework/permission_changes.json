@@ -1,0 +1,213 @@
+{
+  "code": 1,
+  "script": "b434447ce0fef8d9f1557482308e2b0fcd1edf5b4f2e940dff13df66f3ce7bbd",
+  "wheel": "317e038e1ce4c10d4f9c56a136508b8ae4b6f71a7cbc8fb1db6ecc72190dc604",
+  "info": {
+    "sdk": "0.4.0.dev49",
+    "clock": "合成毫秒",
+    "receiver": "同步确认"
+  },
+  "rows": [
+    {
+      "case": "对照，只保留更正直到改派",
+      "trace": [
+        {
+          "ms": 0,
+          "version": 1,
+          "assignee": "lin",
+          "grants": [
+            "invalidate",
+            "push",
+            "read"
+          ],
+          "intake": "active",
+          "received": [
+            {
+              "ms": 10,
+              "kind": "push",
+              "label": "提醒",
+              "ref": "R1",
+              "text": "事项 R1 · 闭馆前把存根送到西窗"
+            }
+          ]
+        },
+        {
+          "ms": 100,
+          "version": 1,
+          "assignee": "lin",
+          "grants": [
+            "invalidate"
+          ],
+          "intake": "inactive",
+          "received": []
+        },
+        {
+          "ms": 200,
+          "version": 1,
+          "assignee": "lin",
+          "grants": [
+            "invalidate"
+          ],
+          "intake": "unchanged",
+          "received": []
+        },
+        {
+          "ms": 300,
+          "version": 2,
+          "assignee": "other",
+          "grants": [
+            "invalidate",
+            "read"
+          ],
+          "intake": "inactive",
+          "received": [
+            {
+              "ms": 310,
+              "kind": "push",
+              "label": "更正",
+              "ref": "R1",
+              "text": "事项 R1 已变化或不再适用。请勿继续按原提醒处理。"
+            }
+          ]
+        }
+      ],
+      "checks": {
+        "原件确实送达": true,
+        "只改访问权不重发也不撤旧号": true,
+        "改派后按当时授权更正同一实收号": true,
+        "后续不带新旧正文": true,
+        "无未决接入或模型调用": true,
+        "回放一致": true
+      }
+    },
+    {
+      "case": "中途恢复查阅，改派可更正",
+      "trace": [
+        {
+          "ms": 0,
+          "version": 1,
+          "assignee": "lin",
+          "grants": [
+            "invalidate",
+            "push",
+            "read"
+          ],
+          "intake": "active",
+          "received": [
+            {
+              "ms": 10,
+              "kind": "push",
+              "label": "提醒",
+              "ref": "R1",
+              "text": "事项 R1 · 闭馆前把存根送到西窗"
+            }
+          ]
+        },
+        {
+          "ms": 100,
+          "version": 1,
+          "assignee": "lin",
+          "grants": [
+            "invalidate"
+          ],
+          "intake": "inactive",
+          "received": []
+        },
+        {
+          "ms": 200,
+          "version": 1,
+          "assignee": "lin",
+          "grants": [
+            "invalidate",
+            "read"
+          ],
+          "intake": "active",
+          "received": []
+        },
+        {
+          "ms": 300,
+          "version": 2,
+          "assignee": "other",
+          "grants": [
+            "invalidate",
+            "read"
+          ],
+          "intake": "inactive",
+          "received": []
+        }
+      ],
+      "checks": {
+        "原件确实送达": true,
+        "只改访问权不重发也不撤旧号": true,
+        "改派后按当时授权更正同一实收号": false,
+        "后续不带新旧正文": true,
+        "无未决接入或模型调用": true,
+        "回放一致": true
+      }
+    },
+    {
+      "case": "中途恢复查阅，改派不可更正",
+      "trace": [
+        {
+          "ms": 0,
+          "version": 1,
+          "assignee": "lin",
+          "grants": [
+            "invalidate",
+            "push",
+            "read"
+          ],
+          "intake": "active",
+          "received": [
+            {
+              "ms": 10,
+              "kind": "push",
+              "label": "提醒",
+              "ref": "R1",
+              "text": "事项 R1 · 闭馆前把存根送到西窗"
+            }
+          ]
+        },
+        {
+          "ms": 100,
+          "version": 1,
+          "assignee": "lin",
+          "grants": [
+            "invalidate"
+          ],
+          "intake": "inactive",
+          "received": []
+        },
+        {
+          "ms": 200,
+          "version": 1,
+          "assignee": "lin",
+          "grants": [
+            "invalidate",
+            "read"
+          ],
+          "intake": "active",
+          "received": []
+        },
+        {
+          "ms": 300,
+          "version": 2,
+          "assignee": "other",
+          "grants": [
+            "read"
+          ],
+          "intake": "inactive",
+          "received": []
+        }
+      ],
+      "checks": {
+        "原件确实送达": true,
+        "只改访问权不重发也不撤旧号": true,
+        "改派后按当时授权更正同一实收号": true,
+        "后续不带新旧正文": true,
+        "无未决接入或模型调用": true,
+        "回放一致": true
+      }
+    }
+  ]
+}

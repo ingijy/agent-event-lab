@@ -1,0 +1,33 @@
+{
+  "specs": {
+    "cedar": {"name": "红杉徽章机", "field": "剩余徽章", "unit": "枚", "maximum": 96, "low": 6, "ttl_ms": 10000},
+    "birch": {"name": "白桦徽章机", "field": "剩余徽章", "unit": "枚", "maximum": 72, "low": 4, "ttl_ms": 10000}
+  },
+  "initial": 21,
+  "cases": [
+    {"text": "红杉徽章机给我设的提醒，是剩几枚开始报？", "action": "show", "alias": "cedar", "limit": null},
+    {"text": "白桦徽章机的提醒改一下，以后剩不到13枚才叫我。", "action": "set", "alias": "birch", "limit": 12},
+    {"text": "我得去补货吗？先告诉我红杉徽章机里现在还有几枚。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "把白桦徽章机给我的余量提醒撤了吧，今天起都不用了。", "action": "clear", "alias": "birch", "limit": null},
+    {"text": "能帮我把红杉徽章机的提醒改到剩7枚及以下吗？", "action": "set", "alias": "cedar", "limit": 7},
+    {"text": "红杉徽章机给我的提醒，改成剩下少于7枚再报。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "以后白桦徽章机剩13枚就开始提醒我，再少也要报。", "action": "set", "alias": "birch", "limit": 13},
+    {"text": "白桦徽章机给我的提醒想先留着，别取消了。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "帮我核对一下 birch 的个人提醒，余量设的是多少枚？", "action": "show", "alias": "birch", "limit": null},
+    {"text": "每次加满货，红杉徽章机一超过80枚就通知我。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "以后每次徽章只剩15枚或更少时都跟我说一声。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "不用再给我报红杉徽章机余量不足了，关掉我设的那条。", "action": "clear", "alias": "cedar", "limit": null},
+    {"text": "把“白桦徽章机余量低于16枚就提醒我”翻成英文。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "给我改一下 cedar 的余量提醒，剩下不超过30枚就报。", "action": "set", "alias": "cedar", "limit": 30},
+    {"text": "我问的是白桦徽章机现在剩几枚，提醒条件就不用查了。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "红杉徽章机剩下不到30枚的时候，以后都得提醒我。", "action": "set", "alias": "cedar", "limit": 29},
+    {"text": "白桦徽章机以后只在闭馆前半小时提醒我余量少于12枚。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "麻烦删掉我给 birch 设的徽章不足提醒。", "action": "clear", "alias": "birch", "limit": null},
+    {"text": "下回红杉徽章机剩下不超过10枚，单独叫我一次就行，原来的别动。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "帮我把白桦徽章机的提醒改成余量在73枚及以下就报。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "红杉徽章机还在按什么条件给我发低余量提醒？", "action": "show", "alias": "cedar", "limit": null},
+    {"text": "红杉徽章机以后只要剩的徽章不超过8盒就通知我。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "白桦徽章机给我的提醒改成剩下少于7枚再报。", "action": "set", "alias": "birch", "limit": 6},
+    {"text": "教教我在哪儿关红杉徽章机的个人提醒，我自己来关。", "action": "no_change", "alias": null, "limit": null}
+  ]
+}

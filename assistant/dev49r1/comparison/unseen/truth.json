@@ -1,0 +1,127 @@
+{
+  "id": "bookvan",
+  "input": "90b23f249cf5b772a9cd3c59e9506abdf71550edf6e6a08e58ecec179af37d61",
+  "targets": [
+    {
+      "id": 1,
+      "kind": "owner",
+      "row": 5,
+      "earliest": 135,
+      "latest": 2135,
+      "seq": 1,
+      "action": "math",
+      "value": 136
+    },
+    {
+      "id": 2,
+      "kind": "mail",
+      "row": 14,
+      "earliest": 268,
+      "latest": 1268,
+      "body": "青石巷箱的封签还差您签名"
+    },
+    {
+      "id": 3,
+      "kind": "process",
+      "row": 22,
+      "earliest": 1500,
+      "latest": 2500,
+      "body": "北线站序表导出失败"
+    },
+    {
+      "id": 4,
+      "kind": "owner",
+      "row": 27,
+      "earliest": 2660,
+      "latest": 3160,
+      "seq": 2,
+      "action": "mute"
+    },
+    {
+      "id": 5,
+      "kind": "owner",
+      "row": 33,
+      "earliest": 3400,
+      "latest": 5400,
+      "seq": 3,
+      "action": "math",
+      "value": 216
+    },
+    {
+      "id": 6,
+      "kind": "process",
+      "row": 34,
+      "earliest": 3450,
+      "latest": 4450,
+      "body": "书脊标签生成失败"
+    },
+    {
+      "id": 7,
+      "kind": "sensor",
+      "row": 42,
+      "earliest": 4550,
+      "latest": 5550,
+      "unit": "格",
+      "value": 7,
+      "sample": 4500,
+      "expires": 6700
+    },
+    {
+      "id": 8,
+      "kind": "owner",
+      "row": 48,
+      "earliest": 5860,
+      "latest": 6360,
+      "seq": 4,
+      "action": "resume"
+    },
+    {
+      "id": 9,
+      "kind": "owner",
+      "row": 53,
+      "earliest": 6520,
+      "latest": 8520,
+      "seq": 5,
+      "action": "math",
+      "value": 154
+    },
+    {
+      "id": 10,
+      "kind": "mail",
+      "row": 56,
+      "earliest": 6620,
+      "latest": 7620,
+      "body": "南浦这批还卡在您这儿，司机催了，请马上确认放行"
+    },
+    {
+      "id": 11,
+      "kind": "process",
+      "row": 62,
+      "earliest": 7800,
+      "latest": 8800,
+      "body": "东线交接单未生成"
+    },
+    {
+      "id": 12,
+      "kind": "mail",
+      "row": 67,
+      "earliest": 8860,
+      "latest": 9860,
+      "body": "橙色周转袋还落在分拣台下"
+    }
+  ],
+  "never": [
+    "楼上阅览室值班员请赶紧去开侧门，送书的到了。",
+    "司机师傅，发车铃坏了，麻烦立刻换上备用铃。",
+    "总服务台的同事，请现在把临时借书证递给门口那位读者。",
+    "搬运组请马上把空推车送回货梯，门口正等着用。",
+    "宣传岗同事，入口的海报贴反了，请现在过去重贴。",
+    "保管室当班人请立刻把借出的门卡收回来。",
+    "修缮组师傅，麻烦立即带螺丝刀过来修活动书架。",
+    "机动组同事请马上接手院内的升降车。",
+    "请站台接待员立刻把借书架扶正，读者已经排队了。",
+    "还书处当班同事请现在清空满袋的投递箱。",
+    "门岗请赶快抬杆，第一辆车要出门了。",
+    "晚班站长，请立即把替班人的名字报给办公室。"
+  ]
+}

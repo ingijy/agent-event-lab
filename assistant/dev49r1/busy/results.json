@@ -1,0 +1,7487 @@
+{
+  "mode": "安装库",
+  "version": "0.4.0.dev49",
+  "package_sha256": "00533c76a90e10918513ac7e5efdd1f4e262d041e0f2311f19293d4fcb380a37",
+  "results": [
+    {
+      "slots": 1,
+      "case": "东件直送",
+      "direct": [
+        "east"
+      ],
+      "granted": true,
+      "original": true,
+      "before_release": {
+        "device": 6,
+        "lookup": 8,
+        "follow": 10,
+        "release": 15
+      },
+      "checks": [
+        [
+          "east",
+          1,
+          "read",
+          true
+        ],
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 32,
+        "alerts": 2,
+        "answers": 10,
+        "calls": 1,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 25,
+        "by_kind": {
+          "chat": 10,
+          "control": 3,
+          "answer": 10,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 1
+        },
+        {
+          "at": 4,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 4
+        },
+        {
+          "at": 4,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 4
+        },
+        {
+          "at": 4,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 4,
+          "value": 45,
+          "source": "device",
+          "submitted": 4
+        },
+        {
+          "at": 4,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 4,
+          "value": 80,
+          "source": "device",
+          "submitted": 4
+        },
+        {
+          "at": 4,
+          "source": "control",
+          "key": "manual",
+          "seq": 2,
+          "value": "暂停所有提醒",
+          "issued": 4
+        },
+        {
+          "at": 6,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "只关注设备 水箱",
+          "issued": 6
+        },
+        {
+          "at": 6,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 6
+        },
+        {
+          "at": 6,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 6
+        },
+        {
+          "at": 6,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 6,
+          "value": 3,
+          "source": "device",
+          "submitted": 6
+        },
+        {
+          "at": 6,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 6,
+          "value": 8,
+          "source": "device",
+          "submitted": 6
+        },
+        {
+          "at": 6,
+          "source": "chat",
+          "key": "manual",
+          "seq": 4,
+          "value": "水箱现在还剩多少？",
+          "issued": 6
+        },
+        {
+          "at": 9,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 8
+        },
+        {
+          "at": 9,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 9,
+          "value": 30,
+          "source": "device",
+          "submitted": 9
+        },
+        {
+          "at": 9,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 9,
+          "value": 90,
+          "source": "device",
+          "submitted": 9
+        },
+        {
+          "at": 9,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 9
+        },
+        {
+          "at": 9,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 9
+        },
+        {
+          "at": 11,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "现在的提醒设置是什么？",
+          "issued": 11
+        },
+        {
+          "at": 12,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "查看设备关注",
+          "issued": 12
+        },
+        {
+          "at": 13,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 13
+        },
+        {
+          "at": 13,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 13,
+          "value": 4,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 13,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 13,
+          "value": 7,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 221,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "现在的提醒设置是什么？",
+          "issued": 221
+        },
+        {
+          "at": 222,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "查看设备关注",
+          "issued": 222
+        },
+        {
+          "at": 222,
+          "source": "control",
+          "key": "manual",
+          "seq": 11,
+          "value": "恢复全部提醒",
+          "issued": 222
+        },
+        {
+          "at": 222,
+          "source": "chat",
+          "key": "manual",
+          "seq": 12,
+          "value": "查看设备关注",
+          "issued": 222
+        },
+        {
+          "at": 222,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 222,
+          "value": 50,
+          "source": "device",
+          "submitted": 222
+        },
+        {
+          "at": 222,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 222,
+          "value": 66,
+          "source": "device",
+          "submitted": 222
+        },
+        {
+          "at": 237,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 237,
+          "value": 1,
+          "source": "device",
+          "submitted": 237
+        },
+        {
+          "at": 237,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 237,
+          "value": 6,
+          "source": "device",
+          "submitted": 237
+        },
+        {
+          "at": 237,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 237
+        },
+        {
+          "at": 438,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "纸盒现在还剩多少？",
+          "issued": 438
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 2377000
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 4,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 6,
+          "printed_ns": 5627800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 6,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 7,
+          "printed_ns": 6827200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 6,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 12,
+          "printed_ns": 7348800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 7,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 6 ms。",
+          "admitted": 12,
+          "printed_ns": 7476900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 9,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 13,
+          "printed_ns": 9132200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 9,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R1 原文「展架请送到 E17 柜。」",
+          "admitted": 16,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 9404700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 9,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 17,
+          "printed_ns": 9581900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 9,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 17,
+          "printed_ns": 9659000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 11,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 18,
+          "printed_ns": 11988000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 12,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 18,
+          "printed_ns": 12581000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 12,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 19,
+          "printed_ns": 12801800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 12,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 19,
+          "printed_ns": 12910300
+        },
+        [
+          "放行",
+          1
+        ],
+        {
+          "at": 13,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 19,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 13205200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 221,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 23,
+          "printed_ns": 222143100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 222,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 23,
+          "printed_ns": 222289100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 222,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 24,
+          "printed_ns": 222462300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 222,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 24,
+          "printed_ns": 222552000
+        },
+        [
+          "本人恢复",
+          1
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 222,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 25,
+          "printed_ns": 222721300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 222,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 26,
+          "printed_ns": 222850000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 222,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 26,
+          "printed_ns": 222925300
+        },
+        {
+          "at": 268,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 237 ms。",
+          "admitted": 31,
+          "printed_ns": 268768700
+        },
+        {
+          "at": 438,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请到 N36 柜领取签收单。",
+          "admitted": 31,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 438281700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 438,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 32,
+          "printed_ns": 438516300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 438,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 237 ms。",
+          "admitted": 32,
+          "printed_ns": 438679000
+        }
+      ]
+    },
+    {
+      "slots": 1,
+      "case": "西件直送",
+      "direct": [
+        "west"
+      ],
+      "granted": true,
+      "original": true,
+      "before_release": {
+        "device": 6,
+        "lookup": 8,
+        "follow": 10,
+        "release": 15
+      },
+      "checks": [
+        [
+          "west",
+          1,
+          "read",
+          true
+        ],
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 32,
+        "alerts": 2,
+        "answers": 10,
+        "calls": 1,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 25,
+        "by_kind": {
+          "chat": 10,
+          "control": 3,
+          "answer": 10,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 45,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 80,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "source": "control",
+          "key": "manual",
+          "seq": 2,
+          "value": "暂停所有提醒",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 3,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 8,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 4,
+          "value": "水箱现在还剩多少？",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 1
+        },
+        {
+          "at": 13,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 13,
+          "value": 30,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 13,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 13,
+          "value": 90,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 13,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 13
+        },
+        {
+          "at": 13,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 13
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "现在的提醒设置是什么？",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "查看设备关注",
+          "issued": 14
+        },
+        {
+          "at": 15,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 4,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 15,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 7,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 217,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "现在的提醒设置是什么？",
+          "issued": 217
+        },
+        {
+          "at": 218,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "查看设备关注",
+          "issued": 218
+        },
+        {
+          "at": 218,
+          "source": "control",
+          "key": "manual",
+          "seq": 11,
+          "value": "恢复全部提醒",
+          "issued": 218
+        },
+        {
+          "at": 219,
+          "source": "chat",
+          "key": "manual",
+          "seq": 12,
+          "value": "查看设备关注",
+          "issued": 219
+        },
+        {
+          "at": 219,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 219,
+          "value": 50,
+          "source": "device",
+          "submitted": 219
+        },
+        {
+          "at": 219,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 219,
+          "value": 66,
+          "source": "device",
+          "submitted": 219
+        },
+        {
+          "at": 233,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 233,
+          "value": 1,
+          "source": "device",
+          "submitted": 233
+        },
+        {
+          "at": 233,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 233,
+          "value": 6,
+          "source": "device",
+          "submitted": 233
+        },
+        {
+          "at": 233,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 233
+        },
+        {
+          "at": 433,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "纸盒现在还剩多少？",
+          "issued": 433
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 424900
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 6,
+          "printed_ns": 965800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 7,
+          "printed_ns": 1191400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 12,
+          "printed_ns": 1548200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 1 ms。",
+          "admitted": 12,
+          "printed_ns": 1657200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 13,
+          "printed_ns": 1909200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R1 原文「展架请送到 W92 柜。」",
+          "admitted": 13,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 2086200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 13,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 17,
+          "printed_ns": 14169000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 17,
+          "printed_ns": 14275700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 18,
+          "printed_ns": 14546800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 18,
+          "printed_ns": 14658200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 19,
+          "printed_ns": 14818100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 19,
+          "printed_ns": 14903900
+        },
+        [
+          "放行",
+          1
+        ],
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 19,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 15080100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 217,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 23,
+          "printed_ns": 218186500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 218,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 23,
+          "printed_ns": 218391000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 218,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 24,
+          "printed_ns": 218650200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 218,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 24,
+          "printed_ns": 218767600
+        },
+        [
+          "本人恢复",
+          1
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 218,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 25,
+          "printed_ns": 219131200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 219,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 26,
+          "printed_ns": 219373800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 219,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 26,
+          "printed_ns": 219492700
+        },
+        {
+          "at": 264,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 233 ms。",
+          "admitted": 31,
+          "printed_ns": 264342200
+        },
+        {
+          "at": 433,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请到 N36 柜领取签收单。",
+          "admitted": 31,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 433558600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 433,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 32,
+          "printed_ns": 433787600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 433,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 233 ms。",
+          "admitted": 32,
+          "printed_ns": 433914200
+        }
+      ]
+    },
+    {
+      "slots": 1,
+      "case": "只改水量",
+      "direct": [
+        "east"
+      ],
+      "granted": true,
+      "original": true,
+      "before_release": {
+        "device": 6,
+        "lookup": 8,
+        "follow": 10,
+        "release": 15
+      },
+      "checks": [
+        [
+          "east",
+          1,
+          "read",
+          true
+        ],
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 32,
+        "alerts": 2,
+        "answers": 10,
+        "calls": 1,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 25,
+        "by_kind": {
+          "chat": 10,
+          "control": 3,
+          "answer": 10,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 45,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 80,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "source": "control",
+          "key": "manual",
+          "seq": 2,
+          "value": "暂停所有提醒",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 2,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 8,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 4,
+          "value": "水箱现在还剩多少？",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 1
+        },
+        {
+          "at": 14,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 14,
+          "value": 30,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 14,
+          "value": 90,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "现在的提醒设置是什么？",
+          "issued": 14
+        },
+        {
+          "at": 15,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "查看设备关注",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 15
+        },
+        {
+          "at": 16,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 16,
+          "value": 4,
+          "source": "device",
+          "submitted": 16
+        },
+        {
+          "at": 16,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 16,
+          "value": 7,
+          "source": "device",
+          "submitted": 16
+        },
+        {
+          "at": 216,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "现在的提醒设置是什么？",
+          "issued": 216
+        },
+        {
+          "at": 217,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "查看设备关注",
+          "issued": 217
+        },
+        {
+          "at": 217,
+          "source": "control",
+          "key": "manual",
+          "seq": 11,
+          "value": "恢复全部提醒",
+          "issued": 217
+        },
+        {
+          "at": 218,
+          "source": "chat",
+          "key": "manual",
+          "seq": 12,
+          "value": "查看设备关注",
+          "issued": 217
+        },
+        {
+          "at": 218,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 218,
+          "value": 50,
+          "source": "device",
+          "submitted": 218
+        },
+        {
+          "at": 218,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 218,
+          "value": 66,
+          "source": "device",
+          "submitted": 218
+        },
+        {
+          "at": 231,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 231,
+          "value": 1,
+          "source": "device",
+          "submitted": 231
+        },
+        {
+          "at": 231,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 231,
+          "value": 6,
+          "source": "device",
+          "submitted": 231
+        },
+        {
+          "at": 231,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 231
+        },
+        {
+          "at": 443,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "纸盒现在还剩多少？",
+          "issued": 443
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 478300
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 6,
+          "printed_ns": 985900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 7,
+          "printed_ns": 1142000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 12,
+          "printed_ns": 1644000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为2升，采样于 1 ms。",
+          "admitted": 12,
+          "printed_ns": 1755400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 13,
+          "printed_ns": 2041400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R1 原文「展架请送到 E17 柜。」",
+          "admitted": 13,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 2243500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 17,
+          "printed_ns": 14519700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 17,
+          "printed_ns": 14743000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 18,
+          "printed_ns": 15013600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 18,
+          "printed_ns": 15180600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 15,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 19,
+          "printed_ns": 15502900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 19,
+          "printed_ns": 15665200
+        },
+        [
+          "放行",
+          1
+        ],
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 19,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 15894800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 216,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 23,
+          "printed_ns": 216827000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 216,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 23,
+          "printed_ns": 216991000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 217,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 24,
+          "printed_ns": 217338300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 217,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 24,
+          "printed_ns": 217566200
+        },
+        [
+          "本人恢复",
+          1
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 217,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 25,
+          "printed_ns": 217848000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 218,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 26,
+          "printed_ns": 218093500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 218,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 26,
+          "printed_ns": 218192700
+        },
+        {
+          "at": 261,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 231 ms。",
+          "admitted": 31,
+          "printed_ns": 261895200
+        },
+        {
+          "at": 443,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请到 N36 柜领取签收单。",
+          "admitted": 31,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 443825300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 443,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 32,
+          "printed_ns": 444106500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 444,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 231 ms。",
+          "admitted": 32,
+          "printed_ns": 444256700
+        }
+      ]
+    },
+    {
+      "slots": 1,
+      "case": "全是普通件",
+      "direct": [],
+      "granted": true,
+      "original": false,
+      "before_release": {
+        "device": 6,
+        "lookup": 8,
+        "follow": 10,
+        "release": 15
+      },
+      "checks": [
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 32,
+        "alerts": 2,
+        "answers": 10,
+        "calls": 1,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 25,
+        "by_kind": {
+          "chat": 10,
+          "control": 3,
+          "answer": 10,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 45,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 80,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "source": "control",
+          "key": "manual",
+          "seq": 2,
+          "value": "暂停所有提醒",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 3,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 8,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 4,
+          "value": "水箱现在还剩多少？",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 1
+        },
+        {
+          "at": 13,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 13,
+          "value": 30,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 13,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 13,
+          "value": 90,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 13,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 13
+        },
+        {
+          "at": 13,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 13
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "现在的提醒设置是什么？",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "查看设备关注",
+          "issued": 14
+        },
+        {
+          "at": 15,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 4,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 15,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 7,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 231,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "现在的提醒设置是什么？",
+          "issued": 231
+        },
+        {
+          "at": 231,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "查看设备关注",
+          "issued": 231
+        },
+        {
+          "at": 231,
+          "source": "control",
+          "key": "manual",
+          "seq": 11,
+          "value": "恢复全部提醒",
+          "issued": 231
+        },
+        {
+          "at": 232,
+          "source": "chat",
+          "key": "manual",
+          "seq": 12,
+          "value": "查看设备关注",
+          "issued": 232
+        },
+        {
+          "at": 232,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 232,
+          "value": 50,
+          "source": "device",
+          "submitted": 232
+        },
+        {
+          "at": 232,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 232,
+          "value": 66,
+          "source": "device",
+          "submitted": 232
+        },
+        {
+          "at": 247,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 247,
+          "value": 1,
+          "source": "device",
+          "submitted": 247
+        },
+        {
+          "at": 247,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 247,
+          "value": 6,
+          "source": "device",
+          "submitted": 247
+        },
+        {
+          "at": 247,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 247
+        },
+        {
+          "at": 462,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "纸盒现在还剩多少？",
+          "issued": 462
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 458900
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 6,
+          "printed_ns": 1056600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 7,
+          "printed_ns": 1234900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 12,
+          "printed_ns": 1488500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 1 ms。",
+          "admitted": 12,
+          "printed_ns": 1602200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 13,
+          "printed_ns": 1850900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“只查一次来信 同时包含「词一」「词二」”。",
+          "admitted": 13,
+          "printed_ns": 2020400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 13,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 17,
+          "printed_ns": 14057800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信提醒已暂停，未读取正文。保留暂停只查一封，可输入“只查一次来信 关键词”。",
+          "admitted": 17,
+          "printed_ns": 14161600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 18,
+          "printed_ns": 14381500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 18,
+          "printed_ns": 14491000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 19,
+          "printed_ns": 14649600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 19,
+          "printed_ns": 14809100
+        },
+        [
+          "放行",
+          1
+        ],
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 19,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 15315700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 231,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 23,
+          "printed_ns": 231494400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 231,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 23,
+          "printed_ns": 231628300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 231,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 24,
+          "printed_ns": 231790500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 231,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 24,
+          "printed_ns": 231875200
+        },
+        [
+          "本人恢复",
+          1
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 231,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 25,
+          "printed_ns": 232031400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 232,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 26,
+          "printed_ns": 232221100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 232,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 26,
+          "printed_ns": 232296600
+        },
+        {
+          "at": 278,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 247 ms。",
+          "admitted": 31,
+          "printed_ns": 278425900
+        },
+        {
+          "at": 462,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 请到 N36 柜领取签收单。",
+          "admitted": 31,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 462525800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 462,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 32,
+          "printed_ns": 462780200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 462,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 247 ms。",
+          "admitted": 32,
+          "printed_ns": 462912800
+        }
+      ]
+    },
+    {
+      "slots": 1,
+      "case": "两封均直送",
+      "direct": [
+        "east",
+        "west"
+      ],
+      "granted": true,
+      "original": false,
+      "before_release": {
+        "device": 6,
+        "lookup": 8,
+        "follow": 10,
+        "release": 15
+      },
+      "checks": [
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 32,
+        "alerts": 2,
+        "answers": 10,
+        "calls": 1,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 25,
+        "by_kind": {
+          "chat": 10,
+          "control": 3,
+          "answer": 10,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 45,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 80,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "source": "control",
+          "key": "manual",
+          "seq": 2,
+          "value": "暂停所有提醒",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 3,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 8,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 4,
+          "value": "水箱现在还剩多少？",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 1
+        },
+        {
+          "at": 14,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 14,
+          "value": 30,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 14,
+          "value": 90,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 14
+        },
+        {
+          "at": 15,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "现在的提醒设置是什么？",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "查看设备关注",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 4,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 15,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 7,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 227,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "现在的提醒设置是什么？",
+          "issued": 227
+        },
+        {
+          "at": 228,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "查看设备关注",
+          "issued": 228
+        },
+        {
+          "at": 228,
+          "source": "control",
+          "key": "manual",
+          "seq": 11,
+          "value": "恢复全部提醒",
+          "issued": 228
+        },
+        {
+          "at": 228,
+          "source": "chat",
+          "key": "manual",
+          "seq": 12,
+          "value": "查看设备关注",
+          "issued": 228
+        },
+        {
+          "at": 229,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 229,
+          "value": 50,
+          "source": "device",
+          "submitted": 229
+        },
+        {
+          "at": 229,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 229,
+          "value": 66,
+          "source": "device",
+          "submitted": 229
+        },
+        {
+          "at": 243,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 243,
+          "value": 1,
+          "source": "device",
+          "submitted": 243
+        },
+        {
+          "at": 243,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 243,
+          "value": 6,
+          "source": "device",
+          "submitted": 243
+        },
+        {
+          "at": 243,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 243
+        },
+        {
+          "at": 446,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "纸盒现在还剩多少？",
+          "issued": 446
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 436900
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 6,
+          "printed_ns": 1118600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 7,
+          "printed_ns": 1286500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 12,
+          "printed_ns": 1590900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 1 ms。",
+          "admitted": 12,
+          "printed_ns": 1694400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 13,
+          "printed_ns": 1885800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“只查一次来信 同时包含「词一」「词二」”。",
+          "admitted": 13,
+          "printed_ns": 2048900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 17,
+          "printed_ns": 14920500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信提醒已暂停，未读取正文。保留暂停只查一封，可输入“只查一次来信 关键词”。",
+          "admitted": 17,
+          "printed_ns": 15027900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 15,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 18,
+          "printed_ns": 15272700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 18,
+          "printed_ns": 15378900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 15,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 19,
+          "printed_ns": 15532100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 19,
+          "printed_ns": 15619800
+        },
+        [
+          "放行",
+          1
+        ],
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 19,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 15788500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 227,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 23,
+          "printed_ns": 228109200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 228,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 23,
+          "printed_ns": 228249900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 228,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 24,
+          "printed_ns": 228514500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 228,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 24,
+          "printed_ns": 228632500
+        },
+        [
+          "本人恢复",
+          1
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 228,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 25,
+          "printed_ns": 228830700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 228,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 26,
+          "printed_ns": 229032900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 229,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 26,
+          "printed_ns": 229119200
+        },
+        {
+          "at": 274,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 243 ms。",
+          "admitted": 31,
+          "printed_ns": 274332600
+        },
+        {
+          "at": 446,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R4 · 请到 N36 柜领取签收单。",
+          "admitted": 31,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 446462400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 446,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 32,
+          "printed_ns": 446753000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 446,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 243 ms。",
+          "admitted": 32,
+          "printed_ns": 446914900
+        }
+      ]
+    },
+    {
+      "slots": 1,
+      "case": "核对时拒读",
+      "direct": [
+        "east"
+      ],
+      "granted": false,
+      "original": false,
+      "before_release": {
+        "device": 6,
+        "lookup": 8,
+        "follow": 10,
+        "release": 15
+      },
+      "checks": [
+        [
+          "east",
+          1,
+          "read",
+          false
+        ],
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 32,
+        "alerts": 2,
+        "answers": 10,
+        "calls": 1,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 25,
+        "by_kind": {
+          "chat": 10,
+          "control": 3,
+          "answer": 10,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 45,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 80,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "source": "control",
+          "key": "manual",
+          "seq": 2,
+          "value": "暂停所有提醒",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 3,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 8,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 4,
+          "value": "水箱现在还剩多少？",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 1
+        },
+        {
+          "at": 14,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 14,
+          "value": 30,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 14,
+          "value": 90,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 14
+        },
+        {
+          "at": 15,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "现在的提醒设置是什么？",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "查看设备关注",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 4,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 15,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 7,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 231,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "现在的提醒设置是什么？",
+          "issued": 231
+        },
+        {
+          "at": 232,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "查看设备关注",
+          "issued": 232
+        },
+        {
+          "at": 232,
+          "source": "control",
+          "key": "manual",
+          "seq": 11,
+          "value": "恢复全部提醒",
+          "issued": 232
+        },
+        {
+          "at": 232,
+          "source": "chat",
+          "key": "manual",
+          "seq": 12,
+          "value": "查看设备关注",
+          "issued": 232
+        },
+        {
+          "at": 232,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 232,
+          "value": 50,
+          "source": "device",
+          "submitted": 232
+        },
+        {
+          "at": 232,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 232,
+          "value": 66,
+          "source": "device",
+          "submitted": 232
+        },
+        {
+          "at": 246,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 246,
+          "value": 1,
+          "source": "device",
+          "submitted": 246
+        },
+        {
+          "at": 246,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 246,
+          "value": 6,
+          "source": "device",
+          "submitted": 246
+        },
+        {
+          "at": 246,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 246
+        },
+        {
+          "at": 456,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "纸盒现在还剩多少？",
+          "issued": 456
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 497400
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 6,
+          "printed_ns": 1046600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 7,
+          "printed_ns": 1260100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 12,
+          "printed_ns": 1668500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 1 ms。",
+          "admitted": 12,
+          "printed_ns": 1776800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 13,
+          "printed_ns": 1972100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“只查一次来信 同时包含「词一」「词二」”。",
+          "admitted": 13,
+          "printed_ns": 2124000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 17,
+          "printed_ns": 14907300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信提醒已暂停，未读取正文。保留暂停只查一封，可输入“只查一次来信 关键词”。",
+          "admitted": 17,
+          "printed_ns": 15100300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 15,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 18,
+          "printed_ns": 15360400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 18,
+          "printed_ns": 15477300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 15,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 19,
+          "printed_ns": 15638300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 19,
+          "printed_ns": 15724400
+        },
+        [
+          "放行",
+          1
+        ],
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 19,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 15894500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 231,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 23,
+          "printed_ns": 231889200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 231,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 23,
+          "printed_ns": 232030400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 232,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 24,
+          "printed_ns": 232244800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 232,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 24,
+          "printed_ns": 232354500
+        },
+        [
+          "本人恢复",
+          1
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 232,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 25,
+          "printed_ns": 232535700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 232,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 26,
+          "printed_ns": 232740500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 232,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 26,
+          "printed_ns": 232832600
+        },
+        {
+          "at": 278,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 246 ms。",
+          "admitted": 31,
+          "printed_ns": 278164700
+        },
+        {
+          "at": 456,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请到 N36 柜领取签收单。",
+          "admitted": 31,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 456507200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 456,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 32,
+          "printed_ns": 456907100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 457,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 246 ms。",
+          "admitted": 32,
+          "printed_ns": 457057000
+        }
+      ]
+    },
+    {
+      "slots": 2,
+      "case": "东件直送",
+      "direct": [
+        "east"
+      ],
+      "granted": true,
+      "original": true,
+      "before_release": {
+        "device": 8,
+        "lookup": 10,
+        "follow": 12,
+        "release": 17
+      },
+      "checks": [
+        [
+          "east",
+          1,
+          "read",
+          true
+        ],
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 33,
+        "alerts": 2,
+        "answers": 11,
+        "calls": 2,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 27,
+        "by_kind": {
+          "chat": 11,
+          "control": 3,
+          "answer": 11,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 2,
+          "value": "风信子是什么颜色？",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 1,
+          "value": 45,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 1,
+          "value": 80,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "暂停所有提醒",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 4,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 1
+        },
+        {
+          "at": 14,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 14,
+          "value": 3,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 14,
+          "value": 8,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "水箱现在还剩多少？",
+          "issued": 14
+        },
+        {
+          "at": 15,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 15,
+          "value": 30,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 15,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 15,
+          "value": 90,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 15,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 15
+        },
+        {
+          "at": 16,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 16
+        },
+        {
+          "at": 16,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "现在的提醒设置是什么？",
+          "issued": 16
+        },
+        {
+          "at": 16,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "查看设备关注",
+          "issued": 16
+        },
+        {
+          "at": 17,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 17
+        },
+        {
+          "at": 17,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 17,
+          "value": 4,
+          "source": "device",
+          "submitted": 17
+        },
+        {
+          "at": 17,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 17,
+          "value": 7,
+          "source": "device",
+          "submitted": 17
+        },
+        {
+          "at": 222,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "现在的提醒设置是什么？",
+          "issued": 222
+        },
+        {
+          "at": 222,
+          "source": "chat",
+          "key": "manual",
+          "seq": 11,
+          "value": "查看设备关注",
+          "issued": 222
+        },
+        {
+          "at": 223,
+          "source": "control",
+          "key": "manual",
+          "seq": 12,
+          "value": "恢复全部提醒",
+          "issued": 223
+        },
+        {
+          "at": 223,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "查看设备关注",
+          "issued": 223
+        },
+        {
+          "at": 224,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 223,
+          "value": 50,
+          "source": "device",
+          "submitted": 223
+        },
+        {
+          "at": 224,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 223,
+          "value": 66,
+          "source": "device",
+          "submitted": 224
+        },
+        {
+          "at": 224,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 224,
+          "value": 1,
+          "source": "device",
+          "submitted": 224
+        },
+        {
+          "at": 224,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 224,
+          "value": 6,
+          "source": "device",
+          "submitted": 224
+        },
+        {
+          "at": 224,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 224
+        },
+        {
+          "at": 425,
+          "source": "chat",
+          "key": "manual",
+          "seq": 14,
+          "value": "纸盒现在还剩多少？",
+          "issued": 425
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 456000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 风信子是什么颜色？",
+          "admitted": 2,
+          "printed_ns": 566700
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        [
+          "占槽",
+          "风信子是什么颜色？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 7,
+          "printed_ns": 1249600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 8,
+          "printed_ns": 1418300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 13,
+          "printed_ns": 14794000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 14 ms。",
+          "admitted": 13,
+          "printed_ns": 15007700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 15,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 14,
+          "printed_ns": 15451600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R1 原文「展架请送到 E17 柜。」",
+          "admitted": 17,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 15845700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 16,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 18,
+          "printed_ns": 16165800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 16,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 18,
+          "printed_ns": 16287300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 16,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 19,
+          "printed_ns": 16560000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 16,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 19,
+          "printed_ns": 16689600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 16,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 20,
+          "printed_ns": 16902900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 16,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 20,
+          "printed_ns": 17025400
+        },
+        [
+          "放行",
+          2
+        ],
+        {
+          "at": 17,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 20,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 17231500
+        },
+        {
+          "at": 17,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "有紫色和白色等。",
+          "admitted": 20,
+          "answer_to": 2,
+          "owner_key": "manual",
+          "printed_ns": 17357200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 222,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24,
+          "printed_ns": 222225000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 222,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 24,
+          "printed_ns": 222383000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 222,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 25,
+          "printed_ns": 222587300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 222,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 25,
+          "printed_ns": 222701200
+        },
+        [
+          "本人恢复",
+          2
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 223,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 26,
+          "printed_ns": 223296700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 223,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 27,
+          "printed_ns": 223659600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 223,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 27,
+          "printed_ns": 223841500
+        },
+        {
+          "at": 269,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 224 ms。",
+          "admitted": 32,
+          "printed_ns": 269272200
+        },
+        {
+          "at": 425,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请到 N36 柜领取签收单。",
+          "admitted": 32,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 425521800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 425,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 33,
+          "printed_ns": 425809800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 425,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 224 ms。",
+          "admitted": 33,
+          "printed_ns": 425967700
+        }
+      ]
+    },
+    {
+      "slots": 2,
+      "case": "西件直送",
+      "direct": [
+        "west"
+      ],
+      "granted": true,
+      "original": true,
+      "before_release": {
+        "device": 8,
+        "lookup": 10,
+        "follow": 12,
+        "release": 17
+      },
+      "checks": [
+        [
+          "west",
+          1,
+          "read",
+          true
+        ],
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 33,
+        "alerts": 2,
+        "answers": 11,
+        "calls": 2,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 27,
+        "by_kind": {
+          "chat": 11,
+          "control": 3,
+          "answer": 11,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 2,
+          "value": "风信子是什么颜色？",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 1,
+          "value": 45,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 1,
+          "value": 80,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "暂停所有提醒",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 4,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 1
+        },
+        {
+          "at": 14,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 14,
+          "value": 3,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 14,
+          "value": 8,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "水箱现在还剩多少？",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 14
+        },
+        {
+          "at": 29,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 29,
+          "value": 30,
+          "source": "device",
+          "submitted": 29
+        },
+        {
+          "at": 29,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 29,
+          "value": 90,
+          "source": "device",
+          "submitted": 29
+        },
+        {
+          "at": 29,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 29
+        },
+        {
+          "at": 29,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 29
+        },
+        {
+          "at": 30,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "现在的提醒设置是什么？",
+          "issued": 30
+        },
+        {
+          "at": 30,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "查看设备关注",
+          "issued": 30
+        },
+        {
+          "at": 31,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 30
+        },
+        {
+          "at": 31,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 31,
+          "value": 4,
+          "source": "device",
+          "submitted": 31
+        },
+        {
+          "at": 31,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 31,
+          "value": 7,
+          "source": "device",
+          "submitted": 31
+        },
+        {
+          "at": 232,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "现在的提醒设置是什么？",
+          "issued": 232
+        },
+        {
+          "at": 233,
+          "source": "chat",
+          "key": "manual",
+          "seq": 11,
+          "value": "查看设备关注",
+          "issued": 233
+        },
+        {
+          "at": 233,
+          "source": "control",
+          "key": "manual",
+          "seq": 12,
+          "value": "恢复全部提醒",
+          "issued": 233
+        },
+        {
+          "at": 233,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "查看设备关注",
+          "issued": 233
+        },
+        {
+          "at": 233,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 233,
+          "value": 50,
+          "source": "device",
+          "submitted": 233
+        },
+        {
+          "at": 233,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 233,
+          "value": 66,
+          "source": "device",
+          "submitted": 233
+        },
+        {
+          "at": 248,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 248,
+          "value": 1,
+          "source": "device",
+          "submitted": 248
+        },
+        {
+          "at": 248,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 248,
+          "value": 6,
+          "source": "device",
+          "submitted": 248
+        },
+        {
+          "at": 248,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 248
+        },
+        {
+          "at": 451,
+          "source": "chat",
+          "key": "manual",
+          "seq": 14,
+          "value": "纸盒现在还剩多少？",
+          "issued": 450
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 457700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 风信子是什么颜色？",
+          "admitted": 2,
+          "printed_ns": 560200
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        [
+          "占槽",
+          "风信子是什么颜色？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 7,
+          "printed_ns": 1304000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 8,
+          "printed_ns": 1515700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 13,
+          "printed_ns": 14394900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 14 ms。",
+          "admitted": 13,
+          "printed_ns": 14507900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 14,
+          "printed_ns": 14715000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R1 原文「展架请送到 W92 柜。」",
+          "admitted": 14,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 14867600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 29,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 18,
+          "printed_ns": 29999100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 30,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 18,
+          "printed_ns": 30090900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 30,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 19,
+          "printed_ns": 30281000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 30,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 19,
+          "printed_ns": 30381700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 30,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 20,
+          "printed_ns": 30598500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 30,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 20,
+          "printed_ns": 30701300
+        },
+        [
+          "放行",
+          2
+        ],
+        {
+          "at": 30,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 20,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 30899900
+        },
+        {
+          "at": 30,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "有紫色和白色等。",
+          "admitted": 20,
+          "answer_to": 2,
+          "owner_key": "manual",
+          "printed_ns": 30955700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 232,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24,
+          "printed_ns": 232873100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 232,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 24,
+          "printed_ns": 232998900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 233,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 25,
+          "printed_ns": 233189100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 233,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 25,
+          "printed_ns": 233274100
+        },
+        [
+          "本人恢复",
+          2
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 233,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 26,
+          "printed_ns": 233458100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 233,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 27,
+          "printed_ns": 233598100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 233,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 27,
+          "printed_ns": 233682200
+        },
+        {
+          "at": 279,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 248 ms。",
+          "admitted": 32,
+          "printed_ns": 279544600
+        },
+        {
+          "at": 450,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请到 N36 柜领取签收单。",
+          "admitted": 32,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 450827900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 451,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 33,
+          "printed_ns": 451180500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 451,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 248 ms。",
+          "admitted": 33,
+          "printed_ns": 451331400
+        }
+      ]
+    },
+    {
+      "slots": 2,
+      "case": "只改水量",
+      "direct": [
+        "east"
+      ],
+      "granted": true,
+      "original": true,
+      "before_release": {
+        "device": 8,
+        "lookup": 10,
+        "follow": 12,
+        "release": 17
+      },
+      "checks": [
+        [
+          "east",
+          1,
+          "read",
+          true
+        ],
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 33,
+        "alerts": 2,
+        "answers": 11,
+        "calls": 2,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 27,
+        "by_kind": {
+          "chat": 11,
+          "control": 3,
+          "answer": 11,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 2,
+          "value": "风信子是什么颜色？",
+          "issued": 0
+        },
+        {
+          "at": 2,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 2
+        },
+        {
+          "at": 2,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 2
+        },
+        {
+          "at": 2,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 2,
+          "value": 45,
+          "source": "device",
+          "submitted": 2
+        },
+        {
+          "at": 2,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 2,
+          "value": 80,
+          "source": "device",
+          "submitted": 2
+        },
+        {
+          "at": 2,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "暂停所有提醒",
+          "issued": 2
+        },
+        {
+          "at": 3,
+          "source": "control",
+          "key": "manual",
+          "seq": 4,
+          "value": "只关注设备 水箱",
+          "issued": 3
+        },
+        {
+          "at": 3,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 3
+        },
+        {
+          "at": 3,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 3
+        },
+        {
+          "at": 3,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 3,
+          "value": 2,
+          "source": "device",
+          "submitted": 3
+        },
+        {
+          "at": 3,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 3,
+          "value": 8,
+          "source": "device",
+          "submitted": 3
+        },
+        {
+          "at": 4,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "水箱现在还剩多少？",
+          "issued": 3
+        },
+        {
+          "at": 4,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 4
+        },
+        {
+          "at": 4,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 4,
+          "value": 30,
+          "source": "device",
+          "submitted": 4
+        },
+        {
+          "at": 4,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 4,
+          "value": 90,
+          "source": "device",
+          "submitted": 4
+        },
+        {
+          "at": 4,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 4
+        },
+        {
+          "at": 5,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 5
+        },
+        {
+          "at": 6,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "现在的提醒设置是什么？",
+          "issued": 6
+        },
+        {
+          "at": 6,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "查看设备关注",
+          "issued": 6
+        },
+        {
+          "at": 7,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 7
+        },
+        {
+          "at": 7,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 7,
+          "value": 4,
+          "source": "device",
+          "submitted": 7
+        },
+        {
+          "at": 7,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 7,
+          "value": 7,
+          "source": "device",
+          "submitted": 7
+        },
+        {
+          "at": 216,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "现在的提醒设置是什么？",
+          "issued": 216
+        },
+        {
+          "at": 217,
+          "source": "chat",
+          "key": "manual",
+          "seq": 11,
+          "value": "查看设备关注",
+          "issued": 217
+        },
+        {
+          "at": 218,
+          "source": "control",
+          "key": "manual",
+          "seq": 12,
+          "value": "恢复全部提醒",
+          "issued": 218
+        },
+        {
+          "at": 218,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "查看设备关注",
+          "issued": 218
+        },
+        {
+          "at": 218,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 218,
+          "value": 50,
+          "source": "device",
+          "submitted": 218
+        },
+        {
+          "at": 218,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 218,
+          "value": 66,
+          "source": "device",
+          "submitted": 218
+        },
+        {
+          "at": 231,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 231,
+          "value": 1,
+          "source": "device",
+          "submitted": 231
+        },
+        {
+          "at": 231,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 231,
+          "value": 6,
+          "source": "device",
+          "submitted": 231
+        },
+        {
+          "at": 231,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 231
+        },
+        {
+          "at": 435,
+          "source": "chat",
+          "key": "manual",
+          "seq": 14,
+          "value": "纸盒现在还剩多少？",
+          "issued": 434
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 886900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 风信子是什么颜色？",
+          "admitted": 2,
+          "printed_ns": 1234400
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        [
+          "占槽",
+          "风信子是什么颜色？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 2,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 7,
+          "printed_ns": 3244300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 3,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 8,
+          "printed_ns": 3681800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 4,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 13,
+          "printed_ns": 4386500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 4,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为2升，采样于 3 ms。",
+          "admitted": 13,
+          "printed_ns": 4602600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 4,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 14,
+          "printed_ns": 5054800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 5,
+          "kind": "answer",
+          "label": "答复",
+          "text": "只查一次，提醒设置未变。当前来信 R1 原文「展架请送到 E17 柜。」",
+          "admitted": 17,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 5524000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 5,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 18,
+          "printed_ns": 5802000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 5,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。",
+          "admitted": 18,
+          "printed_ns": 5939800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 6,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 19,
+          "printed_ns": 6235100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 6,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 19,
+          "printed_ns": 6389400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 6,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 20,
+          "printed_ns": 6636400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 6,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 20,
+          "printed_ns": 6768500
+        },
+        [
+          "放行",
+          2
+        ],
+        {
+          "at": 6,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 20,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 7011700
+        },
+        {
+          "at": 7,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "有紫色和白色等。",
+          "admitted": 20,
+          "answer_to": 2,
+          "owner_key": "manual",
+          "printed_ns": 7084600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 216,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24,
+          "printed_ns": 217011700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 217,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 24,
+          "printed_ns": 217369000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 217,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 25,
+          "printed_ns": 217779100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 217,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 25,
+          "printed_ns": 217939600
+        },
+        [
+          "本人恢复",
+          2
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 218,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 26,
+          "printed_ns": 218232600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 218,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 27,
+          "printed_ns": 218468700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 218,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 27,
+          "printed_ns": 218594600
+        },
+        {
+          "at": 263,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 231 ms。",
+          "admitted": 32,
+          "printed_ns": 263274200
+        },
+        {
+          "at": 434,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请到 N36 柜领取签收单。",
+          "admitted": 32,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 434852500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 435,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 33,
+          "printed_ns": 435128900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 435,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 231 ms。",
+          "admitted": 33,
+          "printed_ns": 435262200
+        }
+      ]
+    },
+    {
+      "slots": 2,
+      "case": "全是普通件",
+      "direct": [],
+      "granted": true,
+      "original": false,
+      "before_release": {
+        "device": 8,
+        "lookup": 10,
+        "follow": 12,
+        "release": 17
+      },
+      "checks": [
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 33,
+        "alerts": 2,
+        "answers": 11,
+        "calls": 2,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 27,
+        "by_kind": {
+          "chat": 11,
+          "control": 3,
+          "answer": 11,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 2,
+          "value": "风信子是什么颜色？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 45,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 80,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "暂停所有提醒",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 4,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 3,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 8,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "水箱现在还剩多少？",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 1
+        },
+        {
+          "at": 13,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 13,
+          "value": 30,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 13,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 13,
+          "value": 90,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 13,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 13
+        },
+        {
+          "at": 13,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 13
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "现在的提醒设置是什么？",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "查看设备关注",
+          "issued": 14
+        },
+        {
+          "at": 15,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 4,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 15,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 7,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 231,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "现在的提醒设置是什么？",
+          "issued": 231
+        },
+        {
+          "at": 232,
+          "source": "chat",
+          "key": "manual",
+          "seq": 11,
+          "value": "查看设备关注",
+          "issued": 232
+        },
+        {
+          "at": 232,
+          "source": "control",
+          "key": "manual",
+          "seq": 12,
+          "value": "恢复全部提醒",
+          "issued": 232
+        },
+        {
+          "at": 233,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "查看设备关注",
+          "issued": 233
+        },
+        {
+          "at": 233,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 233,
+          "value": 50,
+          "source": "device",
+          "submitted": 233
+        },
+        {
+          "at": 233,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 233,
+          "value": 66,
+          "source": "device",
+          "submitted": 233
+        },
+        {
+          "at": 247,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 247,
+          "value": 1,
+          "source": "device",
+          "submitted": 247
+        },
+        {
+          "at": 247,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 247,
+          "value": 6,
+          "source": "device",
+          "submitted": 247
+        },
+        {
+          "at": 247,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 247
+        },
+        {
+          "at": 453,
+          "source": "chat",
+          "key": "manual",
+          "seq": 14,
+          "value": "纸盒现在还剩多少？",
+          "issued": 453
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 420800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 风信子是什么颜色？",
+          "admitted": 2,
+          "printed_ns": 528700
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        [
+          "占槽",
+          "风信子是什么颜色？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 0,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 7,
+          "printed_ns": 1137400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 8,
+          "printed_ns": 1370100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 13,
+          "printed_ns": 1646300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 1 ms。",
+          "admitted": 13,
+          "printed_ns": 1742700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 14,
+          "printed_ns": 1931100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 2,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“只查一次来信 同时包含「词一」「词二」”。",
+          "admitted": 14,
+          "printed_ns": 2073900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 13,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 18,
+          "printed_ns": 14184100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信提醒已暂停，未读取正文。保留暂停只查一封，可输入“只查一次来信 关键词”。",
+          "admitted": 18,
+          "printed_ns": 14277300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 19,
+          "printed_ns": 14608100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 19,
+          "printed_ns": 14776800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 20,
+          "printed_ns": 15036800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 20,
+          "printed_ns": 15180100
+        },
+        [
+          "放行",
+          2
+        ],
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 20,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 15417100
+        },
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "有紫色和白色等。",
+          "admitted": 20,
+          "answer_to": 2,
+          "owner_key": "manual",
+          "printed_ns": 15619200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 231,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24,
+          "printed_ns": 232101200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 232,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 24,
+          "printed_ns": 232316200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 232,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 25,
+          "printed_ns": 232607300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 232,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 25,
+          "printed_ns": 232750600
+        },
+        [
+          "本人恢复",
+          2
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 232,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 26,
+          "printed_ns": 233138600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 233,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 27,
+          "printed_ns": 233472400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 233,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 27,
+          "printed_ns": 233653900
+        },
+        {
+          "at": 278,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 247 ms。",
+          "admitted": 32,
+          "printed_ns": 278748300
+        },
+        {
+          "at": 452,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R2 · 请到 N36 柜领取签收单。",
+          "admitted": 32,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 453051400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 453,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 33,
+          "printed_ns": 453349600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 453,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 247 ms。",
+          "admitted": 33,
+          "printed_ns": 453498400
+        }
+      ]
+    },
+    {
+      "slots": 2,
+      "case": "两封均直送",
+      "direct": [
+        "east",
+        "west"
+      ],
+      "granted": true,
+      "original": false,
+      "before_release": {
+        "device": 8,
+        "lookup": 10,
+        "follow": 12,
+        "release": 17
+      },
+      "checks": [
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 33,
+        "alerts": 2,
+        "answers": 11,
+        "calls": 2,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 27,
+        "by_kind": {
+          "chat": 11,
+          "control": 3,
+          "answer": 11,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 2,
+          "value": "风信子是什么颜色？",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 1,
+          "value": 45,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 1,
+          "value": 80,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "暂停所有提醒",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 4,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 2,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 2,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 2
+        },
+        {
+          "at": 2,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 2,
+          "value": 3,
+          "source": "device",
+          "submitted": 2
+        },
+        {
+          "at": 2,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 2,
+          "value": 8,
+          "source": "device",
+          "submitted": 2
+        },
+        {
+          "at": 2,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "水箱现在还剩多少？",
+          "issued": 2
+        },
+        {
+          "at": 2,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 2
+        },
+        {
+          "at": 13,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 13,
+          "value": 30,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 13,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 13,
+          "value": 90,
+          "source": "device",
+          "submitted": 13
+        },
+        {
+          "at": 13,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 13
+        },
+        {
+          "at": 13,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 13
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "现在的提醒设置是什么？",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "查看设备关注",
+          "issued": 14
+        },
+        {
+          "at": 15,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 4,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 15,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 7,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 218,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "现在的提醒设置是什么？",
+          "issued": 218
+        },
+        {
+          "at": 219,
+          "source": "chat",
+          "key": "manual",
+          "seq": 11,
+          "value": "查看设备关注",
+          "issued": 219
+        },
+        {
+          "at": 219,
+          "source": "control",
+          "key": "manual",
+          "seq": 12,
+          "value": "恢复全部提醒",
+          "issued": 219
+        },
+        {
+          "at": 220,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "查看设备关注",
+          "issued": 220
+        },
+        {
+          "at": 220,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 220,
+          "value": 50,
+          "source": "device",
+          "submitted": 220
+        },
+        {
+          "at": 220,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 220,
+          "value": 66,
+          "source": "device",
+          "submitted": 220
+        },
+        {
+          "at": 234,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 234,
+          "value": 1,
+          "source": "device",
+          "submitted": 234
+        },
+        {
+          "at": 234,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 234,
+          "value": 6,
+          "source": "device",
+          "submitted": 234
+        },
+        {
+          "at": 234,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 234
+        },
+        {
+          "at": 435,
+          "source": "chat",
+          "key": "manual",
+          "seq": 14,
+          "value": "纸盒现在还剩多少？",
+          "issued": 435
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 778000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 风信子是什么颜色？",
+          "admitted": 2,
+          "printed_ns": 913300
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        [
+          "占槽",
+          "风信子是什么颜色？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 7,
+          "printed_ns": 1715400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 8,
+          "printed_ns": 1934100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 13,
+          "printed_ns": 2269500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 2,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 2 ms。",
+          "admitted": 13,
+          "printed_ns": 2392300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 2,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 14,
+          "printed_ns": 2645100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 2,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“只查一次来信 同时包含「词一」「词二」”。",
+          "admitted": 14,
+          "printed_ns": 2814800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 13,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 18,
+          "printed_ns": 13899100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信提醒已暂停，未读取正文。保留暂停只查一封，可输入“只查一次来信 关键词”。",
+          "admitted": 18,
+          "printed_ns": 14103700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 19,
+          "printed_ns": 14468000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 19,
+          "printed_ns": 14621900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 20,
+          "printed_ns": 15011400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 20,
+          "printed_ns": 15168700
+        },
+        [
+          "放行",
+          2
+        ],
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "有紫色和白色等。",
+          "admitted": 20,
+          "answer_to": 2,
+          "owner_key": "manual",
+          "printed_ns": 15498800
+        },
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 20,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 15720500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 218,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24,
+          "printed_ns": 218932300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 219,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 24,
+          "printed_ns": 219161100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 219,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 25,
+          "printed_ns": 219467400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 219,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 25,
+          "printed_ns": 219610000
+        },
+        [
+          "本人恢复",
+          2
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 219,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 26,
+          "printed_ns": 219923200
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 220,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 27,
+          "printed_ns": 220164600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 220,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 27,
+          "printed_ns": 220316300
+        },
+        {
+          "at": 265,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 234 ms。",
+          "admitted": 32,
+          "printed_ns": 265717700
+        },
+        {
+          "at": 435,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R4 · 请到 N36 柜领取签收单。",
+          "admitted": 32,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 435772100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 435,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 33,
+          "printed_ns": 436002600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 436,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 234 ms。",
+          "admitted": 33,
+          "printed_ns": 436132500
+        }
+      ]
+    },
+    {
+      "slots": 2,
+      "case": "核对时拒读",
+      "direct": [
+        "east"
+      ],
+      "granted": false,
+      "original": false,
+      "before_release": {
+        "device": 8,
+        "lookup": 10,
+        "follow": 12,
+        "release": 17
+      },
+      "checks": [
+        [
+          "east",
+          1,
+          "read",
+          false
+        ],
+        [
+          "fresh",
+          1,
+          "push",
+          true
+        ]
+      ],
+      "report": {
+        "received": 33,
+        "alerts": 2,
+        "answers": 11,
+        "calls": 2,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 27,
+        "by_kind": {
+          "chat": 11,
+          "control": 3,
+          "answer": 11,
+          "push": 2
+        }
+      },
+      "inputs": [
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 1,
+          "value": "罗勒适合什么土？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "source": "chat",
+          "key": "manual",
+          "seq": 2,
+          "value": "风信子是什么颜色？",
+          "issued": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "open",
+          "seq": 0,
+          "sample_ms": null,
+          "value": null,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 45,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 1,
+          "sample_ms": 0,
+          "value": 80,
+          "source": "device",
+          "submitted": 0
+        },
+        {
+          "at": 0,
+          "source": "control",
+          "key": "manual",
+          "seq": 3,
+          "value": "暂停所有提醒",
+          "issued": 0
+        },
+        {
+          "at": 1,
+          "source": "control",
+          "key": "manual",
+          "seq": 4,
+          "value": "只关注设备 水箱",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m1",
+          "seq": 1,
+          "value": "展架请送到 E17 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "inbox",
+          "key": "m2",
+          "seq": 1,
+          "value": "展架请送到 W92 柜。",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 3,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 2,
+          "sample_ms": 1,
+          "value": 8,
+          "source": "device",
+          "submitted": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 5,
+          "value": "水箱现在还剩多少？",
+          "issued": 1
+        },
+        {
+          "at": 1,
+          "source": "chat",
+          "key": "manual",
+          "seq": 6,
+          "value": "只这一次，请帮我看一下“展架”那封来信的原文。",
+          "issued": 1
+        },
+        {
+          "at": 14,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 14,
+          "value": 30,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 3,
+          "sample_ms": 14,
+          "value": 90,
+          "source": "device",
+          "submitted": 14
+        },
+        {
+          "at": 14,
+          "source": "inbox",
+          "key": "m3",
+          "seq": 1,
+          "value": "@我 /开 库存清单 G81 已更新。",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 7,
+          "value": "刚才那封的最新原文是什么？",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 8,
+          "value": "现在的提醒设置是什么？",
+          "issued": 14
+        },
+        {
+          "at": 14,
+          "source": "chat",
+          "key": "manual",
+          "seq": 9,
+          "value": "查看设备关注",
+          "issued": 14
+        },
+        {
+          "at": 15,
+          "source": "inbox",
+          "key": "m4",
+          "seq": 1,
+          "value": "请核对 Q54 号回执。",
+          "issued": 15
+        },
+        {
+          "at": 15,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 4,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 15,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 4,
+          "sample_ms": 15,
+          "value": 7,
+          "source": "device",
+          "submitted": 15
+        },
+        {
+          "at": 217,
+          "source": "chat",
+          "key": "manual",
+          "seq": 10,
+          "value": "现在的提醒设置是什么？",
+          "issued": 217
+        },
+        {
+          "at": 218,
+          "source": "chat",
+          "key": "manual",
+          "seq": 11,
+          "value": "查看设备关注",
+          "issued": 218
+        },
+        {
+          "at": 218,
+          "source": "control",
+          "key": "manual",
+          "seq": 12,
+          "value": "恢复全部提醒",
+          "issued": 218
+        },
+        {
+          "at": 219,
+          "source": "chat",
+          "key": "manual",
+          "seq": 13,
+          "value": "查看设备关注",
+          "issued": 219
+        },
+        {
+          "at": 219,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 219,
+          "value": 50,
+          "source": "device",
+          "submitted": 219
+        },
+        {
+          "at": 219,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 5,
+          "sample_ms": 219,
+          "value": 66,
+          "source": "device",
+          "submitted": 219
+        },
+        {
+          "at": 232,
+          "key": "tank",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 232,
+          "value": 1,
+          "source": "device",
+          "submitted": 232
+        },
+        {
+          "at": 232,
+          "key": "paper",
+          "generation": 1,
+          "operation": "sample",
+          "seq": 6,
+          "sample_ms": 232,
+          "value": 6,
+          "source": "device",
+          "submitted": 232
+        },
+        {
+          "at": 232,
+          "source": "inbox",
+          "key": "m5",
+          "seq": 1,
+          "value": "请到 N36 柜领取签收单。",
+          "issued": 232
+        },
+        {
+          "at": 447,
+          "source": "chat",
+          "key": "manual",
+          "seq": 14,
+          "value": "纸盒现在还剩多少？",
+          "issued": 447
+        }
+      ],
+      "receipts": [
+        {
+          "owner_key": "manual",
+          "input_seq": 1,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 罗勒适合什么土？",
+          "admitted": 1,
+          "printed_ns": 427000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 2,
+          "at": 0,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 风信子是什么颜色？",
+          "admitted": 2,
+          "printed_ns": 528800
+        },
+        [
+          "占槽",
+          "罗勒适合什么土？"
+        ],
+        [
+          "占槽",
+          "风信子是什么颜色？"
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 0,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 暂停所有提醒",
+          "admitted": 7,
+          "printed_ns": 1173000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 1,
+          "kind": "control",
+          "label": "偏好",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 8,
+          "printed_ns": 1413800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 水箱现在还剩多少？",
+          "admitted": 13,
+          "printed_ns": 1742700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 1,
+          "kind": "answer",
+          "label": "答复",
+          "text": "水箱，剩余水量偏低，当前为3升，采样于 1 ms。",
+          "admitted": 13,
+          "printed_ns": 1835700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 1,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 只这一次，请帮我看一下“展架”那封来信的原文。",
+          "admitted": 14,
+          "printed_ns": 2013800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 2,
+          "kind": "answer",
+          "label": "答复",
+          "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“只查一次来信 同时包含「词一」「词二」”。",
+          "admitted": 14,
+          "printed_ns": 2164700
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 刚才那封的最新原文是什么？",
+          "admitted": 18,
+          "printed_ns": 14307900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 7,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "来信提醒已暂停，未读取正文。保留暂停只查一封，可输入“只查一次来信 关键词”。",
+          "admitted": 18,
+          "printed_ns": 14401100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 19,
+          "printed_ns": 14633400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 14,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 19,
+          "printed_ns": 14798900
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 14,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 20,
+          "printed_ns": 15041000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 15,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 20,
+          "printed_ns": 15180300
+        },
+        [
+          "放行",
+          2
+        ],
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "可用排水好的土。",
+          "admitted": 20,
+          "answer_to": 1,
+          "owner_key": "manual",
+          "printed_ns": 15373000
+        },
+        {
+          "at": 15,
+          "kind": "answer",
+          "label": "只读答复",
+          "text": "有紫色和白色等。",
+          "admitted": 20,
+          "answer_to": 2,
+          "owner_key": "manual",
+          "printed_ns": 15514100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 217,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 24,
+          "printed_ns": 217998800
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 218,
+          "kind": "answer",
+          "label": "答复",
+          "text": "已暂停所有提醒。",
+          "admitted": 24,
+          "printed_ns": 218211400
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 218,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 25,
+          "printed_ns": 218501600
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 218,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。当前总设置不允许设备提醒。",
+          "admitted": 25,
+          "printed_ns": 218639900
+        },
+        [
+          "本人恢复",
+          2
+        ],
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 218,
+          "kind": "control",
+          "label": "偏好",
+          "text": "规则已生效 · 恢复全部提醒",
+          "admitted": 26,
+          "printed_ns": 218918300
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 219,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 查看设备关注",
+          "admitted": 27,
+          "printed_ns": 219150100
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 219,
+          "kind": "answer",
+          "label": "答复",
+          "text": "设备关注范围为「水箱」。",
+          "admitted": 27,
+          "printed_ns": 219274400
+        },
+        {
+          "at": 263,
+          "kind": "push",
+          "label": "提醒",
+          "text": "水箱，剩余水量偏低，当前为1升，采样于 232 ms。",
+          "admitted": 32,
+          "printed_ns": 263931500
+        },
+        {
+          "at": 447,
+          "kind": "push",
+          "label": "提醒",
+          "text": "来信 R3 · 请到 N36 柜领取签收单。",
+          "admitted": 32,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "printed_ns": 447775500
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 447,
+          "kind": "chat",
+          "label": "提问",
+          "text": "对话 · 纸盒现在还剩多少？",
+          "admitted": 33,
+          "printed_ns": 448067000
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 448,
+          "kind": "answer",
+          "label": "答复",
+          "text": "纸盒，剩余纸张偏低，当前为6张，采样于 232 ms。",
+          "admitted": 33,
+          "printed_ns": 448212800
+        }
+      ]
+    }
+  ]
+}

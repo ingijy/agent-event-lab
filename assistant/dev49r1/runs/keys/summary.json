@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "mode": "installed",
+  "windows_ocr": false,
+  "auto": 177,
+  "typed": 32,
+  "accepted": 209,
+  "rejected": 0,
+  "alerts": 10,
+  "stub_calls": 0,
+  "selected": "R3",
+  "second": "R8",
+  "endings": {
+    "CRLF": 84
+  },
+  "demo_ms": {
+    "probe": 1241,
+    "first": 1243,
+    "correction": 1244,
+    "answer": 1244,
+    "later_preview": 2150
+  },
+  "ms_to_receive": {
+    "first": 2.395,
+    "correction": 0.234,
+    "answer": 0.332
+  },
+  "trace_sha256": "4a90c5384926cb44f2a40a830d1954381d44637927b41bd91702dedfdfd60b94"
+}

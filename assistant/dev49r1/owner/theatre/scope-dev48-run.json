@@ -1,0 +1,12 @@
+{
+  "start": "2026-12-31T17:02:32.777377+00:00",
+  "end": "2026-12-31T17:02:33.329519+00:00",
+  "wheel": "3b331ffe1491d080e7f35066c882d4642d3d65490077f54ac3d8607b77e3f1d9",
+  "check": "836aef50b93fe6f7d082b777e4bb53ba53fdffb324291e5907d8718afe7ad86d",
+  "verified": "已核对 dev48 安装包、91 个包文件和 4 个安装元数据文件。\r\n",
+  "protocol": "b0b23c1f58c702adf13901bca3cebc6a3368cc276ec4bcb2e3adcadc77c2b48d",
+  "args": [],
+  "result": "8f947e0f3bdc6a85beb4d12352858f2b413272c1c29044db797647c0263f6606",
+  "exit": 0,
+  "stderr": ""
+}

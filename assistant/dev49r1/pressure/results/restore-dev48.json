@@ -1,0 +1,4594 @@
+{
+  "version": "0.4.0.dev48",
+  "wheel_sha256": "3b331ffe1491d080e7f35066c882d4642d3d65490077f54ac3d8607b77e3f1d9",
+  "driver": "8c080fd8b292f41734afe8cfde64cc1803e20d2d6bbd64da5e4e8e47d99c7f51",
+  "inputs": {
+    "focus_receipt.py": "bda12e58d966706f77c817edc9641d5475b691dcb1c940e39ff152219067d6cf",
+    "withdrawals.py": "4102b9301c83ef9726a26f9821c0e878e71a4c2eef01932716e19f28993a5d10"
+  },
+  "mode": "restore",
+  "runs": [
+    {
+      "trace": {
+        "case": "expiry",
+        "urgent_on_ready": true,
+        "writes": [
+          {
+            "index": 0,
+            "kind": "push",
+            "text": "事项 R1 · 复核木板厚度",
+            "label": "提醒",
+            "line": "   208 ms  提醒  事项 R1 · 复核木板厚度\n",
+            "reference": "R1",
+            "status": "current",
+            "origin": null,
+            "at": 208,
+            "start_ms": 208.49,
+            "done_ms": 331.761
+          },
+          {
+            "index": 1,
+            "kind": "push",
+            "text": "事项 R2 · 领取银色扎带",
+            "label": "提醒",
+            "line": "   331 ms  提醒  事项 R2 · 领取银色扎带\n",
+            "reference": "R2",
+            "status": "current",
+            "origin": null,
+            "at": 331,
+            "start_ms": 332.015,
+            "done_ms": 454.637
+          },
+          {
+            "index": 2,
+            "kind": "push",
+            "text": "事项 R3 · 分拣展架零件",
+            "label": "提醒",
+            "line": "   454 ms  提醒  事项 R3 · 分拣展架零件\n",
+            "reference": "R3",
+            "status": "current",
+            "origin": null,
+            "at": 454,
+            "start_ms": 454.914,
+            "done_ms": 578.878
+          },
+          {
+            "index": 3,
+            "kind": "push",
+            "text": "事项 R4 · 交接护角材料",
+            "label": "提醒",
+            "line": "   579 ms  提醒  事项 R4 · 交接护角材料\n",
+            "reference": "R4",
+            "status": "current",
+            "origin": null,
+            "at": 579,
+            "start_ms": 579.113,
+            "done_ms": 702.559
+          },
+          {
+            "index": 4,
+            "kind": "push",
+            "text": "事项 R5 · 打包折页样本",
+            "label": "提醒",
+            "line": "   702 ms  提醒  事项 R5 · 打包折页样本\n",
+            "reference": "R5",
+            "status": "current",
+            "origin": null,
+            "at": 702,
+            "start_ms": 702.885,
+            "done_ms": 826.434
+          },
+          {
+            "index": 5,
+            "kind": "push",
+            "text": "事项 R6 · 记录备品数量",
+            "label": "提醒",
+            "line": "   826 ms  提醒  事项 R6 · 记录备品数量\n",
+            "reference": "R6",
+            "status": "current",
+            "origin": null,
+            "at": 826,
+            "start_ms": 826.672,
+            "done_ms": 952.278
+          },
+          {
+            "index": 6,
+            "kind": "push",
+            "text": "事项 R7 · 整理仓位卡片",
+            "label": "提醒",
+            "line": "   952 ms  提醒  事项 R7 · 整理仓位卡片\n",
+            "reference": "R7",
+            "status": "current",
+            "origin": null,
+            "at": 952,
+            "start_ms": 952.633,
+            "done_ms": 1076.815
+          },
+          {
+            "index": 7,
+            "kind": "push",
+            "text": "事项 R8 · 清点工具套装",
+            "label": "提醒",
+            "line": "  1077 ms  提醒  事项 R8 · 清点工具套装\n",
+            "reference": "R8",
+            "status": "current",
+            "origin": null,
+            "at": 1077,
+            "start_ms": 1077.092,
+            "done_ms": 1201.045
+          },
+          {
+            "index": 8,
+            "kind": "push",
+            "text": "事项 R9 · 签收海报样张",
+            "label": "提醒",
+            "line": "  1201 ms  提醒  事项 R9 · 签收海报样张\n",
+            "reference": "R9",
+            "status": "current",
+            "origin": null,
+            "at": 1201,
+            "start_ms": 1201.784,
+            "done_ms": 1324.232
+          },
+          {
+            "index": 9,
+            "kind": "push",
+            "text": "事项 R10 · 检查标签色号",
+            "label": "提醒",
+            "line": "  1324 ms  提醒  事项 R10 · 检查标签色号\n",
+            "reference": "R10",
+            "status": "current",
+            "origin": null,
+            "at": 1324,
+            "start_ms": 1324.502,
+            "done_ms": 1449.209
+          },
+          {
+            "index": 10,
+            "kind": "notice",
+            "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+            "label": "事项设置",
+            "line": "  1449 ms  事项设置  事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。\n",
+            "reference": null,
+            "status": null,
+            "origin": [
+              "manual",
+              1
+            ],
+            "at": 1449,
+            "start_ms": 1449.716,
+            "done_ms": 1572.372
+          },
+          {
+            "index": 11,
+            "kind": "notice",
+            "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+            "label": "事项设置",
+            "line": "  1837 ms  事项设置  全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。\n",
+            "reference": null,
+            "status": null,
+            "origin": [
+              "manual",
+              2
+            ],
+            "at": 1837,
+            "start_ms": 1837.559,
+            "done_ms": 1962.733
+          },
+          {
+            "index": 12,
+            "kind": "push",
+            "text": "事项 R1 已变化或不再适用。请勿继续按原提醒处理。",
+            "label": "更正",
+            "line": "  2024 ms  更正  事项 R1 已变化或不再适用。请勿继续按原提醒处理。\n",
+            "reference": "R1",
+            "status": "unavailable",
+            "origin": null,
+            "at": 2024,
+            "start_ms": 2024.59,
+            "done_ms": 2149.181
+          },
+          {
+            "index": 13,
+            "kind": "push",
+            "text": "事项 R11 · 紧急 · 立即交付加固箱",
+            "label": "提醒",
+            "line": "  2149 ms  提醒  事项 R11 · 紧急 · 立即交付加固箱\n",
+            "reference": "R11",
+            "status": "current",
+            "origin": null,
+            "at": 2149,
+            "start_ms": 2149.701,
+            "done_ms": 2274.067
+          },
+          {
+            "index": 14,
+            "kind": "push",
+            "text": "事项 R2、R3、R5、R6、R7、R9、R10 已变化或不再适用。请勿继续按原提醒处理。",
+            "label": "更正",
+            "line": "  3147 ms  更正  事项 R2、R3、R5、R6、R7、R9、R10 已变化或不再适用。请勿继续按原提醒处理。\n",
+            "reference": null,
+            "status": "unavailable",
+            "origin": null,
+            "at": 3147,
+            "start_ms": 3147.647,
+            "done_ms": 3274.389
+          }
+        ],
+        "turns": [
+          {
+            "seq": 1,
+            "text": "暂停事项提醒",
+            "offer_ms": 1449.392,
+            "accepted_ms": 1449,
+            "return_ms": 1449.46
+          },
+          {
+            "seq": 2,
+            "text": "恢复全部事项提醒",
+            "offer_ms": 1837.234,
+            "accepted_ms": 1837,
+            "return_ms": 1837.366
+          }
+        ],
+        "initial": 10,
+        "write_ms": 120,
+        "read_ms": 50,
+        "limit_ms": 750,
+        "insert_ms": 200,
+        "reads": [
+          {
+            "source": "shop",
+            "start": 1.757,
+            "end": 1.772,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.825,
+            "end": 1.827,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.837,
+            "end": 1.838,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.852,
+            "end": 1.853,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.859,
+            "end": 1.861,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.868,
+            "end": 1.869,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.875,
+            "end": 1.876,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.883,
+            "end": 1.884,
+            "keys": [
+              "h"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.89,
+            "end": 1.891,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.897,
+            "end": 1.898,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.908,
+            "end": 1.909,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.964,
+            "end": 1.965,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.99,
+            "end": 1.991,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.013,
+            "end": 2.014,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.033,
+            "end": 2.034,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.053,
+            "end": 2.054,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.127,
+            "end": 2.128,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.151,
+            "end": 2.152,
+            "keys": [
+              "h"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.171,
+            "end": 2.172,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.192,
+            "end": 2.192,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.221,
+            "end": 2.222,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.308,
+            "end": 2.31,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.357,
+            "end": 2.358,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.398,
+            "end": 2.399,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.437,
+            "end": 2.438,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.476,
+            "end": 2.477,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.515,
+            "end": 2.516,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.554,
+            "end": 2.555,
+            "keys": [
+              "h"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.593,
+            "end": 2.594,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.632,
+            "end": 2.634,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 208.353,
+            "end": 208.366,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 331.901,
+            "end": 331.905,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 454.779,
+            "end": 454.786,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 579.007,
+            "end": 579.01,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 702.741,
+            "end": 702.747,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 826.557,
+            "end": 826.561,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 952.491,
+            "end": 952.497,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1076.953,
+            "end": 1076.958,
+            "keys": [
+              "h"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1201.303,
+            "end": 1201.326,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1324.377,
+            "end": 1324.382,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.625,
+            "end": 1572.628,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.661,
+            "end": 1572.664,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.673,
+            "end": 1572.674,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.681,
+            "end": 1572.682,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.689,
+            "end": 1572.69,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.697,
+            "end": 1572.698,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.704,
+            "end": 1572.705,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.712,
+            "end": 1572.713,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.727,
+            "end": 1572.728,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.738,
+            "end": 1572.74,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.781,
+            "end": 1572.782,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.802,
+            "end": 1572.803,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.821,
+            "end": 1572.822,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.837,
+            "end": 1572.838,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.853,
+            "end": 1572.854,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.869,
+            "end": 1572.87,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.885,
+            "end": 1572.886,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.902,
+            "end": 1572.903,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1572.928,
+            "end": 1572.929,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1573.013,
+            "end": 1573.014,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1573.054,
+            "end": 1573.055,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1573.09,
+            "end": 1573.091,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1573.124,
+            "end": 1573.126,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1573.159,
+            "end": 1573.16,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1573.192,
+            "end": 1573.194,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1573.227,
+            "end": 1573.228,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1573.26,
+            "end": 1573.262,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1962.871,
+            "end": 2024.344,
+            "keys": [
+              "a"
+            ],
+            "slow": true
+          },
+          {
+            "source": "dock",
+            "start": 2039.533,
+            "end": 2039.552,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "dock",
+            "start": 2039.642,
+            "end": 2039.645,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "dock",
+            "start": 2039.75,
+            "end": 2039.754,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "dock",
+            "start": 2149.522,
+            "end": 2149.528,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2274.43,
+            "end": 2336.115,
+            "keys": [
+              "b"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2336.253,
+            "end": 2398.219,
+            "keys": [
+              "c"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2398.402,
+            "end": 2460.38,
+            "keys": [
+              "d"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2461.34,
+            "end": 2523.349,
+            "keys": [
+              "e"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2523.939,
+            "end": 2586.432,
+            "keys": [
+              "f"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2586.609,
+            "end": 2647.793,
+            "keys": [
+              "g"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2648.026,
+            "end": 2710.715,
+            "keys": [
+              "i"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2710.92,
+            "end": 2773.422,
+            "keys": [
+              "j"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2773.617,
+            "end": 2835.878,
+            "keys": [
+              "i"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2836.078,
+            "end": 2899.102,
+            "keys": [
+              "g"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2899.229,
+            "end": 2959.732,
+            "keys": [
+              "f"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2959.899,
+            "end": 3021.501,
+            "keys": [
+              "e"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 3021.667,
+            "end": 3084.743,
+            "keys": [
+              "c"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 3085.029,
+            "end": 3147.517,
+            "keys": [
+              "b"
+            ],
+            "slow": true
+          }
+        ],
+        "permissions": [
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.927,
+            "end": 1.929,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.931,
+            "end": 1.932,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.933,
+            "end": 1.934,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.976,
+            "end": 1.977,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.978,
+            "end": 1.979,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.98,
+            "end": 1.981,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.0,
+            "end": 2.001,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.002,
+            "end": 2.004,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.005,
+            "end": 2.005,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.022,
+            "end": 2.023,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.024,
+            "end": 2.025,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.026,
+            "end": 2.026,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.042,
+            "end": 2.043,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.044,
+            "end": 2.045,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.046,
+            "end": 2.046,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.061,
+            "end": 2.062,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.063,
+            "end": 2.064,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.065,
+            "end": 2.066,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.139,
+            "end": 2.14,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.141,
+            "end": 2.142,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.143,
+            "end": 2.144,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.161,
+            "end": 2.161,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.162,
+            "end": 2.163,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.164,
+            "end": 2.165,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.18,
+            "end": 2.181,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.182,
+            "end": 2.183,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.184,
+            "end": 2.185,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.201,
+            "end": 2.202,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.203,
+            "end": 2.204,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.204,
+            "end": 2.205,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.23,
+            "end": 2.232,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.233,
+            "end": 2.233,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.234,
+            "end": 2.235,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.322,
+            "end": 2.323,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.324,
+            "end": 2.325,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.326,
+            "end": 2.327,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.368,
+            "end": 2.369,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.37,
+            "end": 2.371,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.372,
+            "end": 2.373,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.409,
+            "end": 2.41,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.411,
+            "end": 2.412,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.413,
+            "end": 2.414,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.448,
+            "end": 2.449,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.45,
+            "end": 2.451,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.452,
+            "end": 2.453,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.486,
+            "end": 2.487,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.489,
+            "end": 2.49,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.491,
+            "end": 2.491,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.526,
+            "end": 2.526,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.528,
+            "end": 2.529,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.53,
+            "end": 2.53,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.565,
+            "end": 2.566,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.567,
+            "end": 2.568,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.569,
+            "end": 2.57,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.604,
+            "end": 2.605,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.606,
+            "end": 2.607,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.608,
+            "end": 2.608,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.643,
+            "end": 2.644,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.645,
+            "end": 2.646,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.647,
+            "end": 2.647,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "read",
+            "start": 208.408,
+            "end": 208.41,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "push",
+            "start": 208.412,
+            "end": 208.413,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 208.414,
+            "end": 208.415,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "read",
+            "start": 331.946,
+            "end": 331.948,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "push",
+            "start": 331.95,
+            "end": 331.951,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 331.953,
+            "end": 331.954,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "read",
+            "start": 454.831,
+            "end": 454.834,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "push",
+            "start": 454.837,
+            "end": 454.838,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 454.84,
+            "end": 454.842,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 579.05,
+            "end": 579.051,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 579.053,
+            "end": 579.054,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 579.055,
+            "end": 579.056,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "read",
+            "start": 702.801,
+            "end": 702.803,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "push",
+            "start": 702.806,
+            "end": 702.808,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 702.811,
+            "end": 702.812,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "read",
+            "start": 826.605,
+            "end": 826.607,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "push",
+            "start": 826.609,
+            "end": 826.61,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 826.614,
+            "end": 826.615,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "read",
+            "start": 952.553,
+            "end": 952.555,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "push",
+            "start": 952.558,
+            "end": 952.558,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 952.561,
+            "end": 952.562,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1077.01,
+            "end": 1077.013,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1077.016,
+            "end": 1077.018,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1077.02,
+            "end": 1077.021,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1201.512,
+            "end": 1201.523,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1201.53,
+            "end": 1201.533,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1201.536,
+            "end": 1201.54,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1324.426,
+            "end": 1324.429,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1324.431,
+            "end": 1324.433,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1324.435,
+            "end": 1324.436,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.756,
+            "end": 1572.758,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.792,
+            "end": 1572.793,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.811,
+            "end": 1572.812,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.83,
+            "end": 1572.831,
+            "allowed": false
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.845,
+            "end": 1572.847,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.861,
+            "end": 1572.862,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.877,
+            "end": 1572.878,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.892,
+            "end": 1572.893,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.909,
+            "end": 1572.91,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1572.938,
+            "end": 1572.941,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1573.025,
+            "end": 1573.027,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1573.065,
+            "end": 1573.066,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1573.1,
+            "end": 1573.101,
+            "allowed": false
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1573.134,
+            "end": 1573.135,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1573.169,
+            "end": 1573.17,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1573.203,
+            "end": 1573.204,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1573.237,
+            "end": 1573.238,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1573.27,
+            "end": 1573.271,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2024.475,
+            "end": 2024.48,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2039.684,
+            "end": 2039.688,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2039.691,
+            "end": 2039.693,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2039.696,
+            "end": 2039.697,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2039.77,
+            "end": 2039.772,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2039.774,
+            "end": 2039.775,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2039.776,
+            "end": 2039.778,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2149.591,
+            "end": 2149.594,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2149.597,
+            "end": 2149.599,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2149.601,
+            "end": 2149.602,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2336.182,
+            "end": 2336.185,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2398.314,
+            "end": 2398.319,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2460.696,
+            "end": 2460.712,
+            "allowed": false
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2523.57,
+            "end": 2523.623,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2586.523,
+            "end": 2586.527,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2647.934,
+            "end": 2647.951,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2710.818,
+            "end": 2710.822,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2773.536,
+            "end": 2773.542,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2836.004,
+            "end": 2836.016,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2899.181,
+            "end": 2899.184,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2959.833,
+            "end": 2959.837,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 3021.59,
+            "end": 3021.596,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 3084.905,
+            "end": 3084.911,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 3147.584,
+            "end": 3147.587,
+            "allowed": true
+          }
+        ],
+        "slots": 1,
+        "batched": false,
+        "mode": "get",
+        "cancelled_ms": 1573.293,
+        "rush_offer_ms": 2039.377,
+        "rush_return_ms": 2039.914,
+        "rush_due_ms": 2587,
+        "rush_status": "active",
+        "summary": {
+          "received": 22,
+          "alerts": 13,
+          "answers": 0,
+          "calls": 0,
+          "conflicts": 0,
+          "unrecognized": 0,
+          "retried_personal": 0,
+          "visible": 15,
+          "by_kind": {
+            "push": 13,
+            "notice": 2
+          }
+        },
+        "queue": {
+          "accepted": 22,
+          "consumed": 22,
+          "peak": 10,
+          "rejected": 0,
+          "max_admission_ms": 0,
+          "complete": true
+        },
+        "drained_ms": 3274.747
+      },
+      "audit": {
+        "complete": true,
+        "original": {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "d": 4,
+          "e": 5,
+          "f": 6,
+          "g": 7,
+          "h": 8,
+          "i": 9,
+          "j": 10
+        },
+        "wanted": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "blocked": 4,
+        "valid": 8,
+        "deadline_ms": 2587,
+        "withdrawn_ms": {
+          "1": 2149.181,
+          "2": 3274.389,
+          "3": 3274.389,
+          "5": 3274.389,
+          "6": 3274.389,
+          "7": 3274.389,
+          "9": 3274.389,
+          "10": 3274.389
+        },
+        "timely": [
+          1
+        ],
+        "missing": [],
+        "late": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "urgent_done_ms": [
+          2274.067
+        ],
+        "urgent_ok": true,
+        "control_wait_ms": {
+          "1": 123.37200000000007,
+          "2": 125.73299999999995
+        },
+        "crossed_pause": [],
+        "problems": [],
+        "joint_ok": false,
+        "slow_after_urgent": 14,
+        "fetched_after_urgent": 14
+      }
+    },
+    {
+      "trace": {
+        "case": "expiry",
+        "urgent_on_ready": true,
+        "writes": [
+          {
+            "index": 0,
+            "kind": "push",
+            "text": "事项 R1 · 复核木板厚度",
+            "label": "提醒",
+            "line": "   213 ms  提醒  事项 R1 · 复核木板厚度\n",
+            "reference": "R1",
+            "status": "current",
+            "origin": null,
+            "at": 213,
+            "start_ms": 213.398,
+            "done_ms": 336.157
+          },
+          {
+            "index": 1,
+            "kind": "push",
+            "text": "事项 R2 · 领取银色扎带",
+            "label": "提醒",
+            "line": "   336 ms  提醒  事项 R2 · 领取银色扎带\n",
+            "reference": "R2",
+            "status": "current",
+            "origin": null,
+            "at": 336,
+            "start_ms": 336.505,
+            "done_ms": 459.966
+          },
+          {
+            "index": 2,
+            "kind": "push",
+            "text": "事项 R3 · 分拣展架零件",
+            "label": "提醒",
+            "line": "   460 ms  提醒  事项 R3 · 分拣展架零件\n",
+            "reference": "R3",
+            "status": "current",
+            "origin": null,
+            "at": 460,
+            "start_ms": 460.341,
+            "done_ms": 584.974
+          },
+          {
+            "index": 3,
+            "kind": "push",
+            "text": "事项 R4 · 交接护角材料",
+            "label": "提醒",
+            "line": "   585 ms  提醒  事项 R4 · 交接护角材料\n",
+            "reference": "R4",
+            "status": "current",
+            "origin": null,
+            "at": 585,
+            "start_ms": 585.316,
+            "done_ms": 709.866
+          },
+          {
+            "index": 4,
+            "kind": "push",
+            "text": "事项 R5 · 打包折页样本",
+            "label": "提醒",
+            "line": "   710 ms  提醒  事项 R5 · 打包折页样本\n",
+            "reference": "R5",
+            "status": "current",
+            "origin": null,
+            "at": 710,
+            "start_ms": 710.181,
+            "done_ms": 834.536
+          },
+          {
+            "index": 5,
+            "kind": "push",
+            "text": "事项 R6 · 记录备品数量",
+            "label": "提醒",
+            "line": "   834 ms  提醒  事项 R6 · 记录备品数量\n",
+            "reference": "R6",
+            "status": "current",
+            "origin": null,
+            "at": 834,
+            "start_ms": 834.981,
+            "done_ms": 960.84
+          },
+          {
+            "index": 6,
+            "kind": "push",
+            "text": "事项 R7 · 整理仓位卡片",
+            "label": "提醒",
+            "line": "   961 ms  提醒  事项 R7 · 整理仓位卡片\n",
+            "reference": "R7",
+            "status": "current",
+            "origin": null,
+            "at": 961,
+            "start_ms": 961.132,
+            "done_ms": 1085.161
+          },
+          {
+            "index": 7,
+            "kind": "push",
+            "text": "事项 R8 · 清点工具套装",
+            "label": "提醒",
+            "line": "  1085 ms  提醒  事项 R8 · 清点工具套装\n",
+            "reference": "R8",
+            "status": "current",
+            "origin": null,
+            "at": 1085,
+            "start_ms": 1085.741,
+            "done_ms": 1209.323
+          },
+          {
+            "index": 8,
+            "kind": "push",
+            "text": "事项 R9 · 签收海报样张",
+            "label": "提醒",
+            "line": "  1209 ms  提醒  事项 R9 · 签收海报样张\n",
+            "reference": "R9",
+            "status": "current",
+            "origin": null,
+            "at": 1209,
+            "start_ms": 1209.574,
+            "done_ms": 1333.956
+          },
+          {
+            "index": 9,
+            "kind": "push",
+            "text": "事项 R10 · 检查标签色号",
+            "label": "提醒",
+            "line": "  1334 ms  提醒  事项 R10 · 检查标签色号\n",
+            "reference": "R10",
+            "status": "current",
+            "origin": null,
+            "at": 1334,
+            "start_ms": 1334.206,
+            "done_ms": 1457.6
+          },
+          {
+            "index": 10,
+            "kind": "notice",
+            "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+            "label": "事项设置",
+            "line": "  1457 ms  事项设置  事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。\n",
+            "reference": null,
+            "status": null,
+            "origin": [
+              "manual",
+              1
+            ],
+            "at": 1457,
+            "start_ms": 1458.021,
+            "done_ms": 1581.669
+          },
+          {
+            "index": 11,
+            "kind": "notice",
+            "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+            "label": "事项设置",
+            "line": "  1847 ms  事项设置  全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收且确认失效的事项会按权限更正。可输入“查看待办”核对当前事项。可说“撤销事项设置”。\n",
+            "reference": null,
+            "status": null,
+            "origin": [
+              "manual",
+              2
+            ],
+            "at": 1847,
+            "start_ms": 1847.632,
+            "done_ms": 1969.883
+          },
+          {
+            "index": 12,
+            "kind": "push",
+            "text": "事项 R1 已变化或不再适用。请勿继续按原提醒处理。",
+            "label": "更正",
+            "line": "  2031 ms  更正  事项 R1 已变化或不再适用。请勿继续按原提醒处理。\n",
+            "reference": "R1",
+            "status": "unavailable",
+            "origin": null,
+            "at": 2031,
+            "start_ms": 2031.54,
+            "done_ms": 2154.798
+          },
+          {
+            "index": 13,
+            "kind": "push",
+            "text": "事项 R11 · 紧急 · 立即交付加固箱",
+            "label": "提醒",
+            "line": "  2155 ms  提醒  事项 R11 · 紧急 · 立即交付加固箱\n",
+            "reference": "R11",
+            "status": "current",
+            "origin": null,
+            "at": 2155,
+            "start_ms": 2155.422,
+            "done_ms": 2279.313
+          },
+          {
+            "index": 14,
+            "kind": "push",
+            "text": "事项 R2、R3、R5、R6、R7、R9、R10 已变化或不再适用。请勿继续按原提醒处理。",
+            "label": "更正",
+            "line": "  3151 ms  更正  事项 R2、R3、R5、R6、R7、R9、R10 已变化或不再适用。请勿继续按原提醒处理。\n",
+            "reference": null,
+            "status": "unavailable",
+            "origin": null,
+            "at": 3151,
+            "start_ms": 3151.954,
+            "done_ms": 3276.836
+          }
+        ],
+        "turns": [
+          {
+            "seq": 1,
+            "text": "暂停事项提醒",
+            "offer_ms": 1457.761,
+            "accepted_ms": 1457,
+            "return_ms": 1457.856
+          },
+          {
+            "seq": 2,
+            "text": "恢复全部事项提醒",
+            "offer_ms": 1846.508,
+            "accepted_ms": 1847,
+            "return_ms": 1847.169
+          }
+        ],
+        "initial": 10,
+        "write_ms": 120,
+        "read_ms": 50,
+        "limit_ms": 750,
+        "insert_ms": 200,
+        "reads": [
+          {
+            "source": "shop",
+            "start": 0.656,
+            "end": 0.663,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.696,
+            "end": 0.699,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.716,
+            "end": 0.719,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.734,
+            "end": 0.737,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.751,
+            "end": 0.832,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.851,
+            "end": 0.854,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.868,
+            "end": 0.871,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.885,
+            "end": 0.887,
+            "keys": [
+              "h"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.901,
+            "end": 0.903,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.918,
+            "end": 0.921,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 0.94,
+            "end": 0.943,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.008,
+            "end": 1.011,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.058,
+            "end": 1.061,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.105,
+            "end": 1.108,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.151,
+            "end": 1.153,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.195,
+            "end": 1.198,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.242,
+            "end": 1.244,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.288,
+            "end": 1.29,
+            "keys": [
+              "h"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.333,
+            "end": 1.335,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.378,
+            "end": 1.381,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.44,
+            "end": 1.444,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.601,
+            "end": 1.605,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.69,
+            "end": 1.693,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.774,
+            "end": 1.776,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.857,
+            "end": 1.86,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1.937,
+            "end": 1.94,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.017,
+            "end": 2.02,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.095,
+            "end": 2.099,
+            "keys": [
+              "h"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.174,
+            "end": 2.177,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2.257,
+            "end": 2.259,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 213.178,
+            "end": 213.196,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 336.358,
+            "end": 336.365,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 460.189,
+            "end": 460.195,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 585.148,
+            "end": 585.155,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 710.029,
+            "end": 710.033,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 834.79,
+            "end": 834.799,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 961.001,
+            "end": 961.005,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1085.414,
+            "end": 1085.432,
+            "keys": [
+              "h"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1209.462,
+            "end": 1209.466,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1334.092,
+            "end": 1334.097,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1581.942,
+            "end": 1581.95,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1581.997,
+            "end": 1582.001,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.019,
+            "end": 1582.022,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.038,
+            "end": 1582.041,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.056,
+            "end": 1582.059,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.073,
+            "end": 1582.076,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.09,
+            "end": 1582.093,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.106,
+            "end": 1582.109,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.123,
+            "end": 1582.125,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.144,
+            "end": 1582.146,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.204,
+            "end": 1582.207,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.25,
+            "end": 1582.253,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.293,
+            "end": 1582.296,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.332,
+            "end": 1582.335,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.367,
+            "end": 1582.37,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.402,
+            "end": 1582.405,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.437,
+            "end": 1582.439,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.471,
+            "end": 1582.474,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.523,
+            "end": 1582.526,
+            "keys": [
+              "a"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.651,
+            "end": 1582.654,
+            "keys": [
+              "b"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.726,
+            "end": 1582.729,
+            "keys": [
+              "c"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.795,
+            "end": 1582.798,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.866,
+            "end": 1582.869,
+            "keys": [
+              "e"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1582.938,
+            "end": 1582.941,
+            "keys": [
+              "f"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1583.006,
+            "end": 1583.009,
+            "keys": [
+              "g"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1583.073,
+            "end": 1583.075,
+            "keys": [
+              "i"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1583.139,
+            "end": 1583.141,
+            "keys": [
+              "j"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 1970.031,
+            "end": 2031.339,
+            "keys": [
+              "a"
+            ],
+            "slow": true
+          },
+          {
+            "source": "dock",
+            "start": 2062.413,
+            "end": 2062.427,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "dock",
+            "start": 2062.492,
+            "end": 2062.497,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "dock",
+            "start": 2062.585,
+            "end": 2062.588,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "dock",
+            "start": 2155.21,
+            "end": 2155.217,
+            "keys": [
+              "d"
+            ],
+            "slow": false
+          },
+          {
+            "source": "shop",
+            "start": 2279.53,
+            "end": 2342.434,
+            "keys": [
+              "b"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2342.605,
+            "end": 2404.153,
+            "keys": [
+              "c"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2404.362,
+            "end": 2466.728,
+            "keys": [
+              "d"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2466.958,
+            "end": 2529.876,
+            "keys": [
+              "e"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2530.265,
+            "end": 2592.299,
+            "keys": [
+              "f"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2592.532,
+            "end": 2655.954,
+            "keys": [
+              "g"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2656.184,
+            "end": 2718.298,
+            "keys": [
+              "i"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2718.522,
+            "end": 2779.355,
+            "keys": [
+              "j"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2779.6,
+            "end": 2841.652,
+            "keys": [
+              "i"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2841.793,
+            "end": 2904.513,
+            "keys": [
+              "g"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2904.735,
+            "end": 2966.263,
+            "keys": [
+              "f"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 2966.46,
+            "end": 3028.859,
+            "keys": [
+              "e"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 3029.019,
+            "end": 3090.418,
+            "keys": [
+              "c"
+            ],
+            "slow": true
+          },
+          {
+            "source": "shop",
+            "start": 3090.559,
+            "end": 3151.743,
+            "keys": [
+              "b"
+            ],
+            "slow": true
+          }
+        ],
+        "permissions": [
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "read",
+            "start": 0.968,
+            "end": 0.973,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "push",
+            "start": 0.977,
+            "end": 0.979,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 0.982,
+            "end": 0.984,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.03,
+            "end": 1.033,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.036,
+            "end": 1.038,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.041,
+            "end": 1.043,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.079,
+            "end": 1.082,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.084,
+            "end": 1.086,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.089,
+            "end": 1.091,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.125,
+            "end": 1.128,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.131,
+            "end": 1.133,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.135,
+            "end": 1.137,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.17,
+            "end": 1.173,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.175,
+            "end": 1.177,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.179,
+            "end": 1.182,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.214,
+            "end": 1.217,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.22,
+            "end": 1.222,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.224,
+            "end": 1.226,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.263,
+            "end": 1.265,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.268,
+            "end": 1.27,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.272,
+            "end": 1.274,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.308,
+            "end": 1.31,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.313,
+            "end": 1.315,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.317,
+            "end": 1.319,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.352,
+            "end": 1.354,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.357,
+            "end": 1.359,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.361,
+            "end": 1.363,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.397,
+            "end": 1.4,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.403,
+            "end": 1.405,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.407,
+            "end": 1.409,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.463,
+            "end": 1.466,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.468,
+            "end": 1.471,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.473,
+            "end": 1.475,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.623,
+            "end": 1.626,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.629,
+            "end": 1.631,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.633,
+            "end": 1.635,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.711,
+            "end": 1.714,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.717,
+            "end": 1.719,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.721,
+            "end": 1.723,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.794,
+            "end": 1.797,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.799,
+            "end": 1.801,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.804,
+            "end": 1.806,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.877,
+            "end": 1.88,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.883,
+            "end": 1.885,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.887,
+            "end": 1.889,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1.957,
+            "end": 1.96,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1.963,
+            "end": 1.964,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1.967,
+            "end": 1.969,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.037,
+            "end": 2.039,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.042,
+            "end": 2.044,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.046,
+            "end": 2.048,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.116,
+            "end": 2.119,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.122,
+            "end": 2.124,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.126,
+            "end": 2.128,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.194,
+            "end": 2.197,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.199,
+            "end": 2.201,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.204,
+            "end": 2.206,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2.277,
+            "end": 2.28,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2.282,
+            "end": 2.284,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2.287,
+            "end": 2.289,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "read",
+            "start": 213.262,
+            "end": 213.265,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "push",
+            "start": 213.268,
+            "end": 213.269,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 213.277,
+            "end": 213.278,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "read",
+            "start": 336.421,
+            "end": 336.423,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "push",
+            "start": 336.425,
+            "end": 336.426,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 336.429,
+            "end": 336.43,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "read",
+            "start": 460.25,
+            "end": 460.253,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "push",
+            "start": 460.255,
+            "end": 460.255,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 460.257,
+            "end": 460.257,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 585.213,
+            "end": 585.217,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 585.221,
+            "end": 585.223,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 585.226,
+            "end": 585.228,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "read",
+            "start": 710.086,
+            "end": 710.088,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "push",
+            "start": 710.09,
+            "end": 710.091,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 710.092,
+            "end": 710.093,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "read",
+            "start": 834.875,
+            "end": 834.878,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "push",
+            "start": 834.881,
+            "end": 834.882,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 834.887,
+            "end": 834.889,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "read",
+            "start": 961.054,
+            "end": 961.056,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "push",
+            "start": 961.058,
+            "end": 961.059,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 961.06,
+            "end": 961.061,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1085.535,
+            "end": 1085.546,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1085.555,
+            "end": 1085.562,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "h",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1085.569,
+            "end": 1085.576,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1209.505,
+            "end": 1209.507,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1209.509,
+            "end": 1209.51,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1209.512,
+            "end": 1209.513,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "read",
+            "start": 1334.142,
+            "end": 1334.145,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "push",
+            "start": 1334.147,
+            "end": 1334.148,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 1334.149,
+            "end": 1334.149,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.168,
+            "end": 1582.173,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.229,
+            "end": 1582.232,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.271,
+            "end": 1582.274,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.313,
+            "end": 1582.316,
+            "allowed": false
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.35,
+            "end": 1582.353,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.385,
+            "end": 1582.388,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.42,
+            "end": 1582.423,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.455,
+            "end": 1582.458,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.489,
+            "end": 1582.494,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.542,
+            "end": 1582.545,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.672,
+            "end": 1582.675,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.745,
+            "end": 1582.748,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.814,
+            "end": 1582.817,
+            "allowed": false
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.886,
+            "end": 1582.889,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1582.958,
+            "end": 1582.961,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1583.026,
+            "end": 1583.028,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1583.091,
+            "end": 1583.095,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 1583.157,
+            "end": 1583.162,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "a",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2031.443,
+            "end": 2031.447,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2062.53,
+            "end": 2062.533,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2062.536,
+            "end": 2062.538,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2062.54,
+            "end": 2062.541,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2062.606,
+            "end": 2062.608,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2062.61,
+            "end": 2062.611,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2062.613,
+            "end": 2062.614,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "read",
+            "start": 2155.289,
+            "end": 2155.293,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "push",
+            "start": 2155.297,
+            "end": 2155.3,
+            "allowed": true
+          },
+          {
+            "source": "dock",
+            "key": "d",
+            "rev": 1,
+            "purpose": "invalidate",
+            "start": 2155.303,
+            "end": 2155.305,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2342.51,
+            "end": 2342.516,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2404.262,
+            "end": 2404.266,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "d",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2466.823,
+            "end": 2466.83,
+            "allowed": false
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2530.072,
+            "end": 2530.095,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2592.401,
+            "end": 2592.413,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2656.065,
+            "end": 2656.07,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2718.4,
+            "end": 2718.407,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "j",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2779.49,
+            "end": 2779.498,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "i",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2841.735,
+            "end": 2841.74,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "g",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2904.669,
+            "end": 2904.676,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "f",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 2966.385,
+            "end": 2966.391,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "e",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 3028.949,
+            "end": 3028.952,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "c",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 3090.502,
+            "end": 3090.506,
+            "allowed": true
+          },
+          {
+            "source": "shop",
+            "key": "b",
+            "rev": 2,
+            "purpose": "invalidate",
+            "start": 3151.853,
+            "end": 3151.859,
+            "allowed": true
+          }
+        ],
+        "slots": 2,
+        "batched": false,
+        "mode": "get",
+        "cancelled_ms": 1583.202,
+        "rush_offer_ms": 2062.046,
+        "rush_return_ms": 2062.723,
+        "rush_due_ms": 2597,
+        "rush_status": "active",
+        "summary": {
+          "received": 22,
+          "alerts": 13,
+          "answers": 0,
+          "calls": 0,
+          "conflicts": 0,
+          "unrecognized": 0,
+          "retried_personal": 0,
+          "visible": 15,
+          "by_kind": {
+            "push": 13,
+            "notice": 2
+          }
+        },
+        "queue": {
+          "accepted": 22,
+          "consumed": 22,
+          "peak": 10,
+          "rejected": 0,
+          "max_admission_ms": 1,
+          "complete": true
+        },
+        "drained_ms": 3277.158
+      },
+      "audit": {
+        "complete": true,
+        "original": {
+          "a": 1,
+          "b": 2,
+          "c": 3,
+          "d": 4,
+          "e": 5,
+          "f": 6,
+          "g": 7,
+          "h": 8,
+          "i": 9,
+          "j": 10
+        },
+        "wanted": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "blocked": 4,
+        "valid": 8,
+        "deadline_ms": 2597,
+        "withdrawn_ms": {
+          "1": 2154.798,
+          "2": 3276.836,
+          "3": 3276.836,
+          "5": 3276.836,
+          "6": 3276.836,
+          "7": 3276.836,
+          "9": 3276.836,
+          "10": 3276.836
+        },
+        "timely": [
+          1
+        ],
+        "missing": [],
+        "late": [
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10
+        ],
+        "urgent_done_ms": [
+          2279.313
+        ],
+        "urgent_ok": true,
+        "control_wait_ms": {
+          "1": 124.6690000000001,
+          "2": 122.88300000000004
+        },
+        "crossed_pause": [],
+        "problems": [],
+        "joint_ok": false,
+        "slow_after_urgent": 14,
+        "fetched_after_urgent": 14
+      }
+    }
+  ]
+}

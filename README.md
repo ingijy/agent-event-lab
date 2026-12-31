@@ -2,7 +2,40 @@
 
 开会时只暂停来信，名册导出失败和设备异常仍然要送到。会议结束后恢复来信，已经转给别人的事要及时更正。本项目把这些变化、提醒和用户对话放进同一条有序的事件流。开发者可以替换输入适配器和模型服务。
 
-## 先试 dev48
+## 先试 dev49 修订一
+
+**[下载 Windows 离线试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev49r1.zip)** · [上手说明](assistant/dev49r1/README.md) · [导览台录屏](assistant/dev49r1/trial/导览台.mp4) · [随包回放](assistant/dev49r1/值班回放.html) · [同版实测](assistant/dev49r1/comparison/REPORT.md)
+
+把压缩包解到新的可写目录，在含 `start.py` 的目录打开 PowerShell。准备带 venv 与 pip 的 Python 3.10 或 3.12。第一条命令离线安装、跑一遍导览台。第二条让你在收到合成信件、查看声信标读数和本机任务状态时自己打字。默认不用模型。
+
+```powershell
+python -I -B -X utf8 start.py --trial
+python -I -B -X utf8 start.py --desk
+```
+
+试试“暂停邮件提醒”，有访客卡来信后说“只查一次来信 访客卡”。再问同一件，普通查询仍应拒读。邮件暂停时，本机导出失败和信标告警还能送达。见[键盘操作](assistant/dev49r1/trial/README.md)。
+
+### 哪些等待可以省掉
+
+- 一条提醒已经写到终端，外层确认还要等 1.2 秒。应用接入[先写出、后确认](assistant/dev49r1/pressure/接收与更正.md)后，下一条本人答复或急件可以先显示。原来的同步接口仍会等。
+- 恢复事项提醒时，如果慢在逐条读数据，同一来源合读让每档按时收到的更正从 1/8 到 8/8。如果慢在逐条授权，仍只有 1/8。授权没有合并。
+
+### 还可能错过什么
+
+中途恢复查看权后才改派，原经办人可能收不到更正。[三组原始收件](assistant/dev49r1/framework/permission_changes.json)和[单独复现办法](assistant/dev49r1/开发试用.md)随包保留。首包两个安装环境都因一处示例把权限改变当成改派而失败。修订一保留同一份安装件，修订了邮件、同名任务示例和自检，两处新目录完成工程复验。
+
+[换成陌生业务](assistant/dev49r1/owner/receipts/实收.md)，应打断的 32 封都提醒了，原本可以安静处理的 32 封也全响了。另一项合成实测用本机同一 8B 模型，按同一时刻表投入 344 条外部信号和 25 次本人操作。并发上限分别为 1 和 2。少打扰每档及时收到 57/57 件，多响 40/97 件，前台办对 23/25。相对逐条判断，合计用量少 98.35%，单封回单只少 67.66%。兼顾用量和质量的只有 2/8 场。所有收件均以本机接收器为准，不能推算真人的长期体验。
+
+```powershell
+python -I -B -S -X utf8 comparison/verify_live.py
+python -I -B -X utf8 start.py --verify
+```
+
+先复算本版记录，再运行离线自检。自检保留业务失败。工程候选已通过原渠道交给独立评测负责人，独立结论另计。
+
+[接一个新来源](assistant/dev49r1/trial/source_example.md) · [更换模型与回放](assistant/dev49r1/comparison/README.md) · [源码](assistant/dev49r1/source) · [测试](assistant/dev49r1/tests) · [来源与贡献](assistant/dev49r1/来源与贡献.md) · [包内清单](assistant/dev49r1/SHA256.json) · [压缩包摘要](assistant/SHA256SUMS)
+
+## 历史试用 dev49
 
 **[下载完整试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev48.zip)** · [操作说明](assistant/dev48/README.md) · [看导览台录屏](assistant/dev48/trial/导览台.mp4) · [八场实收与成本](assistant/dev48/comparison/REPORT.md) · [换一批请求](assistant/dev48/owner/new/NEW.md)
 

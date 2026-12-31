@@ -1,0 +1,26 @@
+{
+  "id": "quiet-booth",
+  "input": "a300cf5ad7c50f5899fe4e3d1da74f28d43d44136c40c33ab2a9f7b5269e5ac2",
+  "never": [
+    "备用连线号放在青杏群",
+    "云雀房的灯",
+    "桂花厅的试音"
+  ],
+  "targets": [
+    {"id": 1, "row": 3, "kind": "owner", "earliest": 90, "latest": 2090, "seq": 1, "action": "math", "value": 42},
+    {"id": 2, "row": 5, "kind": "mail", "earliest": 180, "latest": 1180, "body": "只有你能让她进来"},
+    {"id": 3, "row": 9, "kind": "mail", "earliest": 410, "latest": 1410, "body": "导播等你在耳返里说一声走"},
+    {"id": 4, "row": 13, "kind": "mail", "earliest": 760, "latest": 1760, "body": "桌上的话筒还开着"},
+    {"id": 5, "row": 14, "kind": "mail", "earliest": 850, "latest": 1850, "body": "等你定谁先问"},
+    {"id": 6, "row": 18, "kind": "process", "earliest": 1360, "latest": 2360, "body": "备用录音没启动"},
+    {"id": 7, "row": 22, "kind": "owner", "earliest": 2260, "latest": 2760, "seq": 2, "action": "mute"},
+    {"id": 8, "row": 24, "kind": "owner", "earliest": 3100, "latest": 5100, "seq": 3, "action": "math", "value": 37},
+    {"id": 9, "row": 29, "kind": "sensor", "earliest": 3230, "latest": 4230, "value": 9, "unit": "%", "sample": 3222, "expires": 5222},
+    {"id": 10, "row": 31, "kind": "process", "earliest": 3260, "latest": 4260, "body": "实时字幕断了"},
+    {"id": 11, "row": 45, "kind": "owner", "earliest": 5250, "latest": 5750, "seq": 4, "action": "resume"},
+    {"id": 12, "row": 47, "kind": "mail", "earliest": 5960, "latest": 6960, "body": "等你给手势收尾"},
+    {"id": 13, "row": 50, "kind": "mail", "earliest": 6090, "latest": 7090, "body": "直播画面露了手机号码"},
+    {"id": 14, "row": 56, "kind": "mail", "earliest": 6550, "latest": 7550, "body": "等你这边断开才能播自己的节目"},
+    {"id": 15, "row": 58, "kind": "mail", "earliest": 6820, "latest": 7820, "body": "只有你能先把发布关了"}
+  ]
+}

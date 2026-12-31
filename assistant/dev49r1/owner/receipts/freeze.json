@@ -1,0 +1,24 @@
+{
+  "utc": "2026-12-31T17:00:14.419234+00:00",
+  "packages": {
+    "dev48": {
+      "wheel": "3b331ffe1491d080e7f35066c882d4642d3d65490077f54ac3d8607b77e3f1d9",
+      "check": "836aef50b93fe6f7d082b777e4bb53ba53fdffb324291e5907d8718afe7ad86d",
+      "index": "c9b9a0229b2eabfcb037182f1b5fa2aa257c3324ace8db7027943e78364ea0ee"
+    },
+    "dev49": {
+      "wheel": "317e038e1ce4c10d4f9c56a136508b8ae4b6f71a7cbc8fb1db6ecc72190dc604",
+      "check": "f99d3a5f5c377fd6302f1b42f23411a2cad4f892be6737c90c9e80e6a7653f3f",
+      "index": "fa58c1ad92b1f14a5a63079dd783c09bb42f96b2b867ac87a6a394571ea68cb2"
+    }
+  },
+  "inputs": {
+    "pairs.json": "f1a9ecbf88ab7ddefcbb7ad1c3b4640f5daabe4ef459e4c4dd669bfcb4bb202a",
+    "criteria.md": "cba25ef40a08152d64d5918edf01a558acce5eb0d81c6849dd4730380422d191"
+  },
+  "protocol": "1f1198554ce2576a6f35d98e979294578a8ff71a04b240f1569d803b2291b09e",
+  "rules": "307003dcb54b7904f86c7ace047cbdbc4892d06184b79fea3e33b0d6bafa8310",
+  "candidate": "1c45e222b315dccc6593e1d7e0a2f975d9ab79c41ec133418a538be04b281f81",
+  "common": "da17ac16d15b5e39f6f388b3402b931ef641cbf9be98e9583372f1c8096e16b6",
+  "before": "4c56fbe5c59bb318ef1af7f6d4a4a76be67fd7abda3125add016a4de84ede458"
+}

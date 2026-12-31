@@ -1,0 +1,1141 @@
+{
+  "version": "0.4.0.dev48",
+  "wheel_sha256": "3b331ffe1491d080e7f35066c882d4642d3d65490077f54ac3d8607b77e3f1d9",
+  "driver": "8c080fd8b292f41734afe8cfde64cc1803e20d2d6bbd64da5e4e8e47d99c7f51",
+  "inputs": {
+    "focus_receipt.py": "bda12e58d966706f77c817edc9641d5475b691dcb1c940e39ff152219067d6cf",
+    "withdrawals.py": "4102b9301c83ef9726a26f9821c0e878e71a4c2eef01932716e19f28993a5d10"
+  },
+  "mode": "focus",
+  "runs": [
+    {
+      "mode": "sync",
+      "scope": "synthetic-local-order-only",
+      "ok": true,
+      "runs": [
+        {
+          "case": "query_first",
+          "mode": "sync",
+          "ok": true,
+          "checks": {
+            "all_offers_after_first": true,
+            "intake": true,
+            "progress_while_held": true,
+            "exactly_once": true,
+            "source_order": true,
+            "urgent_originals": true,
+            "prior_link": true,
+            "no_private_text": true,
+            "correction": true,
+            "revoked_grants": true,
+            "confirmed_before_later_writes": true,
+            "confirmed_at_end": true,
+            "complete": true,
+            "totals": true
+          },
+          "first": "query",
+          "before_first_confirmation": [
+            "echo",
+            "query"
+          ],
+          "subsequent_while_held": [],
+          "terminal": [
+            {
+              "route": "echo",
+              "kind": "chat",
+              "text": "对话 · 现在的提醒设置是什么？",
+              "reference": null,
+              "previous": null,
+              "status": null,
+              "origin": [
+                "counter",
+                1
+              ],
+              "admitted": 1,
+              "prior": null,
+              "write": 3,
+              "return_true": 4
+            },
+            {
+              "route": "query",
+              "kind": "answer",
+              "text": "目前没有暂停，所有提醒类别已开启。",
+              "reference": null,
+              "previous": null,
+              "status": null,
+              "origin": [
+                "counter",
+                1
+              ],
+              "admitted": 1,
+              "prior": null,
+              "write": 5,
+              "return_true": 13
+            },
+            {
+              "route": "main1",
+              "kind": "push",
+              "text": "事项 R1 · 紧急 · 请立刻到西台签收蓝色样册。",
+              "reference": "R1",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 4,
+              "prior": null,
+              "write": 14,
+              "return_true": 15
+            },
+            {
+              "route": "north",
+              "kind": "push",
+              "text": "事项 R2 · 紧急 · 请立刻放行北侧的校对车辆。",
+              "reference": "R2",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 4,
+              "prior": null,
+              "write": 16,
+              "return_true": 17
+            },
+            {
+              "route": "south",
+              "kind": "push",
+              "text": "事项 R3 · 紧急 · 请立刻给南侧取件员开门。",
+              "reference": "R3",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 4,
+              "prior": null,
+              "write": 18,
+              "return_true": 19
+            }
+          ],
+          "events": [
+            {
+              "action": "offer",
+              "route": "query",
+              "ns": 1518600
+            },
+            {
+              "action": "submitted",
+              "route": "query",
+              "ns": 5240900
+            },
+            {
+              "action": "write",
+              "route": "echo",
+              "ns": 5390600
+            },
+            {
+              "action": "return_true",
+              "route": "echo",
+              "ns": 5392700
+            },
+            {
+              "action": "write",
+              "route": "query",
+              "ns": 7608100
+            },
+            {
+              "action": "offer",
+              "route": "main1",
+              "ns": 7653800
+            },
+            {
+              "action": "submitted",
+              "route": "main1",
+              "ns": 7865800
+            },
+            {
+              "action": "offer",
+              "route": "north",
+              "ns": 7867400
+            },
+            {
+              "action": "submitted",
+              "route": "north",
+              "ns": 7949400
+            },
+            {
+              "action": "offer",
+              "route": "south",
+              "ns": 7950700
+            },
+            {
+              "action": "submitted",
+              "route": "south",
+              "ns": 8021800
+            },
+            {
+              "action": "release_first_confirmation",
+              "route": "query",
+              "ns": 8023200
+            },
+            {
+              "action": "return_true",
+              "route": "query",
+              "ns": 8138800
+            },
+            {
+              "action": "write",
+              "route": "main1",
+              "ns": 8386500
+            },
+            {
+              "action": "return_true",
+              "route": "main1",
+              "ns": 8388900
+            },
+            {
+              "action": "write",
+              "route": "north",
+              "ns": 8470700
+            },
+            {
+              "action": "return_true",
+              "route": "north",
+              "ns": 8472200
+            },
+            {
+              "action": "write",
+              "route": "south",
+              "ns": 8528500
+            },
+            {
+              "action": "return_true",
+              "route": "south",
+              "ns": 8529900
+            }
+          ],
+          "admissions": [
+            {
+              "route": "query",
+              "start": 1,
+              "end": 2,
+              "status": "submitted"
+            },
+            {
+              "route": "main1",
+              "start": 6,
+              "end": 7,
+              "status": "active"
+            },
+            {
+              "route": "north",
+              "start": 8,
+              "end": 9,
+              "status": "active"
+            },
+            {
+              "route": "south",
+              "start": 10,
+              "end": 11,
+              "status": "active"
+            }
+          ],
+          "main_revision_2_permissions": [],
+          "ingress": {
+            "accepted": 4,
+            "consumed": 4,
+            "peak": 3,
+            "rejected": 0,
+            "max_admission_ms": 0,
+            "complete": true
+          },
+          "summary": {
+            "received": 4,
+            "alerts": 3,
+            "answers": 1,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "chat": 1,
+              "answer": 1,
+              "push": 3
+            }
+          },
+          "confirmations": null
+        },
+        {
+          "case": "replace",
+          "mode": "sync",
+          "ok": true,
+          "checks": {
+            "all_offers_after_first": true,
+            "intake": true,
+            "progress_while_held": true,
+            "exactly_once": true,
+            "source_order": true,
+            "urgent_originals": true,
+            "prior_link": true,
+            "no_private_text": true,
+            "correction": true,
+            "revoked_grants": true,
+            "confirmed_before_later_writes": true,
+            "confirmed_at_end": true,
+            "complete": true,
+            "totals": true
+          },
+          "first": "main1",
+          "before_first_confirmation": [
+            "main1"
+          ],
+          "subsequent_while_held": [],
+          "terminal": [
+            {
+              "route": "main1",
+              "kind": "push",
+              "text": "事项 R1 · 紧急 · 请立刻到西台签收蓝色样册。",
+              "reference": "R1",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 1,
+              "prior": null,
+              "write": 3,
+              "return_true": 13
+            },
+            {
+              "route": "echo",
+              "kind": "chat",
+              "text": "对话 · 现在的提醒设置是什么？",
+              "reference": null,
+              "previous": null,
+              "status": null,
+              "origin": [
+                "counter",
+                1
+              ],
+              "admitted": 2,
+              "prior": null,
+              "write": 14,
+              "return_true": 15
+            },
+            {
+              "route": "north",
+              "kind": "push",
+              "text": "事项 R2 · 紧急 · 请立刻放行北侧的校对车辆。",
+              "reference": "R2",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 5,
+              "prior": null,
+              "write": 16,
+              "return_true": 17
+            },
+            {
+              "route": "main2",
+              "kind": "push",
+              "text": "事项 R3 · 替代 R1，请勿再按旧要求处理。紧急 · 交接已改到南台，请立刻签收红色校样。",
+              "reference": "R3",
+              "previous": "R1",
+              "status": "current",
+              "origin": null,
+              "admitted": 5,
+              "prior": null,
+              "write": 18,
+              "return_true": 19
+            },
+            {
+              "route": "south",
+              "kind": "push",
+              "text": "事项 R4 · 紧急 · 请立刻给南侧取件员开门。",
+              "reference": "R4",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 5,
+              "prior": null,
+              "write": 20,
+              "return_true": 21
+            },
+            {
+              "route": "query",
+              "kind": "answer",
+              "text": "目前没有暂停，所有提醒类别已开启。",
+              "reference": null,
+              "previous": null,
+              "status": null,
+              "origin": [
+                "counter",
+                1
+              ],
+              "admitted": 5,
+              "prior": null,
+              "write": 22,
+              "return_true": 23
+            }
+          ],
+          "events": [
+            {
+              "action": "offer",
+              "route": "main1",
+              "ns": 500200
+            },
+            {
+              "action": "submitted",
+              "route": "main1",
+              "ns": 630600
+            },
+            {
+              "action": "write",
+              "route": "main1",
+              "ns": 784500
+            },
+            {
+              "action": "offer",
+              "route": "query",
+              "ns": 800400
+            },
+            {
+              "action": "submitted",
+              "route": "query",
+              "ns": 889400
+            },
+            {
+              "action": "offer",
+              "route": "north",
+              "ns": 890900
+            },
+            {
+              "action": "submitted",
+              "route": "north",
+              "ns": 978800
+            },
+            {
+              "action": "offer",
+              "route": "main2",
+              "ns": 980100
+            },
+            {
+              "action": "submitted",
+              "route": "main2",
+              "ns": 1052400
+            },
+            {
+              "action": "offer",
+              "route": "south",
+              "ns": 1053500
+            },
+            {
+              "action": "submitted",
+              "route": "south",
+              "ns": 1119200
+            },
+            {
+              "action": "release_first_confirmation",
+              "route": "main1",
+              "ns": 1120500
+            },
+            {
+              "action": "return_true",
+              "route": "main1",
+              "ns": 1141000
+            },
+            {
+              "action": "write",
+              "route": "echo",
+              "ns": 1207300
+            },
+            {
+              "action": "return_true",
+              "route": "echo",
+              "ns": 1208900
+            },
+            {
+              "action": "write",
+              "route": "north",
+              "ns": 1417200
+            },
+            {
+              "action": "return_true",
+              "route": "north",
+              "ns": 1418800
+            },
+            {
+              "action": "write",
+              "route": "main2",
+              "ns": 1510200
+            },
+            {
+              "action": "return_true",
+              "route": "main2",
+              "ns": 1511600
+            },
+            {
+              "action": "write",
+              "route": "south",
+              "ns": 1566600
+            },
+            {
+              "action": "return_true",
+              "route": "south",
+              "ns": 1567900
+            },
+            {
+              "action": "write",
+              "route": "query",
+              "ns": 1615300
+            },
+            {
+              "action": "return_true",
+              "route": "query",
+              "ns": 1616600
+            }
+          ],
+          "admissions": [
+            {
+              "route": "main1",
+              "start": 1,
+              "end": 2,
+              "status": "active"
+            },
+            {
+              "route": "query",
+              "start": 4,
+              "end": 5,
+              "status": "submitted"
+            },
+            {
+              "route": "north",
+              "start": 6,
+              "end": 7,
+              "status": "active"
+            },
+            {
+              "route": "main2",
+              "start": 8,
+              "end": 9,
+              "status": "active"
+            },
+            {
+              "route": "south",
+              "start": 10,
+              "end": 11,
+              "status": "active"
+            }
+          ],
+          "main_revision_2_permissions": [
+            [
+              "invalidate",
+              true
+            ],
+            [
+              "push",
+              true
+            ],
+            [
+              "read",
+              true
+            ]
+          ],
+          "ingress": {
+            "accepted": 5,
+            "consumed": 5,
+            "peak": 4,
+            "rejected": 0,
+            "max_admission_ms": 0,
+            "complete": true
+          },
+          "summary": {
+            "received": 5,
+            "alerts": 4,
+            "answers": 1,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 6,
+            "by_kind": {
+              "push": 4,
+              "chat": 1,
+              "answer": 1
+            }
+          },
+          "confirmations": null
+        },
+        {
+          "case": "withdraw",
+          "mode": "sync",
+          "ok": true,
+          "checks": {
+            "all_offers_after_first": true,
+            "intake": true,
+            "progress_while_held": true,
+            "exactly_once": true,
+            "source_order": true,
+            "urgent_originals": true,
+            "prior_link": true,
+            "no_private_text": true,
+            "correction": true,
+            "revoked_grants": true,
+            "confirmed_before_later_writes": true,
+            "confirmed_at_end": true,
+            "complete": true,
+            "totals": true
+          },
+          "first": "main1",
+          "before_first_confirmation": [
+            "main1"
+          ],
+          "subsequent_while_held": [],
+          "terminal": [
+            {
+              "route": "main1",
+              "kind": "push",
+              "text": "事项 R1 · 紧急 · 请立刻到西台签收蓝色样册。",
+              "reference": "R1",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 1,
+              "prior": null,
+              "write": 3,
+              "return_true": 13
+            },
+            {
+              "route": "echo",
+              "kind": "chat",
+              "text": "对话 · 现在的提醒设置是什么？",
+              "reference": null,
+              "previous": null,
+              "status": null,
+              "origin": [
+                "counter",
+                1
+              ],
+              "admitted": 2,
+              "prior": null,
+              "write": 14,
+              "return_true": 15
+            },
+            {
+              "route": "north",
+              "kind": "push",
+              "text": "事项 R2 · 紧急 · 请立刻放行北侧的校对车辆。",
+              "reference": "R2",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 5,
+              "prior": null,
+              "write": 16,
+              "return_true": 17
+            },
+            {
+              "route": "south",
+              "kind": "push",
+              "text": "事项 R3 · 紧急 · 请立刻给南侧取件员开门。",
+              "reference": "R3",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 5,
+              "prior": null,
+              "write": 18,
+              "return_true": 19
+            },
+            {
+              "route": "query",
+              "kind": "answer",
+              "text": "目前没有暂停，所有提醒类别已开启。",
+              "reference": null,
+              "previous": null,
+              "status": null,
+              "origin": [
+                "counter",
+                1
+              ],
+              "admitted": 5,
+              "prior": null,
+              "write": 20,
+              "return_true": 21
+            },
+            {
+              "route": "invalidate",
+              "kind": "push",
+              "text": "事项 R1 已变化或不再适用。请勿继续按原提醒处理。",
+              "reference": "R1",
+              "previous": null,
+              "status": "unavailable",
+              "origin": null,
+              "admitted": 5,
+              "prior": null,
+              "write": 22,
+              "return_true": 23
+            }
+          ],
+          "events": [
+            {
+              "action": "offer",
+              "route": "main1",
+              "ns": 485400
+            },
+            {
+              "action": "submitted",
+              "route": "main1",
+              "ns": 973500
+            },
+            {
+              "action": "write",
+              "route": "main1",
+              "ns": 1211300
+            },
+            {
+              "action": "offer",
+              "route": "query",
+              "ns": 1233500
+            },
+            {
+              "action": "submitted",
+              "route": "query",
+              "ns": 1345900
+            },
+            {
+              "action": "offer",
+              "route": "north",
+              "ns": 1347600
+            },
+            {
+              "action": "submitted",
+              "route": "north",
+              "ns": 1453000
+            },
+            {
+              "action": "offer",
+              "route": "main2",
+              "ns": 1454200
+            },
+            {
+              "action": "submitted",
+              "route": "main2",
+              "ns": 1532800
+            },
+            {
+              "action": "offer",
+              "route": "south",
+              "ns": 1534000
+            },
+            {
+              "action": "submitted",
+              "route": "south",
+              "ns": 1603600
+            },
+            {
+              "action": "release_first_confirmation",
+              "route": "main1",
+              "ns": 1605600
+            },
+            {
+              "action": "return_true",
+              "route": "main1",
+              "ns": 1625700
+            },
+            {
+              "action": "write",
+              "route": "echo",
+              "ns": 1700300
+            },
+            {
+              "action": "return_true",
+              "route": "echo",
+              "ns": 1701700
+            },
+            {
+              "action": "write",
+              "route": "north",
+              "ns": 1893500
+            },
+            {
+              "action": "return_true",
+              "route": "north",
+              "ns": 1895200
+            },
+            {
+              "action": "write",
+              "route": "south",
+              "ns": 1952100
+            },
+            {
+              "action": "return_true",
+              "route": "south",
+              "ns": 1953600
+            },
+            {
+              "action": "write",
+              "route": "query",
+              "ns": 2004400
+            },
+            {
+              "action": "return_true",
+              "route": "query",
+              "ns": 2005700
+            },
+            {
+              "action": "write",
+              "route": "invalidate",
+              "ns": 204480000
+            },
+            {
+              "action": "return_true",
+              "route": "invalidate",
+              "ns": 204483700
+            }
+          ],
+          "admissions": [
+            {
+              "route": "main1",
+              "start": 1,
+              "end": 2,
+              "status": "active"
+            },
+            {
+              "route": "query",
+              "start": 4,
+              "end": 5,
+              "status": "submitted"
+            },
+            {
+              "route": "north",
+              "start": 6,
+              "end": 7,
+              "status": "active"
+            },
+            {
+              "route": "main2",
+              "start": 8,
+              "end": 9,
+              "status": "inactive"
+            },
+            {
+              "route": "south",
+              "start": 10,
+              "end": 11,
+              "status": "active"
+            }
+          ],
+          "main_revision_2_permissions": [
+            [
+              "invalidate",
+              true
+            ],
+            [
+              "push",
+              false
+            ],
+            [
+              "read",
+              false
+            ]
+          ],
+          "ingress": {
+            "accepted": 5,
+            "consumed": 5,
+            "peak": 4,
+            "rejected": 0,
+            "max_admission_ms": 0,
+            "complete": true
+          },
+          "summary": {
+            "received": 5,
+            "alerts": 4,
+            "answers": 1,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 6,
+            "by_kind": {
+              "push": 4,
+              "chat": 1,
+              "answer": 1
+            }
+          },
+          "confirmations": null
+        },
+        {
+          "case": "withdraw_all",
+          "mode": "sync",
+          "ok": true,
+          "checks": {
+            "all_offers_after_first": true,
+            "intake": true,
+            "progress_while_held": true,
+            "exactly_once": true,
+            "source_order": true,
+            "urgent_originals": true,
+            "prior_link": true,
+            "no_private_text": true,
+            "correction": true,
+            "revoked_grants": true,
+            "confirmed_before_later_writes": true,
+            "confirmed_at_end": true,
+            "complete": true,
+            "totals": true
+          },
+          "first": "main1",
+          "before_first_confirmation": [
+            "main1"
+          ],
+          "subsequent_while_held": [],
+          "terminal": [
+            {
+              "route": "main1",
+              "kind": "push",
+              "text": "事项 R1 · 紧急 · 请立刻到西台签收蓝色样册。",
+              "reference": "R1",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 1,
+              "prior": null,
+              "write": 3,
+              "return_true": 13
+            },
+            {
+              "route": "echo",
+              "kind": "chat",
+              "text": "对话 · 现在的提醒设置是什么？",
+              "reference": null,
+              "previous": null,
+              "status": null,
+              "origin": [
+                "counter",
+                1
+              ],
+              "admitted": 2,
+              "prior": null,
+              "write": 14,
+              "return_true": 15
+            },
+            {
+              "route": "north",
+              "kind": "push",
+              "text": "事项 R2 · 紧急 · 请立刻放行北侧的校对车辆。",
+              "reference": "R2",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 5,
+              "prior": null,
+              "write": 16,
+              "return_true": 17
+            },
+            {
+              "route": "south",
+              "kind": "push",
+              "text": "事项 R3 · 紧急 · 请立刻给南侧取件员开门。",
+              "reference": "R3",
+              "previous": null,
+              "status": "current",
+              "origin": null,
+              "admitted": 5,
+              "prior": null,
+              "write": 18,
+              "return_true": 19
+            },
+            {
+              "route": "query",
+              "kind": "answer",
+              "text": "目前没有暂停，所有提醒类别已开启。",
+              "reference": null,
+              "previous": null,
+              "status": null,
+              "origin": [
+                "counter",
+                1
+              ],
+              "admitted": 5,
+              "prior": null,
+              "write": 20,
+              "return_true": 21
+            }
+          ],
+          "events": [
+            {
+              "action": "offer",
+              "route": "main1",
+              "ns": 667500
+            },
+            {
+              "action": "submitted",
+              "route": "main1",
+              "ns": 823300
+            },
+            {
+              "action": "write",
+              "route": "main1",
+              "ns": 983100
+            },
+            {
+              "action": "offer",
+              "route": "query",
+              "ns": 997800
+            },
+            {
+              "action": "submitted",
+              "route": "query",
+              "ns": 1082200
+            },
+            {
+              "action": "offer",
+              "route": "north",
+              "ns": 1083600
+            },
+            {
+              "action": "submitted",
+              "route": "north",
+              "ns": 1172900
+            },
+            {
+              "action": "offer",
+              "route": "main2",
+              "ns": 1174100
+            },
+            {
+              "action": "submitted",
+              "route": "main2",
+              "ns": 1248100
+            },
+            {
+              "action": "offer",
+              "route": "south",
+              "ns": 1249200
+            },
+            {
+              "action": "submitted",
+              "route": "south",
+              "ns": 1318600
+            },
+            {
+              "action": "release_first_confirmation",
+              "route": "main1",
+              "ns": 1319800
+            },
+            {
+              "action": "return_true",
+              "route": "main1",
+              "ns": 1336700
+            },
+            {
+              "action": "write",
+              "route": "echo",
+              "ns": 1406000
+            },
+            {
+              "action": "return_true",
+              "route": "echo",
+              "ns": 1407500
+            },
+            {
+              "action": "write",
+              "route": "north",
+              "ns": 1595200
+            },
+            {
+              "action": "return_true",
+              "route": "north",
+              "ns": 1596800
+            },
+            {
+              "action": "write",
+              "route": "south",
+              "ns": 1653500
+            },
+            {
+              "action": "return_true",
+              "route": "south",
+              "ns": 1654800
+            },
+            {
+              "action": "write",
+              "route": "query",
+              "ns": 1703700
+            },
+            {
+              "action": "return_true",
+              "route": "query",
+              "ns": 1705000
+            }
+          ],
+          "admissions": [
+            {
+              "route": "main1",
+              "start": 1,
+              "end": 2,
+              "status": "active"
+            },
+            {
+              "route": "query",
+              "start": 4,
+              "end": 5,
+              "status": "submitted"
+            },
+            {
+              "route": "north",
+              "start": 6,
+              "end": 7,
+              "status": "active"
+            },
+            {
+              "route": "main2",
+              "start": 8,
+              "end": 9,
+              "status": "inactive"
+            },
+            {
+              "route": "south",
+              "start": 10,
+              "end": 11,
+              "status": "active"
+            }
+          ],
+          "main_revision_2_permissions": [
+            [
+              "invalidate",
+              false
+            ],
+            [
+              "push",
+              false
+            ],
+            [
+              "read",
+              false
+            ]
+          ],
+          "ingress": {
+            "accepted": 5,
+            "consumed": 5,
+            "peak": 4,
+            "rejected": 0,
+            "max_admission_ms": 0,
+            "complete": true
+          },
+          "summary": {
+            "received": 5,
+            "alerts": 3,
+            "answers": 1,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "push": 3,
+              "chat": 1,
+              "answer": 1
+            }
+          },
+          "confirmations": null
+        }
+      ]
+    }
+  ]
+}
