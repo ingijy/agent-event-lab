@@ -1,0 +1,16 @@
+{"at":3,"issued":3,"key":"manual","seq":1,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":5,"issued":5,"key":"m1","seq":1,"source":"inbox","value":"校样先送北台。"}
+{"at":216,"generation":1,"key":"ink","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":216,"value":null}
+{"at":216,"generation":1,"key":"ink","operation":"sample","sample_ms":216,"seq":1,"source":"device","submitted":216,"value":8}
+{"at":256,"issued":256,"key":"m1","seq":2,"source":"inbox","value":"校样已交仓库。"}
+{"at":466,"issued":466,"key":"manual","seq":2,"source":"control","value":"暂停所有提醒"}
+{"at":466,"issued":466,"key":"m2","seq":1,"source":"inbox","value":"@我 /开 标牌请送西台。"}
+{"at":466,"generation":1,"key":"paper","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":466,"value":null}
+{"at":466,"generation":1,"key":"paper","operation":"sample","sample_ms":466,"seq":1,"source":"device","submitted":466,"value":3}
+{"at":466,"issued":466,"key":"m3","seq":1,"source":"inbox","value":"标牌请送东台。"}
+{"at":468,"issued":468,"key":"manual","seq":3,"source":"chat","value":"查来信 标牌"}
+{"at":471,"issued":471,"key":"manual","seq":4,"source":"chat","value":"只查一次来信 标牌"}
+{"at":471,"issued":471,"key":"manual","seq":5,"source":"chat","value":"刚才那封有更新吗？"}
+{"at":471,"issued":471,"key":"manual","seq":6,"source":"chat","value":"相纸现在还剩多少？"}
+{"at":472,"issued":472,"key":"manual","seq":7,"source":"chat","value":"查设备 蓝墨"}
+{"at":472,"issued":472,"key":"manual","seq":8,"source":"chat","value":"现在的提醒设置是什么？"}

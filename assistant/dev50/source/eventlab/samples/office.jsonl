@@ -1,0 +1,8 @@
+{"at":130,"source":"organizer","key":"gate","seq":1,"value":"北门"}
+{"at":155,"source":"chat","key":"question","seq":1,"value":"现在去哪个门？"}
+{"at":250,"source":"organizer","key":"gate","seq":1,"value":"北门","issued":130}
+{"at":310,"source":"screen","key":"gate","seq":7,"value":"东门","issued":-500}
+{"at":370,"source":"inbox","key":"paper","seq":1,"value":"@我 请确认演示清单"}
+{"at":425,"source":"control","key":"preferences","seq":1,"value":"只提醒地点变更"}
+{"at":680,"source":"control","key":"preferences","seq":2,"value":"恢复全部提醒"}
+{"at":930,"source":"chat","key":"question","seq":2,"value":"样品箱状态怎样？"}

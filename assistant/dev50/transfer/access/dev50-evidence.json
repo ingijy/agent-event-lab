@@ -1,0 +1,10 @@
+{
+  "utc": "2026-12-31T19:45:42.989070+00:00",
+  "wheel": "75adfcde6ccfdd4f7315ea5b270a208425225e1552a40ba594d3d1975991211d",
+  "code": "00ecb388da0290cbd6ab2fea1a97c15801dab04594634cb8f1273128148a8f5c",
+  "raw": "7821f0a97b6dfd966409c64f35ed5e66bc9ff0039da44679063947155e821d59",
+  "rc": 0,
+  "check": "f54e35ad4899afbc33eb2afad27d65986e9df9a42c104b65588c3ce0f18eff4b",
+  "status": "已核对 dev50 安装包、94 个包文件和 4 个安装元数据文件。",
+  "binding": "42a175c8660c2c78fc2cc8ea42a95640494d411e34282ebdbdaf5718ef493ac6"
+}

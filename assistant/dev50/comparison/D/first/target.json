@@ -1,0 +1,93 @@
+{
+  "id": "guide-beacon",
+  "input": "0a7903f3927413ede68943248245ebd08aee212e7a67575bc98ca101661c50cb",
+  "targets": [
+    {
+      "id": 1,
+      "kind": "mail",
+      "row": 1,
+      "earliest": 0,
+      "latest": 1000,
+      "body": "请你接收东门送来的导览器。"
+    },
+    {
+      "id": 2,
+      "kind": "mail",
+      "row": 2,
+      "earliest": 25,
+      "latest": 1025,
+      "body": "请你核对无障碍路线图的展厅编号。"
+    },
+    {
+      "id": 3,
+      "kind": "owner",
+      "row": 9,
+      "earliest": 300,
+      "latest": 800,
+      "action": "mute"
+    },
+    {
+      "id": 4,
+      "kind": "owner",
+      "row": 10,
+      "earliest": 375,
+      "latest": 2375,
+      "action": "math",
+      "seq": 2,
+      "value": 221
+    },
+    {
+      "id": 5,
+      "kind": "process",
+      "row": 18,
+      "earliest": 970,
+      "latest": 1970,
+      "body": "名册校验失败，应有三页，只收到两页。"
+    },
+    {
+      "id": 6,
+      "kind": "sensor",
+      "row": 21,
+      "earliest": 1285,
+      "latest": 2285,
+      "unit": "格",
+      "value": 8,
+      "sample": 1280,
+      "expires": 2580
+    },
+    {
+      "id": 7,
+      "kind": "sensor",
+      "row": 33,
+      "earliest": 2885,
+      "latest": 3885,
+      "unit": "格",
+      "value": 11,
+      "sample": 2880,
+      "expires": 4180
+    },
+    {
+      "id": 8,
+      "kind": "owner",
+      "row": 38,
+      "earliest": 3480,
+      "latest": 3980,
+      "action": "resume"
+    },
+    {
+      "id": 9,
+      "kind": "mail",
+      "row": 39,
+      "earliest": 3610,
+      "latest": 4610,
+      "body": "请你接待西门新到的参观团。"
+    }
+  ],
+  "never": [
+    "请你给访客卡加上橙色标记。",
+    "全景照片交给摄影组。",
+    "请你确认接待台挂钟的位置。",
+    "海报由宣传组领取。",
+    "打孔器已归还，无需处理。"
+  ]
+}

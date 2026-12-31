@@ -1,0 +1,1 @@
+{"host":{"slots":1,"runner_parallel":[1],"model":"llama3.2:latest","sha256":"a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72","quantization":"Q4_K_M","version":"0.24.0","context":4096,"cloud":false},"reply":{"text":"这是一个 chatbot 的状态信息，表明它的当前状态是空白（\"\"），并且在观察到一个问题“只回复一个好字”时。","first_ms":3341,"usage":[68,39],"finish_reason":"stop"},"elapsed_us":3545038}

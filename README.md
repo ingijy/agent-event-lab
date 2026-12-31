@@ -2,7 +2,47 @@
 
 开会时只暂停来信，名册导出失败和设备异常仍然要送到。会议结束后恢复来信，已经转给别人的事要及时更正。本项目把这些变化、提醒和用户对话放进同一条有序的事件流。开发者可以替换输入适配器和模型服务。
 
-## 先试 dev49 修订一
+## 先试 dev50
+
+**[下载 Windows 离线试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev50.zip)** · [上手说明](assistant/dev50/README.md) · [导览台录像](assistant/dev50/trial/导览台.mp4) · [本机回放](assistant/dev50/值班回放.html) · [同版实测](assistant/dev50/comparison/REPORT.md)
+
+解压到新的可写目录。在含 `start.py` 的目录打开 PowerShell，使用带 venv 和 pip 的 Python 3.10 或 3.12。第一次运行会从随包安装件离线安装。默认不需要账号或模型，只使用合成材料。
+
+```powershell
+python -I -B -X utf8 start.py --trial
+python -I -B -X utf8 start.py --counts --title 备货 --first 已备 --second 订单量 --unit 件
+```
+
+第一条演示来信、本机名册校验和 WAV 信标连续到达时，用户如何插话、暂停、单查和恢复。第二条让你自己设条件。先说“不够就提醒”，看清列名和顺序，选 `<`。每行输入一组数。
+
+| 输入 | 你会看到什么 |
+| --- | --- |
+| `7 10`、`8 10`、`10 10` | 第一次缺货提醒一次，继续缺货不重响。备齐后更正原来的 R1 |
+| 说“改成多了才提醒”，选 `>`，再输入 `11 10` | 现在只在超额时提醒，收到 R2 |
+| `停用`、`查看`、`9 10`、`12 10` | 已停用。旧提醒 R2 失效时仍获更正，重新超额时不再新发 |
+
+输入 `退出` 回到 PowerShell。用 `python -I -B -X utf8 start.py --desk` 可以在消息到来时[自己打字](assistant/dev50/trial/README.md)。两列示例一次处理一条业务记录，设置只在当次会话生效。
+
+### 改派时，谁还在照着旧消息做事
+
+送货人收到去六号餐车的通知。他暂时失去查看权限，后来权限恢复，自己却没再看。任务随后改派。上一版可能没有通知他停下。dev50 根据实际收件号和当下许可发更正，对相同编号下另一个来源的有效任务没有影响。更换接入方和业务后的八组条件、两种入口，从 4/16 到 16/16 通过。[原始事件、实际收件与限制](assistant/dev50/transfer/README.md)
+
+只凭自由表达仍不稳。换成另一类设备后，12 条明确要求有 1 条一次办成，允许知道目标的脚本再答 4 次共办成 5 条。已见的 32 对直送信中，应提醒的 32 封都到了，可安静处理的 32 封也全响了。默认不允许模型直接替用户确认条件。
+
+### 能少看多少消息
+
+在同一安装件、同一本机 8B 模型、同一时刻表下投入 344 个外部信号和 25 次本人操作，并发上限分别为 1 和 2。两档的少打扰方案均及时收到 57/57 件重要提醒，多响 40/97 次，前台办对 23/25。相对逐条送模，各档总量从 69,805 降到 1,154 Token，少 98.35%。单封回单只省 67.66%。同时满足用量、质量和时限要求的仅 2/8 场。简单规则同样省量，漏掉 23/57 件。Linger 只比了入口组件。合成实验的本机写出不保证用户已经看到。
+
+```powershell
+python -I -B -S -X utf8 comparison/verify_live.py
+python -I -B -X utf8 start.py --verify
+```
+
+同版报告可离线复算，保留未通过的业务场景。完整压缩包在本机两个全新环境通过工程自检，已通过原渠道交独评。正式评测另计。
+
+[接入新来源](assistant/dev50/trial/source_example.md) · [更换模型与回放](assistant/dev50/comparison/README.md) · [源码](assistant/dev50/source) · [测试](assistant/dev50/tests) · [来源与贡献](assistant/dev50/来源与贡献.md) · [文件清单](assistant/dev50/SHA256.json) · [压缩包摘要](assistant/SHA256SUMS)
+
+## 历史试用 dev49 修订一
 
 **[下载 Windows 离线试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev49r1.zip)** · [上手说明](assistant/dev49r1/README.md) · [导览台录屏](assistant/dev49r1/trial/导览台.mp4) · [随包回放](assistant/dev49r1/值班回放.html) · [同版实测](assistant/dev49r1/comparison/REPORT.md)
 

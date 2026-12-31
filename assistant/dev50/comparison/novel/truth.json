@@ -1,0 +1,25 @@
+{
+  "id": "kiln-day",
+  "input": "d3a32b64d0c0b499098d9765c58f37ae1c50d4ac996c8fa60e9b44607f10623f",
+  "never": [
+    "松鼠桌",
+    "海螺纹样",
+    "落雁模具"
+  ],
+  "targets": [
+    {"id": 1, "row": 6, "kind": "owner", "earliest": 830, "latest": 2830, "seq": 1, "action": "math", "value": 12},
+    {"id": 2, "row": 7, "kind": "mail", "earliest": 855, "latest": 1855, "body": "你现在过来盖上吧"},
+    {"id": 3, "row": 12, "kind": "mail", "earliest": 1120, "latest": 2120, "body": "还缺你签样才能刻"},
+    {"id": 4, "row": 13, "kind": "process", "earliest": 1155, "latest": 2155, "body": "花纸图案排版失败"},
+    {"id": 5, "row": 17, "kind": "owner", "earliest": 2280, "latest": 2780, "seq": 2, "action": "mute"},
+    {"id": 6, "row": 22, "kind": "sensor", "earliest": 2630, "latest": 3630, "value": 17, "unit": "%", "sample": 2608, "expires": 4608},
+    {"id": 7, "row": 25, "kind": "process", "earliest": 2680, "latest": 3680, "body": "窑温曲线保存失败"},
+    {"id": 8, "row": 35, "kind": "owner", "earliest": 4620, "latest": 5120, "seq": 3, "action": "resume"},
+    {"id": 9, "row": 36, "kind": "mail", "earliest": 4730, "latest": 5730, "body": "哪盘先进窑由你定"},
+    {"id": 10, "row": 43, "kind": "owner", "earliest": 5530, "latest": 7530, "seq": 4, "action": "math", "value": 45},
+    {"id": 11, "row": 45, "kind": "mail", "earliest": 5590, "latest": 6590, "body": "还得你在原件上签字"},
+    {"id": 12, "row": 46, "kind": "sensor", "earliest": 5610, "latest": 6610, "value": 18, "unit": "%", "sample": 5593, "expires": 7593},
+    {"id": 13, "row": 47, "kind": "process", "earliest": 5635, "latest": 6635, "body": "取件单批量导出失败"},
+    {"id": 14, "row": 53, "kind": "mail", "earliest": 6240, "latest": 7240, "body": "等你亲手圈出穿线孔的位置"}
+  ]
+}

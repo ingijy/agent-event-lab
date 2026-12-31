@@ -1,0 +1,1 @@
+{"host":{"slots":1,"runner_parallel":[1],"model":"llama3.1:8b","sha256":"46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e","quantization":"Q4_K_M","version":"0.24.0","context":4096,"cloud":false},"reply":{"text":"好的！","first_ms":3703,"usage":[58,3],"finish_reason":"stop"},"elapsed_us":3744246}

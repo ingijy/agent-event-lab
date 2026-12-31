@@ -1,0 +1,28 @@
+{
+  "format": "device-sample/1",
+  "bindings": {
+    "rec": {"name":"主录音机","field":"剩余录制时间","unit":"分钟","max":240,"low":5,"ttl_ms":500}
+  },
+  "cases": {
+    "boundary/1": {"end_ms":200,"events":[
+      [0,"open","rec",1],
+      [1,"sample","rec",1,1,1,true],
+      [2,"sample","rec",1,1,2,241],
+      [3,"source","control","other",1,"/停"],
+      [4,"sample","rec",1,1,6,4],
+      [8,"sample","rec",1,2,8,4],
+      [100,"ask","查设备 主录音机"]
+    ]},
+    "boundary/2": {"end_ms":200,"events":[
+      [0,"open","rec",1],
+      [1,"set","只关注设备 主录音机"],
+      [3,"sample","rec",1,1,3,13],
+      [5,"close","rec",1],
+      [5,"open","rec",2],
+      [6,"ask","查设备 主录音机",5],
+      [7,"sample","rec",1,2,7,4],
+      [8,"sample","rec",2,1,8,14],
+      [8,"sample","rec",2,1,8,14]
+    ]}
+  }
+}

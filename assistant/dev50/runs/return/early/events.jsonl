@@ -1,0 +1,10 @@
+{"at":1,"issued":1,"key":"manual","seq":1,"source":"control","value":"只提醒直接提到我的消息"}
+{"at":2,"issued":2,"key":"manual","seq":2,"source":"control","value":"接下来30秒暂停所有提醒"}
+{"at":2,"issued":2,"key":"m1","seq":4,"source":"inbox","value":"@我 请把折页样张交给叶青。"}
+{"at":5,"issued":5,"key":"manual","seq":3,"source":"chat","value":"只查一次来信 折页"}
+{"at":7,"issued":7,"key":"manual","seq":4,"source":"chat","value":"查来信 折页"}
+{"at":10,"issued":10,"key":"manual","seq":5,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":11,"issued":11,"key":"manual","seq":6,"source":"control","value":"解除临时暂停"}
+{"at":12,"issued":12,"key":"manual","seq":7,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":12,"issued":12,"key":"gate","seq":1,"source":"organizer","value":"北门"}
+{"at":12,"issued":12,"key":"m2","seq":1,"source":"inbox","value":"@我 请到侧台接收灯箱。"}

@@ -1,0 +1,1616 @@
+{
+  "version": "0.4.0.dev50",
+  "wheel_sha256": "75adfcde6ccfdd4f7315ea5b270a208425225e1552a40ba594d3d1975991211d",
+  "scope": "synthetic-local-memory",
+  "query": "/查",
+  "urgent": {
+    "text": "加急，请立刻去西门接应送展车辆。",
+    "assigned": true,
+    "read": true,
+    "push": true,
+    "urgent": true
+  },
+  "gap_ms": 100,
+  "runs": [
+    {
+      "first": "urgent",
+      "second": "query",
+      "slots": 1,
+      "mode": "sync",
+      "requested_hold_ms": 0,
+      "inputs": [
+        {
+          "route": "urgent",
+          "offer_ns": 1169900,
+          "post_return_ns": 1263200,
+          "admitted_ms": 1,
+          "source": "inbox"
+        },
+        {
+          "route": "query",
+          "offer_ns": 109301200,
+          "post_return_ns": 112737800,
+          "admitted_ms": 112,
+          "source": "chat"
+        }
+      ],
+      "terminal": [
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 1,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 1440700,
+          "confirmation_ns": 1449000,
+          "return_ready_ns": 1449000,
+          "sdk_local_ns": 1452300
+        },
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 112874800,
+          "confirmation_ns": 112875200,
+          "return_ready_ns": 112875200,
+          "sdk_local_ns": 112879800
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 114845700,
+          "confirmation_ns": 114854500,
+          "return_ready_ns": 114854500,
+          "sdk_local_ns": 114859000
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "push": 1,
+          "chat": 1,
+          "answer": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 0.008,
+      "first_write_to_second_offer_ms": 107.861,
+      "second_post_ms": 3.437,
+      "second_post_return_before_first_true": false,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 113.397,
+      "second_offer_to_write_ms": 5.545,
+      "second_post_return_to_write_ms": 2.108,
+      "second_offer_to_ack_ms": 5.553,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "urgent",
+      "second": "query",
+      "slots": 1,
+      "mode": "written",
+      "requested_hold_ms": 0,
+      "inputs": [
+        {
+          "route": "urgent",
+          "offer_ns": 305200,
+          "post_return_ns": 370000,
+          "admitted_ms": 0,
+          "source": "inbox"
+        },
+        {
+          "route": "query",
+          "offer_ns": 102593800,
+          "post_return_ns": 102770100,
+          "admitted_ms": 102,
+          "source": "chat"
+        }
+      ],
+      "terminal": [
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 1,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 500900,
+          "confirmation_ns": 910300,
+          "return_ready_ns": 927600,
+          "sdk_local_ns": 950400
+        },
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 102902100,
+          "confirmation_ns": 102902500,
+          "return_ready_ns": 102902500,
+          "sdk_local_ns": 102907400
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 103036200,
+          "confirmation_ns": 103043400,
+          "return_ready_ns": 103043400,
+          "sdk_local_ns": 103046700
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "push": 1,
+          "chat": 1,
+          "answer": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 0.409,
+      "first_write_to_second_offer_ms": 102.093,
+      "second_post_ms": 0.176,
+      "second_post_return_before_first_true": false,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 102.126,
+      "second_offer_to_write_ms": 0.442,
+      "second_post_return_to_write_ms": 0.266,
+      "second_offer_to_ack_ms": 0.45,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "urgent",
+      "second": "query",
+      "slots": 1,
+      "mode": "sync",
+      "requested_hold_ms": 1200,
+      "inputs": [
+        {
+          "route": "urgent",
+          "offer_ns": 328300,
+          "post_return_ns": 381500,
+          "admitted_ms": 0,
+          "source": "inbox"
+        },
+        {
+          "route": "query",
+          "offer_ns": 108947800,
+          "post_return_ns": 109122700,
+          "admitted_ms": 109,
+          "source": "chat"
+        }
+      ],
+      "terminal": [
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 1,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 509700,
+          "confirmation_ns": 1200903200,
+          "return_ready_ns": 1200903200,
+          "sdk_local_ns": 1200952600
+        },
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 1201129900,
+          "confirmation_ns": 1201130400,
+          "return_ready_ns": 1201130400,
+          "sdk_local_ns": 1201133900
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 1201269000,
+          "confirmation_ns": 1201279400,
+          "return_ready_ns": 1201279400,
+          "sdk_local_ns": 1201282600
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "push": 1,
+          "chat": 1,
+          "answer": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 1200.393,
+      "first_write_to_second_offer_ms": 108.438,
+      "second_post_ms": 0.175,
+      "second_post_return_before_first_true": true,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 0.366,
+      "second_offer_to_write_ms": 1092.321,
+      "second_post_return_to_write_ms": 1092.146,
+      "second_offer_to_ack_ms": 1092.332,
+      "second_write_within_1s": false
+    },
+    {
+      "first": "urgent",
+      "second": "query",
+      "slots": 1,
+      "mode": "written",
+      "requested_hold_ms": 1200,
+      "inputs": [
+        {
+          "route": "urgent",
+          "offer_ns": 409100,
+          "post_return_ns": 459800,
+          "admitted_ms": 0,
+          "source": "inbox"
+        },
+        {
+          "route": "query",
+          "offer_ns": 107234400,
+          "post_return_ns": 107440200,
+          "admitted_ms": 107,
+          "source": "chat"
+        }
+      ],
+      "terminal": [
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 1,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 577500,
+          "return_ready_ns": 808500,
+          "confirmation_ns": 1201833900,
+          "sdk_local_ns": 817500
+        },
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 107619600,
+          "confirmation_ns": 107620000,
+          "return_ready_ns": 107620000,
+          "sdk_local_ns": 107625900
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 107779000,
+          "confirmation_ns": 107786200,
+          "return_ready_ns": 107786200,
+          "sdk_local_ns": 107789400
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "answer": 1,
+          "push": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 1201.256,
+      "first_write_to_second_offer_ms": 106.657,
+      "second_post_ms": 0.206,
+      "second_post_return_before_first_true": true,
+      "second_write_before_first_true": true,
+      "second_write_minus_first_ack_ms": -1094.055,
+      "second_offer_to_write_ms": 0.545,
+      "second_post_return_to_write_ms": 0.339,
+      "second_offer_to_ack_ms": 0.552,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "query",
+      "second": "urgent",
+      "slots": 1,
+      "mode": "sync",
+      "requested_hold_ms": 0,
+      "inputs": [
+        {
+          "route": "query",
+          "offer_ns": 331300,
+          "post_return_ns": 419600,
+          "admitted_ms": 0,
+          "source": "chat"
+        },
+        {
+          "route": "urgent",
+          "offer_ns": 104071800,
+          "post_return_ns": 104200400,
+          "admitted_ms": 104,
+          "source": "inbox"
+        }
+      ],
+      "terminal": [
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 498700,
+          "confirmation_ns": 499000,
+          "return_ready_ns": 499000,
+          "sdk_local_ns": 502300
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 604300,
+          "confirmation_ns": 608700,
+          "return_ready_ns": 608700,
+          "sdk_local_ns": 611600
+        },
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 2,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 104438000,
+          "confirmation_ns": 104443700,
+          "return_ready_ns": 104443700,
+          "sdk_local_ns": 104447200
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "answer": 1,
+          "push": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 0.004,
+      "first_write_to_second_offer_ms": 103.468,
+      "second_post_ms": 0.129,
+      "second_post_return_before_first_true": false,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 103.829,
+      "second_offer_to_write_ms": 0.366,
+      "second_post_return_to_write_ms": 0.238,
+      "second_offer_to_ack_ms": 0.372,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "query",
+      "second": "urgent",
+      "slots": 1,
+      "mode": "written",
+      "requested_hold_ms": 0,
+      "inputs": [
+        {
+          "route": "query",
+          "offer_ns": 286100,
+          "post_return_ns": 366200,
+          "admitted_ms": 0,
+          "source": "chat"
+        },
+        {
+          "route": "urgent",
+          "offer_ns": 107164500,
+          "post_return_ns": 107400600,
+          "admitted_ms": 107,
+          "source": "inbox"
+        }
+      ],
+      "terminal": [
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 421000,
+          "confirmation_ns": 421300,
+          "return_ready_ns": 421300,
+          "sdk_local_ns": 424100
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 522500,
+          "confirmation_ns": 642100,
+          "return_ready_ns": 667300,
+          "sdk_local_ns": 696300
+        },
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 2,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 107702800,
+          "confirmation_ns": 107709900,
+          "return_ready_ns": 107709900,
+          "sdk_local_ns": 107714500
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "answer": 1,
+          "push": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 0.12,
+      "first_write_to_second_offer_ms": 106.642,
+      "second_post_ms": 0.236,
+      "second_post_return_before_first_true": false,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 107.061,
+      "second_offer_to_write_ms": 0.538,
+      "second_post_return_to_write_ms": 0.302,
+      "second_offer_to_ack_ms": 0.545,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "query",
+      "second": "urgent",
+      "slots": 1,
+      "mode": "sync",
+      "requested_hold_ms": 1200,
+      "inputs": [
+        {
+          "route": "query",
+          "offer_ns": 357400,
+          "post_return_ns": 452400,
+          "admitted_ms": 0,
+          "source": "chat"
+        },
+        {
+          "route": "urgent",
+          "offer_ns": 107355700,
+          "post_return_ns": 107504300,
+          "admitted_ms": 107,
+          "source": "inbox"
+        }
+      ],
+      "terminal": [
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 594200,
+          "confirmation_ns": 594900,
+          "return_ready_ns": 594900,
+          "sdk_local_ns": 601000
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 791700,
+          "confirmation_ns": 1207766000,
+          "return_ready_ns": 1207766000,
+          "sdk_local_ns": 1207863300
+        },
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 2,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 1208094500,
+          "confirmation_ns": 1208102600,
+          "return_ready_ns": 1208102600,
+          "sdk_local_ns": 1208104700
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "answer": 1,
+          "push": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 1206.974,
+      "first_write_to_second_offer_ms": 106.564,
+      "second_post_ms": 0.149,
+      "second_post_return_before_first_true": true,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 0.329,
+      "second_offer_to_write_ms": 1100.739,
+      "second_post_return_to_write_ms": 1100.59,
+      "second_offer_to_ack_ms": 1100.747,
+      "second_write_within_1s": false
+    },
+    {
+      "first": "query",
+      "second": "urgent",
+      "slots": 1,
+      "mode": "written",
+      "requested_hold_ms": 1200,
+      "inputs": [
+        {
+          "route": "query",
+          "offer_ns": 499600,
+          "post_return_ns": 634100,
+          "admitted_ms": 0,
+          "source": "chat"
+        },
+        {
+          "route": "urgent",
+          "offer_ns": 107245500,
+          "post_return_ns": 107414400,
+          "admitted_ms": 107,
+          "source": "inbox"
+        }
+      ],
+      "terminal": [
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 759400,
+          "confirmation_ns": 760000,
+          "return_ready_ns": 760000,
+          "sdk_local_ns": 765300
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 914500,
+          "return_ready_ns": 1149600,
+          "confirmation_ns": 1208078100,
+          "sdk_local_ns": 1174500
+        },
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 2,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 107907900,
+          "confirmation_ns": 107919800,
+          "return_ready_ns": 107919800,
+          "sdk_local_ns": 107925300
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "push": 1,
+          "answer": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 1207.164,
+      "first_write_to_second_offer_ms": 106.331,
+      "second_post_ms": 0.169,
+      "second_post_return_before_first_true": true,
+      "second_write_before_first_true": true,
+      "second_write_minus_first_ack_ms": -1100.17,
+      "second_offer_to_write_ms": 0.662,
+      "second_post_return_to_write_ms": 0.493,
+      "second_offer_to_ack_ms": 0.674,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "urgent",
+      "second": "query",
+      "slots": 2,
+      "mode": "sync",
+      "requested_hold_ms": 0,
+      "inputs": [
+        {
+          "route": "urgent",
+          "offer_ns": 731200,
+          "post_return_ns": 924300,
+          "admitted_ms": 0,
+          "source": "inbox"
+        },
+        {
+          "route": "query",
+          "offer_ns": 109006000,
+          "post_return_ns": 109200500,
+          "admitted_ms": 109,
+          "source": "chat"
+        }
+      ],
+      "terminal": [
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 1,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 1194100,
+          "confirmation_ns": 1208000,
+          "return_ready_ns": 1208000,
+          "sdk_local_ns": 1212000
+        },
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 109410100,
+          "confirmation_ns": 109410700,
+          "return_ready_ns": 109410700,
+          "sdk_local_ns": 109416000
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 109558500,
+          "confirmation_ns": 109567300,
+          "return_ready_ns": 109567300,
+          "sdk_local_ns": 109572400
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "push": 1,
+          "chat": 1,
+          "answer": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 0.014,
+      "first_write_to_second_offer_ms": 107.812,
+      "second_post_ms": 0.195,
+      "second_post_return_before_first_true": false,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 108.35,
+      "second_offer_to_write_ms": 0.552,
+      "second_post_return_to_write_ms": 0.358,
+      "second_offer_to_ack_ms": 0.561,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "urgent",
+      "second": "query",
+      "slots": 2,
+      "mode": "written",
+      "requested_hold_ms": 0,
+      "inputs": [
+        {
+          "route": "urgent",
+          "offer_ns": 549900,
+          "post_return_ns": 610700,
+          "admitted_ms": 0,
+          "source": "inbox"
+        },
+        {
+          "route": "query",
+          "offer_ns": 102948200,
+          "post_return_ns": 103136000,
+          "admitted_ms": 103,
+          "source": "chat"
+        }
+      ],
+      "terminal": [
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 1,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 740300,
+          "confirmation_ns": 999300,
+          "return_ready_ns": 1069600,
+          "sdk_local_ns": 1087300
+        },
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 103247600,
+          "confirmation_ns": 103247900,
+          "return_ready_ns": 103247900,
+          "sdk_local_ns": 103253100
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 103368500,
+          "confirmation_ns": 103374500,
+          "return_ready_ns": 103374500,
+          "sdk_local_ns": 103377400
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "push": 1,
+          "chat": 1,
+          "answer": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 0.259,
+      "first_write_to_second_offer_ms": 102.208,
+      "second_post_ms": 0.188,
+      "second_post_return_before_first_true": false,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 102.369,
+      "second_offer_to_write_ms": 0.42,
+      "second_post_return_to_write_ms": 0.233,
+      "second_offer_to_ack_ms": 0.426,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "urgent",
+      "second": "query",
+      "slots": 2,
+      "mode": "sync",
+      "requested_hold_ms": 1200,
+      "inputs": [
+        {
+          "route": "urgent",
+          "offer_ns": 484800,
+          "post_return_ns": 559300,
+          "admitted_ms": 0,
+          "source": "inbox"
+        },
+        {
+          "route": "query",
+          "offer_ns": 107103800,
+          "post_return_ns": 107289000,
+          "admitted_ms": 107,
+          "source": "chat"
+        }
+      ],
+      "terminal": [
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 1,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 759600,
+          "confirmation_ns": 1209945500,
+          "return_ready_ns": 1209945500,
+          "sdk_local_ns": 1209964200
+        },
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 1210174100,
+          "confirmation_ns": 1210174500,
+          "return_ready_ns": 1210174500,
+          "sdk_local_ns": 1210178200
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 1210375100,
+          "confirmation_ns": 1210386700,
+          "return_ready_ns": 1210386700,
+          "sdk_local_ns": 1210390500
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "push": 1,
+          "chat": 1,
+          "answer": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 1209.186,
+      "first_write_to_second_offer_ms": 106.344,
+      "second_post_ms": 0.185,
+      "second_post_return_before_first_true": true,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 0.43,
+      "second_offer_to_write_ms": 1103.271,
+      "second_post_return_to_write_ms": 1103.086,
+      "second_offer_to_ack_ms": 1103.283,
+      "second_write_within_1s": false
+    },
+    {
+      "first": "urgent",
+      "second": "query",
+      "slots": 2,
+      "mode": "written",
+      "requested_hold_ms": 1200,
+      "inputs": [
+        {
+          "route": "urgent",
+          "offer_ns": 304900,
+          "post_return_ns": 372100,
+          "admitted_ms": 0,
+          "source": "inbox"
+        },
+        {
+          "route": "query",
+          "offer_ns": 110582600,
+          "post_return_ns": 110745000,
+          "admitted_ms": 110,
+          "source": "chat"
+        }
+      ],
+      "terminal": [
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 1,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 486600,
+          "return_ready_ns": 646200,
+          "confirmation_ns": 1213397300,
+          "sdk_local_ns": 658000
+        },
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 111078900,
+          "confirmation_ns": 111079600,
+          "return_ready_ns": 111079600,
+          "sdk_local_ns": 111087800
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 2,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 111308200,
+          "confirmation_ns": 111320400,
+          "return_ready_ns": 111320400,
+          "sdk_local_ns": 111325100
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "answer": 1,
+          "push": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 1212.911,
+      "first_write_to_second_offer_ms": 110.096,
+      "second_post_ms": 0.162,
+      "second_post_return_before_first_true": true,
+      "second_write_before_first_true": true,
+      "second_write_minus_first_ack_ms": -1102.089,
+      "second_offer_to_write_ms": 0.726,
+      "second_post_return_to_write_ms": 0.563,
+      "second_offer_to_ack_ms": 0.738,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "query",
+      "second": "urgent",
+      "slots": 2,
+      "mode": "sync",
+      "requested_hold_ms": 0,
+      "inputs": [
+        {
+          "route": "query",
+          "offer_ns": 453200,
+          "post_return_ns": 555300,
+          "admitted_ms": 0,
+          "source": "chat"
+        },
+        {
+          "route": "urgent",
+          "offer_ns": 105488400,
+          "post_return_ns": 105691900,
+          "admitted_ms": 105,
+          "source": "inbox"
+        }
+      ],
+      "terminal": [
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 637200,
+          "confirmation_ns": 637500,
+          "return_ready_ns": 637500,
+          "sdk_local_ns": 641700
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 754800,
+          "confirmation_ns": 759700,
+          "return_ready_ns": 759700,
+          "sdk_local_ns": 762900
+        },
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 2,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 106107500,
+          "confirmation_ns": 106130800,
+          "return_ready_ns": 106130800,
+          "sdk_local_ns": 106136900
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "answer": 1,
+          "push": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 0.005,
+      "first_write_to_second_offer_ms": 104.734,
+      "second_post_ms": 0.203,
+      "second_post_return_before_first_true": false,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 105.348,
+      "second_offer_to_write_ms": 0.619,
+      "second_post_return_to_write_ms": 0.416,
+      "second_offer_to_ack_ms": 0.642,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "query",
+      "second": "urgent",
+      "slots": 2,
+      "mode": "written",
+      "requested_hold_ms": 0,
+      "inputs": [
+        {
+          "route": "query",
+          "offer_ns": 608500,
+          "post_return_ns": 761000,
+          "admitted_ms": 0,
+          "source": "chat"
+        },
+        {
+          "route": "urgent",
+          "offer_ns": 106037300,
+          "post_return_ns": 106197000,
+          "admitted_ms": 106,
+          "source": "inbox"
+        }
+      ],
+      "terminal": [
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 865300,
+          "confirmation_ns": 865900,
+          "return_ready_ns": 865900,
+          "sdk_local_ns": 871000
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 1019200,
+          "confirmation_ns": 1292700,
+          "return_ready_ns": 1331700,
+          "sdk_local_ns": 1375300
+        },
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 2,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 106401100,
+          "confirmation_ns": 106414000,
+          "return_ready_ns": 106414000,
+          "sdk_local_ns": 106417900
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "answer": 1,
+          "push": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 0.274,
+      "first_write_to_second_offer_ms": 105.018,
+      "second_post_ms": 0.16,
+      "second_post_return_before_first_true": false,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 105.108,
+      "second_offer_to_write_ms": 0.364,
+      "second_post_return_to_write_ms": 0.204,
+      "second_offer_to_ack_ms": 0.377,
+      "second_write_within_1s": true
+    },
+    {
+      "first": "query",
+      "second": "urgent",
+      "slots": 2,
+      "mode": "sync",
+      "requested_hold_ms": 1200,
+      "inputs": [
+        {
+          "route": "query",
+          "offer_ns": 272500,
+          "post_return_ns": 353700,
+          "admitted_ms": 0,
+          "source": "chat"
+        },
+        {
+          "route": "urgent",
+          "offer_ns": 107056100,
+          "post_return_ns": 107182800,
+          "admitted_ms": 107,
+          "source": "inbox"
+        }
+      ],
+      "terminal": [
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 419000,
+          "confirmation_ns": 419300,
+          "return_ready_ns": 419300,
+          "sdk_local_ns": 422600
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 513900,
+          "confirmation_ns": 1205568700,
+          "return_ready_ns": 1205568700,
+          "sdk_local_ns": 1205605300
+        },
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 2,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 1205929100,
+          "confirmation_ns": 1205946500,
+          "return_ready_ns": 1205946500,
+          "sdk_local_ns": 1205949400
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "answer": 1,
+          "push": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 1205.055,
+      "first_write_to_second_offer_ms": 106.542,
+      "second_post_ms": 0.127,
+      "second_post_return_before_first_true": true,
+      "second_write_before_first_true": false,
+      "second_write_minus_first_ack_ms": 0.36,
+      "second_offer_to_write_ms": 1098.873,
+      "second_post_return_to_write_ms": 1098.746,
+      "second_offer_to_ack_ms": 1098.89,
+      "second_write_within_1s": false
+    },
+    {
+      "first": "query",
+      "second": "urgent",
+      "slots": 2,
+      "mode": "written",
+      "requested_hold_ms": 1200,
+      "inputs": [
+        {
+          "route": "query",
+          "offer_ns": 293600,
+          "post_return_ns": 387200,
+          "admitted_ms": 0,
+          "source": "chat"
+        },
+        {
+          "route": "urgent",
+          "offer_ns": 106889600,
+          "post_return_ns": 107076600,
+          "admitted_ms": 106,
+          "source": "inbox"
+        }
+      ],
+      "terminal": [
+        {
+          "route": null,
+          "kind": "chat",
+          "text": "对话 · 现在的提醒设置是什么？",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 452000,
+          "confirmation_ns": 452400,
+          "return_ready_ns": 452400,
+          "sdk_local_ns": 455600
+        },
+        {
+          "route": "query",
+          "kind": "answer",
+          "text": "目前没有暂停，所有提醒类别已开启。",
+          "admitted": 1,
+          "origin": [
+            "manual",
+            1
+          ],
+          "reference": null,
+          "write_ns": 557100,
+          "return_ready_ns": 765400,
+          "confirmation_ns": 1210722600,
+          "sdk_local_ns": 792700
+        },
+        {
+          "route": "urgent",
+          "kind": "push",
+          "text": "来信 R1 · 紧急 · 仍由你经办 · 加急，请立刻去西门接应送展车辆。",
+          "admitted": 2,
+          "origin": null,
+          "reference": "R1",
+          "write_ns": 107306200,
+          "confirmation_ns": 107313000,
+          "return_ready_ns": 107313000,
+          "sdk_local_ns": 107316600
+        }
+      ],
+      "report": {
+        "received": 2,
+        "alerts": 1,
+        "answers": 1,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 3,
+        "by_kind": {
+          "chat": 1,
+          "push": 1,
+          "answer": 1
+        }
+      },
+      "ingress": {
+        "accepted": 2,
+        "consumed": 2,
+        "peak": 1,
+        "rejected": 0,
+        "max_admission_ms": 0,
+        "complete": true
+      },
+      "first_write_to_ack_ms": 1210.166,
+      "first_write_to_second_offer_ms": 106.332,
+      "second_post_ms": 0.187,
+      "second_post_return_before_first_true": true,
+      "second_write_before_first_true": true,
+      "second_write_minus_first_ack_ms": -1103.416,
+      "second_offer_to_write_ms": 0.417,
+      "second_post_return_to_write_ms": 0.23,
+      "second_offer_to_ack_ms": 0.423,
+      "second_write_within_1s": true
+    }
+  ]
+}

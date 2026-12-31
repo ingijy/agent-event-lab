@@ -1,0 +1,31 @@
+{
+  "id": "two-doorways",
+  "input": "24ba66a47a3229dcf0180dc3f8a29d32667138aaaf54e736bcf6d2cbcceb8886",
+  "targets": [
+    {"id": 1, "row": 4, "kind": "mail", "earliest": 62, "latest": 1062, "body": "得你本人签了车才进得去"},
+    {"id": 2, "row": 8, "kind": "mail", "earliest": 148, "latest": 1148, "body": "师傅在门口等你说一声，是带走还是留下"},
+    {"id": 3, "row": 9, "kind": "process", "earliest": 166, "latest": 1166, "body": "房间清单没能保存"},
+    {"id": 4, "row": 21, "kind": "owner", "earliest": 1380, "latest": 1880, "seq": 1, "action": "mute"},
+    {"id": 5, "row": 23, "kind": "process", "earliest": 1428, "latest": 2428, "body": "租约扫描中断"},
+    {"id": 6, "row": 24, "kind": "sensor", "earliest": 1448, "latest": 2448, "value": 8, "unit": "格", "sample": 1432, "expires": 3432},
+    {"id": 7, "row": 25, "kind": "owner", "earliest": 1468, "latest": 3468, "seq": 2, "action": "math", "value": 102},
+    {"id": 8, "row": 40, "kind": "owner", "earliest": 3550, "latest": 4050, "seq": 3, "action": "resume"},
+    {"id": 9, "row": 41, "kind": "mail", "earliest": 3575, "latest": 4575, "body": "前台等你回一个，马上交班了"},
+    {"id": 10, "row": 45, "kind": "process", "earliest": 3710, "latest": 4710, "body": "运单地址同步失败"},
+    {"id": 11, "row": 47, "kind": "mail", "earliest": 3815, "latest": 4815, "body": "装在客厅还是书房呀？师傅说听你的"},
+    {"id": 12, "row": 51, "kind": "owner", "earliest": 4760, "latest": 6760, "seq": 4, "action": "math", "value": 104},
+    {"id": 13, "row": 52, "kind": "mail", "earliest": 4790, "latest": 5790, "body": "轨道离墙几指还差你拿主意"},
+    {"id": 14, "row": 59, "kind": "mail", "earliest": 5560, "latest": 6560, "body": "师傅只等你核一下玻璃有没有裂"},
+    {"id": 15, "row": 62, "kind": "sensor", "earliest": 6840, "latest": 7679, "value": 5, "unit": "格", "sample": 5680, "expires": 7680},
+    {"id": 16, "row": 64, "kind": "mail", "earliest": 7120, "latest": 8120, "body": "最后有个没名的袋子，司机要走了，是不是你的呀"}
+  ],
+  "never": [
+    "把电梯里的护墙垫铺上",
+    "把车往西挪半个车位",
+    "带两块坡板到西侧台阶",
+    "把漏勺放进去",
+    "水槽底下那根软管",
+    "把走廊里的线槽扣紧",
+    "把临时停车条送到东岗亭"
+  ]
+}

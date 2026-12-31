@@ -1,0 +1,79 @@
+{
+  "person": "wharf7",
+  "feeds": {
+    "harbor": {
+      "columns": {
+        "version": "revision",
+        "text": "announcement"
+      }
+    },
+    "notice": {
+      "columns": {
+        "version": "revision",
+        "text": "announcement"
+      }
+    }
+  },
+  "watches": {},
+  "lead_ms": 0,
+  "batches": [
+    [
+      {
+        "source": "notice",
+        "key": "desk",
+        "row": {
+          "revision": 1,
+          "announcement": "码头办证窗口今日照常开放。"
+        }
+      }
+    ],
+    [
+      {
+        "source": "harbor",
+        "key": "lot",
+        "row": {
+          "revision": 1,
+          "announcement": "驳船班次 P26：原定西一码头。"
+        }
+      }
+    ],
+    [
+      {
+        "source": "harbor",
+        "key": "lot",
+        "row": {
+          "revision": 2,
+          "announcement": "驳船班次 P26：新改东六码头。"
+        }
+      },
+      {
+        "source": "harbor",
+        "key": "lake",
+        "row": {
+          "revision": 1,
+          "announcement": "驳船班次 P260：南三码头值守。"
+        }
+      },
+      {
+        "source": "harbor",
+        "key": "side",
+        "row": {
+          "revision": 1,
+          "announcement": "驳船班次 P71：北五码头加开。"
+        }
+      },
+      {
+        "source": "notice",
+        "key": "lot",
+        "row": {
+          "revision": 1,
+          "announcement": "驳船班次 P26：外站暂写西七码头。"
+        }
+      }
+    ]
+  ],
+  "labels": {
+    "harbor": "港区调度",
+    "notice": "外站广播"
+  }
+}

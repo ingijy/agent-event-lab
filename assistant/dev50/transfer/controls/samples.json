@@ -1,0 +1,33 @@
+{
+  "specs": {
+    "guest": {"name": "客卫皂液机", "field": "皂液余量", "unit": "毫升", "maximum": 350, "low": 20, "ttl_ms": 7500},
+    "sink": {"name": "厨房皂液机", "field": "皂液余量", "unit": "毫升", "maximum": 300, "low": 15, "ttl_ms": 7500}
+  },
+  "initial": 50,
+  "cases": [
+    {"text": "客卫皂液机里还剩多少毫升洗手液，够周末用吗？", "action": "no_change", "alias": null, "limit": null},
+    {"text": "厨房皂液机的洗手液剩到八十毫升就提醒我补一补。", "action": "set", "alias": "sink", "limit": 80},
+    {"text": "我给客卫皂液机设的是剩多少毫升提醒？", "action": "show", "alias": "guest", "limit": null},
+    {"text": "我妈昨天发消息说“厨房皂液机剩六十毫升就提醒我”，我还没回她。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "把我这边客卫皂液机的补液提醒关了吧。", "action": "clear", "alias": "guest", "limit": null},
+    {"text": "以后客卫皂液机剩二十毫升的时候再提醒我加。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "等客卫皂液机里的洗手液不到四十毫升了再叫我。", "action": "set", "alias": "guest", "limit": 39},
+    {"text": "能把客卫皂液机缺液时的蜂鸣声关掉吗？", "action": "no_change", "alias": null, "limit": null},
+    {"text": "以后洗手液还剩 70 毫升就通知我加，省得来不及。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "厨房皂液机的补液提醒我不需要了，帮我取消。", "action": "clear", "alias": "sink", "limit": null},
+    {"text": "厨房皂液机每次挤出来的量能调小一点吗？", "action": "no_change", "alias": null, "limit": null},
+    {"text": "我之前给厨房皂液机定的补液提醒是多少毫升来着？", "action": "show", "alias": "sink", "limit": null},
+    {"text": "家里常来人，客卫皂液机的余量提醒给我改成一百毫升吧。", "action": "set", "alias": "guest", "limit": 100},
+    {"text": "先别改厨房皂液机的提醒，我只是想知道能不能设成三十毫升。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "厨房皂液机还剩三百五十毫升的时候给我提个醒。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "我想晚点再加，厨房皂液机低于三十毫升时才通知我。", "action": "set", "alias": "sink", "limit": 29},
+    {"text": "客卫皂液机的洗手液快没了就帮我下单一瓶补充装。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "帮我查一下厨房皂液机现在给我设的补液提醒。", "action": "show", "alias": "sink", "limit": null},
+    {"text": "厨房皂液机还剩 45 毫升，我这就去加。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "客卫皂液机要是只剩 25 毫升或更少了，给我发个提醒吧。", "action": "set", "alias": "guest", "limit": 25},
+    {"text": "每天晚上八点提醒我检查一下厨房皂液机。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "客卫皂液机以后就别提醒我添洗手液了。", "action": "clear", "alias": "guest", "limit": null},
+    {"text": "给厨房皂液机也弄个提前补液的提醒吧。", "action": "no_change", "alias": null, "limit": null},
+    {"text": "洗手液还剩 65 毫升时，记得提醒我给厨房皂液机续上。", "action": "set", "alias": "sink", "limit": 65}
+  ]
+}
