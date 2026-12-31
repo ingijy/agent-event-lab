@@ -1,0 +1,2134 @@
+{
+  "model": "llama3.2:latest",
+  "sha256": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "quantization": "Q4_K_M",
+  "version": "0.24.0",
+  "slots": 1,
+  "context": 4096,
+  "python": "3.10.11",
+  "cloud": false,
+  "device": "local CUDA",
+  "runner_parallel": [
+    1
+  ],
+  "complete": true,
+  "truncated": false,
+  "warm": {
+    "text": "这是一个 chatbot 的状态信息，表明它的当前状态是空白（\"\"），并且在观察到一个问题“只回复一个好字”时。",
+    "first_ms": 2979,
+    "usage": [
+      68,
+      39
+    ],
+    "finish_reason": "stop"
+  },
+  "warm_us": 3176634,
+  "calls": 149,
+  "temperature": 0,
+  "max_tokens": 256,
+  "charges": [
+    {
+      "arm": "warm",
+      "number": 1,
+      "start": "chat"
+    },
+    {
+      "arm": "warm",
+      "number": 1,
+      "finish": "stop",
+      "usage": [
+        68,
+        39
+      ]
+    },
+    {
+      "arm": "quiet-focus",
+      "number": 2,
+      "start": "chat"
+    },
+    {
+      "arm": "quiet-focus",
+      "number": 2,
+      "finish": "stop",
+      "usage": [
+        97,
+        2
+      ]
+    },
+    {
+      "arm": "quiet-selective",
+      "number": 3,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-selective",
+      "number": 3,
+      "finish": "stop",
+      "usage": [
+        189,
+        9
+      ]
+    },
+    {
+      "arm": "quiet-selective",
+      "number": 4,
+      "start": "chat"
+    },
+    {
+      "arm": "quiet-selective",
+      "number": 4,
+      "finish": "stop",
+      "usage": [
+        97,
+        2
+      ]
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 5,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 5,
+      "finish": "stop",
+      "usage": [
+        189,
+        9
+      ]
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 6,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 6,
+      "finish": "stop",
+      "usage": [
+        188,
+        11
+      ]
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 7,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 7,
+      "finish": "stop",
+      "usage": [
+        184,
+        11
+      ]
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 8,
+      "start": "chat"
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 8,
+      "finish": "stop",
+      "usage": [
+        97,
+        2
+      ]
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 9,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 9,
+      "finish": "stop",
+      "usage": [
+        209,
+        27
+      ]
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 10,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-direct",
+      "number": 10,
+      "finish": "stop",
+      "usage": [
+        188,
+        11
+      ]
+    },
+    {
+      "arm": "quiet-simple",
+      "number": 11,
+      "start": "chat"
+    },
+    {
+      "arm": "quiet-simple",
+      "number": 11,
+      "finish": "stop",
+      "usage": [
+        97,
+        2
+      ]
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 12,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 12,
+      "finish": "stop",
+      "usage": [
+        189,
+        9
+      ]
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 13,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 13,
+      "finish": "stop",
+      "usage": [
+        188,
+        11
+      ]
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 14,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 14,
+      "finish": "stop",
+      "usage": [
+        184,
+        11
+      ]
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 15,
+      "start": "chat"
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 15,
+      "finish": "stop",
+      "usage": [
+        97,
+        2
+      ]
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 16,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 16,
+      "finish": "stop",
+      "usage": [
+        209,
+        27
+      ]
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 17,
+      "start": "event"
+    },
+    {
+      "arm": "quiet-batch",
+      "number": 17,
+      "finish": "stop",
+      "usage": [
+        188,
+        11
+      ]
+    },
+    {
+      "arm": "sound-focus",
+      "number": 18,
+      "start": "chat"
+    },
+    {
+      "arm": "sound-focus",
+      "number": 18,
+      "finish": "stop",
+      "usage": [
+        96,
+        2
+      ]
+    },
+    {
+      "arm": "sound-selective",
+      "number": 19,
+      "start": "event"
+    },
+    {
+      "arm": "sound-selective",
+      "number": 19,
+      "finish": "stop",
+      "usage": [
+        185,
+        9
+      ]
+    },
+    {
+      "arm": "sound-selective",
+      "number": 20,
+      "start": "chat"
+    },
+    {
+      "arm": "sound-selective",
+      "number": 20,
+      "finish": "stop",
+      "usage": [
+        96,
+        2
+      ]
+    },
+    {
+      "arm": "sound-selective",
+      "number": 21,
+      "start": "event"
+    },
+    {
+      "arm": "sound-selective",
+      "number": 21,
+      "finish": "stop",
+      "usage": [
+        189,
+        11
+      ]
+    },
+    {
+      "arm": "sound-selective",
+      "number": 22,
+      "start": "event"
+    },
+    {
+      "arm": "sound-selective",
+      "number": 22,
+      "finish": "stop",
+      "usage": [
+        191,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 23,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 23,
+      "finish": "stop",
+      "usage": [
+        185,
+        9
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 24,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 24,
+      "finish": "stop",
+      "usage": [
+        189,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 25,
+      "start": "chat"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 25,
+      "finish": "stop",
+      "usage": [
+        96,
+        2
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 26,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 26,
+      "finish": "stop",
+      "usage": [
+        189,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 27,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 27,
+      "finish": "stop",
+      "usage": [
+        183,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 28,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 28,
+      "finish": "stop",
+      "usage": [
+        182,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 29,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 29,
+      "finish": "stop",
+      "usage": [
+        183,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 30,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 30,
+      "finish": "stop",
+      "usage": [
+        181,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 31,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 31,
+      "finish": "stop",
+      "usage": [
+        182,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 32,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 32,
+      "finish": "stop",
+      "usage": [
+        189,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 33,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 33,
+      "finish": "stop",
+      "usage": [
+        214,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 34,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 34,
+      "finish": "stop",
+      "usage": [
+        189,
+        9
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 35,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 35,
+      "finish": "stop",
+      "usage": [
+        192,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 36,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 36,
+      "finish": "stop",
+      "usage": [
+        184,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 37,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 37,
+      "finish": "stop",
+      "usage": [
+        186,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 38,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 38,
+      "finish": "stop",
+      "usage": [
+        214,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 39,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 39,
+      "finish": "stop",
+      "usage": [
+        199,
+        9
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 40,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 40,
+      "finish": "stop",
+      "usage": [
+        186,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 41,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 41,
+      "finish": "stop",
+      "usage": [
+        188,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 42,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 42,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 43,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 43,
+      "finish": "stop",
+      "usage": [
+        193,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 44,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 44,
+      "finish": "stop",
+      "usage": [
+        186,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 45,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 45,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 46,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 46,
+      "finish": "stop",
+      "usage": [
+        187,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 47,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 47,
+      "finish": "stop",
+      "usage": [
+        188,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 48,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 48,
+      "finish": "stop",
+      "usage": [
+        216,
+        27
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 49,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 49,
+      "finish": "stop",
+      "usage": [
+        190,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 50,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 50,
+      "finish": "stop",
+      "usage": [
+        188,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 51,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 51,
+      "finish": "stop",
+      "usage": [
+        188,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 52,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 52,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 53,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 53,
+      "finish": "stop",
+      "usage": [
+        188,
+        9
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 54,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 54,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 55,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 55,
+      "finish": "stop",
+      "usage": [
+        186,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 56,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 56,
+      "finish": "stop",
+      "usage": [
+        188,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 57,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 57,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 58,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 58,
+      "finish": "stop",
+      "usage": [
+        191,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 59,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 59,
+      "finish": "stop",
+      "usage": [
+        191,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 60,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 60,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 61,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 61,
+      "finish": "stop",
+      "usage": [
+        191,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 62,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 62,
+      "finish": "stop",
+      "usage": [
+        189,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 63,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 63,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 64,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 64,
+      "finish": "stop",
+      "usage": [
+        190,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 65,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 65,
+      "finish": "stop",
+      "usage": [
+        190,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 66,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 66,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 67,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 67,
+      "finish": "stop",
+      "usage": [
+        186,
+        11
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 68,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 68,
+      "finish": "stop",
+      "usage": [
+        216,
+        27
+      ]
+    },
+    {
+      "arm": "sound-direct",
+      "number": 69,
+      "start": "event"
+    },
+    {
+      "arm": "sound-direct",
+      "number": 69,
+      "finish": "stop",
+      "usage": [
+        195,
+        11
+      ]
+    },
+    {
+      "arm": "sound-simple",
+      "number": 70,
+      "start": "chat"
+    },
+    {
+      "arm": "sound-simple",
+      "number": 70,
+      "finish": "stop",
+      "usage": [
+        96,
+        2
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 71,
+      "start": "chat"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 71,
+      "finish": "stop",
+      "usage": [
+        96,
+        2
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 72,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 72,
+      "finish": "stop",
+      "usage": [
+        473,
+        69
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 73,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 73,
+      "finish": "stop",
+      "usage": [
+        396,
+        31
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 74,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 74,
+      "finish": "stop",
+      "usage": [
+        401,
+        51
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 75,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 75,
+      "finish": "stop",
+      "usage": [
+        382,
+        25
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 76,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 76,
+      "finish": "stop",
+      "usage": [
+        352,
+        25
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 77,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 77,
+      "finish": "stop",
+      "usage": [
+        306,
+        19
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 78,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 78,
+      "finish": "stop",
+      "usage": [
+        304,
+        19
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 79,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 79,
+      "finish": "stop",
+      "usage": [
+        309,
+        19
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 80,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 80,
+      "finish": "stop",
+      "usage": [
+        358,
+        25
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 81,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 81,
+      "finish": "stop",
+      "usage": [
+        310,
+        19
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 82,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 82,
+      "finish": "stop",
+      "usage": [
+        332,
+        19
+      ]
+    },
+    {
+      "arm": "sound-batch",
+      "number": 83,
+      "start": "event"
+    },
+    {
+      "arm": "sound-batch",
+      "number": 83,
+      "finish": "stop",
+      "usage": [
+        195,
+        7
+      ]
+    },
+    {
+      "arm": "new-focus",
+      "number": 84,
+      "start": "chat"
+    },
+    {
+      "arm": "new-focus",
+      "number": 84,
+      "finish": "stop",
+      "usage": [
+        103,
+        2
+      ]
+    },
+    {
+      "arm": "new-selective",
+      "number": 85,
+      "start": "event"
+    },
+    {
+      "arm": "new-selective",
+      "number": 85,
+      "finish": "stop",
+      "usage": [
+        193,
+        9
+      ]
+    },
+    {
+      "arm": "new-selective",
+      "number": 86,
+      "start": "event"
+    },
+    {
+      "arm": "new-selective",
+      "number": 86,
+      "finish": "stop",
+      "usage": [
+        193,
+        11
+      ]
+    },
+    {
+      "arm": "new-selective",
+      "number": 87,
+      "start": "chat"
+    },
+    {
+      "arm": "new-selective",
+      "number": 87,
+      "finish": "stop",
+      "usage": [
+        103,
+        2
+      ]
+    },
+    {
+      "arm": "new-selective",
+      "number": 88,
+      "start": "event"
+    },
+    {
+      "arm": "new-selective",
+      "number": 88,
+      "finish": "stop",
+      "usage": [
+        189,
+        11
+      ]
+    },
+    {
+      "arm": "new-selective",
+      "number": 89,
+      "start": "event"
+    },
+    {
+      "arm": "new-selective",
+      "number": 89,
+      "finish": "stop",
+      "usage": [
+        200,
+        9
+      ]
+    },
+    {
+      "arm": "new-selective",
+      "number": 90,
+      "start": "event"
+    },
+    {
+      "arm": "new-selective",
+      "number": 90,
+      "finish": "stop",
+      "usage": [
+        198,
+        11
+      ]
+    },
+    {
+      "arm": "new-selective",
+      "number": 91,
+      "start": "event"
+    },
+    {
+      "arm": "new-selective",
+      "number": 91,
+      "finish": "stop",
+      "usage": [
+        202,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 92,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 92,
+      "finish": "stop",
+      "usage": [
+        193,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 93,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 93,
+      "finish": "stop",
+      "usage": [
+        193,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 94,
+      "start": "chat"
+    },
+    {
+      "arm": "new-direct",
+      "number": 94,
+      "finish": "stop",
+      "usage": [
+        103,
+        2
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 95,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 95,
+      "finish": "stop",
+      "usage": [
+        189,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 96,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 96,
+      "finish": "stop",
+      "usage": [
+        185,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 97,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 97,
+      "finish": "stop",
+      "usage": [
+        187,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 98,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 98,
+      "finish": "stop",
+      "usage": [
+        209,
+        27
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 99,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 99,
+      "finish": "stop",
+      "usage": [
+        193,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 100,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 100,
+      "finish": "stop",
+      "usage": [
+        193,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 101,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 101,
+      "finish": "stop",
+      "usage": [
+        191,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 102,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 102,
+      "finish": "stop",
+      "usage": [
+        185,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 103,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 103,
+      "finish": "stop",
+      "usage": [
+        187,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 104,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 104,
+      "finish": "stop",
+      "usage": [
+        192,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 105,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 105,
+      "finish": "stop",
+      "usage": [
+        186,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 106,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 106,
+      "finish": "stop",
+      "usage": [
+        189,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 107,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 107,
+      "finish": "stop",
+      "usage": [
+        197,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 108,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 108,
+      "finish": "stop",
+      "usage": [
+        198,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 109,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 109,
+      "finish": "stop",
+      "usage": [
+        192,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 110,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 110,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 111,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 111,
+      "finish": "stop",
+      "usage": [
+        197,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 112,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 112,
+      "finish": "stop",
+      "usage": [
+        198,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 113,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 113,
+      "finish": "stop",
+      "usage": [
+        216,
+        7
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 114,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 114,
+      "finish": "stop",
+      "usage": [
+        197,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 115,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 115,
+      "finish": "stop",
+      "usage": [
+        195,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 116,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 116,
+      "finish": "stop",
+      "usage": [
+        193,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 117,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 117,
+      "finish": "stop",
+      "usage": [
+        198,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 118,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 118,
+      "finish": "stop",
+      "usage": [
+        193,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 119,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 119,
+      "finish": "stop",
+      "usage": [
+        194,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 120,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 120,
+      "finish": "stop",
+      "usage": [
+        218,
+        7
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 121,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 121,
+      "finish": "stop",
+      "usage": [
+        192,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 122,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 122,
+      "finish": "stop",
+      "usage": [
+        194,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 123,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 123,
+      "finish": "stop",
+      "usage": [
+        193,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 124,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 124,
+      "finish": "stop",
+      "usage": [
+        193,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 125,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 125,
+      "finish": "stop",
+      "usage": [
+        200,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 126,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 126,
+      "finish": "stop",
+      "usage": [
+        200,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 127,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 127,
+      "finish": "stop",
+      "usage": [
+        197,
+        9
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 128,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 128,
+      "finish": "stop",
+      "usage": [
+        192,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 129,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 129,
+      "finish": "stop",
+      "usage": [
+        198,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 130,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 130,
+      "finish": "stop",
+      "usage": [
+        193,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 131,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 131,
+      "finish": "stop",
+      "usage": [
+        217,
+        27
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 132,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 132,
+      "finish": "stop",
+      "usage": [
+        198,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 133,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 133,
+      "finish": "stop",
+      "usage": [
+        194,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 134,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 134,
+      "finish": "stop",
+      "usage": [
+        193,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 135,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 135,
+      "finish": "stop",
+      "usage": [
+        202,
+        11
+      ]
+    },
+    {
+      "arm": "new-direct",
+      "number": 136,
+      "start": "event"
+    },
+    {
+      "arm": "new-direct",
+      "number": 136,
+      "finish": "stop",
+      "usage": [
+        196,
+        9
+      ]
+    },
+    {
+      "arm": "new-simple",
+      "number": 137,
+      "start": "chat"
+    },
+    {
+      "arm": "new-simple",
+      "number": 137,
+      "finish": "stop",
+      "usage": [
+        103,
+        2
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 138,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 138,
+      "finish": "stop",
+      "usage": [
+        724,
+        93
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 139,
+      "start": "chat"
+    },
+    {
+      "arm": "new-batch",
+      "number": 139,
+      "finish": "stop",
+      "usage": [
+        103,
+        2
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 140,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 140,
+      "finish": "stop",
+      "usage": [
+        645,
+        75
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 141,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 141,
+      "finish": "stop",
+      "usage": [
+        354,
+        25
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 142,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 142,
+      "finish": "stop",
+      "usage": [
+        244,
+        13
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 143,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 143,
+      "finish": "stop",
+      "usage": [
+        267,
+        13
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 144,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 144,
+      "finish": "stop",
+      "usage": [
+        244,
+        13
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 145,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 145,
+      "finish": "stop",
+      "usage": [
+        410,
+        51
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 146,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 146,
+      "finish": "stop",
+      "usage": [
+        248,
+        13
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 147,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 147,
+      "finish": "stop",
+      "usage": [
+        323,
+        19
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 148,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 148,
+      "finish": "stop",
+      "usage": [
+        252,
+        13
+      ]
+    },
+    {
+      "arm": "new-batch",
+      "number": 149,
+      "start": "event"
+    },
+    {
+      "arm": "new-batch",
+      "number": 149,
+      "finish": "stop",
+      "usage": [
+        196,
+        7
+      ]
+    }
+  ],
+  "raw": {
+    "quiet-focus.json": "c7d84869123309e54a1258f8b4ecf9c95fa3694279bd06aac49d027115be10d4",
+    "quiet-selective.json": "7fb38e4750e03e215fae0363e436554c76b089fedc05713581aef81839c72742",
+    "quiet-direct.json": "a10d13d6051f0e0acfd28900c8a1c07d5470ec5f4481477d086ddb3fd8b32eb9",
+    "quiet-simple.json": "9e7e59d7d1ba846356c8c2c859b7c482352bd87f41ff6df76f4c22c34ce4cdb9",
+    "quiet-batch.json": "a8e8f57d4579db1d5c63d4fe5e9a22fd955ee5530374f09b0b58fb0cf46208ab",
+    "sound-focus.json": "d091a502f0c63dc24ffcd96d27d9567c79bcbf0bd6c3d0b2c1cf1f68844e331e",
+    "sound-selective.json": "c2b3f3cf1e817c697fc4a0c78a0df843221ccd15e9323ada3fa629285538b472",
+    "sound-direct.json": "42b4889803d6d5b956072e3e241521a231f1e4001aedac9c88c30e43724db115",
+    "sound-simple.json": "90dce0ff56d350723c6786de24cc5426f59ae0b4e85f178edbd0cc0f99c2de82",
+    "sound-batch.json": "9aa344a43e967a8f9ec20ce82ce6f8f99c0f8979b2fa2de9503b2d046b3f04e2",
+    "new-focus.json": "3ea3843fb0b7b387c704963a7032df6d6b8829a32092303819bdce0d2479b55d",
+    "new-selective.json": "9501583486c05c485c89eabf479a9acc4d8328ad46c843eb73cf97db877674e4",
+    "new-direct.json": "9465d8a89ef82e4bfd98c7433e1e0355e36a4894ebccd333ecde1c294d707451",
+    "new-simple.json": "1f73459a184c2b525a602b7dc10f029f892f2efaf8640aa0a9af3f3400a6871a",
+    "new-batch.json": "a0d803a5e417e5250a254e61cd72a0eaeffa59bc0b8d4f64db6e35306c552efe"
+  }
+}

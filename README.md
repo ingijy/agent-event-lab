@@ -2,6 +2,28 @@
 
 开会时只暂停来信，名册导出失败和设备异常仍然要送到。会议结束后恢复来信，已经转给别人的事要及时更正。本项目把这些变化、提醒和用户对话放进同一条有序的事件流。开发者可以替换输入适配器和模型服务。
 
+## 先试三源同场
+
+**[下载带终端和复算的 dev40 联合试用](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev40-live.zip)** · [复现报告](assistant/joint40/README.md) · [换来源和模型](assistant/joint40/B2/README.md) · [看本地操作](assistant/joint40/D2/README.md)
+
+保留解压后的 `dev40` 和 `joint40` 两个同级目录，在它们的上一级打开 PowerShell。Windows 上使用带 venv 和 pip 的 Python 3.10 或 3.12。
+
+```powershell
+python -I -B -X utf8 joint40/start.py
+```
+
+开会前接收导览器、核对路线图，随后自己说“请暂停来信提醒”。即使来信安静下来，名册缺页和两次信标低值仍要送到。第二次低值时说“请恢复来信提醒”。[有操作](assistant/joint40/D2/changed.json)和[不操作](assistant/joint40/D2/unchanged.json)的终端记录相差两封来信。信标由模拟音频解码，本机退出码来自实际执行的合成任务，办公消息均为虚构。
+
+```powershell
+python -I -B -X utf8 joint40/start.py --report
+```
+
+这一条不需要模型。两档并发各有 95 件外部到达。8B 主方案每档按时送达 16/16 件，前台 7/7 操作及时成功，来信误扰各 1/17。共用预热另列，每档业务用量 272 对逐条 18551 Token。3B 的一档算错了椅子总数。默认方案在这批信号中没有后台模型占席，模型参与来信判断的试验方案会漏发。不能据此宣称所有目标同时达成。
+
+## 原始整包和其他演示
+
+联合试用中的 `dev40` 是原包逐字节相同的目录。以下操作在其中进行，也可直接取原包。
+
 **[下载 dev40 完整试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev40.zip)** · [两分钟上手](assistant/dev40/README.md) · [值班录屏](assistant/dev40/值班试用与回放.mp4) · [标准回放](assistant/dev40/measurements/portable/README.md) · [分场成本与失败](assistant/dev40/measurements/README.md)
 
 ## 在新目录试一次

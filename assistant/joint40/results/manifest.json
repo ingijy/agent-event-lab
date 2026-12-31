@@ -1,0 +1,21 @@
+{
+  "wheel": "e3dc43b80d4bb4d851a4165ab50c30e923989e72b4b1181c212d0a2ea0fa5014",
+  "archive": "63a11de07cf974f3c0572ff0f6ae7a1e4b985fa6f922c6bb381f5cc37a53b9ad",
+  "script": "4c3828c677d01b044f62b387111e80d51caa31ee2fae2d4f338a37237cede59b",
+  "audit": "9b5f40446387a28331c763a99272d4e33f5e14564917cce8478e18afcd1908a3",
+  "score": "6cf6843620ea5b4f9000d4c9e8f4a95b25211320b444e789be2b4cfc9f6768c8",
+  "cases": {
+    "low.json": "bf19c0f1518dca3bfa0c4944be73a7045fd109a966445b3c6e1b87277a88bb1d",
+    "low.target.json": "26f41796939e9292856f2c163df1fc3267a247aac2e64aad672d1ad3f46e3ad3",
+    "C/scene.json": "3c223a18f53155a28c034e3ee5bac4efae30c88b270112071ec89b4613fcf9b8",
+    "C/truth.json": "9bd1a7b17c195d34580d79fd9e82a8405df707ef69626530f449f2b0949025f3",
+    "D/first/beacon.wav": "bb3c32da30e169433c876b1cde3870fa1a2ac8db6e04f5e47406baea50d3578e",
+    "D/first/exit.json": "04d408dae90e7e1a0fc7e818eafb509b0ff7f75f7780ae514b816b30b655be5f",
+    "D/first/scene.json": "0715c1ab7c4fbebc5682dcdfa40f2280b7943ddf3d848f11ab2fcf96adbba0ed",
+    "D/first/target.json": "22163eb36b96e6d0d7833df21979ba749aedf709e93a45b71e9aa3f59c38abab"
+  },
+  "slots": {
+    "1": "a66500dd3d9eb9fda210e501763db523426cd3c27724d5eaeeced9f0d309dc8f",
+    "2": "84f287b433d986ed9d26f4aede5bef726d4773465d40d9bf1de1388d4b710adf"
+  }
+}
