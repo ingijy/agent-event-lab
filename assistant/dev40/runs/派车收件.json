@@ -1,0 +1,96 @@
+[
+  {
+    "admitted": 1,
+    "at": 1,
+    "kind": "control",
+    "label": "偏好",
+    "text": "规则已生效 · 暂停所有提醒"
+  },
+  {
+    "admitted": 3,
+    "at": 5,
+    "kind": "chat",
+    "label": "提问",
+    "text": "对话 · 只查一次来信 派车单"
+  },
+  {
+    "admitted": 3,
+    "at": 6,
+    "kind": "answer",
+    "label": "答复",
+    "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“只查一次来信 同时包含「词一」「词二」”。"
+  },
+  {
+    "admitted": 5,
+    "at": 6,
+    "kind": "chat",
+    "label": "提问",
+    "text": "对话 · 只查一次来信 派车单"
+  },
+  {
+    "admitted": 5,
+    "at": 6,
+    "kind": "answer",
+    "label": "答复",
+    "mail_status": "current",
+    "previous": null,
+    "reference": "R2",
+    "text": "只查一次，提醒设置未变。当前来信 R2 原文「派车单，改到 7 号口取纸箱。」"
+  },
+  {
+    "admitted": 6,
+    "at": 8,
+    "kind": "chat",
+    "label": "提问",
+    "text": "对话 · 查来信 派车单"
+  },
+  {
+    "admitted": 6,
+    "at": 8,
+    "kind": "answer",
+    "label": "答复",
+    "text": "来信仍暂停，未读取正文。可用“只查一次来信 关键词”。"
+  },
+  {
+    "admitted": 7,
+    "at": 10,
+    "kind": "chat",
+    "label": "提问",
+    "text": "对话 · 现在的提醒设置是什么？"
+  },
+  {
+    "admitted": 7,
+    "at": 12,
+    "kind": "answer",
+    "label": "答复",
+    "text": "已暂停所有提醒。"
+  },
+  {
+    "admitted": 8,
+    "at": 12,
+    "kind": "chat",
+    "label": "提问",
+    "text": "对话 · 只查一次来信 派车单"
+  },
+  {
+    "admitted": 8,
+    "at": 12,
+    "kind": "answer",
+    "label": "答复",
+    "text": "未读取正文。无法核实唯一且可读的当前来信，请到原信箱核对。可再指定正文里的两个词，输入“只查一次来信 同时包含「词一」「词二」”。"
+  },
+  {
+    "admitted": 9,
+    "at": 12,
+    "kind": "control",
+    "label": "偏好",
+    "text": "规则已生效 · 恢复全部提醒"
+  },
+  {
+    "admitted": 10,
+    "at": 13,
+    "kind": "push",
+    "label": "提醒",
+    "text": "@我 请参加仓库盘点。"
+  }
+]

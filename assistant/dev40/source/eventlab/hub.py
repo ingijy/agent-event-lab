@@ -1,0 +1,423 @@
+"""Project current facts onto one person's live Session without per-source routers."""
+from collections import defaultdict
+from concurrent.futures import Future
+from dataclasses import dataclass, replace
+from threading import RLock, get_ident
+from types import MappingProxyType
+
+from .assignments import Assignment, AssignmentInbox
+from .facts import Feed, Watch, _ms
+from .mailboxes import _DeviceAlert, _name, _WatchAlert
+
+
+@dataclass(frozen=True)
+class Result:
+    """Intake evidence, not a receipt. An unresolved input needs host attention."""
+    source: str
+    key: str
+    status: str
+    issue: str = ""
+
+
+@dataclass(frozen=True)
+class _Decision:
+    # A new revision of an action or prerequisite supersedes prior evidence.
+    # Within a watched level episode only the predicate, not a sample, is shown.
+    basis: tuple
+    state: str
+    text: str
+    read: bool
+    push: bool
+    invalidate: bool
+    urgent: bool
+    issue: str = ""
+    copy_only: bool = False
+
+
+class _Unavailable(ValueError):
+    pass
+
+
+class _Reschedule(Exception):
+    pass
+
+
+class Port:
+    """Bind each producer to just one source. Both entries pull the same truth."""
+    def __init__(self, hub, name):
+        self._hub, self._name = hub, name
+
+    def notify(self, key, *, timeout=1.0):
+        return self.refresh([key], timeout=timeout)
+
+    def refresh(self, keys, *, timeout=1.0):
+        if isinstance(keys, (str, bytes)):
+            raise ValueError("请给出件号序列")
+        ids = {}
+        for key in keys:
+            ids[self._name, _name(key)] = None
+            if len(ids)>self._hub.limit:
+                raise OverflowError("单批记录超过本次会话上限")
+        return self._hub._refresh(tuple(ids), timeout)
+
+
+class EventHub(AssignmentInbox):
+    """A finite, single-principal inbox, directly usable by Session and MeterSession.
+
+    Register feeds at construction. Hosts update trusted snapshots first, then
+    call port.notify or port.refresh. Pass only a bound Port to each producer.
+    There is no background service. Closing ends future deadline processing.
+    Only watches named by the host in device_watches participate in the
+    device-only scope. Numeric data and display captions cannot opt in.
+    Captions are public names. Comparisons and bounds are private by default.
+    Only the host may publish a fixed rule to this principal for the lifetime
+    of the hub, including in push-only notifications, via public_rules.
+    """
+    def __init__(self, person, feeds, *, lead_ms=0, watches=None, device_watches=(),
+                 public_rules=(), **options):
+        self.feeds = MappingProxyType({_name(k):v for k,v in feeds.items()})
+        self.watches = MappingProxyType(dict(watches or {}))
+        if not all(type(v) is Feed for v in self.feeds.values()):
+            raise ValueError("每个来源须有事实映射和独立授权")
+        if not self.watches.keys() <= self.feeds.keys() or any(type(w) is not Watch for w in self.watches.values()):
+            raise ValueError("数值关注只适用于已绑定来源")
+        if (type(public_rules) not in (set, frozenset, tuple, list)
+                or any(type(k) is not str for k in public_rules)):
+            raise TypeError("请逐项指定允许在本窗口公开条件的监测来源")
+        self._public_rules = frozenset(public_rules)
+        if not self._public_rules.issubset(self.watches):
+            raise ValueError("只可公开已绑定的监测条件")
+        if isinstance(device_watches, (str, bytes)):
+            raise TypeError("请提供已绑定设备的代号集合")
+        self.device_watches = frozenset(device_watches)
+        if not self.device_watches.issubset(self.watches):
+            raise ValueError("设备提醒须来自已登记的数值关注")
+        self.lead_ms = _ms(lead_ms)
+        self._state_lock, self._writer = RLock(), RLock()
+        self._ticking = None
+        self._head, self._committed, self._decisions, self._scheduled = {}, {}, {}, {}
+        self._conflict, self._unavailable = set(), {}
+        self._dependent = defaultdict(set)
+        self._serial = 0
+        self._sleeping = None
+        parents = {name: self._resolver(name) for name in self.feeds}
+        super().__init__(person, parents, **options)
+        for name in self.feeds:
+            if name not in self.watches:
+                self.tasks(name)._read_current = self._resolver(name, for_read=True)
+
+    @property
+    def public_rules(self):
+        return self._public_rules
+
+    def _urgent_type(self, account):
+        if account in self.device_watches:
+            return _DeviceAlert
+        return _WatchAlert if account in self.watches else super()._urgent_type(account)
+
+    def port(self, name):
+        if _name(name) not in self.feeds:
+            raise ValueError("未知来源")
+        return Port(self, name)
+
+    def issues(self):
+        """For a trusted host. No source body, identity or exception text."""
+        with self._state_lock:
+            issues = [Result(*ref, "unresolved", why) for ref,why in self._unavailable.items()]
+            issues.extend(Result(*ref, "unresolved", view.issue)
+                          for ref,(view,_) in self._decisions.items()
+                          if view.issue and ref not in self._unavailable)
+            return tuple(issues)
+
+    def _raw(self, ref):
+        try:
+            value = self.feeds[ref[0]].read(ref[1])
+        except Exception:
+            raise _Unavailable("missing_or_invalid") from None
+        old = self._head.get(ref)
+        if old is not None:
+            if value.version < old.version:
+                raise _Unavailable("rollback")
+            if value.version == old.version and (value != old or ref in self._conflict):
+                self._conflict.add(ref)
+                raise _Unavailable("conflict")
+        if old is None or value.version > old.version:
+            if old is None and len(self._head) >= self.limit:
+                raise _Unavailable("capacity")
+            self._head[ref] = value
+            self._conflict.discard(ref)
+        return value
+
+    def _live(self, ref):
+        accepted = self._committed.get(ref)
+        if accepted is None or self._raw(ref) != accepted:
+            raise _Unavailable("unconfirmed")
+        return accepted
+
+    def _permit(self, ref, row, purpose):
+        try:
+            return self.feeds[ref[0]].permit(self.person, ref[1], row.version, purpose) is True
+        except Exception:
+            raise _Unavailable("unverified_access") from None
+
+    def _decide(self, ref, now):
+        row = self._live(ref)
+        watch = self.watches.get(ref[0])
+        if row.participants is None and watch is None and row.state == "open":
+            # A column map containing just version and state is evidence for
+            # other records. It makes no personal claim by itself.
+            fields = self.feeds[ref[0]].columns
+            evidence_only = "state" in fields and fields.keys() <= {"version", "state"}
+            too_early = now < row.start
+            current = not too_early and (row.until is None or now < row.until)
+            uncertain = current and not evidence_only
+            readable = uncertain and self._permit(ref,row,"read")
+            view = _Decision((row.version,), "unresolved" if uncertain else "cancelled",
+                             "", readable, False, self._permit(ref,row,"invalidate"), False,
+                             "unknown_audience" if uncertain else "")
+            return view, row.start if too_early else row.until if current else None
+        mine = row.participants is None or self.person in row.participants
+        complete = row.finished or self.person in row.completed_by
+        copied = not mine and watch is None and self.person in row.copies
+        active = (mine or copied) and row.state == "open" and not complete
+        next_times = []
+        if active and row.until is not None:
+            active = now < row.until
+            if active:next_times.append(row.until)
+        waiting = active and now < row.start
+        if waiting:next_times.append(row.start)
+        deps, blocked = [], ""
+        if active and not waiting:
+            for parent in sorted(row.requires):
+                if parent == ref:
+                    raise _Unavailable("self_reference")
+                try:
+                    before = self._live(parent)
+                    if not self._permit(parent, before, "status"):
+                        raise _Unavailable("prerequisite_unverified")
+                except _Unavailable as error:
+                    # Losing a prerequisite is not proof of cancellation. Retire
+                    # only a prior projection. A new subject remains host-only.
+                    previous = self._decisions.get(ref)
+                    if not previous or previous[0].state not in ("active", "unverified"):
+                        raise
+                    # The child still has to approve a body-free invalidation.
+                    # Do not include any parent revision or hidden status here.
+                    return _Decision((row.version,), "unverified", "", False, False,
+                                     self._permit(ref, row, "invalidate"), False,
+                                     str(error)), row.until
+                deps.append((parent,before.version))
+                # A terminal decision with a validity interval is usable only
+                # inside it. Wake the child even when the parent is already done.
+                if before.state == "cancelled":
+                    blocked = "prerequisite_cancelled"
+                elif before.until is not None:
+                    if now >= before.until:
+                        blocked = "prerequisite_expired"
+                    else:
+                        next_times.append(before.until)
+                if not before.finished or now < before.start:
+                    waiting = True
+                    if now < before.start:next_times.append(before.start)
+        if blocked:
+            # The prerequisite is definitively invalid. Retire a prior action
+            # without publishing either body. This is not a completed child.
+            return _Decision((row.version,tuple(deps)), "cancelled", "", False, False,
+                             self._permit(ref,row,"invalidate"), False, blocked), row.until
+        urgent = False
+        text = row.text
+        if active and not waiting:
+            if watch is not None:
+                if row.value is None:
+                    raise _Unavailable("missing_measurement")
+                active = watch.active(row.value)
+                urgent = active
+                text = (watch.describe() if ref[0] in self.public_rules
+                        else f"{watch.caption}已达到告警条件")
+            elif not text.strip():
+                raise _Unavailable("missing_content")
+            elif not copied and row.due is not None:
+                alert = row.due - self.lead_ms
+                urgent = now >= alert
+                if not urgent:next_times.append(alert)
+        # A future or blocked copy is not the owner's waiting work. A
+        # deadline never promotes its audience to an assignee.
+        # Scheduled observations keep their timer, not a personal waiting count.
+        if (copied or watch is not None) and waiting:
+            active = False
+        readable = active and now >= row.start and self._permit(ref,row,"read")
+        push = active and not copied and not waiting and self._permit(ref,row,"push")
+        invalidate = self._permit(ref,row,"invalidate")
+        if not active:
+            status = "done" if complete else "cancelled"
+        else:
+            status = "waiting" if waiting else "active"
+        basis = (None if watch else row.version, tuple(deps))
+        result = _Decision(basis, status, text if status=="active" and (readable or push) else "",
+                           readable, push, invalidate, urgent, copy_only=copied and readable)
+        return result, min(next_times, default=None)
+
+    def _resolver(self, name, *, for_read=False):
+        def current(key):
+            ref = name,key
+            with self._state_lock:
+                stored = self._decisions.get(ref)
+                if stored is None or ref in self._unavailable:
+                    return None
+                try:
+                    live,_ = self._decide(ref, self.clock())
+                except _Unavailable:
+                    return None
+                expected, item = stored
+                if live == expected:
+                    return item
+                # Only a voluntary read may ignore differences in other grants.
+                # Compare the full decision and keep the admitted revision intact.
+                if for_read and live.read and expected.read and live.state == "active":
+                    if live == replace(expected, push=live.push, invalidate=live.invalidate):
+                        return item
+                return None
+        return current
+
+    def _accept(self, ref):
+        row = self._raw(ref)
+        old = self._committed.get(ref)
+        if old is not None:
+            for parent in old.requires - row.requires:
+                self._dependent[parent].discard(ref)
+                if not self._dependent[parent]:del self._dependent[parent]
+        self._committed[ref] = row
+        for parent in row.requires:
+            self._dependent[parent].add(ref)
+
+    def _project(self, ref):
+        view, due = self._decide(ref, self.clock())
+        self._scheduled.pop(ref,None)
+        if due is not None:
+            self._scheduled[ref] = due
+        old = self._decisions.get(ref)
+        if old is None or view != old[0] or ref in self._unavailable:
+            self._serial += 1
+            # No unreadable body is materialized in the public inbox.
+            direct = view.state == "active" and (view.read or view.push)
+            state = "cancelled" if view.state == "active" and not direct else view.state
+            mine = (direct and not view.copy_only) or state in ("waiting", "unresolved")
+            item = Assignment(self._serial, self.person if mine else None, state, view.text,
+                              read=view.read, push=view.push, invalidate=view.invalidate,
+                              urgent=view.urgent, copies=(self.person,) if view.copy_only else ())
+            self._decisions[ref] = view, item
+        self._unavailable.pop(ref,None)
+
+    def _refresh(self, refs, timeout, *, tick=False):
+        # Serialize producers, not the consumer. No state lock crosses an
+        # admission that can block on a full queue.
+        with self._writer:
+            with self._state_lock:
+                affected = dict.fromkeys(refs)
+                rejected = {}
+                for ref in refs:
+                    if not tick:
+                        try:
+                            self._accept(ref)
+                        except _Unavailable as problem:
+                            rejected[ref]=str(problem)
+                        affected.update(dict.fromkeys(sorted(self._dependent.get(ref,()))))
+                for ref in affected:
+                    if ref not in rejected:
+                        try:
+                            self._project(ref)
+                        except _Unavailable as problem:
+                            rejected[ref]=str(problem)
+                    if ref in rejected:
+                        self._scheduled.pop(ref,None)
+                        if ref in self._head or len(self._unavailable)<self.limit:
+                            self._unavailable[ref]=rejected[ref]
+                # A source can shorten a validity window without changing
+                # the displayed incident or posting any event. Wake a waiter
+                # that has already selected a later deadline, including in
+                # the gap before it begins waiting on the admission queue.
+                if self._sleeping is not None:
+                    until, signal = self._sleeping
+                    if any(ref in self._scheduled and (until is None or self._scheduled[ref] < until)
+                           for ref in affected):
+                        self._sleeping = None
+                        signal.set_result(None)
+            results = []
+            for ref in affected:
+                if ref in rejected:
+                    results.append(Result(*ref,"unresolved",rejected[ref]))
+                    continue
+                try:
+                    sync = self.tasks(ref[0]).notify(ref[1], timeout=timeout)
+                    issue = self._decisions[ref][0].issue
+                    if issue:
+                        results.append(Result(*ref,"unresolved",issue))
+                    else:
+                        results.append(Result(*ref,sync.result))
+                except ValueError:
+                    # Authority or clock changed between projection and admission.
+                    # Never post stale text. Preserve a reason for the caller.
+                    with self._state_lock:
+                        self._unavailable[ref]="changed_before_admission"
+                    results.append(Result(*ref,"unresolved","changed_before_admission"))
+            return tuple(results)
+
+    def deadline(self):
+        with self._state_lock:
+            return min(self._scheduled.values(), default=None)
+
+    def advance(self, *, timeout=1.0):
+        """For hosts that already drive a clock. No polling is necessary."""
+        now = self.clock()
+        with self._state_lock:
+            refs = tuple(k for k,at in self._scheduled.items() if at<=now)
+        return self._refresh(refs, timeout, tick=True) if refs else ()
+
+    def _admit(self, offer, timeout, **options):
+        if self._ticking != get_ident():
+            return super()._admit(offer, timeout, **options)
+        # This is the consumer. Capacity may have changed after checking the
+        # source. Do not wait for ourselves or report a rejected external input.
+        with self._lock:
+            if self._closed or len(self._items) >= self.capacity - self.reserve:
+                raise _Reschedule()
+            return super()._admit(offer, 0, **options)
+
+    def pause(self, active, deadline):
+        # Wake at the next business boundary without an extra thread. Process
+        # one due item, then give the consumer a chance to drain new input.
+        with self._lock:
+            closed = self._closed
+        if closed:
+            return super().pause(active, deadline)
+        with self._state_lock:
+            when = self.deadline()
+            if when is None or when > self.clock():
+                if when is not None:
+                    deadline = when if deadline is None else min(deadline, when)
+                sleeper = self._sleeping = (deadline, Future())
+            else:
+                sleeper = None
+        if sleeper is not None:
+            try:
+                return super().pause(active, deadline, schedule_changed=sleeper[1])
+            finally:
+                with self._state_lock:
+                    if self._sleeping is sleeper:
+                        self._sleeping = None
+        if not self._writer.acquire(blocking=False):
+            return
+        try:
+            with self._state_lock:
+                ref = next((k for k,at in self._scheduled.items() if at<=self.clock()), None)
+            if ref is None:
+                return
+            self._ticking = get_ident()
+            try:
+                self._refresh((ref,), 0, tick=True)
+            except _Reschedule:
+                with self._state_lock:
+                    self._scheduled[ref] = when
+        finally:
+            self._ticking = None
+            self._writer.release()

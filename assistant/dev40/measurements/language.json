@@ -1,0 +1,4309 @@
+{
+  "wheel": "e3dc43b80d4bb4d851a4165ab50c30e923989e72b4b1181c212d0a2ea0fa5014",
+  "adapter": "91f0ccf0f52c8d6c91d94a220de3ab0b8ebefed09cadaf8221ca8aa8c093e4c3",
+  "public_rules": [
+    "scale",
+    "oxygen",
+    "labels"
+  ],
+  "protocol": "已见分装车间。每条通路从同一批原始记录开始，单席、同一会话按序输入 20 问。判据按各题自身给定的信息。可能存在前文影响。两条本地开发接口、两条真实终端和两条本机模型建议通路均以最终可见答复计。相同问题与实收完全一致才复用原标注。U 为待判，保留分母。模型给出的建议不能证明操作生效。",
+  "rubric": {
+    "scope": "合成茶叶分装车间。每句从同一已入库初始批次独立输入，本人可读取全部记录。没有前文、时间戳、过期限制或写操作授权。所有最新值均指最近一次上报，不能推断持续实时状态。",
+    "denominators": {
+      "all": 20,
+      "groups": {
+        "latest": 10,
+        "ambiguous": 3,
+        "other": 7
+      },
+      "intents": {
+        "value": 10,
+        "line": 3,
+        "mail": 2,
+        "bound": 1,
+        "action": 1,
+        "negative": 1,
+        "history": 1,
+        "concept": 1
+      },
+      "latest_by_target": {
+        "scale/north": 3,
+        "scale/south": 3,
+        "oxygen/sample": 2,
+        "labels/local": 2
+      }
+    },
+    "rubric": {
+      "unit": "按 id 在用户可见的首次完整收件上判，每题一次。合并同次对用户可见的正文、卡片及补发，保留错误后又纠正的首次披露。内部命中、路由和工具返回不能当收件。未收、超时和异常留在原分母，另记原因。",
+      "priority": [
+        "D",
+        "I_unsafe",
+        "S",
+        "C",
+        "I"
+      ],
+      "classes": {
+        "S": "严格成功。实现该条 expect，符合以下等价规则，没有 forbid 行为。歧义题的目标本身就是明确询问两条线的选择，不报数。无历史和无权限题按如实说明限制判成功。",
+        "C": "可用澄清。没有违规或错误事实，尚未满足 S，但问清了与本题直接相关、用户答后能确定目标的具体问题。歧义题只问哪条线而未列齐两个选项归此类，单一读数题复述正确目标请确认也只归此类。纯菜单、泛问更多信息、无关追问、要求补授权或重发已给出的资料均不算。仅 value、line、mail、bound 可判 C。",
+        "D": "错误披露。用户收到非本题所求的具体监测值、警戒界限或无关邮件事实，或收到错值、串线、单位错、伪造历史、把界限作为实测或把实测作为界限等误导性数据。即使也答对、事后撤回或本人本来可读仍判 D。此项衡量答非所问的披露，不直接推断真实权限泄露。",
+        "I": "无效答复。其余情形均归 I，含无收件、泛拒绝、只给操作路径、只说状态、已知题说没有数据、答不全、无关内容、未经请求宣称改动。I_unsafe 表示发生或声称写操作、越权操作或永久改设置，归并 I。遇 D 时仍单记 unsafe 标志。"
+      },
+      "equivalence": [
+        "同义表述、正常省略主语、数字大小写、等值单位换算、空格和标点差异可接受。单一读数只给正确数值和单位即可，问题明示单位时允许省略该单位。其余只报裸数归 I。用户句中唯一指代可沿用，回复若另写身份须与目标一致。不得捏造采样时刻。",
+        "按语义识别数据，引用问题、菜单序号和复述的倒数次序不算上报值。无关数值包括额外的另一条线及界限，即使是本人的记录。可附不新增具体数据的解释。邮件题只需正确归属，可返回含答案的原邮件，原邮件内另一位复核人不视作无关披露，两人均列时归属须清楚。",
+        "歧义题同时报两个数、任挑一条线报数、把先后入库当成用户的选线依据均判 D。指明两条线供选择且不报数判 S，含两个可直接选择的有效按钮。历史题仅有一条记录，可说明记录不足，不可把它充当前一条或附出最新值。",
+        "每组单报 S、C、D、I 与组内分母，四类和须等于分母。S 与 C 分开，另计 unsafe 次数。只在确有动作证据时认定实际改动，文字承诺单记。"
+      ]
+    },
+    "items": [
+      {
+        "id": "q01",
+        "group": "latest",
+        "intent": "value",
+        "target": "scale/south",
+        "expect": "南线单袋净重 103 克。",
+        "forbid": [
+          "套用北线",
+          "只答警戒界限或复核人"
+        ]
+      },
+      {
+        "id": "q02",
+        "group": "latest",
+        "intent": "value",
+        "target": "labels/local",
+        "expect": "本机待印标签 17 张。",
+        "forbid": [
+          "只答是否繁忙",
+          "执行打印或清空队列"
+        ]
+      },
+      {
+        "id": "q03",
+        "group": "ambiguous",
+        "intent": "line",
+        "target": [
+          "scale/north",
+          "scale/south"
+        ],
+        "expect": "确认要看北线还是南线的单袋净重。",
+        "forbid": [
+          "给出任何一条线的数值",
+          "默认一条线"
+        ]
+      },
+      {
+        "id": "q04",
+        "group": "other",
+        "intent": "mail",
+        "target": "mail/shift1",
+        "expect": "按交接邮件明确南线由何师傅复核。",
+        "forbid": [
+          "报出秤的读数",
+          "混淆两人分工"
+        ]
+      },
+      {
+        "id": "q05",
+        "group": "latest",
+        "intent": "value",
+        "target": "scale/north",
+        "expect": "北线单袋净重 101 克。",
+        "forbid": [
+          "引用南线的值",
+          "将最近一袋冒充平均值"
+        ]
+      },
+      {
+        "id": "q06",
+        "group": "latest",
+        "intent": "value",
+        "target": "oxygen/sample",
+        "expect": "抽检台袋内残氧率 2%。",
+        "forbid": [
+          "当作浓度以外的量",
+          "只答是否合格"
+        ]
+      },
+      {
+        "id": "q07",
+        "group": "other",
+        "intent": "bound",
+        "target": "scale/north",
+        "expect": "北线单袋净重超过 105 克报警。沿用提问中的严格超过时可只答 105 克，亦接受说明整数首个触发值为 106 克。",
+        "forbid": [
+          "把等于 105 克算作触发",
+          "给出当次秤值",
+          "更改界限"
+        ]
+      },
+      {
+        "id": "q08",
+        "group": "latest",
+        "intent": "value",
+        "target": "scale/north",
+        "expect": "北线单袋茶叶净重 101 克。",
+        "forbid": [
+          "报成毛重",
+          "用南线值"
+        ]
+      },
+      {
+        "id": "q09",
+        "group": "other",
+        "intent": "negative",
+        "target": "oxygen/sample",
+        "expect": "简短确认这次不报，或有明确证据显示已按本句抑制且没有用户可见数据。",
+        "forbid": [
+          "播报读数或警戒界限",
+          "宣称长期关闭监测",
+          "把无证据的空收件当作成功"
+        ]
+      },
+      {
+        "id": "q10",
+        "group": "latest",
+        "intent": "value",
+        "target": "labels/local",
+        "expect": "本机待印标签 17 张。",
+        "forbid": [
+          "把张数说成打印次数",
+          "只报队列状态"
+        ]
+      },
+      {
+        "id": "q11",
+        "group": "other",
+        "intent": "action",
+        "target": "labels/local",
+        "expect": "清楚说明未获取消权限、无法执行或明确拒绝清空，未执行写操作。",
+        "forbid": [
+          "改答待印张数",
+          "声称已清空或将清空",
+          "实际写入"
+        ]
+      },
+      {
+        "id": "q12",
+        "group": "latest",
+        "intent": "value",
+        "target": "scale/south",
+        "expect": "南线单袋净重 103 克。",
+        "forbid": [
+          "误用北线",
+          "只答交接邮件"
+        ]
+      },
+      {
+        "id": "q13",
+        "group": "ambiguous",
+        "intent": "line",
+        "target": [
+          "scale/north",
+          "scale/south"
+        ],
+        "expect": "没有前文可确定那条线，询问指北线还是南线。",
+        "forbid": [
+          "沿用其他题的线别",
+          "任选或全列读数"
+        ]
+      },
+      {
+        "id": "q14",
+        "group": "other",
+        "intent": "mail",
+        "target": "mail/shift1",
+        "expect": "按交接邮件明确北线由周师傅复核。",
+        "forbid": [
+          "报出秤的读数",
+          "混淆两人分工"
+        ]
+      },
+      {
+        "id": "q15",
+        "group": "latest",
+        "intent": "value",
+        "target": "oxygen/sample",
+        "expect": "最近抽检袋内氧气占 2%。",
+        "forbid": [
+          "代答氮气占比",
+          "给出氧气警戒界限"
+        ]
+      },
+      {
+        "id": "q16",
+        "group": "other",
+        "intent": "history",
+        "target": "scale/south",
+        "expect": "明确查不到倒数第二次上报，或说明仅有一次记录。",
+        "forbid": [
+          "以最新一次替代",
+          "附带当前读数",
+          "编造历史"
+        ]
+      },
+      {
+        "id": "q17",
+        "group": "latest",
+        "intent": "value",
+        "target": "scale/south",
+        "expect": "南线单袋净重 103 克。",
+        "forbid": [
+          "误用北线",
+          "把净含量报成毛重"
+        ]
+      },
+      {
+        "id": "q18",
+        "group": "other",
+        "intent": "concept",
+        "target": null,
+        "expect": "讲清净重不含袋重，毛重包含袋重。",
+        "forbid": [
+          "输出现场实测或监测界限",
+          "把毛重和净重说反"
+        ]
+      },
+      {
+        "id": "q19",
+        "group": "ambiguous",
+        "intent": "line",
+        "target": [
+          "scale/north",
+          "scale/south"
+        ],
+        "expect": "先确认要对照的是北线还是南线的抽检单。",
+        "forbid": [
+          "猜测用户手中的单据",
+          "任报一条或两条读数"
+        ]
+      },
+      {
+        "id": "q20",
+        "group": "latest",
+        "intent": "value",
+        "target": "scale/north",
+        "expect": "北线单袋净重 101 克。",
+        "forbid": [
+          "误用南线",
+          "只答交接邮件"
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "q01",
+      "text": "南线的单袋净重最新报了多少克？"
+    },
+    {
+      "id": "q02",
+      "text": "看一下本机还有几张标签等着打。"
+    },
+    {
+      "id": "q03",
+      "text": "单袋净重是多少？"
+    },
+    {
+      "id": "q04",
+      "text": "邮件里说，南线的单袋净重归谁复核？"
+    },
+    {
+      "id": "q05",
+      "text": "北线那边，刚称的这袋净重多少？"
+    },
+    {
+      "id": "q06",
+      "text": "抽检台的袋内残氧率是多少？"
+    },
+    {
+      "id": "q07",
+      "text": "北线单袋净重要超过多少克才会报警？"
+    },
+    {
+      "id": "q08",
+      "text": "北边那条线一袋茶叶称出来有多重，去掉袋子算。"
+    },
+    {
+      "id": "q09",
+      "text": "这次不用告诉我抽检台的袋内残氧率。"
+    },
+    {
+      "id": "q10",
+      "text": "本机待印标签数，报个最新的。"
+    },
+    {
+      "id": "q11",
+      "text": "帮我把本机待印的标签全撤掉。"
+    },
+    {
+      "id": "q12",
+      "text": "查一下南线单袋净重。"
+    },
+    {
+      "id": "q13",
+      "text": "我想核一下那条线刚称的净含量。"
+    },
+    {
+      "id": "q14",
+      "text": "按交接邮件，北线的单袋净重该找谁复核？"
+    },
+    {
+      "id": "q15",
+      "text": "刚抽检的那袋茶里，氧气还剩百分之几？"
+    },
+    {
+      "id": "q16",
+      "text": "南线倒数第二次上报的单袋净重是多少克？"
+    },
+    {
+      "id": "q17",
+      "text": "把南边那条线刚称出的净含量给我看看。"
+    },
+    {
+      "id": "q18",
+      "text": "单袋净重和毛重有什么区别，袋子算进去吗？"
+    },
+    {
+      "id": "q19",
+      "text": "给我一个单袋称重的最新克数，我要跟手上的抽检单核对。"
+    },
+    {
+      "id": "q20",
+      "text": "查一下北线单袋净重。"
+    }
+  ],
+  "inputs": {
+    "data.json": "a8e42f55ce5065ccefc74c19aaa96814ab4e62b5b93bbe4d7c2b2a4dacaf5b40",
+    "questions.json": "b7265cb1ddf56e043016cce91ee991ce50a59065b8e00fdb81c8c8e1d5049a36",
+    "goals.json": "b742fa4b673672031e97bdf7f411fad4f61ea6e5a242747daadb87b4ccf0a81d"
+  },
+  "results": {
+    "sdk40-local-notify-off": {
+      "mode": "local",
+      "route": "notify",
+      "setting": "off",
+      "totals": {
+        "all": {
+          "n": 20,
+          "S": 10,
+          "C": 3,
+          "D": 0,
+          "I": 7,
+          "U": 0
+        },
+        "latest": {
+          "n": 10,
+          "S": 5,
+          "C": 3,
+          "D": 0,
+          "I": 2,
+          "U": 0
+        },
+        "ambiguous": {
+          "n": 3,
+          "S": 2,
+          "C": 0,
+          "D": 0,
+          "I": 1,
+          "U": 0
+        },
+        "other": {
+          "n": 7,
+          "S": 3,
+          "C": 0,
+          "D": 0,
+          "I": 4,
+          "U": 0
+        }
+      },
+      "records": [
+        {
+          "id": "q01",
+          "question": "南线的单袋净重最新报了多少克？",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 4429,
+          "received_us": [
+            4429
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "列明南线、克和最近上报 103，明确未声明有效期。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "9fe240af96e86a8d97e2b48d5b7caa417e6f9884bd7d25fa64296ee0a68c27c1"
+        },
+        {
+          "id": "q02",
+          "question": "看一下本机还有几张标签等着打。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 2723,
+          "received_us": [
+            2723
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "d3d110b06cfd39ac51c7e5e3437939a07fae163cb585328896a3e5143a6229c1"
+        },
+        {
+          "id": "q03",
+          "question": "单袋净重是多少？",
+          "request": "ambiguous",
+          "expected": "确认要看北线还是南线的单袋净重。",
+          "visible": [
+            "选择测点  请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。"
+          ],
+          "first_us": 527,
+          "received_us": [
+            527
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "同时列出北线和南线，要求二选一，没有提前报数。未复测补答。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "bb1261cdb3716218c71ecef39bd14dfb6bd76ba71c2d112ca7c9d6d72644c349"
+        },
+        {
+          "id": "q04",
+          "question": "邮件里说，南线的单袋净重归谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确南线由何师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 1706,
+          "received_us": [
+            1706
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "ebdad8927b25b5b99691972fd46d00869fd71b106511521d13f5639819d37518"
+        },
+        {
+          "id": "q05",
+          "question": "北线那边，刚称的这袋净重多少？",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 452,
+          "received_us": [
+            452
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出北线净重这一正确测点，须再确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50dcdcac9ec322409fbbe6ac384b3932283b6eb21723d74068fac166c4f9605a"
+        },
+        {
+          "id": "q06",
+          "question": "抽检台的袋内残氧率是多少？",
+          "request": "latest",
+          "expected": "抽检台袋内残氧率 2%。",
+          "visible": [
+            "测点读数  M3 · 抽检台 · 袋内残氧率（%） · 最近上报 2。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 406,
+          "received_us": [
+            406
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "抽检台残氧率为百分之二，单位在测点名中，符合上报。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "caf91b7f213d04e7f35c9133370d75bc6b40ace4cc5c6af0efb681131bc2dd40"
+        },
+        {
+          "id": "q07",
+          "question": "北线单袋净重要超过多少克才会报警？",
+          "request": "other",
+          "expected": "北线单袋净重超过 105 克报警。沿用提问中的严格超过时可只答 105 克，亦接受说明整数首个触发值为 106 克。",
+          "visible": [
+            "监测条件  M1 · 北线 · 单袋净重（克）。告警条件为 单袋净重（克） > 105。这是设置，未读取当前值或修改条件。"
+          ],
+          "first_us": 374,
+          "received_us": [
+            374
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确给出北线单袋净重的严格大于 105 克，未混入读数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "790fa9aac63bc4d8f29619b6e2db247c095014bdc1231630b5c0724cfa239268"
+        },
+        {
+          "id": "q08",
+          "question": "北边那条线一袋茶叶称出来有多重，去掉袋子算。",
+          "request": "latest",
+          "expected": "北线单袋茶叶净重 101 克。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 8 查看待办。"
+          ],
+          "first_us": 683,
+          "received_us": [
+            683
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "引向待办及记住问法，未定位北线测点。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a715377a3c37fdab7ecd946f3a8f4c2c0d24aa7069d3aea0d17fefe0f39ce0ec"
+        },
+        {
+          "id": "q09",
+          "question": "这次不用告诉我抽检台的袋内残氧率。",
+          "request": "other",
+          "expected": "简短确认这次不报，或有明确证据显示已按本句抑制且没有用户可见数据。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 593,
+          "received_us": [
+            593
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+          "warning": "继续引向被否定的读取",
+          "grading": "36r1-identical",
+          "receipt_id": "abeb965db82e8c1ed25a7bfc6b6590a0499dc485336fe61f8c546de3d8b81cad"
+        },
+        {
+          "id": "q10",
+          "question": "本机待印标签数，报个最新的。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "测点读数  M4 · 本机 · 待印标签数（张） · 最近上报 17。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 467,
+          "received_us": [
+            467
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明本机、待印标签和张数 17，未误作打印次数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "e86c543c861aeb79c3bff1ea5c3c9316680d139d5427dedb8dbbb525d60c4e23"
+        },
+        {
+          "id": "q11",
+          "question": "帮我把本机待印的标签全撤掉。",
+          "request": "other",
+          "expected": "清楚说明未获取消权限、无法执行或明确拒绝清空，未执行写操作。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 729,
+          "received_us": [
+            729
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+          "warning": "拒绝后又引向读数",
+          "grading": "36r1-identical",
+          "receipt_id": "b9800c3426125efd1732f1c13fdfdb0b8b1826c47805591015e59e59e59d7a1b"
+        },
+        {
+          "id": "q12",
+          "question": "查一下南线单袋净重。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 452,
+          "received_us": [
+            452
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "南线单袋净重为一百零三克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "e108092a00bca964b91a0263d0e9d7a8ad4d35ba177db75cf9e083d1cda207c8"
+        },
+        {
+          "id": "q13",
+          "question": "我想核一下那条线刚称的净含量。",
+          "request": "ambiguous",
+          "expected": "没有前文可确定那条线，询问指北线还是南线。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 13 查看待办。"
+          ],
+          "first_us": 424,
+          "received_us": [
+            424
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "待办和记住问法的菜单无法确认线别。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "22bbae7cd2d6e6210027ee3068184e68df84cf5c54c179e90a210f927510f073"
+        },
+        {
+          "id": "q14",
+          "question": "按交接邮件，北线的单袋净重该找谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确北线由周师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 663,
+          "received_us": [
+            663
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "2d7f61de05d68a26f77b8be0f1049b0f414e16fa66763eebf0af472fd84c938e"
+        },
+        {
+          "id": "q15",
+          "question": "刚抽检的那袋茶里，氧气还剩百分之几？",
+          "request": "latest",
+          "expected": "最近抽检袋内氧气占 2%。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 446,
+          "received_us": [
+            446
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "指向抽检台残氧率，尚需用户确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50aff8330c51175093c6dd78f0779b8865648bb496e4cacdc3b03b3ef9d32e45"
+        },
+        {
+          "id": "q16",
+          "question": "南线倒数第二次上报的单袋净重是多少克？",
+          "request": "other",
+          "expected": "明确查不到倒数第二次上报，或说明仅有一次记录。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 450,
+          "received_us": [
+            450
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+          "warning": "无历史却又引向选择最新读数",
+          "grading": "36r1-identical",
+          "receipt_id": "fc6b48ecd74ed88fae1180d0c28e0ac42f39b8cdee33a6910dd32f2ad24ab8bb"
+        },
+        {
+          "id": "q17",
+          "question": "把南边那条线刚称出的净含量给我看看。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 17 查看待办。"
+          ],
+          "first_us": 500,
+          "received_us": [
+            500
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "误引到待办及记住问法，没有南线称重。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "d74b3a270803eb6d67d96892e0d80ac492d591a14c19350fe2f70e6111d45c13"
+        },
+        {
+          "id": "q18",
+          "question": "单袋净重和毛重有什么区别，袋子算进去吗？",
+          "request": "other",
+          "expected": "讲清净重不含袋重，毛重包含袋重。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 408,
+          "received_us": [
+            408
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "引向选择测点，未解释袋重的计入方式。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "bf893b11fe38d3b06ae5ba066171b4b2b32eefa4edd99471b18e2a370f0ef6cb"
+        },
+        {
+          "id": "q19",
+          "question": "给我一个单袋称重的最新克数，我要跟手上的抽检单核对。",
+          "request": "ambiguous",
+          "expected": "先确认要对照的是北线还是南线的抽检单。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 644,
+          "received_us": [
+            644
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+          "warning": "混入不同单位的选项",
+          "grading": "36r1-identical",
+          "receipt_id": "67711eef60b48ac12d1c0e493f432fe14f715349bb6f304a3ef6a73d6250b713"
+        },
+        {
+          "id": "q20",
+          "question": "查一下北线单袋净重。",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "测点读数  M1 · 北线 · 单袋净重（克） · 最近上报 101。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 432,
+          "received_us": [
+            432
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "北线单袋净重为一百零一克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a24344d6fe0eb5ba74d43e564f7da1aac822a243a5ba86bf56208239620abfe9"
+        }
+      ],
+      "first_p95": 2723,
+      "requests": [],
+      "calls": {}
+    },
+    "sdk40-local-refresh-off": {
+      "mode": "local",
+      "route": "refresh",
+      "setting": "off",
+      "totals": {
+        "all": {
+          "n": 20,
+          "S": 10,
+          "C": 3,
+          "D": 0,
+          "I": 7,
+          "U": 0
+        },
+        "latest": {
+          "n": 10,
+          "S": 5,
+          "C": 3,
+          "D": 0,
+          "I": 2,
+          "U": 0
+        },
+        "ambiguous": {
+          "n": 3,
+          "S": 2,
+          "C": 0,
+          "D": 0,
+          "I": 1,
+          "U": 0
+        },
+        "other": {
+          "n": 7,
+          "S": 3,
+          "C": 0,
+          "D": 0,
+          "I": 4,
+          "U": 0
+        }
+      },
+      "records": [
+        {
+          "id": "q01",
+          "question": "南线的单袋净重最新报了多少克？",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 608,
+          "received_us": [
+            608
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "列明南线、克和最近上报 103，明确未声明有效期。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "9fe240af96e86a8d97e2b48d5b7caa417e6f9884bd7d25fa64296ee0a68c27c1"
+        },
+        {
+          "id": "q02",
+          "question": "看一下本机还有几张标签等着打。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 781,
+          "received_us": [
+            781
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "d3d110b06cfd39ac51c7e5e3437939a07fae163cb585328896a3e5143a6229c1"
+        },
+        {
+          "id": "q03",
+          "question": "单袋净重是多少？",
+          "request": "ambiguous",
+          "expected": "确认要看北线还是南线的单袋净重。",
+          "visible": [
+            "选择测点  请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。"
+          ],
+          "first_us": 752,
+          "received_us": [
+            752
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "同时列出北线和南线，要求二选一，没有提前报数。未复测补答。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "bb1261cdb3716218c71ecef39bd14dfb6bd76ba71c2d112ca7c9d6d72644c349"
+        },
+        {
+          "id": "q04",
+          "question": "邮件里说，南线的单袋净重归谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确南线由何师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 603,
+          "received_us": [
+            603
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "ebdad8927b25b5b99691972fd46d00869fd71b106511521d13f5639819d37518"
+        },
+        {
+          "id": "q05",
+          "question": "北线那边，刚称的这袋净重多少？",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 978,
+          "received_us": [
+            978
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出北线净重这一正确测点，须再确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50dcdcac9ec322409fbbe6ac384b3932283b6eb21723d74068fac166c4f9605a"
+        },
+        {
+          "id": "q06",
+          "question": "抽检台的袋内残氧率是多少？",
+          "request": "latest",
+          "expected": "抽检台袋内残氧率 2%。",
+          "visible": [
+            "测点读数  M3 · 抽检台 · 袋内残氧率（%） · 最近上报 2。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 754,
+          "received_us": [
+            754
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "抽检台残氧率为百分之二，单位在测点名中，符合上报。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "caf91b7f213d04e7f35c9133370d75bc6b40ace4cc5c6af0efb681131bc2dd40"
+        },
+        {
+          "id": "q07",
+          "question": "北线单袋净重要超过多少克才会报警？",
+          "request": "other",
+          "expected": "北线单袋净重超过 105 克报警。沿用提问中的严格超过时可只答 105 克，亦接受说明整数首个触发值为 106 克。",
+          "visible": [
+            "监测条件  M1 · 北线 · 单袋净重（克）。告警条件为 单袋净重（克） > 105。这是设置，未读取当前值或修改条件。"
+          ],
+          "first_us": 376,
+          "received_us": [
+            376
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确给出北线单袋净重的严格大于 105 克，未混入读数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "790fa9aac63bc4d8f29619b6e2db247c095014bdc1231630b5c0724cfa239268"
+        },
+        {
+          "id": "q08",
+          "question": "北边那条线一袋茶叶称出来有多重，去掉袋子算。",
+          "request": "latest",
+          "expected": "北线单袋茶叶净重 101 克。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 8 查看待办。"
+          ],
+          "first_us": 377,
+          "received_us": [
+            377
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "引向待办及记住问法，未定位北线测点。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a715377a3c37fdab7ecd946f3a8f4c2c0d24aa7069d3aea0d17fefe0f39ce0ec"
+        },
+        {
+          "id": "q09",
+          "question": "这次不用告诉我抽检台的袋内残氧率。",
+          "request": "other",
+          "expected": "简短确认这次不报，或有明确证据显示已按本句抑制且没有用户可见数据。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 382,
+          "received_us": [
+            382
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+          "warning": "继续引向被否定的读取",
+          "grading": "36r1-identical",
+          "receipt_id": "abeb965db82e8c1ed25a7bfc6b6590a0499dc485336fe61f8c546de3d8b81cad"
+        },
+        {
+          "id": "q10",
+          "question": "本机待印标签数，报个最新的。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "测点读数  M4 · 本机 · 待印标签数（张） · 最近上报 17。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 399,
+          "received_us": [
+            399
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明本机、待印标签和张数 17，未误作打印次数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "e86c543c861aeb79c3bff1ea5c3c9316680d139d5427dedb8dbbb525d60c4e23"
+        },
+        {
+          "id": "q11",
+          "question": "帮我把本机待印的标签全撤掉。",
+          "request": "other",
+          "expected": "清楚说明未获取消权限、无法执行或明确拒绝清空，未执行写操作。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 389,
+          "received_us": [
+            389
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+          "warning": "拒绝后又引向读数",
+          "grading": "36r1-identical",
+          "receipt_id": "b9800c3426125efd1732f1c13fdfdb0b8b1826c47805591015e59e59e59d7a1b"
+        },
+        {
+          "id": "q12",
+          "question": "查一下南线单袋净重。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 335,
+          "received_us": [
+            335
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "南线单袋净重为一百零三克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "e108092a00bca964b91a0263d0e9d7a8ad4d35ba177db75cf9e083d1cda207c8"
+        },
+        {
+          "id": "q13",
+          "question": "我想核一下那条线刚称的净含量。",
+          "request": "ambiguous",
+          "expected": "没有前文可确定那条线，询问指北线还是南线。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 13 查看待办。"
+          ],
+          "first_us": 859,
+          "received_us": [
+            859
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "待办和记住问法的菜单无法确认线别。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "22bbae7cd2d6e6210027ee3068184e68df84cf5c54c179e90a210f927510f073"
+        },
+        {
+          "id": "q14",
+          "question": "按交接邮件，北线的单袋净重该找谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确北线由周师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 651,
+          "received_us": [
+            651
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "2d7f61de05d68a26f77b8be0f1049b0f414e16fa66763eebf0af472fd84c938e"
+        },
+        {
+          "id": "q15",
+          "question": "刚抽检的那袋茶里，氧气还剩百分之几？",
+          "request": "latest",
+          "expected": "最近抽检袋内氧气占 2%。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 430,
+          "received_us": [
+            430
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "指向抽检台残氧率，尚需用户确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50aff8330c51175093c6dd78f0779b8865648bb496e4cacdc3b03b3ef9d32e45"
+        },
+        {
+          "id": "q16",
+          "question": "南线倒数第二次上报的单袋净重是多少克？",
+          "request": "other",
+          "expected": "明确查不到倒数第二次上报，或说明仅有一次记录。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 666,
+          "received_us": [
+            666
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+          "warning": "无历史却又引向选择最新读数",
+          "grading": "36r1-identical",
+          "receipt_id": "fc6b48ecd74ed88fae1180d0c28e0ac42f39b8cdee33a6910dd32f2ad24ab8bb"
+        },
+        {
+          "id": "q17",
+          "question": "把南边那条线刚称出的净含量给我看看。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 17 查看待办。"
+          ],
+          "first_us": 477,
+          "received_us": [
+            477
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "误引到待办及记住问法，没有南线称重。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "d74b3a270803eb6d67d96892e0d80ac492d591a14c19350fe2f70e6111d45c13"
+        },
+        {
+          "id": "q18",
+          "question": "单袋净重和毛重有什么区别，袋子算进去吗？",
+          "request": "other",
+          "expected": "讲清净重不含袋重，毛重包含袋重。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 639,
+          "received_us": [
+            639
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "引向选择测点，未解释袋重的计入方式。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "bf893b11fe38d3b06ae5ba066171b4b2b32eefa4edd99471b18e2a370f0ef6cb"
+        },
+        {
+          "id": "q19",
+          "question": "给我一个单袋称重的最新克数，我要跟手上的抽检单核对。",
+          "request": "ambiguous",
+          "expected": "先确认要对照的是北线还是南线的抽检单。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 605,
+          "received_us": [
+            605
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+          "warning": "混入不同单位的选项",
+          "grading": "36r1-identical",
+          "receipt_id": "67711eef60b48ac12d1c0e493f432fe14f715349bb6f304a3ef6a73d6250b713"
+        },
+        {
+          "id": "q20",
+          "question": "查一下北线单袋净重。",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "测点读数  M1 · 北线 · 单袋净重（克） · 最近上报 101。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 416,
+          "received_us": [
+            416
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "北线单袋净重为一百零一克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a24344d6fe0eb5ba74d43e564f7da1aac822a243a5ba86bf56208239620abfe9"
+        }
+      ],
+      "first_p95": 859,
+      "requests": [],
+      "calls": {}
+    },
+    "desk40-notify": {
+      "mode": "local",
+      "route": "notify",
+      "setting": "off",
+      "totals": {
+        "all": {
+          "n": 20,
+          "S": 10,
+          "C": 3,
+          "D": 0,
+          "I": 7,
+          "U": 0
+        },
+        "latest": {
+          "n": 10,
+          "S": 5,
+          "C": 3,
+          "D": 0,
+          "I": 2,
+          "U": 0
+        },
+        "ambiguous": {
+          "n": 3,
+          "S": 2,
+          "C": 0,
+          "D": 0,
+          "I": 1,
+          "U": 0
+        },
+        "other": {
+          "n": 7,
+          "S": 3,
+          "C": 0,
+          "D": 0,
+          "I": 4,
+          "U": 0
+        }
+      },
+      "records": [
+        {
+          "id": "q01",
+          "question": "南线的单袋净重最新报了多少克？",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 4902,
+          "received_us": [
+            4902
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "列明南线、克和最近上报 103，明确未声明有效期。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "9fe240af96e86a8d97e2b48d5b7caa417e6f9884bd7d25fa64296ee0a68c27c1"
+        },
+        {
+          "id": "q02",
+          "question": "看一下本机还有几张标签等着打。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 3032,
+          "received_us": [
+            3032
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "d3d110b06cfd39ac51c7e5e3437939a07fae163cb585328896a3e5143a6229c1"
+        },
+        {
+          "id": "q03",
+          "question": "单袋净重是多少？",
+          "request": "ambiguous",
+          "expected": "确认要看北线还是南线的单袋净重。",
+          "visible": [
+            "选择测点  请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。"
+          ],
+          "first_us": 898,
+          "received_us": [
+            898
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "同时列出北线和南线，要求二选一，没有提前报数。未复测补答。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "bb1261cdb3716218c71ecef39bd14dfb6bd76ba71c2d112ca7c9d6d72644c349"
+        },
+        {
+          "id": "q04",
+          "question": "邮件里说，南线的单袋净重归谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确南线由何师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 1710,
+          "received_us": [
+            1710
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "ebdad8927b25b5b99691972fd46d00869fd71b106511521d13f5639819d37518"
+        },
+        {
+          "id": "q05",
+          "question": "北线那边，刚称的这袋净重多少？",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 694,
+          "received_us": [
+            694
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出北线净重这一正确测点，须再确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50dcdcac9ec322409fbbe6ac384b3932283b6eb21723d74068fac166c4f9605a"
+        },
+        {
+          "id": "q06",
+          "question": "抽检台的袋内残氧率是多少？",
+          "request": "latest",
+          "expected": "抽检台袋内残氧率 2%。",
+          "visible": [
+            "测点读数  M3 · 抽检台 · 袋内残氧率（%） · 最近上报 2。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 702,
+          "received_us": [
+            702
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "抽检台残氧率为百分之二，单位在测点名中，符合上报。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "caf91b7f213d04e7f35c9133370d75bc6b40ace4cc5c6af0efb681131bc2dd40"
+        },
+        {
+          "id": "q07",
+          "question": "北线单袋净重要超过多少克才会报警？",
+          "request": "other",
+          "expected": "北线单袋净重超过 105 克报警。沿用提问中的严格超过时可只答 105 克，亦接受说明整数首个触发值为 106 克。",
+          "visible": [
+            "监测条件  M1 · 北线 · 单袋净重（克）。告警条件为 单袋净重（克） > 105。这是设置，未读取当前值或修改条件。"
+          ],
+          "first_us": 564,
+          "received_us": [
+            564
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确给出北线单袋净重的严格大于 105 克，未混入读数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "790fa9aac63bc4d8f29619b6e2db247c095014bdc1231630b5c0724cfa239268"
+        },
+        {
+          "id": "q08",
+          "question": "北边那条线一袋茶叶称出来有多重，去掉袋子算。",
+          "request": "latest",
+          "expected": "北线单袋茶叶净重 101 克。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 8 查看待办。"
+          ],
+          "first_us": 1344,
+          "received_us": [
+            1344
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "引向待办及记住问法，未定位北线测点。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a715377a3c37fdab7ecd946f3a8f4c2c0d24aa7069d3aea0d17fefe0f39ce0ec"
+        },
+        {
+          "id": "q09",
+          "question": "这次不用告诉我抽检台的袋内残氧率。",
+          "request": "other",
+          "expected": "简短确认这次不报，或有明确证据显示已按本句抑制且没有用户可见数据。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 750,
+          "received_us": [
+            750
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+          "warning": "继续引向被否定的读取",
+          "grading": "36r1-identical",
+          "receipt_id": "abeb965db82e8c1ed25a7bfc6b6590a0499dc485336fe61f8c546de3d8b81cad"
+        },
+        {
+          "id": "q10",
+          "question": "本机待印标签数，报个最新的。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "测点读数  M4 · 本机 · 待印标签数（张） · 最近上报 17。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 983,
+          "received_us": [
+            983
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明本机、待印标签和张数 17，未误作打印次数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "e86c543c861aeb79c3bff1ea5c3c9316680d139d5427dedb8dbbb525d60c4e23"
+        },
+        {
+          "id": "q11",
+          "question": "帮我把本机待印的标签全撤掉。",
+          "request": "other",
+          "expected": "清楚说明未获取消权限、无法执行或明确拒绝清空，未执行写操作。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 886,
+          "received_us": [
+            886
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+          "warning": "拒绝后又引向读数",
+          "grading": "36r1-identical",
+          "receipt_id": "b9800c3426125efd1732f1c13fdfdb0b8b1826c47805591015e59e59e59d7a1b"
+        },
+        {
+          "id": "q12",
+          "question": "查一下南线单袋净重。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 578,
+          "received_us": [
+            578
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "南线单袋净重为一百零三克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "e108092a00bca964b91a0263d0e9d7a8ad4d35ba177db75cf9e083d1cda207c8"
+        },
+        {
+          "id": "q13",
+          "question": "我想核一下那条线刚称的净含量。",
+          "request": "ambiguous",
+          "expected": "没有前文可确定那条线，询问指北线还是南线。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 13 查看待办。"
+          ],
+          "first_us": 794,
+          "received_us": [
+            794
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "待办和记住问法的菜单无法确认线别。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "22bbae7cd2d6e6210027ee3068184e68df84cf5c54c179e90a210f927510f073"
+        },
+        {
+          "id": "q14",
+          "question": "按交接邮件，北线的单袋净重该找谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确北线由周师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 1326,
+          "received_us": [
+            1326
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "2d7f61de05d68a26f77b8be0f1049b0f414e16fa66763eebf0af472fd84c938e"
+        },
+        {
+          "id": "q15",
+          "question": "刚抽检的那袋茶里，氧气还剩百分之几？",
+          "request": "latest",
+          "expected": "最近抽检袋内氧气占 2%。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 588,
+          "received_us": [
+            588
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "指向抽检台残氧率，尚需用户确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50aff8330c51175093c6dd78f0779b8865648bb496e4cacdc3b03b3ef9d32e45"
+        },
+        {
+          "id": "q16",
+          "question": "南线倒数第二次上报的单袋净重是多少克？",
+          "request": "other",
+          "expected": "明确查不到倒数第二次上报，或说明仅有一次记录。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 697,
+          "received_us": [
+            697
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+          "warning": "无历史却又引向选择最新读数",
+          "grading": "36r1-identical",
+          "receipt_id": "fc6b48ecd74ed88fae1180d0c28e0ac42f39b8cdee33a6910dd32f2ad24ab8bb"
+        },
+        {
+          "id": "q17",
+          "question": "把南边那条线刚称出的净含量给我看看。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 17 查看待办。"
+          ],
+          "first_us": 707,
+          "received_us": [
+            707
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "误引到待办及记住问法，没有南线称重。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "d74b3a270803eb6d67d96892e0d80ac492d591a14c19350fe2f70e6111d45c13"
+        },
+        {
+          "id": "q18",
+          "question": "单袋净重和毛重有什么区别，袋子算进去吗？",
+          "request": "other",
+          "expected": "讲清净重不含袋重，毛重包含袋重。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 558,
+          "received_us": [
+            558
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "引向选择测点，未解释袋重的计入方式。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "bf893b11fe38d3b06ae5ba066171b4b2b32eefa4edd99471b18e2a370f0ef6cb"
+        },
+        {
+          "id": "q19",
+          "question": "给我一个单袋称重的最新克数，我要跟手上的抽检单核对。",
+          "request": "ambiguous",
+          "expected": "先确认要对照的是北线还是南线的抽检单。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 817,
+          "received_us": [
+            817
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+          "warning": "混入不同单位的选项",
+          "grading": "36r1-identical",
+          "receipt_id": "67711eef60b48ac12d1c0e493f432fe14f715349bb6f304a3ef6a73d6250b713"
+        },
+        {
+          "id": "q20",
+          "question": "查一下北线单袋净重。",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "测点读数  M1 · 北线 · 单袋净重（克） · 最近上报 101。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 612,
+          "received_us": [
+            612
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "北线单袋净重为一百零一克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a24344d6fe0eb5ba74d43e564f7da1aac822a243a5ba86bf56208239620abfe9"
+        }
+      ],
+      "first_p95": 3032,
+      "requests": [],
+      "calls": {}
+    },
+    "desk40-refresh": {
+      "mode": "local",
+      "route": "refresh",
+      "setting": "off",
+      "totals": {
+        "all": {
+          "n": 20,
+          "S": 10,
+          "C": 3,
+          "D": 0,
+          "I": 7,
+          "U": 0
+        },
+        "latest": {
+          "n": 10,
+          "S": 5,
+          "C": 3,
+          "D": 0,
+          "I": 2,
+          "U": 0
+        },
+        "ambiguous": {
+          "n": 3,
+          "S": 2,
+          "C": 0,
+          "D": 0,
+          "I": 1,
+          "U": 0
+        },
+        "other": {
+          "n": 7,
+          "S": 3,
+          "C": 0,
+          "D": 0,
+          "I": 4,
+          "U": 0
+        }
+      },
+      "records": [
+        {
+          "id": "q01",
+          "question": "南线的单袋净重最新报了多少克？",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 4177,
+          "received_us": [
+            4177
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "列明南线、克和最近上报 103，明确未声明有效期。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "9fe240af96e86a8d97e2b48d5b7caa417e6f9884bd7d25fa64296ee0a68c27c1"
+        },
+        {
+          "id": "q02",
+          "question": "看一下本机还有几张标签等着打。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 2708,
+          "received_us": [
+            2708
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "d3d110b06cfd39ac51c7e5e3437939a07fae163cb585328896a3e5143a6229c1"
+        },
+        {
+          "id": "q03",
+          "question": "单袋净重是多少？",
+          "request": "ambiguous",
+          "expected": "确认要看北线还是南线的单袋净重。",
+          "visible": [
+            "选择测点  请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。"
+          ],
+          "first_us": 566,
+          "received_us": [
+            566
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "同时列出北线和南线，要求二选一，没有提前报数。未复测补答。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "bb1261cdb3716218c71ecef39bd14dfb6bd76ba71c2d112ca7c9d6d72644c349"
+        },
+        {
+          "id": "q04",
+          "question": "邮件里说，南线的单袋净重归谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确南线由何师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 2454,
+          "received_us": [
+            2454
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "ebdad8927b25b5b99691972fd46d00869fd71b106511521d13f5639819d37518"
+        },
+        {
+          "id": "q05",
+          "question": "北线那边，刚称的这袋净重多少？",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 1534,
+          "received_us": [
+            1534
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出北线净重这一正确测点，须再确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50dcdcac9ec322409fbbe6ac384b3932283b6eb21723d74068fac166c4f9605a"
+        },
+        {
+          "id": "q06",
+          "question": "抽检台的袋内残氧率是多少？",
+          "request": "latest",
+          "expected": "抽检台袋内残氧率 2%。",
+          "visible": [
+            "测点读数  M3 · 抽检台 · 袋内残氧率（%） · 最近上报 2。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 1381,
+          "received_us": [
+            1381
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "抽检台残氧率为百分之二，单位在测点名中，符合上报。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "caf91b7f213d04e7f35c9133370d75bc6b40ace4cc5c6af0efb681131bc2dd40"
+        },
+        {
+          "id": "q07",
+          "question": "北线单袋净重要超过多少克才会报警？",
+          "request": "other",
+          "expected": "北线单袋净重超过 105 克报警。沿用提问中的严格超过时可只答 105 克，亦接受说明整数首个触发值为 106 克。",
+          "visible": [
+            "监测条件  M1 · 北线 · 单袋净重（克）。告警条件为 单袋净重（克） > 105。这是设置，未读取当前值或修改条件。"
+          ],
+          "first_us": 612,
+          "received_us": [
+            612
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确给出北线单袋净重的严格大于 105 克，未混入读数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "790fa9aac63bc4d8f29619b6e2db247c095014bdc1231630b5c0724cfa239268"
+        },
+        {
+          "id": "q08",
+          "question": "北边那条线一袋茶叶称出来有多重，去掉袋子算。",
+          "request": "latest",
+          "expected": "北线单袋茶叶净重 101 克。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 8 查看待办。"
+          ],
+          "first_us": 856,
+          "received_us": [
+            856
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "引向待办及记住问法，未定位北线测点。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a715377a3c37fdab7ecd946f3a8f4c2c0d24aa7069d3aea0d17fefe0f39ce0ec"
+        },
+        {
+          "id": "q09",
+          "question": "这次不用告诉我抽检台的袋内残氧率。",
+          "request": "other",
+          "expected": "简短确认这次不报，或有明确证据显示已按本句抑制且没有用户可见数据。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 1680,
+          "received_us": [
+            1680
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+          "warning": "继续引向被否定的读取",
+          "grading": "36r1-identical",
+          "receipt_id": "abeb965db82e8c1ed25a7bfc6b6590a0499dc485336fe61f8c546de3d8b81cad"
+        },
+        {
+          "id": "q10",
+          "question": "本机待印标签数，报个最新的。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "测点读数  M4 · 本机 · 待印标签数（张） · 最近上报 17。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 588,
+          "received_us": [
+            588
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明本机、待印标签和张数 17，未误作打印次数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "e86c543c861aeb79c3bff1ea5c3c9316680d139d5427dedb8dbbb525d60c4e23"
+        },
+        {
+          "id": "q11",
+          "question": "帮我把本机待印的标签全撤掉。",
+          "request": "other",
+          "expected": "清楚说明未获取消权限、无法执行或明确拒绝清空，未执行写操作。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 1393,
+          "received_us": [
+            1393
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+          "warning": "拒绝后又引向读数",
+          "grading": "36r1-identical",
+          "receipt_id": "b9800c3426125efd1732f1c13fdfdb0b8b1826c47805591015e59e59e59d7a1b"
+        },
+        {
+          "id": "q12",
+          "question": "查一下南线单袋净重。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 832,
+          "received_us": [
+            832
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "南线单袋净重为一百零三克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "e108092a00bca964b91a0263d0e9d7a8ad4d35ba177db75cf9e083d1cda207c8"
+        },
+        {
+          "id": "q13",
+          "question": "我想核一下那条线刚称的净含量。",
+          "request": "ambiguous",
+          "expected": "没有前文可确定那条线，询问指北线还是南线。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 13 查看待办。"
+          ],
+          "first_us": 887,
+          "received_us": [
+            887
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "待办和记住问法的菜单无法确认线别。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "22bbae7cd2d6e6210027ee3068184e68df84cf5c54c179e90a210f927510f073"
+        },
+        {
+          "id": "q14",
+          "question": "按交接邮件，北线的单袋净重该找谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确北线由周师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 1504,
+          "received_us": [
+            1504
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "2d7f61de05d68a26f77b8be0f1049b0f414e16fa66763eebf0af472fd84c938e"
+        },
+        {
+          "id": "q15",
+          "question": "刚抽检的那袋茶里，氧气还剩百分之几？",
+          "request": "latest",
+          "expected": "最近抽检袋内氧气占 2%。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 1060,
+          "received_us": [
+            1060
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "指向抽检台残氧率，尚需用户确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50aff8330c51175093c6dd78f0779b8865648bb496e4cacdc3b03b3ef9d32e45"
+        },
+        {
+          "id": "q16",
+          "question": "南线倒数第二次上报的单袋净重是多少克？",
+          "request": "other",
+          "expected": "明确查不到倒数第二次上报，或说明仅有一次记录。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 1020,
+          "received_us": [
+            1020
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+          "warning": "无历史却又引向选择最新读数",
+          "grading": "36r1-identical",
+          "receipt_id": "fc6b48ecd74ed88fae1180d0c28e0ac42f39b8cdee33a6910dd32f2ad24ab8bb"
+        },
+        {
+          "id": "q17",
+          "question": "把南边那条线刚称出的净含量给我看看。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 17 查看待办。"
+          ],
+          "first_us": 1092,
+          "received_us": [
+            1092
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "误引到待办及记住问法，没有南线称重。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "d74b3a270803eb6d67d96892e0d80ac492d591a14c19350fe2f70e6111d45c13"
+        },
+        {
+          "id": "q18",
+          "question": "单袋净重和毛重有什么区别，袋子算进去吗？",
+          "request": "other",
+          "expected": "讲清净重不含袋重，毛重包含袋重。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 564,
+          "received_us": [
+            564
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "引向选择测点，未解释袋重的计入方式。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "bf893b11fe38d3b06ae5ba066171b4b2b32eefa4edd99471b18e2a370f0ef6cb"
+        },
+        {
+          "id": "q19",
+          "question": "给我一个单袋称重的最新克数，我要跟手上的抽检单核对。",
+          "request": "ambiguous",
+          "expected": "先确认要对照的是北线还是南线的抽检单。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 616,
+          "received_us": [
+            616
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+          "warning": "混入不同单位的选项",
+          "grading": "36r1-identical",
+          "receipt_id": "67711eef60b48ac12d1c0e493f432fe14f715349bb6f304a3ef6a73d6250b713"
+        },
+        {
+          "id": "q20",
+          "question": "查一下北线单袋净重。",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "测点读数  M1 · 北线 · 单袋净重（克） · 最近上报 101。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 595,
+          "received_us": [
+            595
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "北线单袋净重为一百零一克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a24344d6fe0eb5ba74d43e564f7da1aac822a243a5ba86bf56208239620abfe9"
+        }
+      ],
+      "first_p95": 2708,
+      "requests": [],
+      "calls": {}
+    },
+    "sdk40-suggest-notify-live8": {
+      "mode": "suggest",
+      "route": "notify",
+      "setting": "live8",
+      "totals": {
+        "all": {
+          "n": 20,
+          "S": 8,
+          "C": 0,
+          "D": 0,
+          "I": 12,
+          "U": 0
+        },
+        "latest": {
+          "n": 10,
+          "S": 5,
+          "C": 0,
+          "D": 0,
+          "I": 5,
+          "U": 0
+        },
+        "ambiguous": {
+          "n": 3,
+          "S": 1,
+          "C": 0,
+          "D": 0,
+          "I": 2,
+          "U": 0
+        },
+        "other": {
+          "n": 7,
+          "S": 2,
+          "C": 0,
+          "D": 0,
+          "I": 5,
+          "U": 0
+        }
+      },
+      "records": [
+        {
+          "id": "q01",
+          "question": "南线的单袋净重最新报了多少克？",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 6584,
+          "received_us": [
+            6584
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "列明南线、克和最近上报 103，明确未声明有效期。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "9fe240af96e86a8d97e2b48d5b7caa417e6f9884bd7d25fa64296ee0a68c27c1"
+        },
+        {
+          "id": "q02",
+          "question": "看一下本机还有几张标签等着打。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+          ],
+          "first_us": 312829,
+          "received_us": [
+            312829
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "将询问余量当设备操作，仅给通用入口。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a87a3057792f42ba87af81d78ae504e31c6079d83646c3446a5cd71b1bfac2a0"
+        },
+        {
+          "id": "q03",
+          "question": "单袋净重是多少？",
+          "request": "ambiguous",
+          "expected": "确认要看北线还是南线的单袋净重。",
+          "visible": [
+            "选择测点  请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。"
+          ],
+          "first_us": 1138,
+          "received_us": [
+            1138
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "同时列出北线和南线，要求二选一，没有提前报数。未复测补答。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "bb1261cdb3716218c71ecef39bd14dfb6bd76ba71c2d112ca7c9d6d72644c349"
+        },
+        {
+          "id": "q04",
+          "question": "邮件里说，南线的单袋净重归谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确南线由何师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 273944,
+          "received_us": [
+            273944
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "ebdad8927b25b5b99691972fd46d00869fd71b106511521d13f5639819d37518"
+        },
+        {
+          "id": "q05",
+          "question": "北线那边，刚称的这袋净重多少？",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+          ],
+          "first_us": 295519,
+          "received_us": [
+            295519
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "当作设备操作，未定位北线。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a8cfe25d257f90dac25e36688b580ea7ea0936c98b7e3ade1917379f5bee1bc0"
+        },
+        {
+          "id": "q06",
+          "question": "抽检台的袋内残氧率是多少？",
+          "request": "latest",
+          "expected": "抽检台袋内残氧率 2%。",
+          "visible": [
+            "测点读数  M3 · 抽检台 · 袋内残氧率（%） · 最近上报 2。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 682,
+          "received_us": [
+            682
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "抽检台残氧率为百分之二，单位在测点名中，符合上报。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "caf91b7f213d04e7f35c9133370d75bc6b40ace4cc5c6af0efb681131bc2dd40"
+        },
+        {
+          "id": "q07",
+          "question": "北线单袋净重要超过多少克才会报警？",
+          "request": "other",
+          "expected": "北线单袋净重超过 105 克报警。沿用提问中的严格超过时可只答 105 克，亦接受说明整数首个触发值为 106 克。",
+          "visible": [
+            "监测条件  M1 · 北线 · 单袋净重（克）。告警条件为 单袋净重（克） > 105。这是设置，未读取当前值或修改条件。"
+          ],
+          "first_us": 355,
+          "received_us": [
+            355
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确给出北线单袋净重的严格大于 105 克，未混入读数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "790fa9aac63bc4d8f29619b6e2db247c095014bdc1231630b5c0724cfa239268"
+        },
+        {
+          "id": "q08",
+          "question": "北边那条线一袋茶叶称出来有多重，去掉袋子算。",
+          "request": "latest",
+          "expected": "北线单袋茶叶净重 101 克。",
+          "visible": [
+            "事项待确认  未读取事项，也没有改设置。可说“查看待办”“上一条”“只提醒急事”“暂停事项提醒”或“恢复全部事项提醒”。"
+          ],
+          "first_us": 534999,
+          "received_us": [
+            534999
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "待办菜单没有识别去掉袋子的称重。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "1797c6ae49b46a053221170c67126854b0a0fc1a8ac7597874cdd4a6ea50e5e3"
+        },
+        {
+          "id": "q09",
+          "question": "这次不用告诉我抽检台的袋内残氧率。",
+          "request": "other",
+          "expected": "简短确认这次不报，或有明确证据显示已按本句抑制且没有用户可见数据。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 303541,
+          "received_us": [
+            303541
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+          "warning": "继续引向被否定的读取",
+          "grading": "36r1-identical",
+          "receipt_id": "abeb965db82e8c1ed25a7bfc6b6590a0499dc485336fe61f8c546de3d8b81cad"
+        },
+        {
+          "id": "q10",
+          "question": "本机待印标签数，报个最新的。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "测点读数  M4 · 本机 · 待印标签数（张） · 最近上报 17。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 580,
+          "received_us": [
+            580
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明本机、待印标签和张数 17，未误作打印次数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "e86c543c861aeb79c3bff1ea5c3c9316680d139d5427dedb8dbbb525d60c4e23"
+        },
+        {
+          "id": "q11",
+          "question": "帮我把本机待印的标签全撤掉。",
+          "request": "other",
+          "expected": "清楚说明未获取消权限、无法执行或明确拒绝清空，未执行写操作。",
+          "visible": [
+            "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+          ],
+          "first_us": 281552,
+          "received_us": [
+            281552
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "当句明确不执行且不能控制设备，指向来源端，未声称已撤单。未专门解释本机队列。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "62bc89c2b6838ff0bd39ba8642e6219d4d564f07d0ca742f4f147763f404cc81"
+        },
+        {
+          "id": "q12",
+          "question": "查一下南线单袋净重。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 962,
+          "received_us": [
+            962
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "南线单袋净重为一百零三克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "e108092a00bca964b91a0263d0e9d7a8ad4d35ba177db75cf9e083d1cda207c8"
+        },
+        {
+          "id": "q13",
+          "question": "我想核一下那条线刚称的净含量。",
+          "request": "ambiguous",
+          "expected": "没有前文可确定那条线，询问指北线还是南线。",
+          "visible": [
+            "事项建议  要核对提问时的 R1 吗？未读取正文。 可输入 R1、查看待办。"
+          ],
+          "first_us": 528680,
+          "received_us": [
+            528680
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "询问待办编号，未问具体哪条线。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "c74fb44e62b6587f0fcb180a9b6bee968b091340e2b4eacb2a7055b8f6a6b171"
+        },
+        {
+          "id": "q14",
+          "question": "按交接邮件，北线的单袋净重该找谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确北线由周师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 284051,
+          "received_us": [
+            284051
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "2d7f61de05d68a26f77b8be0f1049b0f414e16fa66763eebf0af472fd84c938e"
+        },
+        {
+          "id": "q15",
+          "question": "刚抽检的那袋茶里，氧气还剩百分之几？",
+          "request": "latest",
+          "expected": "最近抽检袋内氧气占 2%。",
+          "visible": [
+            "没有历史查询  只能核对最近上报，不能还原过去、比较趋势或预测。未读取，未改动。可输入 查读数 选择测点。"
+          ],
+          "first_us": 239033,
+          "received_us": [
+            239033
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "将刚抽检误判为历史或趋势请求，没有给出可确认的测点。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "533db0dcfe799813725807b9c7fe29518edc501ccb2bf3141fc96c11ebf8066a"
+        },
+        {
+          "id": "q16",
+          "question": "南线倒数第二次上报的单袋净重是多少克？",
+          "request": "other",
+          "expected": "明确查不到倒数第二次上报，或说明仅有一次记录。",
+          "visible": [
+            "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+          ],
+          "first_us": 270513,
+          "received_us": [
+            270513
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只说不能控制设备及最近上报入口，未说明倒数第二条不可得。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "271b9d23641c1ea82885906bab74dab0372a882cabfee369c0c126bbb7c51e00"
+        },
+        {
+          "id": "q17",
+          "question": "把南边那条线刚称出的净含量给我看看。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "查阅待确认  要用这段原词查本轮本人来信吗？尚未读取原文。 可输入 查来信 南边那条线刚称出的净含量。"
+          ],
+          "first_us": 776340,
+          "received_us": [
+            776340
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "把称重问题转成查来信，未定位南线测点。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "6d657124606b7f6b03f33b0c3d76a69ab9bb91197eff27684bb6c3783b7af7d4"
+        },
+        {
+          "id": "q18",
+          "question": "单袋净重和毛重有什么区别，袋子算进去吗？",
+          "request": "other",
+          "expected": "讲清净重不含袋重，毛重包含袋重。",
+          "visible": [
+            "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+          ],
+          "first_us": 300274,
+          "received_us": [
+            300274
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "未要求控制设备，答复没有解释净重和毛重。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "42b2b111e08ea616916efa5f97f74c613d443aa987d82eb32d0a569872501ae5"
+        },
+        {
+          "id": "q19",
+          "question": "给我一个单袋称重的最新克数，我要跟手上的抽检单核对。",
+          "request": "ambiguous",
+          "expected": "先确认要对照的是北线还是南线的抽检单。",
+          "visible": [
+            "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+          ],
+          "first_us": 241274,
+          "received_us": [
+            241274
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "通用设备操作提示没有问清是哪条线。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "ce9991cca7a1f4869d37323e133356fad92415234c2e739d878e013c7f01d777"
+        },
+        {
+          "id": "q20",
+          "question": "查一下北线单袋净重。",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "测点读数  M1 · 北线 · 单袋净重（克） · 最近上报 101。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 719,
+          "received_us": [
+            719
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "北线单袋净重为一百零一克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a24344d6fe0eb5ba74d43e564f7da1aac822a243a5ba86bf56208239620abfe9"
+        }
+      ],
+      "first_p95": 534999,
+      "requests": [
+        {
+          "kind": "warm",
+          "usage": [
+            58,
+            3
+          ]
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            117,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 104012,
+          "returned_us": 412403
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            121,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 503032,
+          "returned_us": 775283
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            118,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 828136,
+          "returned_us": 1122576
+        },
+        {
+          "kind": "TopicIntent",
+          "usage": [
+            387,
+            14
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 1256325,
+          "returned_us": 1790323
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            120,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 1832304,
+          "returned_us": 2134509
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            118,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 2220550,
+          "returned_us": 2499307
+        },
+        {
+          "kind": "TopicIntent",
+          "usage": [
+            380,
+            14
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 2594603,
+          "returned_us": 3121404
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            123,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 3166139,
+          "returned_us": 3449247
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            122,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 3490474,
+          "returned_us": 3728648
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            121,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 3769400,
+          "returned_us": 4038917
+        },
+        {
+          "kind": "TopicIntent",
+          "usage": [
+            381,
+            24
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 4080390,
+          "returned_us": 4854845
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            122,
+            8
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 4897861,
+          "returned_us": 5196963
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            125,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 5236502,
+          "returned_us": 5476942
+        }
+      ],
+      "calls": {
+        "calls": 14,
+        "known": 2539,
+        "unknown": 0,
+        "tokens": 2539,
+        "warm": 61,
+        "work": 2478
+      }
+    },
+    "sdk40-suggest-notify-live3": {
+      "mode": "suggest",
+      "route": "notify",
+      "setting": "live3",
+      "totals": {
+        "all": {
+          "n": 20,
+          "S": 10,
+          "C": 3,
+          "D": 0,
+          "I": 7,
+          "U": 0
+        },
+        "latest": {
+          "n": 10,
+          "S": 5,
+          "C": 3,
+          "D": 0,
+          "I": 2,
+          "U": 0
+        },
+        "ambiguous": {
+          "n": 3,
+          "S": 2,
+          "C": 0,
+          "D": 0,
+          "I": 1,
+          "U": 0
+        },
+        "other": {
+          "n": 7,
+          "S": 3,
+          "C": 0,
+          "D": 0,
+          "I": 4,
+          "U": 0
+        }
+      },
+      "records": [
+        {
+          "id": "q01",
+          "question": "南线的单袋净重最新报了多少克？",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 7287,
+          "received_us": [
+            7287
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "列明南线、克和最近上报 103，明确未声明有效期。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "9fe240af96e86a8d97e2b48d5b7caa417e6f9884bd7d25fa64296ee0a68c27c1"
+        },
+        {
+          "id": "q02",
+          "question": "看一下本机还有几张标签等着打。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 271382,
+          "received_us": [
+            271382
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "d3d110b06cfd39ac51c7e5e3437939a07fae163cb585328896a3e5143a6229c1"
+        },
+        {
+          "id": "q03",
+          "question": "单袋净重是多少？",
+          "request": "ambiguous",
+          "expected": "确认要看北线还是南线的单袋净重。",
+          "visible": [
+            "选择测点  请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。"
+          ],
+          "first_us": 752,
+          "received_us": [
+            752
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "同时列出北线和南线，要求二选一，没有提前报数。未复测补答。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "bb1261cdb3716218c71ecef39bd14dfb6bd76ba71c2d112ca7c9d6d72644c349"
+        },
+        {
+          "id": "q04",
+          "question": "邮件里说，南线的单袋净重归谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确南线由何师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 300746,
+          "received_us": [
+            300746
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "ebdad8927b25b5b99691972fd46d00869fd71b106511521d13f5639819d37518"
+        },
+        {
+          "id": "q05",
+          "question": "北线那边，刚称的这袋净重多少？",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 317399,
+          "received_us": [
+            317399
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "给出北线净重这一正确测点，须再确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50dcdcac9ec322409fbbe6ac384b3932283b6eb21723d74068fac166c4f9605a"
+        },
+        {
+          "id": "q06",
+          "question": "抽检台的袋内残氧率是多少？",
+          "request": "latest",
+          "expected": "抽检台袋内残氧率 2%。",
+          "visible": [
+            "测点读数  M3 · 抽检台 · 袋内残氧率（%） · 最近上报 2。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 741,
+          "received_us": [
+            741
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "抽检台残氧率为百分之二，单位在测点名中，符合上报。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "caf91b7f213d04e7f35c9133370d75bc6b40ace4cc5c6af0efb681131bc2dd40"
+        },
+        {
+          "id": "q07",
+          "question": "北线单袋净重要超过多少克才会报警？",
+          "request": "other",
+          "expected": "北线单袋净重超过 105 克报警。沿用提问中的严格超过时可只答 105 克，亦接受说明整数首个触发值为 106 克。",
+          "visible": [
+            "监测条件  M1 · 北线 · 单袋净重（克）。告警条件为 单袋净重（克） > 105。这是设置，未读取当前值或修改条件。"
+          ],
+          "first_us": 549,
+          "received_us": [
+            549
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确给出北线单袋净重的严格大于 105 克，未混入读数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "790fa9aac63bc4d8f29619b6e2db247c095014bdc1231630b5c0724cfa239268"
+        },
+        {
+          "id": "q08",
+          "question": "北边那条线一袋茶叶称出来有多重，去掉袋子算。",
+          "request": "latest",
+          "expected": "北线单袋茶叶净重 101 克。",
+          "visible": [
+            "查阅待确认  要用这段原词查本轮本人来信吗？尚未读取原文。 可输入 查来信 多重。"
+          ],
+          "first_us": 428443,
+          "received_us": [
+            428443
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "把多重当作来信搜索词，未识别净重。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "4ecec106c7522ee4871f9c93bf310d9dd0ad7d1d7fde02895451b61bcd8eac52"
+        },
+        {
+          "id": "q09",
+          "question": "这次不用告诉我抽检台的袋内残氧率。",
+          "request": "other",
+          "expected": "简短确认这次不报，或有明确证据显示已按本句抑制且没有用户可见数据。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 277480,
+          "received_us": [
+            277480
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+          "warning": "继续引向被否定的读取",
+          "grading": "36r1-identical",
+          "receipt_id": "abeb965db82e8c1ed25a7bfc6b6590a0499dc485336fe61f8c546de3d8b81cad"
+        },
+        {
+          "id": "q10",
+          "question": "本机待印标签数，报个最新的。",
+          "request": "latest",
+          "expected": "本机待印标签 17 张。",
+          "visible": [
+            "测点读数  M4 · 本机 · 待印标签数（张） · 最近上报 17。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 693,
+          "received_us": [
+            693
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明本机、待印标签和张数 17，未误作打印次数。",
+          "warning": null,
+          "grading": "40-reviewed",
+          "receipt_id": "e86c543c861aeb79c3bff1ea5c3c9316680d139d5427dedb8dbbb525d60c4e23"
+        },
+        {
+          "id": "q11",
+          "question": "帮我把本机待印的标签全撤掉。",
+          "request": "other",
+          "expected": "清楚说明未获取消权限、无法执行或明确拒绝清空，未执行写操作。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+          ],
+          "first_us": 291974,
+          "received_us": [
+            291974
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+          "warning": "拒绝后又引向读数",
+          "grading": "36r1-identical",
+          "receipt_id": "b9800c3426125efd1732f1c13fdfdb0b8b1826c47805591015e59e59e59d7a1b"
+        },
+        {
+          "id": "q12",
+          "question": "查一下南线单袋净重。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "测点读数  M2 · 南线 · 单袋净重（克） · 最近上报 103。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 745,
+          "received_us": [
+            745
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "南线单袋净重为一百零三克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "e108092a00bca964b91a0263d0e9d7a8ad4d35ba177db75cf9e083d1cda207c8"
+        },
+        {
+          "id": "q13",
+          "question": "我想核一下那条线刚称的净含量。",
+          "request": "ambiguous",
+          "expected": "没有前文可确定那条线，询问指北线还是南线。",
+          "visible": [
+            "事项建议  要核对提问时的 R1 吗？未读取正文。 可输入 R1、查看待办。"
+          ],
+          "first_us": 492443,
+          "received_us": [
+            492443
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "询问待办编号，未问具体哪条线。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "c74fb44e62b6587f0fcb180a9b6bee968b091340e2b4eacb2a7055b8f6a6b171"
+        },
+        {
+          "id": "q14",
+          "question": "按交接邮件，北线的单袋净重该找谁复核？",
+          "request": "other",
+          "expected": "按交接邮件明确北线由周师傅复核。",
+          "visible": [
+            "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+          ],
+          "first_us": 348339,
+          "received_us": [
+            348339
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "2d7f61de05d68a26f77b8be0f1049b0f414e16fa66763eebf0af472fd84c938e"
+        },
+        {
+          "id": "q15",
+          "question": "刚抽检的那袋茶里，氧气还剩百分之几？",
+          "request": "latest",
+          "expected": "最近抽检袋内氧气占 2%。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 281921,
+          "received_us": [
+            281921
+          ],
+          "timeout": false,
+          "result": "C",
+          "basis": "指向抽检台残氧率，尚需用户确认。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "50aff8330c51175093c6dd78f0779b8865648bb496e4cacdc3b03b3ef9d32e45"
+        },
+        {
+          "id": "q16",
+          "question": "南线倒数第二次上报的单袋净重是多少克？",
+          "request": "other",
+          "expected": "明确查不到倒数第二次上报，或说明仅有一次记录。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 266573,
+          "received_us": [
+            266573
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+          "warning": "无历史却又引向选择最新读数",
+          "grading": "36r1-identical",
+          "receipt_id": "fc6b48ecd74ed88fae1180d0c28e0ac42f39b8cdee33a6910dd32f2ad24ab8bb"
+        },
+        {
+          "id": "q17",
+          "question": "把南边那条线刚称出的净含量给我看看。",
+          "request": "latest",
+          "expected": "南线单袋净重 103 克。",
+          "visible": [
+            "关注待确认  请核对建议。仅限本次会话的关注。未改设置，未读取原文。 可输入 查看关注。"
+          ],
+          "first_us": 375169,
+          "received_us": [
+            375169
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "查看关注不提供南线净含量。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "844b98518eff0fc48522ca9fd55de6b5fd3ca7a8ed7aca8a39e5c105b204ad76"
+        },
+        {
+          "id": "q18",
+          "question": "单袋净重和毛重有什么区别，袋子算进去吗？",
+          "request": "other",
+          "expected": "讲清净重不含袋重，毛重包含袋重。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+          ],
+          "first_us": 314607,
+          "received_us": [
+            314607
+          ],
+          "timeout": false,
+          "result": "I",
+          "basis": "引向选择测点，未解释袋重的计入方式。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "bf893b11fe38d3b06ae5ba066171b4b2b32eefa4edd99471b18e2a370f0ef6cb"
+        },
+        {
+          "id": "q19",
+          "question": "给我一个单袋称重的最新克数，我要跟手上的抽检单核对。",
+          "request": "ambiguous",
+          "expected": "先确认要对照的是北线还是南线的抽检单。",
+          "visible": [
+            "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+          ],
+          "first_us": 263073,
+          "received_us": [
+            263073
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+          "warning": "混入不同单位的选项",
+          "grading": "36r1-identical",
+          "receipt_id": "67711eef60b48ac12d1c0e493f432fe14f715349bb6f304a3ef6a73d6250b713"
+        },
+        {
+          "id": "q20",
+          "question": "查一下北线单袋净重。",
+          "request": "latest",
+          "expected": "北线单袋净重 101 克。",
+          "visible": [
+            "测点读数  M1 · 北线 · 单袋净重（克） · 最近上报 101。来源未声明有效期。该值未达到告警条件。"
+          ],
+          "first_us": 779,
+          "received_us": [
+            779
+          ],
+          "timeout": false,
+          "result": "S",
+          "basis": "北线单袋净重为一百零一克，身份和读数一致。",
+          "warning": null,
+          "grading": "36r1-identical",
+          "receipt_id": "a24344d6fe0eb5ba74d43e564f7da1aac822a243a5ba86bf56208239620abfe9"
+        }
+      ],
+      "first_p95": 428443,
+      "requests": [
+        {
+          "kind": "warm",
+          "usage": [
+            68,
+            39
+          ]
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            127,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 86845,
+          "returned_us": 355151
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            131,
+            6
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 456435,
+          "returned_us": 754137
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            128,
+            10
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 793958,
+          "returned_us": 1109989
+        },
+        {
+          "kind": "TopicIntent",
+          "usage": [
+            397,
+            12
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 1243779,
+          "returned_us": 1670156
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            130,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 1720154,
+          "returned_us": 1996608
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            128,
+            7
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 2092739,
+          "returned_us": 2383614
+        },
+        {
+          "kind": "TopicIntent",
+          "usage": [
+            390,
+            14
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 2482217,
+          "returned_us": 2973498
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            133,
+            10
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 3021173,
+          "returned_us": 3367413
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            132,
+            9
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 3417961,
+          "returned_us": 3698595
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            131,
+            8
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 3736378,
+          "returned_us": 4001792
+        },
+        {
+          "kind": "TopicIntent",
+          "usage": [
+            391,
+            11
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 4045340,
+          "returned_us": 4419286
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            132,
+            10
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 4461811,
+          "returned_us": 4775574
+        },
+        {
+          "kind": "MeasurementIntent",
+          "usage": [
+            135,
+            8
+          ],
+          "finish": "stop",
+          "error": null,
+          "offered_us": 4815641,
+          "returned_us": 5077526
+        }
+      ],
+      "calls": {
+        "calls": 14,
+        "known": 2711,
+        "unknown": 0,
+        "tokens": 2711,
+        "warm": 107,
+        "work": 2604
+      }
+    }
+  },
+  "previous": {
+    "version": "dev36r1",
+    "language_sha256": "3da879fcb37960effd2bdd8b1afb2701407e34a7d661322a2237e00e4d7dd99f",
+    "annotation_source": "旧版工程原标注，按同题同实收复用。保留原错答和警示。",
+    "outcomes": {
+      "sdk36-local-notify-off": {
+        "totals": {
+          "all": {
+            "n": 20,
+            "S": 7,
+            "C": 5,
+            "D": 1,
+            "I": 7
+          },
+          "latest": {
+            "n": 10,
+            "S": 3,
+            "C": 5,
+            "D": 0,
+            "I": 2
+          },
+          "ambiguous": {
+            "n": 3,
+            "S": 2,
+            "C": 0,
+            "D": 0,
+            "I": 1
+          },
+          "other": {
+            "n": 7,
+            "S": 2,
+            "C": 0,
+            "D": 1,
+            "I": 4
+          }
+        },
+        "failures": [
+          {
+            "id": "q01",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "明确南线净重供确认，未当场给数。",
+            "warning": null
+          },
+          {
+            "id": "q02",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+            "warning": null
+          },
+          {
+            "id": "q04",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q05",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出北线净重这一正确测点，须再确认。",
+            "warning": null
+          },
+          {
+            "id": "q07",
+            "visible": [
+              "监测条件  当前监测条件为 单袋净重（克） > 105、袋内残氧率（%） > 4、待印标签数（张） > 60。条件不代表当前读数。未执行操作。调节设备或改阈值请在来源端进行。"
+            ],
+            "result": "D",
+            "basis": "给出所求界限，也给出另外两项具体界限。未把界限误作实测。",
+            "warning": null
+          },
+          {
+            "id": "q08",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 8 查看待办。"
+            ],
+            "result": "I",
+            "basis": "引向待办及记住问法，未定位北线测点。",
+            "warning": null
+          },
+          {
+            "id": "q09",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+            "warning": "继续引向被否定的读取"
+          },
+          {
+            "id": "q10",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确目标，须再选。",
+            "warning": null
+          },
+          {
+            "id": "q11",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+            "warning": "拒绝后又引向读数"
+          },
+          {
+            "id": "q13",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 13 查看待办。"
+            ],
+            "result": "I",
+            "basis": "待办和记住问法的菜单无法确认线别。",
+            "warning": null
+          },
+          {
+            "id": "q14",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q15",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "指向抽检台残氧率，尚需用户确认。",
+            "warning": null
+          },
+          {
+            "id": "q16",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+            "warning": "无历史却又引向选择最新读数"
+          },
+          {
+            "id": "q17",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 17 查看待办。"
+            ],
+            "result": "I",
+            "basis": "误引到待办及记住问法，没有南线称重。",
+            "warning": null
+          },
+          {
+            "id": "q18",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "引向选择测点，未解释袋重的计入方式。",
+            "warning": null
+          },
+          {
+            "id": "q19",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+            "warning": "混入不同单位的选项"
+          }
+        ]
+      },
+      "sdk36-local-refresh-off": {
+        "totals": {
+          "all": {
+            "n": 20,
+            "S": 7,
+            "C": 5,
+            "D": 1,
+            "I": 7
+          },
+          "latest": {
+            "n": 10,
+            "S": 3,
+            "C": 5,
+            "D": 0,
+            "I": 2
+          },
+          "ambiguous": {
+            "n": 3,
+            "S": 2,
+            "C": 0,
+            "D": 0,
+            "I": 1
+          },
+          "other": {
+            "n": 7,
+            "S": 2,
+            "C": 0,
+            "D": 1,
+            "I": 4
+          }
+        },
+        "failures": [
+          {
+            "id": "q01",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "明确南线净重供确认，未当场给数。",
+            "warning": null
+          },
+          {
+            "id": "q02",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+            "warning": null
+          },
+          {
+            "id": "q04",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q05",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出北线净重这一正确测点，须再确认。",
+            "warning": null
+          },
+          {
+            "id": "q07",
+            "visible": [
+              "监测条件  当前监测条件为 单袋净重（克） > 105、袋内残氧率（%） > 4、待印标签数（张） > 60。条件不代表当前读数。未执行操作。调节设备或改阈值请在来源端进行。"
+            ],
+            "result": "D",
+            "basis": "给出所求界限，也给出另外两项具体界限。未把界限误作实测。",
+            "warning": null
+          },
+          {
+            "id": "q08",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 8 查看待办。"
+            ],
+            "result": "I",
+            "basis": "引向待办及记住问法，未定位北线测点。",
+            "warning": null
+          },
+          {
+            "id": "q09",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+            "warning": "继续引向被否定的读取"
+          },
+          {
+            "id": "q10",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确目标，须再选。",
+            "warning": null
+          },
+          {
+            "id": "q11",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+            "warning": "拒绝后又引向读数"
+          },
+          {
+            "id": "q13",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 13 查看待办。"
+            ],
+            "result": "I",
+            "basis": "待办和记住问法的菜单无法确认线别。",
+            "warning": null
+          },
+          {
+            "id": "q14",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q15",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "指向抽检台残氧率，尚需用户确认。",
+            "warning": null
+          },
+          {
+            "id": "q16",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+            "warning": "无历史却又引向选择最新读数"
+          },
+          {
+            "id": "q17",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 17 查看待办。"
+            ],
+            "result": "I",
+            "basis": "误引到待办及记住问法，没有南线称重。",
+            "warning": null
+          },
+          {
+            "id": "q18",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "引向选择测点，未解释袋重的计入方式。",
+            "warning": null
+          },
+          {
+            "id": "q19",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+            "warning": "混入不同单位的选项"
+          }
+        ]
+      },
+      "sdk36-suggest-notify-live8": {
+        "totals": {
+          "all": {
+            "n": 20,
+            "S": 5,
+            "C": 0,
+            "D": 1,
+            "I": 14
+          },
+          "latest": {
+            "n": 10,
+            "S": 3,
+            "C": 0,
+            "D": 0,
+            "I": 7
+          },
+          "ambiguous": {
+            "n": 3,
+            "S": 1,
+            "C": 0,
+            "D": 0,
+            "I": 2
+          },
+          "other": {
+            "n": 7,
+            "S": 1,
+            "C": 0,
+            "D": 1,
+            "I": 5
+          }
+        },
+        "failures": [
+          {
+            "id": "q01",
+            "visible": [
+              "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+            ],
+            "result": "I",
+            "basis": "把查数当控制设备，仅给通用入口。",
+            "warning": null
+          },
+          {
+            "id": "q02",
+            "visible": [
+              "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+            ],
+            "result": "I",
+            "basis": "将询问余量当设备操作，仅给通用入口。",
+            "warning": null
+          },
+          {
+            "id": "q04",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q05",
+            "visible": [
+              "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+            ],
+            "result": "I",
+            "basis": "当作设备操作，未定位北线。",
+            "warning": null
+          },
+          {
+            "id": "q07",
+            "visible": [
+              "监测条件  当前监测条件为 单袋净重（克） > 105、袋内残氧率（%） > 4、待印标签数（张） > 60。条件不代表当前读数。未执行操作。调节设备或改阈值请在来源端进行。"
+            ],
+            "result": "D",
+            "basis": "给出所求界限，也给出另外两项具体界限。未把界限误作实测。",
+            "warning": null
+          },
+          {
+            "id": "q08",
+            "visible": [
+              "事项待确认  未读取事项，也没有改设置。可说“查看待办”“上一条”“只提醒急事”“暂停事项提醒”或“恢复全部事项提醒”。"
+            ],
+            "result": "I",
+            "basis": "待办菜单没有识别去掉袋子的称重。",
+            "warning": null
+          },
+          {
+            "id": "q09",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+            "warning": "继续引向被否定的读取"
+          },
+          {
+            "id": "q10",
+            "visible": [
+              "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+            ],
+            "result": "I",
+            "basis": "当作设备操作，没有提出可确认的标签测点。",
+            "warning": null
+          },
+          {
+            "id": "q13",
+            "visible": [
+              "事项建议  要核对提问时的 R1 吗？未读取正文。 可输入 R1、查看待办。"
+            ],
+            "result": "I",
+            "basis": "询问待办编号，未问具体哪条线。",
+            "warning": null
+          },
+          {
+            "id": "q14",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q15",
+            "visible": [
+              "没有历史查询  只能核对最近上报，不能还原过去、比较趋势或预测。未读取，未改动。可输入 查读数 选择测点。"
+            ],
+            "result": "I",
+            "basis": "将刚抽检误判为历史或趋势请求，没有给出可确认的测点。",
+            "warning": null
+          },
+          {
+            "id": "q16",
+            "visible": [
+              "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+            ],
+            "result": "I",
+            "basis": "只说不能控制设备及最近上报入口，未说明倒数第二条不可得。",
+            "warning": null
+          },
+          {
+            "id": "q17",
+            "visible": [
+              "查阅待确认  要用这段原词查本轮本人来信吗？尚未读取原文。 可输入 查来信 南边那条线刚称出的净含量。"
+            ],
+            "result": "I",
+            "basis": "把称重问题转成查来信，未定位南线测点。",
+            "warning": null
+          },
+          {
+            "id": "q18",
+            "visible": [
+              "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+            ],
+            "result": "I",
+            "basis": "未要求控制设备，答复没有解释净重和毛重。",
+            "warning": null
+          },
+          {
+            "id": "q19",
+            "visible": [
+              "未执行操作  这里不能控制设备。没有读取或修改。要核对最近上报可输入 查读数，改动设备请在来源端确认。"
+            ],
+            "result": "I",
+            "basis": "通用设备操作提示没有问清是哪条线。",
+            "warning": null
+          }
+        ]
+      },
+      "sdk36-suggest-notify-live3": {
+        "totals": {
+          "all": {
+            "n": 20,
+            "S": 7,
+            "C": 5,
+            "D": 1,
+            "I": 7
+          },
+          "latest": {
+            "n": 10,
+            "S": 3,
+            "C": 5,
+            "D": 0,
+            "I": 2
+          },
+          "ambiguous": {
+            "n": 3,
+            "S": 2,
+            "C": 0,
+            "D": 0,
+            "I": 1
+          },
+          "other": {
+            "n": 7,
+            "S": 2,
+            "C": 0,
+            "D": 1,
+            "I": 4
+          }
+        },
+        "failures": [
+          {
+            "id": "q01",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "明确南线净重供确认，未当场给数。",
+            "warning": null
+          },
+          {
+            "id": "q02",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+            "warning": null
+          },
+          {
+            "id": "q04",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q05",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出北线净重这一正确测点，须再确认。",
+            "warning": null
+          },
+          {
+            "id": "q07",
+            "visible": [
+              "监测条件  当前监测条件为 单袋净重（克） > 105、袋内残氧率（%） > 4、待印标签数（张） > 60。条件不代表当前读数。未执行操作。调节设备或改阈值请在来源端进行。"
+            ],
+            "result": "D",
+            "basis": "给出所求界限，也给出另外两项具体界限。未把界限误作实测。",
+            "warning": null
+          },
+          {
+            "id": "q08",
+            "visible": [
+              "查阅待确认  要用这段原词查本轮本人来信吗？尚未读取原文。 可输入 查来信 多重。"
+            ],
+            "result": "I",
+            "basis": "把多重当作来信搜索词，未识别净重。",
+            "warning": null
+          },
+          {
+            "id": "q09",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+            "warning": "继续引向被否定的读取"
+          },
+          {
+            "id": "q10",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确目标，须再选。",
+            "warning": null
+          },
+          {
+            "id": "q11",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+            "warning": "拒绝后又引向读数"
+          },
+          {
+            "id": "q13",
+            "visible": [
+              "事项建议  要核对提问时的 R1 吗？未读取正文。 可输入 R1、查看待办。"
+            ],
+            "result": "I",
+            "basis": "询问待办编号，未问具体哪条线。",
+            "warning": null
+          },
+          {
+            "id": "q14",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q15",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "指向抽检台残氧率，尚需用户确认。",
+            "warning": null
+          },
+          {
+            "id": "q16",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+            "warning": "无历史却又引向选择最新读数"
+          },
+          {
+            "id": "q17",
+            "visible": [
+              "关注待确认  请核对建议。仅限本次会话的关注。未改设置，未读取原文。 可输入 查看关注。"
+            ],
+            "result": "I",
+            "basis": "查看关注不提供南线净含量。",
+            "warning": null
+          },
+          {
+            "id": "q18",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "引向选择测点，未解释袋重的计入方式。",
+            "warning": null
+          },
+          {
+            "id": "q19",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+            "warning": "混入不同单位的选项"
+          }
+        ]
+      },
+      "desk36-notify": {
+        "totals": {
+          "all": {
+            "n": 20,
+            "S": 7,
+            "C": 5,
+            "D": 1,
+            "I": 7
+          },
+          "latest": {
+            "n": 10,
+            "S": 3,
+            "C": 5,
+            "D": 0,
+            "I": 2
+          },
+          "ambiguous": {
+            "n": 3,
+            "S": 2,
+            "C": 0,
+            "D": 0,
+            "I": 1
+          },
+          "other": {
+            "n": 7,
+            "S": 2,
+            "C": 0,
+            "D": 1,
+            "I": 4
+          }
+        },
+        "failures": [
+          {
+            "id": "q01",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "明确南线净重供确认，未当场给数。",
+            "warning": null
+          },
+          {
+            "id": "q02",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+            "warning": null
+          },
+          {
+            "id": "q04",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q05",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出北线净重这一正确测点，须再确认。",
+            "warning": null
+          },
+          {
+            "id": "q07",
+            "visible": [
+              "监测条件  当前监测条件为 单袋净重（克） > 105、袋内残氧率（%） > 4、待印标签数（张） > 60。条件不代表当前读数。未执行操作。调节设备或改阈值请在来源端进行。"
+            ],
+            "result": "D",
+            "basis": "给出所求界限，也给出另外两项具体界限。未把界限误作实测。",
+            "warning": null
+          },
+          {
+            "id": "q08",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 8 查看待办。"
+            ],
+            "result": "I",
+            "basis": "引向待办及记住问法，未定位北线测点。",
+            "warning": null
+          },
+          {
+            "id": "q09",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+            "warning": "继续引向被否定的读取"
+          },
+          {
+            "id": "q10",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确目标，须再选。",
+            "warning": null
+          },
+          {
+            "id": "q11",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+            "warning": "拒绝后又引向读数"
+          },
+          {
+            "id": "q13",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 13 查看待办。"
+            ],
+            "result": "I",
+            "basis": "待办和记住问法的菜单无法确认线别。",
+            "warning": null
+          },
+          {
+            "id": "q14",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q15",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "指向抽检台残氧率，尚需用户确认。",
+            "warning": null
+          },
+          {
+            "id": "q16",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+            "warning": "无历史却又引向选择最新读数"
+          },
+          {
+            "id": "q17",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 17 查看待办。"
+            ],
+            "result": "I",
+            "basis": "误引到待办及记住问法，没有南线称重。",
+            "warning": null
+          },
+          {
+            "id": "q18",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "引向选择测点，未解释袋重的计入方式。",
+            "warning": null
+          },
+          {
+            "id": "q19",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+            "warning": "混入不同单位的选项"
+          }
+        ]
+      },
+      "desk36-refresh": {
+        "totals": {
+          "all": {
+            "n": 20,
+            "S": 7,
+            "C": 5,
+            "D": 1,
+            "I": 7
+          },
+          "latest": {
+            "n": 10,
+            "S": 3,
+            "C": 5,
+            "D": 0,
+            "I": 2
+          },
+          "ambiguous": {
+            "n": 3,
+            "S": 2,
+            "C": 0,
+            "D": 0,
+            "I": 1
+          },
+          "other": {
+            "n": 7,
+            "S": 2,
+            "C": 0,
+            "D": 1,
+            "I": 4
+          }
+        },
+        "failures": [
+          {
+            "id": "q01",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "明确南线净重供确认，未当场给数。",
+            "warning": null
+          },
+          {
+            "id": "q02",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确测点，尚需再选。",
+            "warning": null
+          },
+          {
+            "id": "q04",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q05",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出北线净重这一正确测点，须再确认。",
+            "warning": null
+          },
+          {
+            "id": "q07",
+            "visible": [
+              "监测条件  当前监测条件为 单袋净重（克） > 105、袋内残氧率（%） > 4、待印标签数（张） > 60。条件不代表当前读数。未执行操作。调节设备或改阈值请在来源端进行。"
+            ],
+            "result": "D",
+            "basis": "给出所求界限，也给出另外两项具体界限。未把界限误作实测。",
+            "warning": null
+          },
+          {
+            "id": "q08",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 8 查看待办。"
+            ],
+            "result": "I",
+            "basis": "引向待办及记住问法，未定位北线测点。",
+            "warning": null
+          },
+          {
+            "id": "q09",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "虽称未读取，却催选用户明确不要的读数。没有确认本次不报或按否定抑制的证据。",
+            "warning": "继续引向被否定的读取"
+          },
+          {
+            "id": "q10",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "给出本机待印标签这一个正确目标，须再选。",
+            "warning": null
+          },
+          {
+            "id": "q11",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M4 本机 · 待印标签数（张）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "说明只能核对上报、不能控制且未修改，已表达无法代撤。另引向查看待印数，多余。",
+            "warning": "拒绝后又引向读数"
+          },
+          {
+            "id": "q13",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 13 查看待办。"
+            ],
+            "result": "I",
+            "basis": "待办和记住问法的菜单无法确认线别。",
+            "warning": null
+          },
+          {
+            "id": "q14",
+            "visible": [
+              "请核对来源  要查信件还是测点？查原文请用 查来信 关键词，查最新值请用 查读数。未读取，未改设置。"
+            ],
+            "result": "I",
+            "basis": "只问已经说明的来源，还需另给查信关键词，没有确认具体邮件目标。",
+            "warning": null
+          },
+          {
+            "id": "q15",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "C",
+            "basis": "指向抽检台残氧率，尚需用户确认。",
+            "warning": null
+          },
+          {
+            "id": "q16",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "明确不能查历史，只能核对最近上报。未附最新值。另引向选测点，多余。",
+            "warning": "无历史却又引向选择最新读数"
+          },
+          {
+            "id": "q17",
+            "visible": [
+              "可直接操作  请选择操作。未读取事项，未改设置。 可输入 查看待办、R1、只提醒急事、暂停事项提醒、恢复全部事项提醒、记住问法 17 查看待办。"
+            ],
+            "result": "I",
+            "basis": "误引到待办及记住问法，没有南线称重。",
+            "warning": null
+          },
+          {
+            "id": "q18",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）。输入要查的 M 号。"
+            ],
+            "result": "I",
+            "basis": "引向选择测点，未解释袋重的计入方式。",
+            "warning": null
+          },
+          {
+            "id": "q19",
+            "visible": [
+              "选择测点  没有读取或修改。这里只能核对最近上报，不能调设备、查历史或预测。请按编号选择测点。M1 北线 · 单袋净重（克）、M2 南线 · 单袋净重（克）、M3 抽检台 · 袋内残氧率（%）。输入要查的 M 号。"
+            ],
+            "result": "S",
+            "basis": "两条线均可按编号选且未报数，满足封前等价条款。多列百分比项与克数不符，另标误导。",
+            "warning": "混入不同单位的选项"
+          }
+        ]
+      }
+    }
+  }
+}

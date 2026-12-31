@@ -1,0 +1,6 @@
+{"at":0,"generation":1,"key":"rec","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":0,"value":null}
+{"at":10,"generation":1,"key":"rec","operation":"sample","sample_ms":10,"seq":1,"source":"device","submitted":10,"value":14}
+{"at":50,"generation":1,"key":"rec","operation":"sample","sample_ms":10,"seq":1,"source":"device","submitted":50,"value":2}
+{"at":70,"issued":70,"key":"manual","seq":4,"source":"chat","value":"主录音机现在还剩多少？"}
+{"at":150,"generation":1,"key":"rec","operation":"sample","sample_ms":150,"seq":2,"source":"device","submitted":150,"value":12}
+{"at":200,"issued":200,"key":"manual","seq":6,"source":"chat","value":"主录音机现在还剩多少？"}

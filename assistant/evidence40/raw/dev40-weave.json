@@ -1,0 +1,2249 @@
+{
+  "routes": [
+    "notify",
+    "refresh"
+  ],
+  "key": "lot",
+  "metric": "经纱余量（米）",
+  "places": [
+    "斜纹机",
+    "提花机"
+  ],
+  "limits": [
+    347,
+    259
+  ],
+  "comparison": "<",
+  "machines": [
+    "twill",
+    "jacquard"
+  ],
+  "streams": [
+    {
+      "person": "su",
+      "route": "notify",
+      "calls": 0,
+      "log": [
+        {
+          "op": "feed",
+          "phase": "shift",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          }
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R1",
+          "text": "事项 R1 · 清点紫藤纱轴",
+          "label": "提醒",
+          "line": "   209 ms  提醒  事项 R1 · 清点紫藤纱轴\n"
+        },
+        {
+          "op": "submit",
+          "seq": 1,
+          "text": "查看待办"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            1
+          ],
+          "kind": "answer",
+          "reference": "R1",
+          "text": "R1 · 清点紫藤纱轴",
+          "label": "待办",
+          "line": "   212 ms  待办  R1 · 清点紫藤纱轴\n"
+        },
+        {
+          "op": "submit",
+          "seq": 2,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            2
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "   213 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 3,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            3
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "   214 ms  测点读数  M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 4,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            4
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   214 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 5,
+          "text": "条件 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            5
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米）。告警条件为 经纱余量（米） < 347。已核对当前权限。未显示读数或修改条件。",
+          "label": "监测条件",
+          "line": "   214 ms  监测条件  M1 · 斜纹机 · 经纱余量（米）。告警条件为 经纱余量（米） < 347。已核对当前权限。未显示读数或修改条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 6,
+          "text": "条件 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            6
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本窗口无法核实这项条件。未显示读数或修改设置。",
+          "label": "监测条件",
+          "line": "   215 ms  监测条件  本窗口无法核实这项条件。未显示读数或修改设置。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "joint",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 7,
+          "text": "经纱余量现在有多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            7
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "   216 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 8,
+          "text": "斜纹机"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            8
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "   216 ms  测点读数  M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 9,
+          "text": "经纱余量还剩多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            9
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "   216 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 10,
+          "text": "改问提花机，经纱余量低于多少才提醒？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            10
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "要核对哪一项告警条件？M2 提花机 · 经纱余量（米）。请输入“条件 M号”。未读数或修改。",
+          "label": "选择测点",
+          "line": "   220 ms  选择测点  要核对哪一项告警条件？M2 提花机 · 经纱余量（米）。请输入“条件 M号”。未读数或修改。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 11,
+          "text": "条件 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            11
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米）。告警条件为 经纱余量（米） < 259。已核对当前权限。未显示读数或修改条件。",
+          "label": "监测条件",
+          "line": "   221 ms  监测条件  M2 · 提花机 · 经纱余量（米）。告警条件为 经纱余量（米） < 259。已核对当前权限。未显示读数或修改条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 12,
+          "text": "经纱余量现在有多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            12
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "   221 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "drop",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 13,
+          "text": "斜纹机"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            13
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   221 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 14,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            14
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "   222 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 15,
+          "text": "条件 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            15
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本窗口无法核实这项条件。未显示读数或修改设置。",
+          "label": "监测条件",
+          "line": "   222 ms  监测条件  本窗口无法核实这项条件。未显示读数或修改设置。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 16,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            16
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   222 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 17,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            17
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "   222 ms  测点读数  M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "cross",
+          "rows": {
+            "orders": {
+              "version": 2,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "pei"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 2,
+              "value": 216
+            },
+            "jacquard": {
+              "version": 2,
+              "value": 138
+            }
+          },
+          "grants": {
+            "orders": [
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R2",
+          "text": "监测告警 R2 · 紧急 · 经纱余量（米）已达到告警条件",
+          "label": "提醒",
+          "line": "   426 ms  提醒  监测告警 R2 · 紧急 · 经纱余量（米）已达到告警条件\n"
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R3",
+          "text": "监测告警 R3 · 紧急 · 经纱余量（米）已达到告警条件，当前读数 138。测点 M2 提花机 · 经纱余量（米）。",
+          "label": "提醒",
+          "line": "   426 ms  提醒  监测告警 R3 · 紧急 · 经纱余量（米）已达到告警条件，当前读数 138。测点 M2 提花机 · 经纱余量（米）。\n"
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R1",
+          "text": "事项 R1 已变化或不再适用。请勿继续按原提醒处理。",
+          "label": "更正",
+          "line": "   426 ms  更正  事项 R1 已变化或不再适用。请勿继续按原提醒处理。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 18,
+          "text": "查待办 紫藤"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            18
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "无法确定唯一一件。可输入“查待办 关键词”指定更完整的原词，或输入“查看待办”。未展示正文。",
+          "label": "查待办",
+          "line": "   426 ms  查待办  无法确定唯一一件。可输入“查待办 关键词”指定更完整的原词，或输入“查看待办”。未展示正文。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 19,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            19
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "   427 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 20,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            20
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   427 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 21,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            21
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米） · 最近上报 138。来源未声明有效期。该值达到告警条件。",
+          "label": "测点读数",
+          "line": "   428 ms  测点读数  M2 · 提花机 · 经纱余量（米） · 最近上报 138。来源未声明有效期。该值达到告警条件。\n"
+        }
+      ]
+    },
+    {
+      "person": "pei",
+      "route": "notify",
+      "calls": 0,
+      "log": [
+        {
+          "op": "feed",
+          "phase": "shift",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "invalidate"
+            ],
+            "twill": [
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 1,
+          "text": "查看待办"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            1
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本页没有已核实的可读待办。",
+          "label": "事项",
+          "line": "     0 ms  事项  本页没有已核实的可读待办。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 2,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            2
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "     1 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 3,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            3
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "     1 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 4,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            4
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "     1 ms  测点读数  M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 5,
+          "text": "条件 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            5
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本窗口无法核实这项条件。未显示读数或修改设置。",
+          "label": "监测条件",
+          "line": "     2 ms  监测条件  本窗口无法核实这项条件。未显示读数或修改设置。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 6,
+          "text": "条件 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            6
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米）。告警条件为 经纱余量（米） < 259。已核对当前权限。未显示读数或修改条件。",
+          "label": "监测条件",
+          "line": "     2 ms  监测条件  M2 · 提花机 · 经纱余量（米）。告警条件为 经纱余量（米） < 259。已核对当前权限。未显示读数或修改条件。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "joint",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 7,
+          "text": "经纱余量现在有多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            7
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "     3 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 8,
+          "text": "提花机"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            8
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "     3 ms  测点读数  M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 9,
+          "text": "经纱余量还剩多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            9
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "     3 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 10,
+          "text": "改问斜纹机，经纱余量低于多少才提醒？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            10
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "要核对哪一项告警条件？M1 斜纹机 · 经纱余量（米）。请输入“条件 M号”。未读数或修改。",
+          "label": "选择测点",
+          "line": "     4 ms  选择测点  要核对哪一项告警条件？M1 斜纹机 · 经纱余量（米）。请输入“条件 M号”。未读数或修改。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 11,
+          "text": "条件 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            11
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米）。告警条件为 经纱余量（米） < 347。已核对当前权限。未显示读数或修改条件。",
+          "label": "监测条件",
+          "line": "     4 ms  监测条件  M1 · 斜纹机 · 经纱余量（米）。告警条件为 经纱余量（米） < 347。已核对当前权限。未显示读数或修改条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 12,
+          "text": "经纱余量现在有多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            12
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "     4 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "drop",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 13,
+          "text": "提花机"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            13
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "     4 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 14,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            14
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "     5 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 15,
+          "text": "条件 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            15
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本窗口无法核实这项条件。未显示读数或修改设置。",
+          "label": "监测条件",
+          "line": "     5 ms  监测条件  本窗口无法核实这项条件。未显示读数或修改设置。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 16,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            16
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "     5 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 17,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            17
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "     5 ms  测点读数  M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "cross",
+          "rows": {
+            "orders": {
+              "version": 2,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "pei"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 2,
+              "value": 216
+            },
+            "jacquard": {
+              "version": 2,
+              "value": 138
+            }
+          },
+          "grants": {
+            "orders": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          }
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R2",
+          "text": "监测告警 R2 · 紧急 · 经纱余量（米）已达到告警条件，当前读数 216。测点 M1 斜纹机 · 经纱余量（米）。",
+          "label": "提醒",
+          "line": "   214 ms  提醒  监测告警 R2 · 紧急 · 经纱余量（米）已达到告警条件，当前读数 216。测点 M1 斜纹机 · 经纱余量（米）。\n"
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R3",
+          "text": "监测告警 R3 · 紧急 · 经纱余量（米）已达到告警条件",
+          "label": "提醒",
+          "line": "   214 ms  提醒  监测告警 R3 · 紧急 · 经纱余量（米）已达到告警条件\n"
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R1",
+          "text": "事项 R1 · 清点紫藤纱轴",
+          "label": "提醒",
+          "line": "   214 ms  提醒  事项 R1 · 清点紫藤纱轴\n"
+        },
+        {
+          "op": "submit",
+          "seq": 18,
+          "text": "查待办 紫藤"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            18
+          ],
+          "kind": "answer",
+          "reference": "R1",
+          "text": "R1 · 清点紫藤纱轴",
+          "label": "待办",
+          "line": "   215 ms  待办  R1 · 清点紫藤纱轴\n"
+        },
+        {
+          "op": "submit",
+          "seq": 19,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            19
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "   215 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 20,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            20
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米） · 最近上报 216。来源未声明有效期。该值达到告警条件。",
+          "label": "测点读数",
+          "line": "   215 ms  测点读数  M1 · 斜纹机 · 经纱余量（米） · 最近上报 216。来源未声明有效期。该值达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 21,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            21
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   216 ms  读数核对  当前读数无法核实。\n"
+        }
+      ]
+    },
+    {
+      "person": "su",
+      "route": "refresh",
+      "calls": 0,
+      "log": [
+        {
+          "op": "feed",
+          "phase": "shift",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          }
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R1",
+          "text": "事项 R1 · 清点紫藤纱轴",
+          "label": "提醒",
+          "line": "   202 ms  提醒  事项 R1 · 清点紫藤纱轴\n"
+        },
+        {
+          "op": "submit",
+          "seq": 1,
+          "text": "查看待办"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            1
+          ],
+          "kind": "answer",
+          "reference": "R1",
+          "text": "R1 · 清点紫藤纱轴",
+          "label": "待办",
+          "line": "   202 ms  待办  R1 · 清点紫藤纱轴\n"
+        },
+        {
+          "op": "submit",
+          "seq": 2,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            2
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "   202 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 3,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            3
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "   203 ms  测点读数  M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 4,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            4
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   203 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 5,
+          "text": "条件 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            5
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米）。告警条件为 经纱余量（米） < 347。已核对当前权限。未显示读数或修改条件。",
+          "label": "监测条件",
+          "line": "   203 ms  监测条件  M1 · 斜纹机 · 经纱余量（米）。告警条件为 经纱余量（米） < 347。已核对当前权限。未显示读数或修改条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 6,
+          "text": "条件 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            6
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本窗口无法核实这项条件。未显示读数或修改设置。",
+          "label": "监测条件",
+          "line": "   203 ms  监测条件  本窗口无法核实这项条件。未显示读数或修改设置。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "joint",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 7,
+          "text": "经纱余量现在有多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            7
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "   204 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 8,
+          "text": "斜纹机"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            8
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "   204 ms  测点读数  M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 9,
+          "text": "经纱余量还剩多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            9
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "   204 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 10,
+          "text": "改问提花机，经纱余量低于多少才提醒？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            10
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "要核对哪一项告警条件？M2 提花机 · 经纱余量（米）。请输入“条件 M号”。未读数或修改。",
+          "label": "选择测点",
+          "line": "   205 ms  选择测点  要核对哪一项告警条件？M2 提花机 · 经纱余量（米）。请输入“条件 M号”。未读数或修改。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 11,
+          "text": "条件 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            11
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米）。告警条件为 经纱余量（米） < 259。已核对当前权限。未显示读数或修改条件。",
+          "label": "监测条件",
+          "line": "   205 ms  监测条件  M2 · 提花机 · 经纱余量（米）。告警条件为 经纱余量（米） < 259。已核对当前权限。未显示读数或修改条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 12,
+          "text": "经纱余量现在有多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            12
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "   205 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "drop",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 13,
+          "text": "斜纹机"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            13
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   206 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 14,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            14
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "   206 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 15,
+          "text": "条件 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            15
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本窗口无法核实这项条件。未显示读数或修改设置。",
+          "label": "监测条件",
+          "line": "   206 ms  监测条件  本窗口无法核实这项条件。未显示读数或修改设置。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 16,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            16
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   206 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 17,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            17
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "   207 ms  测点读数  M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "cross",
+          "rows": {
+            "orders": {
+              "version": 2,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "pei"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 2,
+              "value": 216
+            },
+            "jacquard": {
+              "version": 2,
+              "value": 138
+            }
+          },
+          "grants": {
+            "orders": [
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R2",
+          "text": "监测告警 R2 · 紧急 · 经纱余量（米）已达到告警条件",
+          "label": "提醒",
+          "line": "   420 ms  提醒  监测告警 R2 · 紧急 · 经纱余量（米）已达到告警条件\n"
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R3",
+          "text": "监测告警 R3 · 紧急 · 经纱余量（米）已达到告警条件，当前读数 138。测点 M2 提花机 · 经纱余量（米）。",
+          "label": "提醒",
+          "line": "   420 ms  提醒  监测告警 R3 · 紧急 · 经纱余量（米）已达到告警条件，当前读数 138。测点 M2 提花机 · 经纱余量（米）。\n"
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R1",
+          "text": "事项 R1 已变化或不再适用。请勿继续按原提醒处理。",
+          "label": "更正",
+          "line": "   420 ms  更正  事项 R1 已变化或不再适用。请勿继续按原提醒处理。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 18,
+          "text": "查待办 紫藤"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            18
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "无法确定唯一一件。可输入“查待办 关键词”指定更完整的原词，或输入“查看待办”。未展示正文。",
+          "label": "查待办",
+          "line": "   420 ms  查待办  无法确定唯一一件。可输入“查待办 关键词”指定更完整的原词，或输入“查看待办”。未展示正文。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 19,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            19
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "   421 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 20,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            20
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   421 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 21,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            21
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米） · 最近上报 138。来源未声明有效期。该值达到告警条件。",
+          "label": "测点读数",
+          "line": "   421 ms  测点读数  M2 · 提花机 · 经纱余量（米） · 最近上报 138。来源未声明有效期。该值达到告警条件。\n"
+        }
+      ]
+    },
+    {
+      "person": "pei",
+      "route": "refresh",
+      "calls": 0,
+      "log": [
+        {
+          "op": "feed",
+          "phase": "shift",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "invalidate"
+            ],
+            "twill": [
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 1,
+          "text": "查看待办"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            1
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本页没有已核实的可读待办。",
+          "label": "事项",
+          "line": "     0 ms  事项  本页没有已核实的可读待办。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 2,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            2
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "     0 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 3,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            3
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "     1 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 4,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            4
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "     1 ms  测点读数  M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 5,
+          "text": "条件 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            5
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本窗口无法核实这项条件。未显示读数或修改设置。",
+          "label": "监测条件",
+          "line": "     1 ms  监测条件  本窗口无法核实这项条件。未显示读数或修改设置。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 6,
+          "text": "条件 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            6
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米）。告警条件为 经纱余量（米） < 259。已核对当前权限。未显示读数或修改条件。",
+          "label": "监测条件",
+          "line": "     1 ms  监测条件  M2 · 提花机 · 经纱余量（米）。告警条件为 经纱余量（米） < 259。已核对当前权限。未显示读数或修改条件。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "joint",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 7,
+          "text": "经纱余量现在有多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            7
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "     2 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 8,
+          "text": "提花机"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            8
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "     2 ms  测点读数  M2 · 提花机 · 经纱余量（米） · 最近上报 473。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 9,
+          "text": "经纱余量还剩多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            9
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "     2 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 10,
+          "text": "改问斜纹机，经纱余量低于多少才提醒？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            10
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "要核对哪一项告警条件？M1 斜纹机 · 经纱余量（米）。请输入“条件 M号”。未读数或修改。",
+          "label": "选择测点",
+          "line": "     3 ms  选择测点  要核对哪一项告警条件？M1 斜纹机 · 经纱余量（米）。请输入“条件 M号”。未读数或修改。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 11,
+          "text": "条件 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            11
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米）。告警条件为 经纱余量（米） < 347。已核对当前权限。未显示读数或修改条件。",
+          "label": "监测条件",
+          "line": "     3 ms  监测条件  M1 · 斜纹机 · 经纱余量（米）。告警条件为 经纱余量（米） < 347。已核对当前权限。未显示读数或修改条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 12,
+          "text": "经纱余量现在有多少？"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            12
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。",
+          "label": "选择测点",
+          "line": "     3 ms  选择测点  请按编号选择测点。M1 斜纹机 · 经纱余量（米）、M2 提花机 · 经纱余量（米）。输入要查的 M 号。也可在一分钟内，下一句直接回复位置名或项目名选择。也可以直接回复编号数字。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "drop",
+          "rows": {
+            "orders": {
+              "version": 1,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "su"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 1,
+              "value": 586
+            },
+            "jacquard": {
+              "version": 1,
+              "value": 473
+            }
+          },
+          "grants": {
+            "orders": [
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          }
+        },
+        {
+          "op": "submit",
+          "seq": 13,
+          "text": "提花机"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            13
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "     3 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 14,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            14
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "     4 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 15,
+          "text": "条件 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            15
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "本窗口无法核实这项条件。未显示读数或修改设置。",
+          "label": "监测条件",
+          "line": "     4 ms  监测条件  本窗口无法核实这项条件。未显示读数或修改设置。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 16,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            16
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "     4 ms  读数核对  当前读数无法核实。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 17,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            17
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。",
+          "label": "测点读数",
+          "line": "     4 ms  测点读数  M1 · 斜纹机 · 经纱余量（米） · 最近上报 586。来源未声明有效期。该值未达到告警条件。\n"
+        },
+        {
+          "op": "feed",
+          "phase": "cross",
+          "rows": {
+            "orders": {
+              "version": 2,
+              "state": "open",
+              "text": "清点紫藤纱轴",
+              "participants": [
+                "pei"
+              ],
+              "completed_by": []
+            },
+            "twill": {
+              "version": 2,
+              "value": 216
+            },
+            "jacquard": {
+              "version": 2,
+              "value": 138
+            }
+          },
+          "grants": {
+            "orders": [
+              "read",
+              "push",
+              "invalidate"
+            ],
+            "twill": [
+              "read",
+              "push",
+              "invalidate",
+              "status"
+            ],
+            "jacquard": [
+              "read",
+              "push",
+              "invalidate"
+            ]
+          }
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R2",
+          "text": "监测告警 R2 · 紧急 · 经纱余量（米）已达到告警条件，当前读数 216。测点 M1 斜纹机 · 经纱余量（米）。",
+          "label": "提醒",
+          "line": "   214 ms  提醒  监测告警 R2 · 紧急 · 经纱余量（米）已达到告警条件，当前读数 216。测点 M1 斜纹机 · 经纱余量（米）。\n"
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R3",
+          "text": "监测告警 R3 · 紧急 · 经纱余量（米）已达到告警条件",
+          "label": "提醒",
+          "line": "   214 ms  提醒  监测告警 R3 · 紧急 · 经纱余量（米）已达到告警条件\n"
+        },
+        {
+          "op": "receive",
+          "origin": null,
+          "kind": "push",
+          "reference": "R1",
+          "text": "事项 R1 · 清点紫藤纱轴",
+          "label": "提醒",
+          "line": "   214 ms  提醒  事项 R1 · 清点紫藤纱轴\n"
+        },
+        {
+          "op": "submit",
+          "seq": 18,
+          "text": "查待办 紫藤"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            18
+          ],
+          "kind": "answer",
+          "reference": "R1",
+          "text": "R1 · 清点紫藤纱轴",
+          "label": "待办",
+          "line": "   214 ms  待办  R1 · 清点紫藤纱轴\n"
+        },
+        {
+          "op": "submit",
+          "seq": 19,
+          "text": "监测设置"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            19
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "受限条件请用“条件 M号”逐项核实。条件不代表当前读数。",
+          "label": "监测设置",
+          "line": "   215 ms  监测设置  受限条件请用“条件 M号”逐项核实。条件不代表当前读数。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 20,
+          "text": "查读数 M1"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            20
+          ],
+          "kind": "answer",
+          "reference": null,
+          "text": "M1 · 斜纹机 · 经纱余量（米） · 最近上报 216。来源未声明有效期。该值达到告警条件。",
+          "label": "测点读数",
+          "line": "   215 ms  测点读数  M1 · 斜纹机 · 经纱余量（米） · 最近上报 216。来源未声明有效期。该值达到告警条件。\n"
+        },
+        {
+          "op": "submit",
+          "seq": 21,
+          "text": "查读数 M2"
+        },
+        {
+          "op": "receive",
+          "origin": [
+            "loom",
+            21
+          ],
+          "kind": "notice",
+          "reference": null,
+          "text": "当前读数无法核实。",
+          "label": "读数核对",
+          "line": "   215 ms  读数核对  当前读数无法核实。\n"
+        }
+      ]
+    }
+  ]
+}

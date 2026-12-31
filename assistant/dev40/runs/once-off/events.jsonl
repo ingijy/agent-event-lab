@@ -1,0 +1,8 @@
+{"at":4,"issued":4,"key":"manual","seq":1,"source":"control","value":"只提醒直接提到我的消息"}
+{"at":5,"issued":5,"key":"manual","seq":2,"source":"control","value":"接下来3秒，暂停所有提醒"}
+{"at":8,"issued":8,"key":"letter","seq":1,"source":"inbox","value":"@我 校样交给小田"}
+{"at":8,"issued":8,"key":"manual","seq":5,"source":"inbox","value":"只查一次来信 校样"}
+{"at":10,"issued":10,"key":"manual","seq":3,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":15,"issued":15,"key":"manual","seq":4,"source":"chat","value":"查来信 校样"}
+{"at":19,"issued":19,"key":"manual","seq":5,"source":"chat","value":"只查一次来信 校样"}
+{"at":21,"issued":21,"key":"manual","seq":6,"source":"chat","value":"现在的提醒设置是什么？"}

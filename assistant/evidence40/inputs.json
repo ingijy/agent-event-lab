@@ -1,0 +1,22 @@
+{
+  "criteria.md": "acaf8eb8bf78b4539876267fd26a8bb63b1066b928ac6b0b0da0cfdcfa7db53d",
+  "raw/dev39-reading.json": "c7edba8ea23faa6bf715ffb8de7e306b63125fdad8efeb1efb98c302daf30f30",
+  "raw/dev39-reassign.json": "00224b30717bb128fa2ab12e240dfce28639360cab3edda1bad2d9588fd257f7",
+  "raw/dev39-repause.json": "4a432403637b2a427eb417b31b183d8b17581bcc18406359c9960748f795c2bc",
+  "raw/dev39-resume.json": "2588408b24b7883891ce5f8cd6335f32fe96d2ef460642c2e0783ce76ea0971c",
+  "raw/dev39-urgent.json": "30e1283709c3ae5ad1fb7f32284263535366db19a430c3cbb5e9ca41cba4251e",
+  "raw/dev39-urgent_idle.json": "574d7c8b7c4c81f2bc893cd6e4ce09a34b4def1490142f805d95810c06ce6da2",
+  "raw/dev39-weave.json": "44132ad317ae844028825be9768a88394c4238667496639840b100b5d5bda6e4",
+  "raw/dev40-reading.json": "f5da2dd89407523c4f049ecbf827e2a4d8dcf148b482ac1e19676c3cb2cabdc4",
+  "raw/dev40-reassign.json": "ab11f144b09c2fd7dbda9cf03621c4ec916bc97e2b411bb3e3e49f9e3c54a878",
+  "raw/dev40-repause.json": "b41a2a9febe5472934b2f11f1d70d91d00e60f3e0a95bec1e1d1d11e0d3b8e93",
+  "raw/dev40-resume.json": "eefbb532d07168240ef8f9effecc5f14dad3bf7e96c924a433a6d1e1ac7161f7",
+  "raw/dev40-urgent.json": "8f8ff3c94af68c19827d1194aa03b5294e648ca31e33a1a36a67afb700ee8113",
+  "raw/dev40-urgent_idle.json": "ce8ca04e2c20e6e332fb054e0f64a4bce2ce583dc125f513d4ceb9fa1249e0ee",
+  "raw/dev40-weave.json": "16cc72979b204fc3eb6685696a176b57c29dff5ed1aad5c648e7435921b389f8",
+  "reading.py": "4505814773d4c3cbc707bfff728673f1ea17b4b27e8e8a4435c483f85b03c8e4",
+  "reassign.py": "a185222f05dc188561f8cffe398051e05074d87a5b01fb5978364ece0b0f47bb",
+  "resume.py": "5397caea024d4253b8d7373bd58b150bce1597cb2d15cf24ea58e8f3f10c29dd",
+  "versions.json": "ff95ce6c07a56988cc8af2be018d56bb69c5bbe0cffbb8a6184734c215943f89",
+  "weave.py": "d45520cbfcc4c5e45d304c66d52191dead92ba29400ae357997c283c52843885"
+}

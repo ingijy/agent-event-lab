@@ -1,0 +1,164 @@
+{
+  "source": "75cd5106593adae18414bf7cc9d859c0d8102c19549f8d39dd1c2f258fa2393e",
+  "script": "cb50dbbaf49947f66b00df8e412776ab3a105486e390ebee7142fb89ee53fec0",
+  "chrome": "159.0.8154.113",
+  "capture": "d5e2d7776e425ccbf99b086d1d595f3ca83a0744b1f858a795d3f5319d369f11",
+  "file": "值班试用与回放.mp4",
+  "video": "92a80bd9f89d03cfbda3cac727ad072ff065678edd46b48791bfeb8f99f3d524",
+  "size": 14287502,
+  "duration": 196.36,
+  "format": "H.264 yuv420p 1600x900 25fps silent",
+  "cuts": "39e0a3caac1ff09327840b7b2e1034e9838c1074848919fee1048572f14b43df",
+  "stills": {
+    "view-01.png": {
+      "at": 3.6,
+      "start": 0.0,
+      "frames": 180,
+      "sha256": "83849eca02754141394ea145ed93ecd49a614df54271d238770752784581bdfd"
+    },
+    "view-02.png": {
+      "at": 11.2,
+      "start": 7.2,
+      "frames": 201,
+      "sha256": "8046c55ac95652877d43b35968a704ed6cc5e971041744058edc277e61b12bdd"
+    },
+    "view-03.png": {
+      "at": 21.28,
+      "start": 15.24,
+      "frames": 302,
+      "sha256": "02b36bb7b20ca68148f5519f1d8ca4b36ab4fc2884fb952c17466d78ea3b4c40"
+    },
+    "view-04.png": {
+      "at": 31.6,
+      "start": 27.32,
+      "frames": 214,
+      "sha256": "45a7ca0889752646427e5356ca715c9071eab9125467cf489c6f37de740aeeab"
+    },
+    "view-05.png": {
+      "at": 40.32,
+      "start": 35.88,
+      "frames": 222,
+      "sha256": "c63bd79861710350fb1cedbe5368e76e25092a1f049cd2daeeac3f61f904e224"
+    },
+    "view-06.png": {
+      "at": 48.52,
+      "start": 44.76,
+      "frames": 188,
+      "sha256": "f3cb6ed87f75efadf68bcbb64d11362ffbff9283085c0585827279a240e6a6d6"
+    },
+    "view-07.png": {
+      "at": 55.8,
+      "start": 52.28,
+      "frames": 176,
+      "sha256": "60602732cf84b8d30eadfdbf2998ef6915b83f5d0b2d96b007c48722bd4f9154"
+    },
+    "view-08.png": {
+      "at": 63.48,
+      "start": 59.32,
+      "frames": 209,
+      "sha256": "c39257acbe099ed0bd0a00875b5be195a4253eb7a98569e1d7d50c3e999678b5"
+    },
+    "view-09.png": {
+      "at": 71.32,
+      "start": 67.68,
+      "frames": 183,
+      "sha256": "acaeb12d3b4b74bdace209a2fd6b70be27ed93fc6b13f29fd3ca3533484edef2"
+    },
+    "view-10.png": {
+      "at": 78.48,
+      "start": 75.0,
+      "frames": 174,
+      "sha256": "d9b80248cc94fcac809a54a7ba42497736d9451045f251a3d508acfc4955bf8b"
+    },
+    "view-11.png": {
+      "at": 85.88,
+      "start": 81.96,
+      "frames": 196,
+      "sha256": "eb202488d01af855eb9468627e0ee3f1c8364d2773467ed143cb2e1d594844cc"
+    },
+    "view-12.png": {
+      "at": 94.0,
+      "start": 89.8,
+      "frames": 210,
+      "sha256": "421f721d3ea1cc1730a7769947656ff7dc2cf4d8d30fed2df36fc9b31f1f6530"
+    },
+    "view-13.png": {
+      "at": 102.0,
+      "start": 98.2,
+      "frames": 191,
+      "sha256": "9d449bb238481df6cde4e985d3ae36297eefb8b8d14d55e768403475e2678db4"
+    },
+    "view-14.png": {
+      "at": 109.52,
+      "start": 105.84,
+      "frames": 184,
+      "sha256": "dac7b494c7bf79373c6c927015d58d6515b0002ac7ddf63cdbca0e21754c3a5b"
+    },
+    "view-15.png": {
+      "at": 117.2,
+      "start": 113.2,
+      "frames": 200,
+      "sha256": "042307922f76ef360f1caad7d817c5eb5b2af12cb027b9aec345e6df07bd1d2f"
+    },
+    "view-16.png": {
+      "at": 125.08,
+      "start": 121.2,
+      "frames": 194,
+      "sha256": "49b1c73f4f67ce0505c99283f43fac20a3ef919f49f1f65f6073ff27eaf356bf"
+    },
+    "view-17.png": {
+      "at": 132.76,
+      "start": 128.96,
+      "frames": 191,
+      "sha256": "eaf23e6d6ae7ace8fe5ca19466365e3f4d3507a8373d92a028d29af25c4b0b8e"
+    },
+    "view-18.png": {
+      "at": 140.16,
+      "start": 136.6,
+      "frames": 179,
+      "sha256": "623d597cacd79377260cf253dc2a4977e15e6ef54e8beaf34f5306a69d1c6c18"
+    },
+    "view-19.png": {
+      "at": 147.24,
+      "start": 143.76,
+      "frames": 175,
+      "sha256": "a45dda615f221d9f2df9b5b2afbb9ce8fd9a8419b4bcc474864ffab04e8c639b"
+    },
+    "view-20.png": {
+      "at": 154.64,
+      "start": 150.76,
+      "frames": 195,
+      "sha256": "4ee43a6b0a51fa827b8c69e7c276d44f94a4073569a6909144fc93d8a9a99a78"
+    },
+    "view-21.png": {
+      "at": 162.04,
+      "start": 158.56,
+      "frames": 174,
+      "sha256": "d37c0941d0be20178a6c09a5129bd06fcbab3372cbf95e26149cd9c0b13ca9fb"
+    },
+    "view-22.png": {
+      "at": 169.24,
+      "start": 165.52,
+      "frames": 186,
+      "sha256": "453455eef6a2151b6bfa184f6a5fb32d65a104c07ceaf690b49fd57d316eb1b7"
+    },
+    "view-23.png": {
+      "at": 177.0,
+      "start": 172.96,
+      "frames": 202,
+      "sha256": "3227be0b35d92a7f686efd8259a9727770215c23a56adce6528da91c0a862abf"
+    },
+    "view-24.png": {
+      "at": 184.84,
+      "start": 181.04,
+      "frames": 190,
+      "sha256": "4bbcc2de4e7c0caef81a18a057ef12568f827401aefd086528afa5e8ffeb1537"
+    },
+    "view-25.png": {
+      "at": 192.48,
+      "start": 188.64,
+      "frames": 193,
+      "sha256": "e8b6727e3b0ca20518c5f637d63e7c99b06395fc7f4f1922fa848d8376309b7c"
+    }
+  }
+}

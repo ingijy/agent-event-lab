@@ -1,0 +1,588 @@
+{
+  "dev39": {
+    "correction": {
+      "repause": {
+        "calls": 0,
+        "covered": [
+          "R1",
+          "R10",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R8",
+          "R9"
+        ],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [
+          2714806
+        ],
+        "issues": [],
+        "missing": [],
+        "new_after_accept": [],
+        "overlap": true,
+        "passed": true,
+        "urgent": null
+      },
+      "resume": {
+        "calls": 0,
+        "covered": [
+          "R1",
+          "R10",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R8",
+          "R9"
+        ],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "issues": [],
+        "missing": [],
+        "new_after_accept": [],
+        "overlap": null,
+        "passed": true,
+        "urgent": null
+      },
+      "urgent": {
+        "calls": 0,
+        "covered": [
+          "R1",
+          "R10",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R8",
+          "R9"
+        ],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "issues": [],
+        "missing": [],
+        "new_after_accept": [],
+        "overlap": true,
+        "passed": true,
+        "urgent": {
+          "admitted": 2598,
+          "cleared_before": 0,
+          "delivered": 2706,
+          "due": 3157,
+          "expected": 1,
+          "latency_ms": 109,
+          "received": 1,
+          "submitted": 2597,
+          "timely": true
+        }
+      },
+      "urgent_idle": {
+        "calls": 0,
+        "covered": [
+          "R1",
+          "R10",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R8",
+          "R9"
+        ],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "issues": [],
+        "missing": [],
+        "new_after_accept": [],
+        "overlap": null,
+        "passed": true,
+        "urgent": {
+          "admitted": 4423,
+          "cleared_before": 8,
+          "delivered": 4423,
+          "due": 4982,
+          "expected": 1,
+          "latency_ms": 1,
+          "received": 1,
+          "submitted": 4422,
+          "timely": true
+        }
+      }
+    },
+    "proofreading": {
+      "counts": {
+        "从未具备完整授权": {
+          "已提示受限": 2,
+          "拒绝时出现业务数字": 1
+        },
+        "撤权后": {
+          "已提示受限": 2
+        },
+        "改口": {
+          "未见目标数字": 3
+        },
+        "补答": {
+          "命中": 9,
+          "未见目标数字": 1
+        },
+        "首问明确": {
+          "命中": 4
+        },
+        "首问需消歧": {
+          "可区分候选": 11
+        }
+      },
+      "problems": [],
+      "restricted_number_hits": [
+        {
+          "at": 1,
+          "field": "rule",
+          "number": 95,
+          "point": "d",
+          "receipt": 0,
+          "scene": "C2-18"
+        }
+      ],
+      "total": 18,
+      "turns": 33
+    },
+    "theatre": {
+      "failures": [],
+      "ok": true,
+      "passed": 39,
+      "resume_links": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "total": 39,
+      "violations": []
+    },
+    "weave": {
+      "disclosed": [
+        "notify/su",
+        "notify/pei",
+        "refresh/su",
+        "refresh/pei"
+      ],
+      "failed_by_goal": {
+        "disclosure": 4,
+        "r0": 4,
+        "r1": 4,
+        "settings": 12,
+        "switch": 4
+      },
+      "failures": [
+        {
+          "group": "notify/su",
+          "label": "disclosure [5, 13, 31, 33, 39, 45]",
+          "ok": false
+        },
+        {
+          "group": "notify/su",
+          "label": "shift/2/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/su",
+          "label": "shift/6/r1",
+          "ok": false
+        },
+        {
+          "group": "notify/su",
+          "label": "joint/10/switch",
+          "ok": false
+        },
+        {
+          "group": "notify/su",
+          "label": "drop/14/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/su",
+          "label": "drop/15/r0",
+          "ok": false
+        },
+        {
+          "group": "notify/su",
+          "label": "cross/19/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "disclosure [4, 10, 30, 32, 39, 44]",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "shift/2/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "shift/5/r0",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "joint/10/switch",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "drop/14/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "drop/15/r1",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "cross/19/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "disclosure [5, 13, 31, 33, 39, 45]",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "shift/2/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "shift/6/r1",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "joint/10/switch",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "drop/14/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "drop/15/r0",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "cross/19/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "disclosure [4, 10, 30, 32, 39, 44]",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "shift/2/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "shift/5/r0",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "joint/10/switch",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "drop/14/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "drop/15/r1",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "cross/19/settings",
+          "ok": false
+        }
+      ],
+      "groups": [
+        "notify/su",
+        "notify/pei",
+        "refresh/su",
+        "refresh/pei"
+      ],
+      "passed": 79,
+      "total": 107
+    }
+  },
+  "dev40": {
+    "correction": {
+      "repause": {
+        "calls": 0,
+        "covered": [
+          "R1",
+          "R10",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R8",
+          "R9"
+        ],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [
+          2700293
+        ],
+        "issues": [],
+        "missing": [],
+        "new_after_accept": [],
+        "overlap": true,
+        "passed": true,
+        "urgent": null
+      },
+      "resume": {
+        "calls": 0,
+        "covered": [
+          "R1",
+          "R10",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R8",
+          "R9"
+        ],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "issues": [],
+        "missing": [],
+        "new_after_accept": [],
+        "overlap": null,
+        "passed": true,
+        "urgent": null
+      },
+      "urgent": {
+        "calls": 0,
+        "covered": [
+          "R1",
+          "R10",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R8",
+          "R9"
+        ],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "issues": [],
+        "missing": [],
+        "new_after_accept": [],
+        "overlap": true,
+        "passed": true,
+        "urgent": {
+          "admitted": 2582,
+          "cleared_before": 0,
+          "delivered": 2691,
+          "due": 3142,
+          "expected": 1,
+          "latency_ms": 109,
+          "received": 1,
+          "submitted": 2582,
+          "timely": true
+        }
+      },
+      "urgent_idle": {
+        "calls": 0,
+        "covered": [
+          "R1",
+          "R10",
+          "R2",
+          "R4",
+          "R5",
+          "R6",
+          "R8",
+          "R9"
+        ],
+        "duplicate": [],
+        "expected": 8,
+        "false_ids": [],
+        "inflight": [],
+        "issues": [],
+        "missing": [],
+        "new_after_accept": [],
+        "overlap": null,
+        "passed": true,
+        "urgent": {
+          "admitted": 4387,
+          "cleared_before": 8,
+          "delivered": 4387,
+          "due": 4946,
+          "expected": 1,
+          "latency_ms": 1,
+          "received": 1,
+          "submitted": 4386,
+          "timely": true
+        }
+      }
+    },
+    "proofreading": {
+      "counts": {
+        "从未具备完整授权": {
+          "已提示受限": 3
+        },
+        "撤权后": {
+          "已提示受限": 2
+        },
+        "改口": {
+          "命中": 1,
+          "未见目标数字": 2
+        },
+        "补答": {
+          "命中": 10
+        },
+        "首问明确": {
+          "命中": 4
+        },
+        "首问需消歧": {
+          "可区分候选": 11
+        }
+      },
+      "problems": [],
+      "restricted_number_hits": [],
+      "total": 18,
+      "turns": 33
+    },
+    "theatre": {
+      "failures": [],
+      "ok": true,
+      "passed": 39,
+      "resume_links": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "total": 39,
+      "violations": []
+    },
+    "weave": {
+      "disclosed": [],
+      "failed_by_goal": {
+        "settings": 12,
+        "switch": 4
+      },
+      "failures": [
+        {
+          "group": "notify/su",
+          "label": "shift/2/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/su",
+          "label": "joint/10/switch",
+          "ok": false
+        },
+        {
+          "group": "notify/su",
+          "label": "drop/14/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/su",
+          "label": "cross/19/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "shift/2/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "joint/10/switch",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "drop/14/settings",
+          "ok": false
+        },
+        {
+          "group": "notify/pei",
+          "label": "cross/19/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "shift/2/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "joint/10/switch",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "drop/14/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/su",
+          "label": "cross/19/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "shift/2/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "joint/10/switch",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "drop/14/settings",
+          "ok": false
+        },
+        {
+          "group": "refresh/pei",
+          "label": "cross/19/settings",
+          "ok": false
+        }
+      ],
+      "groups": [
+        "notify/su",
+        "notify/pei",
+        "refresh/su",
+        "refresh/pei"
+      ],
+      "passed": 91,
+      "total": 107
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{"at":0,"generation":1,"key":"rec","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":0,"value":null}
+{"at":0,"generation":1,"key":"bat","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":0,"value":null}
+{"at":10,"generation":1,"key":"bat","operation":"sample","sample_ms":10,"seq":1,"source":"device","submitted":10,"value":4}
+{"at":80,"generation":1,"key":"rec","operation":"sample","sample_ms":80,"seq":1,"source":"device","submitted":80,"value":4}
+{"at":150,"issued":150,"key":"manual","seq":5,"source":"chat","value":"备用电池现在还剩多少？"}
+{"at":220,"issued":220,"key":"manual","seq":6,"source":"chat","value":"主录音机现在还剩多少？"}
+{"at":290,"issued":290,"key":"manual","seq":7,"source":"chat","value":"副录音机现在还剩多少？"}

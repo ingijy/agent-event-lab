@@ -1,0 +1,351 @@
+{
+  "person": "qin",
+  "feeds": {
+    "release": {
+      "columns": {
+        "version": "revision",
+        "state": "result"
+      },
+      "states": {
+        "复核中": "open",
+        "盖章": "done",
+        "撤章": "cancelled"
+      }
+    },
+    "inventory": {
+      "columns": {
+        "version": "edition",
+        "state": "status",
+        "text": "brief",
+        "participants": "staff",
+        "completed_by": "cleared",
+        "requires": "prereq"
+      }
+    },
+    "scratch": {
+      "columns": {
+        "version": "sample",
+        "value": "free_gb"
+      }
+    },
+    "barcode": {
+      "columns": {
+        "version": "reading",
+        "value": "stickers"
+      }
+    }
+  },
+  "watches": {
+    "scratch": {
+      "comparison": "<",
+      "bound": 8,
+      "caption": "本机暂存盘剩余空间（GB）"
+    },
+    "barcode": {
+      "comparison": "<",
+      "bound": 8,
+      "caption": "条码机余纸（枚）"
+    }
+  },
+  "lead_ms": 30000,
+  "batches": [
+    [
+      {
+        "source": "release",
+        "key": "folio9",
+        "row": {
+          "revision": 1,
+          "result": "复核中"
+        }
+      },
+      {
+        "source": "inventory",
+        "key": "folio9",
+        "row": {
+          "edition": 1,
+          "status": "open",
+          "brief": "按橙册补印 24 枚盘点条码。",
+          "staff": [
+            "qin",
+            "tao"
+          ],
+          "cleared": [
+            "tao"
+          ],
+          "prereq": [
+            [
+              "release",
+              "folio9"
+            ]
+          ]
+        }
+      },
+      {
+        "source": "inventory",
+        "key": "folio3",
+        "row": {
+          "edition": 1,
+          "status": "open",
+          "brief": "按绿册逐台核验 16 台扫码枪。备注栏样例「/停」。",
+          "staff": [
+            "qin",
+            "tao"
+          ],
+          "cleared": [
+            "tao"
+          ],
+          "prereq": []
+        }
+      },
+      {
+        "source": "inventory",
+        "key": "folio6",
+        "row": {
+          "edition": 1,
+          "status": "open",
+          "brief": "清点紫册上的备用电池。",
+          "staff": [
+            "qin",
+            "tao"
+          ],
+          "cleared": [
+            "qin"
+          ],
+          "prereq": []
+        }
+      },
+      {
+        "source": "scratch",
+        "key": "folio9",
+        "row": {
+          "sample": 1,
+          "free_gb": 8
+        }
+      },
+      {
+        "source": "barcode",
+        "key": "folio9",
+        "row": {
+          "reading": 1,
+          "stickers": 8
+        }
+      }
+    ],
+    [
+      {
+        "source": "release",
+        "key": "folio9",
+        "row": {
+          "revision": 2,
+          "result": "盖章"
+        }
+      },
+      {
+        "source": "scratch",
+        "key": "folio9",
+        "row": {
+          "sample": 2,
+          "free_gb": 7
+        }
+      }
+    ],
+    [
+      {
+        "source": "inventory",
+        "key": "folio3",
+        "row": {
+          "edition": 2,
+          "status": "open",
+          "brief": "按绿册逐台核验 16 台扫码枪。备注栏样例「/停」。",
+          "staff": [
+            "tao"
+          ],
+          "cleared": [],
+          "prereq": []
+        }
+      },
+      {
+        "source": "scratch",
+        "key": "folio9",
+        "row": {
+          "sample": 3,
+          "free_gb": 6
+        }
+      },
+      {
+        "source": "barcode",
+        "key": "folio9",
+        "row": {
+          "reading": 2,
+          "stickers": 7
+        }
+      }
+    ],
+    [
+      {
+        "source": "release",
+        "key": "folio9",
+        "row": {
+          "revision": 3,
+          "result": "撤章"
+        }
+      },
+      {
+        "source": "scratch",
+        "key": "folio9",
+        "row": {
+          "sample": 4,
+          "free_gb": 8
+        }
+      },
+      {
+        "source": "barcode",
+        "key": "folio9",
+        "row": {
+          "reading": 3,
+          "stickers": 6
+        }
+      }
+    ],
+    [
+      {
+        "source": "inventory",
+        "key": "folio6",
+        "row": {
+          "edition": 2,
+          "status": "done",
+          "brief": "清点紫册上的备用电池。",
+          "staff": [
+            "qin",
+            "tao"
+          ],
+          "cleared": [
+            "qin",
+            "tao"
+          ],
+          "prereq": []
+        }
+      },
+      {
+        "source": "scratch",
+        "key": "folio9",
+        "row": {
+          "sample": 5,
+          "free_gb": 11
+        }
+      },
+      {
+        "source": "barcode",
+        "key": "folio9",
+        "row": {
+          "reading": 4,
+          "stickers": 5
+        }
+      }
+    ],
+    [
+      {
+        "source": "inventory",
+        "key": "folio9",
+        "row": {
+          "edition": 2,
+          "status": "open",
+          "brief": "按橙册复核单补印 9 枚盘点条码。",
+          "staff": [
+            "qin",
+            "tao"
+          ],
+          "cleared": [],
+          "prereq": [
+            [
+              "release",
+              "folio9"
+            ]
+          ]
+        }
+      },
+      {
+        "source": "scratch",
+        "key": "folio9",
+        "row": {
+          "sample": 6,
+          "free_gb": 7
+        }
+      },
+      {
+        "source": "barcode",
+        "key": "folio9",
+        "row": {
+          "reading": 5,
+          "stickers": 7
+        }
+      }
+    ],
+    [
+      {
+        "source": "release",
+        "key": "folio9",
+        "row": {
+          "revision": 4,
+          "result": "盖章"
+        }
+      },
+      {
+        "source": "scratch",
+        "key": "folio9",
+        "row": {
+          "sample": 7,
+          "free_gb": 6
+        }
+      },
+      {
+        "source": "barcode",
+        "key": "folio9",
+        "row": {
+          "reading": 6,
+          "stickers": 8
+        }
+      }
+    ],
+    [
+      {
+        "source": "inventory",
+        "key": "folio9",
+        "row": {
+          "edition": 3,
+          "status": "open",
+          "brief": "按橙册复核单补印 9 枚盘点条码。",
+          "staff": [
+            "qin",
+            "tao"
+          ],
+          "cleared": [
+            "qin"
+          ],
+          "prereq": [
+            [
+              "release",
+              "folio9"
+            ]
+          ]
+        }
+      },
+      {
+        "source": "scratch",
+        "key": "folio9",
+        "row": {
+          "sample": 8,
+          "free_gb": 5
+        }
+      },
+      {
+        "source": "barcode",
+        "key": "folio9",
+        "row": {
+          "reading": 7,
+          "stickers": 7
+        }
+      }
+    ]
+  ]
+}
