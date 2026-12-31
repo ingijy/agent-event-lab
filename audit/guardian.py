@@ -17,6 +17,8 @@ REMOTE = "repos/ingijy/agent-event-lab"
 BRANCH = "coordination-observer"
 MODULES = ("audit.py","native.py","measures.py","policy.py","progress.py","boundary.py")
 CAP = 180000
+STORE_LIMIT = 12
+REVIEW_SLOTS = 2
 SPEC = "AEL51-native-4"
 
 
@@ -134,10 +136,24 @@ def archive_enabled(folder):
             and flag.read_bytes()==b"enabled" and not os.path.lexists(folder.parent/"STOP"))
 
 
+def at_capacity(folder,db):
+    """Keep space for the last discovery and its successor without moving approved code."""
+    dirs=[p for p in folder.iterdir() if p.is_dir()]
+    if len(dirs)<STORE_LIMIT:
+        return False
+    if not archive_enabled(folder):
+        return True
+    approved={key for (key,) in db.execute("SELECT id FROM approvals")}
+    # Only a present, ordinary, locally approved directory earns headroom.
+    # Orphans and unfinished downloads consume the same slots as pending reviews.
+    kept=sum(p.name in approved and p.resolve()==p for p in dirs)
+    return len(dirs)-kept>=REVIEW_SLOTS
+
+
 def reserve(folder,db,tip):
     dirs=[p for p in folder.iterdir() if p.is_dir()]
     backup=folder.parent/"previous"
-    if 10<=len(dirs)<=12 and archive_enabled(folder):
+    if 10<=len(dirs)<=STORE_LIMIT and archive_enabled(folder):
         protected={tip}
         for (key,) in db.execute("""SELECT id FROM approvals UNION SELECT active FROM switches
                                     UNION SELECT previous FROM switches UNION SELECT seen FROM checks"""):
@@ -153,7 +169,7 @@ def reserve(folder,db,tip):
             except (ValueError,TypeError,KeyError,RecursionError,OverflowError):
                 continue
             count-=1
-    expect(sum(p.is_dir() for p in folder.iterdir()) < 12,"review pending releases before more downloads")
+    expect(not at_capacity(folder,db),"review pending releases before more downloads")
 
 
 def discover(folder,db,call=api,refresh=False):
@@ -301,9 +317,9 @@ def cli():
                 try:
                     env["AEL51_STAGE"]=json.dumps(dict(
                         bootstrap=sha(Path(__file__).read_bytes()),manifest=sha((path/"release.json").read_bytes()),
-                        archive=archive_enabled(folder),full=sum(p.is_dir() for p in folder.iterdir())>=12,
+                        archive=archive_enabled(folder),full=at_capacity(folder,db),
                         selected=path.name,candidate=found["seen"],state=notice))
-                except (OSError,ValueError,RuntimeError):
+                except (OSError,ValueError,RuntimeError,sqlite3.OperationalError):
                     pass
             return subprocess.call(args,timeout=85,env=env)
     return 0

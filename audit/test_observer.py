@@ -681,6 +681,77 @@ class Releases(unittest.TestCase):
                 original.rename(dest)
                 guardian.check(dest,guardian.sha(self.manifest))
 
+    def full_history(self):
+        folder=self.root/"versions"
+        backup=self.root/"previous"
+        backup.mkdir()
+        db=guardian.store(folder)
+        self.addCleanup(db.close)
+        self.root,self.db=folder,db
+        previous=None
+        for n in range(1,13):
+            self.tip=f"{n:040x}"
+            self.blobs["policy.py"]+=b"# approved revision\n"
+            self.manifest=guardian.manifest(self.blobs)
+            self.assertEqual(guardian.discover(folder,db,self.fake,True)["status"],"review_required")
+            previous=self.approve(previous)
+        flag=backup/"auto-archive-v1"
+        flag.write_bytes(b"enabled")
+        self.blobs["policy.py"]+=b"# candidate\n"
+        self.manifest=guardian.manifest(self.blobs)
+        self.tip="d"*40
+        return flag
+
+    def test_approved_history_leaves_room_for_review_and_rollback(self):
+        flag=self.full_history()
+        folder,db=self.root,self.db
+        active=guardian.active(db)
+        history=dict(db.execute("SELECT id,manifest FROM approvals"))
+        self.assertEqual(len(history),12)
+        def poll():
+            return guardian.discover(folder,db,self.fake,True)["status"]
+        self.assertEqual(poll(),"review_required")
+        self.assertEqual(poll(),"review_required")
+        self.assertEqual(guardian.active(db),active)
+        self.assertEqual(dict(db.execute("SELECT id,manifest FROM approvals")),history)
+        self.assertEqual(guardian.selected(folder,db),(folder/active[0],False))
+        first=self.approve(active[0])
+        self.tip="e"*40
+        self.blobs["policy.py"]+=b"# next revision\n"
+        self.manifest=guardian.manifest(self.blobs)
+        self.assertEqual(poll(),"review_required")
+        self.assertEqual(guardian.active(db),(first,active[0]))
+        self.assertEqual(guardian.switch(folder,db,first),active[0])
+        self.assertEqual(guardian.selected(folder,db),(folder/active[0],False))
+        for key,digest in history.items():
+            guardian.check(folder/key,digest)
+        self.assertEqual(list(flag.parent.iterdir()),[flag])
+
+    def test_history_headroom_is_local_bounded_and_respects_stop(self):
+        flag=self.full_history()
+        folder,db=self.root,self.db
+        active=guardian.active(db)
+        def poll():
+            return guardian.discover(folder,db,self.fake,True)["status"]
+        stop=folder.parent/"STOP"
+        stop.touch()
+        self.assertEqual(poll(),"invalid")
+        stop.unlink()
+        flag.unlink()
+        self.assertEqual(poll(),"invalid")
+        self.assertFalse((folder/self.tip).exists())
+        flag.write_bytes(b"enabled")
+        self.assertEqual(poll(),"review_required")
+        self.assertFalse(guardian.at_capacity(folder,db))
+        pending=folder/"pending-incomplete"
+        pending.mkdir()
+        self.tip="e"*40
+        self.assertTrue(guardian.at_capacity(folder,db))
+        self.assertEqual(poll(),"invalid")
+        self.assertFalse((folder/self.tip).exists())
+        self.assertTrue(pending.is_dir())
+        self.assertEqual(guardian.active(db),active)
+
     def test_paused_lane_never_enters_stage(self):
         (self.root/"engine").mkdir()
         (self.root/"STOP-engine").touch()
