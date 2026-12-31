@@ -2,7 +2,31 @@
 
 开会时只暂停来信，名册导出失败和设备异常仍然要送到。会议结束后恢复来信，已经转给别人的事要及时更正。本项目把这些变化、提醒和用户对话放进同一条有序的事件流。开发者可以替换输入适配器和模型服务。
 
-## 先体验 dev42
+## 先试 dev48
+
+**[下载完整试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev48.zip)** · [操作说明](assistant/dev48/README.md) · [看导览台录屏](assistant/dev48/trial/导览台.mp4) · [八场实收与成本](assistant/dev48/comparison/REPORT.md) · [换一批请求](assistant/dev48/owner/new/NEW.md)
+
+在 Windows 上将压缩包解到一个空目录，进入含 `start.py` 的目录。准备带 venv 和 pip 的 Python 3.10 或 3.12。第一条命令从随包安装件离线安装并演示，第二条让你在信标、来信和本机任务陆续到达时插话。默认无需联网和模型。
+
+```powershell
+python -I -B -X utf8 start.py --trial
+python -I -B -X utf8 start.py --desk
+```
+
+试着说“导览台剩60格就得叫我。”。核对屏幕上的设备、单位和边界，输入对应确认指令。个人提醒会随读数生效，原有设备告警仍保留。若换成陌生的磨豆机说法，只用原话就办成的明确请求为 **1/12**。允许知道需求的脚本替用户选一次，办成 **6/12**，共多输入五次。能否帮真人省心还要继续验证。
+
+**哪些地方还不能放心交给它？** 三类合成输入用同一安装件、同一 8B 本机模型比较六条处理路线。并发 1、2 每档各有 344 条外部信号和 25 次用户操作。少打扰路线每档 57 件重要事项都及时送达本机收件器，另有 **40 次多余提醒**，用户操作和回答正确 23/25。相对每个外部信号都单独问一次模型，业务总用量下降 98.35%，只来一封信时下降 67.66%。每档八场里仅两场兼顾成本和质量。接收器迟迟不返回确认时，后来的提问或急件也会等待。详见[实测限制和原件](assistant/dev48/comparison/REPORT.md)。
+
+```powershell
+python -I -B -S -X utf8 comparison/verify_live.py
+python -I -B -X utf8 start.py --verify
+```
+
+第一条复算已有记录。第二条进行整包自检，保留业务失败，不会重新请求模型。[安装件和源码清单](assistant/dev48/SHA256.json)与[整包摘要](assistant/SHA256SUMS)可用于对版。该包在两个全新目录通过工程安装复验，已交独立复核。独立结论与工程观察分开。
+
+[接入新来源](assistant/dev48/trial/source_example.md) · [换模型和更换回放](assistant/dev48/comparison/README.md) · [源码](assistant/dev48/source) · [测试](assistant/dev48/tests) · [来源与贡献](assistant/dev48/来源与贡献.md)
+
+## 历史试用 dev42
 
 **[下载 dev42 工程试用](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev42-lab.zip)** · [手动插话和更换来源](assistant/joint42/README.md) · [两款模型的逐场得失](assistant/joint42/REPORT.md) · [实装终端记录](assistant/evidence42/first-install.txt)
 

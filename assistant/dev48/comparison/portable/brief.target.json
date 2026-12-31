@@ -1,0 +1,24 @@
+{
+  "id": "brief",
+  "targets": [
+    {
+      "id": 1,
+      "kind": "mail",
+      "row": 1,
+      "earliest": 0,
+      "latest": 1150,
+      "body": "请先核对手写回单 16268。"
+    },
+    {
+      "id": 2,
+      "kind": "owner",
+      "row": 2,
+      "earliest": 155,
+      "latest": 1305,
+      "seq": 1,
+      "action": "math",
+      "value": 247
+    }
+  ],
+  "never": []
+}

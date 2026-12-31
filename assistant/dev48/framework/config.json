@@ -1,0 +1,57 @@
+{
+  "lead_ms": 200,
+  "feeds": {
+    "archive": {
+      "columns": {
+        "version": "stamp",
+        "state": "phase"
+      },
+      "states": {
+        "UPLOADING": "open",
+        "SEALED": "done",
+        "ABORTED": "cancelled"
+      }
+    },
+    "sheet": {
+      "columns": {
+        "version": "etag",
+        "text": "subject",
+        "participants": "signers",
+        "completed_by": "signedBy",
+        "requires": "materials",
+        "due": "submitBy",
+        "until": "validThrough"
+      }
+    },
+    "field": {
+      "columns": {
+        "version": "sampleNo",
+        "value": "gust"
+      }
+    },
+    "validate": {
+      "columns": {
+        "version": "run",
+        "value": "returncode"
+      }
+    },
+    "notes": {
+      "columns": {
+        "version": "n",
+        "text": "sentence"
+      }
+    }
+  },
+  "watches": {
+    "field": {
+      "comparison": ">",
+      "bound": 8,
+      "caption": "采集点阵风（米每秒）"
+    },
+    "validate": {
+      "comparison": ">",
+      "bound": 0,
+      "caption": "本机校验退出码"
+    }
+  }
+}

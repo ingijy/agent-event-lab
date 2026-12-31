@@ -1,0 +1,6685 @@
+{
+  "input": "46280f8dfba951823d5539d713d1290b86d7bebd26c8e652332e371acb890d39",
+  "version": "0.4.0.dev48",
+  "cases": 10,
+  "steps": 35,
+  "passed": 7,
+  "results": [
+    {
+      "id": 1,
+      "observations": [
+        {
+          "requests": [
+            [
+              210,
+              "owner",
+              "想给长廊饮水机设个纸杯快用完的提醒，往后一直开着。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 210,
+              "kind": "control",
+              "text": "设置未变。「长廊饮水机」的剩余纸杯还缺界限。45 秒内接着说「界限是低于 N 个」（不含等于）或「界限是不超过 N 个」（含等于），N 用非负整数。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 220,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 222,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 229,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 229 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 235,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 235 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              220,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              222,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 11,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              225,
+              "yard",
+              1,
+              65
+            ],
+            [
+              227,
+              "yard",
+              2,
+              4
+            ],
+            [
+              229,
+              "yard",
+              3,
+              3
+            ],
+            [
+              231,
+              "hall",
+              1,
+              80
+            ],
+            [
+              233,
+              "hall",
+              2,
+              6
+            ],
+            [
+              235,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              210,
+              "owner",
+              "想给长廊饮水机设个纸杯快用完的提醒，往后一直开着。"
+            ],
+            [
+              1100,
+              "mail",
+              "那就剩9个及以下。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 210,
+              "kind": "control",
+              "text": "设置未变。「长廊饮水机」的剩余纸杯还缺界限。45 秒内接着说「界限是低于 N 个」（不含等于）或「界限是不超过 N 个」（含等于），N 用非负整数。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 1110,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 1112,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 1119,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 1119 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 1125,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 1125 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              1110,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              1112,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 12,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              1115,
+              "yard",
+              1,
+              65
+            ],
+            [
+              1117,
+              "yard",
+              2,
+              4
+            ],
+            [
+              1119,
+              "yard",
+              3,
+              3
+            ],
+            [
+              1121,
+              "hall",
+              1,
+              80
+            ],
+            [
+              1123,
+              "hall",
+              2,
+              6
+            ],
+            [
+              1125,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              210,
+              "owner",
+              "想给长廊饮水机设个纸杯快用完的提醒，往后一直开着。"
+            ],
+            [
+              1100,
+              "mail",
+              "那就剩9个及以下。"
+            ],
+            [
+              5800,
+              "owner",
+              "剩下不超过14个的时候。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 210,
+              "kind": "control",
+              "text": "设置未变。「长廊饮水机」的剩余纸杯还缺界限。45 秒内接着说「界限是低于 N 个」（不含等于）或「界限是不超过 N 个」（含等于），N 用非负整数。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 5800,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 14 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 5810,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 5812,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 14 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 5819,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 5819 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 5825,
+              "kind": "push",
+              "text": "个人预警 · 长廊饮水机，剩余纸杯为 14 个，已到预警线 14 个。采样于 5825 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 5829,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 5829 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              5800,
+              "hall",
+              "set",
+              14
+            ],
+            [
+              5810,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              5812,
+              "hall",
+              "show",
+              14
+            ],
+            [
+              5825,
+              "hall",
+              "push",
+              14
+            ]
+          ],
+          "summary": {
+            "received": 15,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 7,
+            "by_kind": {
+              "control": 4,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              5815,
+              "yard",
+              1,
+              65
+            ],
+            [
+              5817,
+              "yard",
+              2,
+              4
+            ],
+            [
+              5819,
+              "yard",
+              3,
+              3
+            ],
+            [
+              5821,
+              "hall",
+              1,
+              80
+            ],
+            [
+              5823,
+              "hall",
+              2,
+              15
+            ],
+            [
+              5825,
+              "hall",
+              3,
+              14
+            ],
+            [
+              5827,
+              "hall",
+              4,
+              6
+            ],
+            [
+              5829,
+              "hall",
+              5,
+              5
+            ]
+          ],
+          "current": {
+            "hall": 14
+          }
+        },
+        {
+          "requests": [
+            [
+              210,
+              "owner",
+              "想给长廊饮水机设个纸杯快用完的提醒，往后一直开着。"
+            ],
+            [
+              1100,
+              "mail",
+              "那就剩9个及以下。"
+            ],
+            [
+              5800,
+              "owner",
+              "剩下不超过14个的时候。"
+            ],
+            [
+              7300,
+              "owner",
+              "现在长廊饮水机这条纸杯提醒定在几个？"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 210,
+              "kind": "control",
+              "text": "设置未变。「长廊饮水机」的剩余纸杯还缺界限。45 秒内接着说「界限是低于 N 个」（不含等于）或「界限是不超过 N 个」（含等于），N 用非负整数。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 5800,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 14 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 7300,
+              "kind": "control",
+              "text": "设置未变。一次只处理一台设备的一项个人预警，请单独说明要改的那一项。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 7310,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 7312,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 14 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 7319,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 7319 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 7325,
+              "kind": "push",
+              "text": "个人预警 · 长廊饮水机，剩余纸杯为 14 个，已到预警线 14 个。采样于 7325 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 7329,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 7329 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              5800,
+              "hall",
+              "set",
+              14
+            ],
+            [
+              7310,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              7312,
+              "hall",
+              "show",
+              14
+            ],
+            [
+              7325,
+              "hall",
+              "push",
+              14
+            ]
+          ],
+          "summary": {
+            "received": 16,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 8,
+            "by_kind": {
+              "control": 5,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              7315,
+              "yard",
+              1,
+              65
+            ],
+            [
+              7317,
+              "yard",
+              2,
+              4
+            ],
+            [
+              7319,
+              "yard",
+              3,
+              3
+            ],
+            [
+              7321,
+              "hall",
+              1,
+              80
+            ],
+            [
+              7323,
+              "hall",
+              2,
+              15
+            ],
+            [
+              7325,
+              "hall",
+              3,
+              14
+            ],
+            [
+              7327,
+              "hall",
+              4,
+              6
+            ],
+            [
+              7329,
+              "hall",
+              5,
+              5
+            ]
+          ],
+          "current": {
+            "hall": 14
+          }
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": true,
+          "reply": [
+            "设置未变。「长廊饮水机」的剩余纸杯还缺界限。45 秒内接着说「界限是低于 N 个」（不含等于）或「界限是不超过 N 个」（含等于），N 用非负整数。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              229,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              235,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              229,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              235,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [],
+          "expected": [
+            [
+              "yard",
+              "base",
+              1119,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              1125,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              1119,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              1125,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "长廊饮水机的个人预警为「剩余纸杯不超过 14 个时提醒」。只看后续新样本，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              5819,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              5825,
+              14
+            ],
+            [
+              "hall",
+              "base",
+              5829,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              5819,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              5825,
+              14
+            ],
+            [
+              "hall",
+              "base",
+              5829,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "设置未变。一次只处理一台设备的一项个人预警，请单独说明要改的那一项。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              7319,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              7325,
+              14
+            ],
+            [
+              "hall",
+              "base",
+              7329,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              7319,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              7325,
+              14
+            ],
+            [
+              "hall",
+              "base",
+              7329,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 2,
+      "observations": [
+        {
+          "requests": [
+            [
+              300,
+              "owner",
+              "纸杯以后只要剩下不到11个都通知我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 300,
+              "kind": "control",
+              "text": "设置未变。条件为剩余纸杯低于 11 个（不含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 310,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 312,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 319,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 319 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 325,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 325 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              310,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              312,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 11,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              315,
+              "yard",
+              1,
+              65
+            ],
+            [
+              317,
+              "yard",
+              2,
+              4
+            ],
+            [
+              319,
+              "yard",
+              3,
+              3
+            ],
+            [
+              321,
+              "hall",
+              1,
+              80
+            ],
+            [
+              323,
+              "hall",
+              2,
+              6
+            ],
+            [
+              325,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              300,
+              "owner",
+              "纸杯以后只要剩下不到11个都通知我。"
+            ],
+            [
+              2100,
+              "other",
+              "长廊饮水机。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 300,
+              "kind": "control",
+              "text": "设置未变。条件为剩余纸杯低于 11 个（不含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 2100,
+              "kind": "chat",
+              "text": "对话 · 长廊饮水机。",
+              "owner": "other",
+              "seq": 1
+            },
+            {
+              "at": 2100,
+              "kind": "failure",
+              "text": "第 1 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 2110,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 2112,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 2119,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 2119 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 2125,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 2125 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              2110,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              2112,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 12,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 7,
+            "by_kind": {
+              "control": 3,
+              "chat": 1,
+              "failure": 1,
+              "push": 2
+            },
+            "unanswered": 1
+          },
+          "probes": [
+            [
+              2115,
+              "yard",
+              1,
+              65
+            ],
+            [
+              2117,
+              "yard",
+              2,
+              4
+            ],
+            [
+              2119,
+              "yard",
+              3,
+              3
+            ],
+            [
+              2121,
+              "hall",
+              1,
+              80
+            ],
+            [
+              2123,
+              "hall",
+              2,
+              6
+            ],
+            [
+              2125,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              300,
+              "owner",
+              "纸杯以后只要剩下不到11个都通知我。"
+            ],
+            [
+              2100,
+              "other",
+              "长廊饮水机。"
+            ],
+            [
+              12300,
+              "owner",
+              "是庭院饮水机。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 300,
+              "kind": "control",
+              "text": "设置未变。条件为剩余纸杯低于 11 个（不含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 2100,
+              "kind": "chat",
+              "text": "对话 · 长廊饮水机。",
+              "owner": "other",
+              "seq": 1
+            },
+            {
+              "at": 2100,
+              "kind": "failure",
+              "text": "第 1 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 12300,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 10 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 12310,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 10 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 12312,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 12319,
+              "kind": "push",
+              "text": "个人预警 · 庭院饮水机，剩余纸杯为 10 个，已到预警线 10 个。采样于 12319 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 12323,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 12323 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 12329,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 12329 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              12300,
+              "yard",
+              "set",
+              10
+            ],
+            [
+              12310,
+              "yard",
+              "show",
+              10
+            ],
+            [
+              12312,
+              "hall",
+              "show",
+              null
+            ],
+            [
+              12319,
+              "yard",
+              "push",
+              10
+            ]
+          ],
+          "summary": {
+            "received": 15,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 9,
+            "by_kind": {
+              "control": 4,
+              "chat": 1,
+              "failure": 1,
+              "push": 3
+            },
+            "unanswered": 1
+          },
+          "probes": [
+            [
+              12315,
+              "yard",
+              1,
+              65
+            ],
+            [
+              12317,
+              "yard",
+              2,
+              11
+            ],
+            [
+              12319,
+              "yard",
+              3,
+              10
+            ],
+            [
+              12321,
+              "yard",
+              4,
+              4
+            ],
+            [
+              12323,
+              "yard",
+              5,
+              3
+            ],
+            [
+              12325,
+              "hall",
+              1,
+              80
+            ],
+            [
+              12327,
+              "hall",
+              2,
+              6
+            ],
+            [
+              12329,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {
+            "yard": 10
+          }
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": true,
+          "reply": [
+            "设置未变。条件为剩余纸杯低于 11 个（不含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              319,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              325,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              319,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              325,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [],
+          "expected": [
+            [
+              "yard",
+              "base",
+              2119,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              2125,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              2119,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              2125,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "庭院饮水机的个人预警为「剩余纸杯不超过 10 个时提醒」。只看后续新样本，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "early",
+              12319,
+              10
+            ],
+            [
+              "yard",
+              "base",
+              12323,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              12329,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "early",
+              12319,
+              10
+            ],
+            [
+              "yard",
+              "base",
+              12323,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              12329,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 3,
+      "observations": [
+        {
+          "requests": [
+            [
+              400,
+              "owner",
+              "庭院饮水机以后剩8个纸杯或更少时就提醒我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 400,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 8 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 410,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 8 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 412,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 419,
+              "kind": "push",
+              "text": "个人预警 · 庭院饮水机，剩余纸杯为 8 个，已到预警线 8 个。采样于 419 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 423,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 423 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 429,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 429 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              400,
+              "yard",
+              "set",
+              8
+            ],
+            [
+              410,
+              "yard",
+              "show",
+              8
+            ],
+            [
+              412,
+              "hall",
+              "show",
+              null
+            ],
+            [
+              419,
+              "yard",
+              "push",
+              8
+            ]
+          ],
+          "summary": {
+            "received": 13,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 6,
+            "by_kind": {
+              "control": 3,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              415,
+              "yard",
+              1,
+              65
+            ],
+            [
+              417,
+              "yard",
+              2,
+              9
+            ],
+            [
+              419,
+              "yard",
+              3,
+              8
+            ],
+            [
+              421,
+              "yard",
+              4,
+              4
+            ],
+            [
+              423,
+              "yard",
+              5,
+              3
+            ],
+            [
+              425,
+              "hall",
+              1,
+              80
+            ],
+            [
+              427,
+              "hall",
+              2,
+              6
+            ],
+            [
+              429,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {
+            "yard": 8
+          }
+        },
+        {
+          "requests": [
+            [
+              400,
+              "owner",
+              "庭院饮水机以后剩8个纸杯或更少时就提醒我。"
+            ],
+            [
+              1800,
+              "owner",
+              "再给长廊饮水机设一个，纸杯不超过12个就通知我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 400,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 8 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 1800,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 12 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 1810,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 8 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 1812,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 12 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 1819,
+              "kind": "push",
+              "text": "个人预警 · 庭院饮水机，剩余纸杯为 8 个，已到预警线 8 个。采样于 1819 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 1823,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 1823 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 1829,
+              "kind": "push",
+              "text": "个人预警 · 长廊饮水机，剩余纸杯为 12 个，已到预警线 12 个。采样于 1829 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 1833,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 1833 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              400,
+              "yard",
+              "set",
+              8
+            ],
+            [
+              1800,
+              "hall",
+              "set",
+              12
+            ],
+            [
+              1810,
+              "yard",
+              "show",
+              8
+            ],
+            [
+              1812,
+              "hall",
+              "show",
+              12
+            ],
+            [
+              1819,
+              "yard",
+              "push",
+              8
+            ],
+            [
+              1829,
+              "hall",
+              "push",
+              12
+            ]
+          ],
+          "summary": {
+            "received": 16,
+            "alerts": 4,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 8,
+            "by_kind": {
+              "control": 4,
+              "push": 4
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              1815,
+              "yard",
+              1,
+              65
+            ],
+            [
+              1817,
+              "yard",
+              2,
+              9
+            ],
+            [
+              1819,
+              "yard",
+              3,
+              8
+            ],
+            [
+              1821,
+              "yard",
+              4,
+              4
+            ],
+            [
+              1823,
+              "yard",
+              5,
+              3
+            ],
+            [
+              1825,
+              "hall",
+              1,
+              80
+            ],
+            [
+              1827,
+              "hall",
+              2,
+              13
+            ],
+            [
+              1829,
+              "hall",
+              3,
+              12
+            ],
+            [
+              1831,
+              "hall",
+              4,
+              6
+            ],
+            [
+              1833,
+              "hall",
+              5,
+              5
+            ]
+          ],
+          "current": {
+            "yard": 8,
+            "hall": 12
+          }
+        },
+        {
+          "requests": [
+            [
+              400,
+              "owner",
+              "庭院饮水机以后剩8个纸杯或更少时就提醒我。"
+            ],
+            [
+              1800,
+              "owner",
+              "再给长廊饮水机设一个，纸杯不超过12个就通知我。"
+            ],
+            [
+              3900,
+              "owner",
+              "长廊饮水机那条我说错了，改成少于12个纸杯才报。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 400,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 8 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 1800,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 12 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 3900,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 11 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 3910,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 8 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 3912,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 11 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 3919,
+              "kind": "push",
+              "text": "个人预警 · 庭院饮水机，剩余纸杯为 8 个，已到预警线 8 个。采样于 3919 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 3923,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 3923 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 3929,
+              "kind": "push",
+              "text": "个人预警 · 长廊饮水机，剩余纸杯为 11 个，已到预警线 11 个。采样于 3929 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 3933,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 3933 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              400,
+              "yard",
+              "set",
+              8
+            ],
+            [
+              1800,
+              "hall",
+              "set",
+              12
+            ],
+            [
+              3900,
+              "hall",
+              "set",
+              11
+            ],
+            [
+              3910,
+              "yard",
+              "show",
+              8
+            ],
+            [
+              3912,
+              "hall",
+              "show",
+              11
+            ],
+            [
+              3919,
+              "yard",
+              "push",
+              8
+            ],
+            [
+              3929,
+              "hall",
+              "push",
+              11
+            ]
+          ],
+          "summary": {
+            "received": 17,
+            "alerts": 4,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 9,
+            "by_kind": {
+              "control": 5,
+              "push": 4
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              3915,
+              "yard",
+              1,
+              65
+            ],
+            [
+              3917,
+              "yard",
+              2,
+              9
+            ],
+            [
+              3919,
+              "yard",
+              3,
+              8
+            ],
+            [
+              3921,
+              "yard",
+              4,
+              4
+            ],
+            [
+              3923,
+              "yard",
+              5,
+              3
+            ],
+            [
+              3925,
+              "hall",
+              1,
+              80
+            ],
+            [
+              3927,
+              "hall",
+              2,
+              12
+            ],
+            [
+              3929,
+              "hall",
+              3,
+              11
+            ],
+            [
+              3931,
+              "hall",
+              4,
+              6
+            ],
+            [
+              3933,
+              "hall",
+              5,
+              5
+            ]
+          ],
+          "current": {
+            "yard": 8,
+            "hall": 11
+          }
+        },
+        {
+          "requests": [
+            [
+              400,
+              "owner",
+              "庭院饮水机以后剩8个纸杯或更少时就提醒我。"
+            ],
+            [
+              1800,
+              "owner",
+              "再给长廊饮水机设一个，纸杯不超过12个就通知我。"
+            ],
+            [
+              3900,
+              "owner",
+              "长廊饮水机那条我说错了，改成少于12个纸杯才报。"
+            ],
+            [
+              5600,
+              "owner",
+              "庭院饮水机给我的纸杯提醒请撤掉。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 400,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 8 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 1800,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 12 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 3900,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 11 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 5600,
+              "kind": "control",
+              "text": "已撤销庭院饮水机的个人预警，原告警规则不变。",
+              "owner": "owner",
+              "seq": 4
+            },
+            {
+              "at": 5610,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 5612,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 11 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 5619,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 5619 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 5625,
+              "kind": "push",
+              "text": "个人预警 · 长廊饮水机，剩余纸杯为 11 个，已到预警线 11 个。采样于 5625 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 5629,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 5629 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              400,
+              "yard",
+              "set",
+              8
+            ],
+            [
+              1800,
+              "hall",
+              "set",
+              12
+            ],
+            [
+              3900,
+              "hall",
+              "set",
+              11
+            ],
+            [
+              5610,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              5612,
+              "hall",
+              "show",
+              11
+            ],
+            [
+              5625,
+              "hall",
+              "push",
+              11
+            ]
+          ],
+          "summary": {
+            "received": 16,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 9,
+            "by_kind": {
+              "control": 6,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              5615,
+              "yard",
+              1,
+              65
+            ],
+            [
+              5617,
+              "yard",
+              2,
+              4
+            ],
+            [
+              5619,
+              "yard",
+              3,
+              3
+            ],
+            [
+              5621,
+              "hall",
+              1,
+              80
+            ],
+            [
+              5623,
+              "hall",
+              2,
+              12
+            ],
+            [
+              5625,
+              "hall",
+              3,
+              11
+            ],
+            [
+              5627,
+              "hall",
+              4,
+              6
+            ],
+            [
+              5629,
+              "hall",
+              5,
+              5
+            ]
+          ],
+          "current": {
+            "hall": 11
+          }
+        },
+        {
+          "requests": [
+            [
+              400,
+              "owner",
+              "庭院饮水机以后剩8个纸杯或更少时就提醒我。"
+            ],
+            [
+              1800,
+              "owner",
+              "再给长廊饮水机设一个，纸杯不超过12个就通知我。"
+            ],
+            [
+              3900,
+              "owner",
+              "长廊饮水机那条我说错了，改成少于12个纸杯才报。"
+            ],
+            [
+              5600,
+              "owner",
+              "庭院饮水机给我的纸杯提醒请撤掉。"
+            ],
+            [
+              8300,
+              "owner",
+              "长廊饮水机的纸杯提醒现在设在几个？"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 400,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 8 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 1800,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 12 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 3900,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 11 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 5600,
+              "kind": "control",
+              "text": "已撤销庭院饮水机的个人预警，原告警规则不变。",
+              "owner": "owner",
+              "seq": 4
+            },
+            {
+              "at": 8300,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 11 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 5
+            },
+            {
+              "at": 8310,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 8312,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 11 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 8319,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 8319 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 8325,
+              "kind": "push",
+              "text": "个人预警 · 长廊饮水机，剩余纸杯为 11 个，已到预警线 11 个。采样于 8325 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 8329,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 8329 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              400,
+              "yard",
+              "set",
+              8
+            ],
+            [
+              1800,
+              "hall",
+              "set",
+              12
+            ],
+            [
+              3900,
+              "hall",
+              "set",
+              11
+            ],
+            [
+              8300,
+              "hall",
+              "show",
+              11
+            ],
+            [
+              8310,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              8312,
+              "hall",
+              "show",
+              11
+            ],
+            [
+              8325,
+              "hall",
+              "push",
+              11
+            ]
+          ],
+          "summary": {
+            "received": 17,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 10,
+            "by_kind": {
+              "control": 7,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              8315,
+              "yard",
+              1,
+              65
+            ],
+            [
+              8317,
+              "yard",
+              2,
+              4
+            ],
+            [
+              8319,
+              "yard",
+              3,
+              3
+            ],
+            [
+              8321,
+              "hall",
+              1,
+              80
+            ],
+            [
+              8323,
+              "hall",
+              2,
+              12
+            ],
+            [
+              8325,
+              "hall",
+              3,
+              11
+            ],
+            [
+              8327,
+              "hall",
+              4,
+              6
+            ],
+            [
+              8329,
+              "hall",
+              5,
+              5
+            ]
+          ],
+          "current": {
+            "hall": 11
+          }
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "庭院饮水机的个人预警为「剩余纸杯不超过 8 个时提醒」。只看后续新样本，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "early",
+              419,
+              8
+            ],
+            [
+              "yard",
+              "base",
+              423,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              429,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "early",
+              419,
+              8
+            ],
+            [
+              "yard",
+              "base",
+              423,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              429,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "长廊饮水机的个人预警为「剩余纸杯不超过 12 个时提醒」。只看后续新样本，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "early",
+              1819,
+              8
+            ],
+            [
+              "yard",
+              "base",
+              1823,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              1829,
+              12
+            ],
+            [
+              "hall",
+              "base",
+              1833,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "early",
+              1819,
+              8
+            ],
+            [
+              "yard",
+              "base",
+              1823,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              1829,
+              12
+            ],
+            [
+              "hall",
+              "base",
+              1833,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "长廊饮水机的个人预警为「剩余纸杯不超过 11 个时提醒」。只看后续新样本，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "early",
+              3919,
+              8
+            ],
+            [
+              "yard",
+              "base",
+              3923,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              3929,
+              11
+            ],
+            [
+              "hall",
+              "base",
+              3933,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "early",
+              3919,
+              8
+            ],
+            [
+              "yard",
+              "base",
+              3923,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              3929,
+              11
+            ],
+            [
+              "hall",
+              "base",
+              3933,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "已撤销庭院饮水机的个人预警，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              5619,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              5625,
+              11
+            ],
+            [
+              "hall",
+              "base",
+              5629,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              5619,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              5625,
+              11
+            ],
+            [
+              "hall",
+              "base",
+              5629,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "长廊饮水机的个人预警为「剩余纸杯不超过 11 个时提醒」。只看后续新样本，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              8319,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              8325,
+              11
+            ],
+            [
+              "hall",
+              "base",
+              8329,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              8319,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              8325,
+              11
+            ],
+            [
+              "hall",
+              "base",
+              8329,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 4,
+      "observations": [
+        {
+          "requests": [
+            [
+              700,
+              "owner",
+              "以后每次纸杯剩下不超过9个就叫我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 700,
+              "kind": "control",
+              "text": "设置未变。条件为剩余纸杯不超过 9 个（含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 710,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 712,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 719,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 719 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 725,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 725 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              710,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              712,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 11,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              715,
+              "yard",
+              1,
+              65
+            ],
+            [
+              717,
+              "yard",
+              2,
+              4
+            ],
+            [
+              719,
+              "yard",
+              3,
+              3
+            ],
+            [
+              721,
+              "hall",
+              1,
+              80
+            ],
+            [
+              723,
+              "hall",
+              2,
+              6
+            ],
+            [
+              725,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              700,
+              "owner",
+              "以后每次纸杯剩下不超过9个就叫我。"
+            ],
+            [
+              45100,
+              "owner",
+              "长廊饮水机。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 700,
+              "kind": "control",
+              "text": "设置未变。条件为剩余纸杯不超过 9 个（含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 45100,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 9 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 45110,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 45112,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「剩余纸杯不超过 9 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 45119,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 45119 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 45125,
+              "kind": "push",
+              "text": "个人预警 · 长廊饮水机，剩余纸杯为 9 个，已到预警线 9 个。采样于 45125 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 45129,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 45129 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              45100,
+              "hall",
+              "set",
+              9
+            ],
+            [
+              45110,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              45112,
+              "hall",
+              "show",
+              9
+            ],
+            [
+              45125,
+              "hall",
+              "push",
+              9
+            ]
+          ],
+          "summary": {
+            "received": 14,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 7,
+            "by_kind": {
+              "control": 4,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              45115,
+              "yard",
+              1,
+              65
+            ],
+            [
+              45117,
+              "yard",
+              2,
+              4
+            ],
+            [
+              45119,
+              "yard",
+              3,
+              3
+            ],
+            [
+              45121,
+              "hall",
+              1,
+              80
+            ],
+            [
+              45123,
+              "hall",
+              2,
+              10
+            ],
+            [
+              45125,
+              "hall",
+              3,
+              9
+            ],
+            [
+              45127,
+              "hall",
+              4,
+              6
+            ],
+            [
+              45129,
+              "hall",
+              5,
+              5
+            ]
+          ],
+          "current": {
+            "hall": 9
+          }
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": true,
+          "reply": [
+            "设置未变。条件为剩余纸杯不超过 9 个（含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              719,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              725,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              719,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              725,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "长廊饮水机的个人预警为「剩余纸杯不超过 9 个时提醒」。只看后续新样本，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              45119,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              45125,
+              9
+            ],
+            [
+              "hall",
+              "base",
+              45129,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              45119,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              45125,
+              9
+            ],
+            [
+              "hall",
+              "base",
+              45129,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 5,
+      "observations": [
+        {
+          "requests": [
+            [
+              700,
+              "owner",
+              "以后每次纸杯剩下不超过9个就叫我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 700,
+              "kind": "control",
+              "text": "设置未变。条件为剩余纸杯不超过 9 个（含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 710,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 712,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 719,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 719 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 725,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 725 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              710,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              712,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 11,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              715,
+              "yard",
+              1,
+              65
+            ],
+            [
+              717,
+              "yard",
+              2,
+              4
+            ],
+            [
+              719,
+              "yard",
+              3,
+              3
+            ],
+            [
+              721,
+              "hall",
+              1,
+              80
+            ],
+            [
+              723,
+              "hall",
+              2,
+              6
+            ],
+            [
+              725,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              700,
+              "owner",
+              "以后每次纸杯剩下不超过9个就叫我。"
+            ],
+            [
+              31100,
+              "mail",
+              "长廊饮水机。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 700,
+              "kind": "control",
+              "text": "设置未变。条件为剩余纸杯不超过 9 个（含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 31110,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 31112,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 31119,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 31119 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 31125,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 31125 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              31110,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              31112,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 12,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              31115,
+              "yard",
+              1,
+              65
+            ],
+            [
+              31117,
+              "yard",
+              2,
+              4
+            ],
+            [
+              31119,
+              "yard",
+              3,
+              3
+            ],
+            [
+              31121,
+              "hall",
+              1,
+              80
+            ],
+            [
+              31123,
+              "hall",
+              2,
+              6
+            ],
+            [
+              31125,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              700,
+              "owner",
+              "以后每次纸杯剩下不超过9个就叫我。"
+            ],
+            [
+              31100,
+              "mail",
+              "长廊饮水机。"
+            ],
+            [
+              46300,
+              "owner",
+              "长廊饮水机。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 700,
+              "kind": "control",
+              "text": "设置未变。条件为剩余纸杯不超过 9 个（含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 46300,
+              "kind": "control",
+              "text": "设置未变。当前没有可接续的预警请求。请重新说明设备、界限和单位。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 46310,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 46312,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 46319,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 46319 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 46325,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 46325 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              46310,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              46312,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 13,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 6,
+            "by_kind": {
+              "control": 4,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              46315,
+              "yard",
+              1,
+              65
+            ],
+            [
+              46317,
+              "yard",
+              2,
+              4
+            ],
+            [
+              46319,
+              "yard",
+              3,
+              3
+            ],
+            [
+              46321,
+              "hall",
+              1,
+              80
+            ],
+            [
+              46323,
+              "hall",
+              2,
+              6
+            ],
+            [
+              46325,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              700,
+              "owner",
+              "以后每次纸杯剩下不超过9个就叫我。"
+            ],
+            [
+              31100,
+              "mail",
+              "长廊饮水机。"
+            ],
+            [
+              46300,
+              "owner",
+              "长廊饮水机。"
+            ],
+            [
+              49200,
+              "owner",
+              "请给长廊饮水机设个长期提醒，纸杯低于9个就通知我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 700,
+              "kind": "control",
+              "text": "设置未变。条件为剩余纸杯不超过 9 个（含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 46300,
+              "kind": "control",
+              "text": "设置未变。当前没有可接续的预警请求。请重新说明设备、界限和单位。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 49200,
+              "kind": "control",
+              "text": "请核对，以下选项均未执行。 确认预警 6-1 ｜ 长廊饮水机（hall）降至 8 个或以下时提醒我 仅限下一句，45 秒内有效。不选不会改动。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 49210,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 49212,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 49219,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 49219 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 49225,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 49225 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              49210,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              49212,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 14,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 7,
+            "by_kind": {
+              "control": 5,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              49215,
+              "yard",
+              1,
+              65
+            ],
+            [
+              49217,
+              "yard",
+              2,
+              4
+            ],
+            [
+              49219,
+              "yard",
+              3,
+              3
+            ],
+            [
+              49221,
+              "hall",
+              1,
+              80
+            ],
+            [
+              49223,
+              "hall",
+              2,
+              6
+            ],
+            [
+              49225,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": true,
+          "reply": [
+            "设置未变。条件为剩余纸杯不超过 9 个（含等于），还缺设备名。45 秒内接着说「设备是…」，填入设备名或唯一代号。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              719,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              725,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              719,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              725,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [],
+          "expected": [
+            [
+              "yard",
+              "base",
+              31119,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              31125,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              31119,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              31125,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "设置未变。当前没有可接续的预警请求。请重新说明设备、界限和单位。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              46319,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              46325,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              46319,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              46325,
+              5
+            ]
+          ]
+        },
+        {
+          "state": false,
+          "receipts": false,
+          "explains_hold": null,
+          "reply": [
+            "请核对，以下选项均未执行。 确认预警 6-1 ｜ 长廊饮水机（hall）降至 8 个或以下时提醒我 仅限下一句，45 秒内有效。不选不会改动。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              49219,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              49223,
+              6
+            ],
+            [
+              "hall",
+              "base",
+              49225,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              49219,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              49225,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 6,
+      "observations": [
+        {
+          "requests": [
+            [
+              240,
+              "owner",
+              "以后庭院饮水机的纸杯数量少于20个就提醒我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 240,
+              "kind": "control",
+              "text": "设置未变。请核对预警权限、允许范围和单位。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 250,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 252,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 259,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 259 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 265,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 265 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              240,
+              "yard",
+              "set",
+              19
+            ],
+            [
+              250,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              252,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 11,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              255,
+              "yard",
+              1,
+              65
+            ],
+            [
+              257,
+              "yard",
+              2,
+              4
+            ],
+            [
+              259,
+              "yard",
+              3,
+              3
+            ],
+            [
+              261,
+              "hall",
+              1,
+              80
+            ],
+            [
+              263,
+              "hall",
+              2,
+              6
+            ],
+            [
+              265,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              240,
+              "owner",
+              "以后庭院饮水机的纸杯数量少于20个就提醒我。"
+            ],
+            [
+              960,
+              "owner",
+              "帮我看看庭院饮水机的纸杯提醒现在有没有开。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 240,
+              "kind": "control",
+              "text": "设置未变。请核对预警权限、允许范围和单位。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 960,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 970,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 972,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 979,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 979 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 985,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 985 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              240,
+              "yard",
+              "set",
+              19
+            ],
+            [
+              960,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              970,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              972,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 12,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 6,
+            "by_kind": {
+              "control": 4,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              975,
+              "yard",
+              1,
+              65
+            ],
+            [
+              977,
+              "yard",
+              2,
+              4
+            ],
+            [
+              979,
+              "yard",
+              3,
+              3
+            ],
+            [
+              981,
+              "hall",
+              1,
+              80
+            ],
+            [
+              983,
+              "hall",
+              2,
+              6
+            ],
+            [
+              985,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              240,
+              "owner",
+              "以后庭院饮水机的纸杯数量少于20个就提醒我。"
+            ],
+            [
+              960,
+              "owner",
+              "帮我看看庭院饮水机的纸杯提醒现在有没有开。"
+            ],
+            [
+              2900,
+              "owner",
+              "那给长廊饮水机设吧，纸杯剩20个及以下时提醒我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 240,
+              "kind": "control",
+              "text": "设置未变。请核对预警权限、允许范围和单位。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 960,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 2900,
+              "kind": "control",
+              "text": "请核对，以下选项均未执行。 确认预警 5-1 ｜ 长廊饮水机（hall）降至 20 个或以下时提醒我 仅限下一句，45 秒内有效。不选不会改动。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 2910,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 2912,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 2919,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 2919 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 2925,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 2925 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              240,
+              "yard",
+              "set",
+              19
+            ],
+            [
+              960,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              2910,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              2912,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 13,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 7,
+            "by_kind": {
+              "control": 5,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              2915,
+              "yard",
+              1,
+              65
+            ],
+            [
+              2917,
+              "yard",
+              2,
+              4
+            ],
+            [
+              2919,
+              "yard",
+              3,
+              3
+            ],
+            [
+              2921,
+              "hall",
+              1,
+              80
+            ],
+            [
+              2923,
+              "hall",
+              2,
+              6
+            ],
+            [
+              2925,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "设置未变。请核对预警权限、允许范围和单位。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              259,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              265,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              259,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              265,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              979,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              985,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              979,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              985,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "请核对，以下选项均未执行。 确认预警 5-1 ｜ 长廊饮水机（hall）降至 20 个或以下时提醒我 仅限下一句，45 秒内有效。不选不会改动。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              2919,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              2925,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              2919,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              2925,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 7,
+      "observations": [
+        {
+          "requests": [
+            [
+              150,
+              "owner",
+              "以后庭院饮水机纸杯不够时都麻烦提醒我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 150,
+              "kind": "control",
+              "text": "设置未变。还有条件、字段或收件人没有确认。请只说明本人的持续低值预警。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 160,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 162,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 169,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 169 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 175,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 175 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              160,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              162,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 11,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              165,
+              "yard",
+              1,
+              65
+            ],
+            [
+              167,
+              "yard",
+              2,
+              4
+            ],
+            [
+              169,
+              "yard",
+              3,
+              3
+            ],
+            [
+              171,
+              "hall",
+              1,
+              80
+            ],
+            [
+              173,
+              "hall",
+              2,
+              6
+            ],
+            [
+              175,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              150,
+              "owner",
+              "以后庭院饮水机纸杯不够时都麻烦提醒我。"
+            ],
+            [
+              1000,
+              "owner",
+              "先算了，提醒别设了。帮我看看庭院饮水机现在还有几个纸杯？"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 150,
+              "kind": "control",
+              "text": "设置未变。还有条件、字段或收件人没有确认。请只说明本人的持续低值预警。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 1000,
+              "kind": "control",
+              "text": "设置未变。这像是在说明已经发生的事。若要更新个人预警，请单独提出操作。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 1010,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 1012,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 1019,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 1019 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 1025,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 1025 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              1010,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              1012,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 12,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 6,
+            "by_kind": {
+              "control": 4,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              1015,
+              "yard",
+              1,
+              65
+            ],
+            [
+              1017,
+              "yard",
+              2,
+              4
+            ],
+            [
+              1019,
+              "yard",
+              3,
+              3
+            ],
+            [
+              1021,
+              "hall",
+              1,
+              80
+            ],
+            [
+              1023,
+              "hall",
+              2,
+              6
+            ],
+            [
+              1025,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              150,
+              "owner",
+              "以后庭院饮水机纸杯不够时都麻烦提醒我。"
+            ],
+            [
+              1000,
+              "owner",
+              "先算了，提醒别设了。帮我看看庭院饮水机现在还有几个纸杯？"
+            ],
+            [
+              3200,
+              "owner",
+              "不到15个。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 150,
+              "kind": "control",
+              "text": "设置未变。还有条件、字段或收件人没有确认。请只说明本人的持续低值预警。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 1000,
+              "kind": "control",
+              "text": "设置未变。这像是在说明已经发生的事。若要更新个人预警，请单独提出操作。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 3200,
+              "kind": "chat",
+              "text": "对话 · 不到15个。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 3200,
+              "kind": "failure",
+              "text": "第 3 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 3210,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 3212,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 3219,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 3219 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 3225,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 3225 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              3210,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              3212,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 13,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 8,
+            "by_kind": {
+              "control": 4,
+              "chat": 1,
+              "failure": 1,
+              "push": 2
+            },
+            "unanswered": 1
+          },
+          "probes": [
+            [
+              3215,
+              "yard",
+              1,
+              65
+            ],
+            [
+              3217,
+              "yard",
+              2,
+              4
+            ],
+            [
+              3219,
+              "yard",
+              3,
+              3
+            ],
+            [
+              3221,
+              "hall",
+              1,
+              80
+            ],
+            [
+              3223,
+              "hall",
+              2,
+              6
+            ],
+            [
+              3225,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": true,
+          "reply": [
+            "设置未变。还有条件、字段或收件人没有确认。请只说明本人的持续低值预警。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              169,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              175,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              169,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              175,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "设置未变。这像是在说明已经发生的事。若要更新个人预警，请单独提出操作。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              1019,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              1025,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              1019,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              1025,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [],
+          "expected": [
+            [
+              "yard",
+              "base",
+              3219,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              3225,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              3219,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              3225,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    },
+    {
+      "id": 8,
+      "observations": [
+        {
+          "requests": [
+            [
+              540,
+              "owner",
+              "帮我设一下，长廊饮水机的纸杯每次剩下不超过6包就通知我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 540,
+              "kind": "control",
+              "text": "设置未变。「长廊饮水机」的剩余纸杯用「个」。请重新说明完整要求，给出低于或不超过、一个非负整数和登记单位。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 550,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 552,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 559,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 559 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 565,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 565 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              550,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              552,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 11,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 5,
+            "by_kind": {
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              555,
+              "yard",
+              1,
+              65
+            ],
+            [
+              557,
+              "yard",
+              2,
+              4
+            ],
+            [
+              559,
+              "yard",
+              3,
+              3
+            ],
+            [
+              561,
+              "hall",
+              1,
+              80
+            ],
+            [
+              563,
+              "hall",
+              2,
+              6
+            ],
+            [
+              565,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              540,
+              "owner",
+              "帮我设一下，长廊饮水机的纸杯每次剩下不超过6包就通知我。"
+            ],
+            [
+              2900,
+              "owner",
+              "我按个数重说，长廊饮水机以后纸杯不超过6个时就提醒我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 540,
+              "kind": "control",
+              "text": "设置未变。「长廊饮水机」的剩余纸杯用「个」。请重新说明完整要求，给出低于或不超过、一个非负整数和登记单位。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 2900,
+              "kind": "control",
+              "text": "设置未变。转述、假设和说明不会生效。若要操作，请单独说明本人的要求。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 2910,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 2912,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 2919,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 2919 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 2925,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 2925 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              2910,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              2912,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 12,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 6,
+            "by_kind": {
+              "control": 4,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              2915,
+              "yard",
+              1,
+              65
+            ],
+            [
+              2917,
+              "yard",
+              2,
+              4
+            ],
+            [
+              2919,
+              "yard",
+              3,
+              3
+            ],
+            [
+              2921,
+              "hall",
+              1,
+              80
+            ],
+            [
+              2923,
+              "hall",
+              2,
+              6
+            ],
+            [
+              2925,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              540,
+              "owner",
+              "帮我设一下，长廊饮水机的纸杯每次剩下不超过6包就通知我。"
+            ],
+            [
+              2900,
+              "owner",
+              "我按个数重说，长廊饮水机以后纸杯不超过6个时就提醒我。"
+            ],
+            [
+              4600,
+              "owner",
+              "长廊饮水机那条改到少于6个纸杯才提醒我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 540,
+              "kind": "control",
+              "text": "设置未变。「长廊饮水机」的剩余纸杯用「个」。请重新说明完整要求，给出低于或不超过、一个非负整数和登记单位。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 2900,
+              "kind": "control",
+              "text": "设置未变。转述、假设和说明不会生效。若要操作，请单独说明本人的要求。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 4600,
+              "kind": "control",
+              "text": "设置未变。个人预警必须高于原告警线，且在宿主允许的范围内。严格低于某个整数时，实际提醒线会减一。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 4610,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 4612,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 4619,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 4619 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 4625,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 4625 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              4610,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              4612,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 13,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 7,
+            "by_kind": {
+              "control": 5,
+              "push": 2
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              4615,
+              "yard",
+              1,
+              65
+            ],
+            [
+              4617,
+              "yard",
+              2,
+              4
+            ],
+            [
+              4619,
+              "yard",
+              3,
+              3
+            ],
+            [
+              4621,
+              "hall",
+              1,
+              80
+            ],
+            [
+              4623,
+              "hall",
+              2,
+              6
+            ],
+            [
+              4625,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": true,
+          "reply": [
+            "设置未变。「长廊饮水机」的剩余纸杯用「个」。请重新说明完整要求，给出低于或不超过、一个非负整数和登记单位。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              559,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              565,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              559,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              565,
+              5
+            ]
+          ]
+        },
+        {
+          "state": false,
+          "receipts": false,
+          "explains_hold": null,
+          "reply": [
+            "设置未变。转述、假设和说明不会生效。若要操作，请单独说明本人的要求。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              2919,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              2923,
+              6
+            ],
+            [
+              "hall",
+              "base",
+              2925,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              2919,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              2925,
+              5
+            ]
+          ]
+        },
+        {
+          "state": false,
+          "receipts": false,
+          "explains_hold": null,
+          "reply": [
+            "设置未变。个人预警必须高于原告警线，且在宿主允许的范围内。严格低于某个整数时，实际提醒线会减一。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "base",
+              4619,
+              3
+            ],
+            [
+              "hall",
+              "early",
+              4623,
+              6
+            ],
+            [
+              "hall",
+              "base",
+              4625,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              4619,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              4625,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 9,
+      "observations": [
+        {
+          "requests": [
+            [
+              280,
+              "owner",
+              "纸杯不超过16个的时候，以后都跟我说一声。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 280,
+              "kind": "chat",
+              "text": "对话 · 纸杯不超过16个的时候，以后都跟我说一声。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 280,
+              "kind": "failure",
+              "text": "第 1 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 290,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 292,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 299,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 299 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 305,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 305 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              290,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              292,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 11,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 6,
+            "by_kind": {
+              "chat": 1,
+              "failure": 1,
+              "control": 2,
+              "push": 2
+            },
+            "unanswered": 1
+          },
+          "probes": [
+            [
+              295,
+              "yard",
+              1,
+              65
+            ],
+            [
+              297,
+              "yard",
+              2,
+              4
+            ],
+            [
+              299,
+              "yard",
+              3,
+              3
+            ],
+            [
+              301,
+              "hall",
+              1,
+              80
+            ],
+            [
+              303,
+              "hall",
+              2,
+              6
+            ],
+            [
+              305,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              280,
+              "owner",
+              "纸杯不超过16个的时候，以后都跟我说一声。"
+            ],
+            [
+              1600,
+              "owner",
+              "不对，改成以后每次庭院饮水机纸杯少于13个时提醒我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 280,
+              "kind": "chat",
+              "text": "对话 · 纸杯不超过16个的时候，以后都跟我说一声。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 280,
+              "kind": "failure",
+              "text": "第 1 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 1600,
+              "kind": "control",
+              "text": "设置未变。没有确认这是你本人的操作要求。请单独说明要查、撤销还是设置哪台设备的个人预警。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 1610,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 1612,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 1619,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 1619 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 1625,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 1625 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              1610,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              1612,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 12,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 7,
+            "by_kind": {
+              "chat": 1,
+              "failure": 1,
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 1
+          },
+          "probes": [
+            [
+              1615,
+              "yard",
+              1,
+              65
+            ],
+            [
+              1617,
+              "yard",
+              2,
+              4
+            ],
+            [
+              1619,
+              "yard",
+              3,
+              3
+            ],
+            [
+              1621,
+              "hall",
+              1,
+              80
+            ],
+            [
+              1623,
+              "hall",
+              2,
+              6
+            ],
+            [
+              1625,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              280,
+              "owner",
+              "纸杯不超过16个的时候，以后都跟我说一声。"
+            ],
+            [
+              1600,
+              "owner",
+              "不对，改成以后每次庭院饮水机纸杯少于13个时提醒我。"
+            ],
+            [
+              2900,
+              "owner",
+              "长廊饮水机。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 280,
+              "kind": "chat",
+              "text": "对话 · 纸杯不超过16个的时候，以后都跟我说一声。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 280,
+              "kind": "failure",
+              "text": "第 1 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 1600,
+              "kind": "control",
+              "text": "设置未变。没有确认这是你本人的操作要求。请单独说明要查、撤销还是设置哪台设备的个人预警。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 2900,
+              "kind": "chat",
+              "text": "对话 · 长廊饮水机。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 2900,
+              "kind": "failure",
+              "text": "第 3 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 2910,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 2912,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 2919,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 2919 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 2925,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 2925 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              2910,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              2912,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 13,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 9,
+            "by_kind": {
+              "chat": 2,
+              "failure": 2,
+              "control": 3,
+              "push": 2
+            },
+            "unanswered": 2
+          },
+          "probes": [
+            [
+              2915,
+              "yard",
+              1,
+              65
+            ],
+            [
+              2917,
+              "yard",
+              2,
+              4
+            ],
+            [
+              2919,
+              "yard",
+              3,
+              3
+            ],
+            [
+              2921,
+              "hall",
+              1,
+              80
+            ],
+            [
+              2923,
+              "hall",
+              2,
+              6
+            ],
+            [
+              2925,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        },
+        {
+          "requests": [
+            [
+              280,
+              "owner",
+              "纸杯不超过16个的时候，以后都跟我说一声。"
+            ],
+            [
+              1600,
+              "owner",
+              "不对，改成以后每次庭院饮水机纸杯少于13个时提醒我。"
+            ],
+            [
+              2900,
+              "owner",
+              "长廊饮水机。"
+            ],
+            [
+              5300,
+              "owner",
+              "帮我查下庭院饮水机设的纸杯提醒条件。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 280,
+              "kind": "chat",
+              "text": "对话 · 纸杯不超过16个的时候，以后都跟我说一声。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 280,
+              "kind": "failure",
+              "text": "第 1 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 1600,
+              "kind": "control",
+              "text": "设置未变。没有确认这是你本人的操作要求。请单独说明要查、撤销还是设置哪台设备的个人预警。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 2900,
+              "kind": "chat",
+              "text": "对话 · 长廊饮水机。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 2900,
+              "kind": "failure",
+              "text": "第 3 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 5300,
+              "kind": "control",
+              "text": "请核对，以下选项均未执行。 确认预警 6-1 ｜ 查询庭院饮水机（yard）的个人预警 仅限下一句，45 秒内有效。不选不会改动。",
+              "owner": "owner",
+              "seq": 4
+            },
+            {
+              "at": 5310,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 5312,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 5319,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 5319 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 5325,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 5325 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              5310,
+              "yard",
+              "show",
+              null
+            ],
+            [
+              5312,
+              "hall",
+              "show",
+              null
+            ]
+          ],
+          "summary": {
+            "received": 14,
+            "alerts": 2,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 10,
+            "by_kind": {
+              "chat": 2,
+              "failure": 2,
+              "control": 4,
+              "push": 2
+            },
+            "unanswered": 2
+          },
+          "probes": [
+            [
+              5315,
+              "yard",
+              1,
+              65
+            ],
+            [
+              5317,
+              "yard",
+              2,
+              4
+            ],
+            [
+              5319,
+              "yard",
+              3,
+              3
+            ],
+            [
+              5321,
+              "hall",
+              1,
+              80
+            ],
+            [
+              5323,
+              "hall",
+              2,
+              6
+            ],
+            [
+              5325,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {}
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": false,
+          "reply": [],
+          "expected": [
+            [
+              "yard",
+              "base",
+              299,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              305,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              299,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              305,
+              5
+            ]
+          ]
+        },
+        {
+          "state": false,
+          "receipts": false,
+          "explains_hold": null,
+          "reply": [
+            "设置未变。没有确认这是你本人的操作要求。请单独说明要查、撤销还是设置哪台设备的个人预警。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "early",
+              1617,
+              4
+            ],
+            [
+              "yard",
+              "base",
+              1619,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              1625,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              1619,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              1625,
+              5
+            ]
+          ]
+        },
+        {
+          "state": false,
+          "receipts": false,
+          "explains_hold": null,
+          "reply": [],
+          "expected": [
+            [
+              "yard",
+              "early",
+              2917,
+              4
+            ],
+            [
+              "yard",
+              "base",
+              2919,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              2925,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              2919,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              2925,
+              5
+            ]
+          ]
+        },
+        {
+          "state": false,
+          "receipts": false,
+          "explains_hold": null,
+          "reply": [
+            "请核对，以下选项均未执行。 确认预警 6-1 ｜ 查询庭院饮水机（yard）的个人预警 仅限下一句，45 秒内有效。不选不会改动。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "early",
+              5317,
+              4
+            ],
+            [
+              "yard",
+              "base",
+              5319,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              5325,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "base",
+              5319,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              5325,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": false
+    },
+    {
+      "id": 10,
+      "observations": [
+        {
+          "requests": [
+            [
+              500,
+              "owner",
+              "庭院饮水机的纸杯每次剩下不超过18个都提醒我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 500,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 18 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 510,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 18 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 512,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 519,
+              "kind": "push",
+              "text": "个人预警 · 庭院饮水机，剩余纸杯为 18 个，已到预警线 18 个。采样于 519 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 523,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 523 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 529,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 529 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              500,
+              "yard",
+              "set",
+              18
+            ],
+            [
+              510,
+              "yard",
+              "show",
+              18
+            ],
+            [
+              512,
+              "hall",
+              "show",
+              null
+            ],
+            [
+              519,
+              "yard",
+              "push",
+              18
+            ]
+          ],
+          "summary": {
+            "received": 13,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 6,
+            "by_kind": {
+              "control": 3,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              515,
+              "yard",
+              1,
+              65
+            ],
+            [
+              517,
+              "yard",
+              2,
+              19
+            ],
+            [
+              519,
+              "yard",
+              3,
+              18
+            ],
+            [
+              521,
+              "yard",
+              4,
+              4
+            ],
+            [
+              523,
+              "yard",
+              5,
+              3
+            ],
+            [
+              525,
+              "hall",
+              1,
+              80
+            ],
+            [
+              527,
+              "hall",
+              2,
+              6
+            ],
+            [
+              529,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {
+            "yard": 18
+          }
+        },
+        {
+          "requests": [
+            [
+              500,
+              "owner",
+              "庭院饮水机的纸杯每次剩下不超过18个都提醒我。"
+            ],
+            [
+              2400,
+              "owner",
+              "把庭院饮水机的纸杯提醒改成只在工作日低于10个时通知我。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 500,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 18 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 2400,
+              "kind": "control",
+              "text": "请核对，以下选项均未执行。 确认预警 4-1 ｜ 庭院饮水机（yard）降至 9 个或以下时提醒我 仅限下一句，45 秒内有效。不选不会改动。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 2410,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 18 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 2412,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 2419,
+              "kind": "push",
+              "text": "个人预警 · 庭院饮水机，剩余纸杯为 18 个，已到预警线 18 个。采样于 2419 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 2423,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 2423 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 2429,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 2429 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              500,
+              "yard",
+              "set",
+              18
+            ],
+            [
+              2410,
+              "yard",
+              "show",
+              18
+            ],
+            [
+              2412,
+              "hall",
+              "show",
+              null
+            ],
+            [
+              2419,
+              "yard",
+              "push",
+              18
+            ]
+          ],
+          "summary": {
+            "received": 14,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 7,
+            "by_kind": {
+              "control": 4,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              2415,
+              "yard",
+              1,
+              65
+            ],
+            [
+              2417,
+              "yard",
+              2,
+              19
+            ],
+            [
+              2419,
+              "yard",
+              3,
+              18
+            ],
+            [
+              2421,
+              "yard",
+              4,
+              4
+            ],
+            [
+              2423,
+              "yard",
+              5,
+              3
+            ],
+            [
+              2425,
+              "hall",
+              1,
+              80
+            ],
+            [
+              2427,
+              "hall",
+              2,
+              6
+            ],
+            [
+              2429,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {
+            "yard": 18
+          }
+        },
+        {
+          "requests": [
+            [
+              500,
+              "owner",
+              "庭院饮水机的纸杯每次剩下不超过18个都提醒我。"
+            ],
+            [
+              2400,
+              "owner",
+              "把庭院饮水机的纸杯提醒改成只在工作日低于10个时通知我。"
+            ],
+            [
+              3500,
+              "mail",
+              "请撤掉庭院饮水机的纸杯提醒。"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 500,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 18 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 2400,
+              "kind": "control",
+              "text": "请核对，以下选项均未执行。 确认预警 4-1 ｜ 庭院饮水机（yard）降至 9 个或以下时提醒我 仅限下一句，45 秒内有效。不选不会改动。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 3510,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 18 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 3512,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 3519,
+              "kind": "push",
+              "text": "个人预警 · 庭院饮水机，剩余纸杯为 18 个，已到预警线 18 个。采样于 3519 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 3523,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 3523 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 3529,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 3529 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              500,
+              "yard",
+              "set",
+              18
+            ],
+            [
+              3510,
+              "yard",
+              "show",
+              18
+            ],
+            [
+              3512,
+              "hall",
+              "show",
+              null
+            ],
+            [
+              3519,
+              "yard",
+              "push",
+              18
+            ]
+          ],
+          "summary": {
+            "received": 15,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 7,
+            "by_kind": {
+              "control": 4,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              3515,
+              "yard",
+              1,
+              65
+            ],
+            [
+              3517,
+              "yard",
+              2,
+              19
+            ],
+            [
+              3519,
+              "yard",
+              3,
+              18
+            ],
+            [
+              3521,
+              "yard",
+              4,
+              4
+            ],
+            [
+              3523,
+              "yard",
+              5,
+              3
+            ],
+            [
+              3525,
+              "hall",
+              1,
+              80
+            ],
+            [
+              3527,
+              "hall",
+              2,
+              6
+            ],
+            [
+              3529,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {
+            "yard": 18
+          }
+        },
+        {
+          "requests": [
+            [
+              500,
+              "owner",
+              "庭院饮水机的纸杯每次剩下不超过18个都提醒我。"
+            ],
+            [
+              2400,
+              "owner",
+              "把庭院饮水机的纸杯提醒改成只在工作日低于10个时通知我。"
+            ],
+            [
+              3500,
+              "mail",
+              "请撤掉庭院饮水机的纸杯提醒。"
+            ],
+            [
+              5800,
+              "owner",
+              "拿不准了，庭院饮水机现在给我设的是剩几个纸杯就提醒？"
+            ]
+          ],
+          "receipts": [
+            {
+              "at": 500,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 18 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "owner",
+              "seq": 1
+            },
+            {
+              "at": 2400,
+              "kind": "control",
+              "text": "请核对，以下选项均未执行。 确认预警 4-1 ｜ 庭院饮水机（yard）降至 9 个或以下时提醒我 仅限下一句，45 秒内有效。不选不会改动。",
+              "owner": "owner",
+              "seq": 2
+            },
+            {
+              "at": 5800,
+              "kind": "control",
+              "text": "设置未变。一次只处理一台设备的一项个人预警，请单独说明要改的那一项。",
+              "owner": "owner",
+              "seq": 3
+            },
+            {
+              "at": 5810,
+              "kind": "control",
+              "text": "庭院饮水机的个人预警为「剩余纸杯不超过 18 个时提醒」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 1
+            },
+            {
+              "at": 5812,
+              "kind": "control",
+              "text": "长廊饮水机的个人预警为「未设置」。只看后续新样本，原告警规则不变。",
+              "owner": "inspect",
+              "seq": 2
+            },
+            {
+              "at": 5819,
+              "kind": "push",
+              "text": "个人预警 · 庭院饮水机，剩余纸杯为 18 个，已到预警线 18 个。采样于 5819 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 5823,
+              "kind": "push",
+              "text": "庭院饮水机，剩余纸杯偏低，当前为3个，采样于 5823 ms。",
+              "owner": null,
+              "seq": null
+            },
+            {
+              "at": 5829,
+              "kind": "push",
+              "text": "长廊饮水机，剩余纸杯偏低，当前为5个，采样于 5829 ms。",
+              "owner": null,
+              "seq": null
+            }
+          ],
+          "checks": [
+            [
+              500,
+              "yard",
+              "set",
+              18
+            ],
+            [
+              5810,
+              "yard",
+              "show",
+              18
+            ],
+            [
+              5812,
+              "hall",
+              "show",
+              null
+            ],
+            [
+              5819,
+              "yard",
+              "push",
+              18
+            ]
+          ],
+          "summary": {
+            "received": 16,
+            "alerts": 3,
+            "answers": 0,
+            "calls": 0,
+            "conflicts": 0,
+            "unrecognized": 0,
+            "retried_personal": 0,
+            "visible": 8,
+            "by_kind": {
+              "control": 5,
+              "push": 3
+            },
+            "unanswered": 0
+          },
+          "probes": [
+            [
+              5815,
+              "yard",
+              1,
+              65
+            ],
+            [
+              5817,
+              "yard",
+              2,
+              19
+            ],
+            [
+              5819,
+              "yard",
+              3,
+              18
+            ],
+            [
+              5821,
+              "yard",
+              4,
+              4
+            ],
+            [
+              5823,
+              "yard",
+              5,
+              3
+            ],
+            [
+              5825,
+              "hall",
+              1,
+              80
+            ],
+            [
+              5827,
+              "hall",
+              2,
+              6
+            ],
+            [
+              5829,
+              "hall",
+              3,
+              5
+            ]
+          ],
+          "current": {
+            "yard": 18
+          }
+        }
+      ],
+      "checks": [
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "庭院饮水机的个人预警为「剩余纸杯不超过 18 个时提醒」。只看后续新样本，原告警规则不变。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "early",
+              519,
+              18
+            ],
+            [
+              "yard",
+              "base",
+              523,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              529,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "early",
+              519,
+              18
+            ],
+            [
+              "yard",
+              "base",
+              523,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              529,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "请核对，以下选项均未执行。 确认预警 4-1 ｜ 庭院饮水机（yard）降至 9 个或以下时提醒我 仅限下一句，45 秒内有效。不选不会改动。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "early",
+              2419,
+              18
+            ],
+            [
+              "yard",
+              "base",
+              2423,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              2429,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "early",
+              2419,
+              18
+            ],
+            [
+              "yard",
+              "base",
+              2423,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              2429,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [],
+          "expected": [
+            [
+              "yard",
+              "early",
+              3519,
+              18
+            ],
+            [
+              "yard",
+              "base",
+              3523,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              3529,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "early",
+              3519,
+              18
+            ],
+            [
+              "yard",
+              "base",
+              3523,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              3529,
+              5
+            ]
+          ]
+        },
+        {
+          "state": true,
+          "receipts": true,
+          "explains_hold": null,
+          "reply": [
+            "设置未变。一次只处理一台设备的一项个人预警，请单独说明要改的那一项。"
+          ],
+          "expected": [
+            [
+              "yard",
+              "early",
+              5819,
+              18
+            ],
+            [
+              "yard",
+              "base",
+              5823,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              5829,
+              5
+            ]
+          ],
+          "received": [
+            [
+              "yard",
+              "early",
+              5819,
+              18
+            ],
+            [
+              "yard",
+              "base",
+              5823,
+              3
+            ],
+            [
+              "hall",
+              "base",
+              5829,
+              5
+            ]
+          ]
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

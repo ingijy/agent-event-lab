@@ -1,0 +1,27 @@
+{
+  "wheel": "d3ee90c314be96b8e90bbbe15cd02cde6e600f7dc4b50fd00c79f5837c76b1d5",
+  "version": "0.4.0.dev47",
+  "raw": {
+    "direct.json": "dd02998809682310f8062292e2cf0e72c7268a50eab1d663fe1245c5b8bb7949",
+    "topics.json": "331862dc2d4d2133539d6601648c2e4d0ade83f716fd308704aa56eb70770f03",
+    "single-original.json": "4b6d43d687e8960db66fbc9840379f889d816d555d5709ef4829504a97ad8352",
+    "multi-original.json": "256c90c09c051644e26a3680526cabe6600b162299965a4a777a76f271412ada",
+    "single-selected.json": "537fc47e73aa9c0390bba4aa53e4d05772a8b173d8c3d6c04dc723813d5c73ed",
+    "multi-selected.json": "79561cac138b52b9d4b9751569b681eb1533eb574f7a0727c85c13c8f5161a52"
+  },
+  "inputs": {
+    "samples.json": "b967f60094722ef3a6b294ee919df3123746b905323b7c8b0ba7259d5216ef66",
+    "cases.json": "b28f483dc0c95bcffbfcff7ad00f60c1c3cbf7591e31f19494e95c7340957eb6",
+    "plans.json": "0ac64e36e799e3d5fda1ebd718b607c8875f94a4c0610fc76bc5f54f06542e59",
+    "duties.json": "7cecd4a895b28b3ed80b385f30b66ca67a515b74907c5e4fd6bba66002bdf6f2"
+  },
+  "tools": {
+    "controls.py": "c8bbe0f4fc4b50db0cd61a4327083a5d3deb65aa8a1ca122fca4ce14f35e81d7",
+    "follow.py": "0517b908af061729f359a92ef95237a1fc5f8455a6fa4e201b7fba92a05d7d7f",
+    "focus_turns.py": "7d955704ac2fdc50a5db39e7ceae63f01a25720278731e3cbb43b4d49533c86e",
+    "duties.py": "1d7c5e11b5773a4dc17083996094f09a06e08c04247b08ca2f1321a0f38c7e04",
+    "controlled.py": "b48f92f17ef46aff8ffd5c1635b51d50decc0cf348630306753dba8857f5b0b7",
+    "record.py": "92b021ababdba6cf2b03d22370f2cd8969b95dfc159e7769e43fd3b5c588e310",
+    "check_receipts.py": "cb8dc93b00f4b3c4b8333521c664b5b9f3effe0835bbfa55dcf645e2a5bcc248"
+  }
+}

@@ -1,0 +1,15 @@
+{"at":101,"issued":101,"key":"a","seq":7,"source":"inbox","value":"@我 报销面签 上午场"}
+{"at":375,"issued":375,"key":"b","seq":1,"source":"inbox","value":"@我 报销面签 下午场"}
+{"at":590,"issued":590,"key":"manual","seq":1,"source":"control","value":"暂停所有提醒"}
+{"at":663,"issued":663,"key":"c","seq":2,"source":"inbox","value":"@我 报销面签 上午场"}
+{"at":663,"issued":663,"key":"d","seq":1,"source":"inbox","value":"@我 入库联待核"}
+{"at":1059,"issued":1059,"key":"manual","seq":2,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":1063,"issued":1063,"key":"manual","seq":3,"source":"control","value":"恢复全部提醒"}
+{"at":1065,"issued":1065,"key":"manual","seq":4,"source":"chat","value":"回查来信"}
+{"at":1120,"issued":1120,"key":"a","seq":6,"source":"inbox","value":"旧版撤回"}
+{"at":1521,"issued":1521,"key":"manual","seq":5,"source":"chat","value":"回查来信 R1"}
+{"at":1592,"issued":1592,"key":"a","seq":8,"source":"inbox","value":"已撤回"}
+{"at":1800,"issued":1800,"key":"manual","seq":6,"source":"chat","value":"回查来信 R1"}
+{"at":1801,"issued":1801,"key":"manual","seq":7,"source":"chat","value":"回查来信 R2"}
+{"at":1802,"issued":1802,"key":"manual","seq":8,"source":"chat","value":"查来信 上午"}
+{"at":1808,"issued":1808,"key":"last","seq":1,"source":"inbox","value":"@我 装箱交接"}

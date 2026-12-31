@@ -1,0 +1,13 @@
+{"at":0,"generation":1,"key":"paper","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":0,"value":null}
+{"at":1,"generation":1,"key":"paper","operation":"sample","sample_ms":1,"seq":1,"source":"device","submitted":1,"value":18}
+{"at":206,"issued":206,"key":"manual","seq":1,"source":"control","value":"我在整理图纸，先暂停邮件提醒，其他照常。"}
+{"at":407,"issued":407,"key":"m1","seq":1,"source":"inbox","value":"海报样张放在蓝色展台。"}
+{"at":608,"issued":608,"key":"setup","seq":1,"source":"group","value":"@我 请补印展台标牌。"}
+{"at":812,"issued":0,"key":"gate","seq":8,"source":"screen","value":"南门"}
+{"at":1012,"issued":1012,"key":"manual","seq":2,"source":"chat","value":"就这一次，请把含有“海报”的那封邮件按原文念给我听。"}
+{"at":1216,"issued":1216,"key":"manual","seq":3,"source":"chat","value":"查来信 海报"}
+{"at":1400,"generation":1,"key":"paper","operation":"sample","sample_ms":1400,"seq":2,"source":"device","submitted":1400,"value":4}
+{"at":1789,"code":23,"key":"proof-b","seq":1,"source":"process"}
+{"at":1801,"issued":1801,"key":"manual","seq":4,"source":"chat","value":"相纸现在还剩多少？"}
+{"at":2003,"issued":2003,"key":"manual","seq":5,"source":"control","value":"图纸整理完了，恢复邮件提醒。"}
+{"at":2204,"issued":2204,"key":"m2","seq":1,"source":"inbox","value":"撤展后把钥匙交给前台。"}
