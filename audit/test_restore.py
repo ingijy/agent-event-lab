@@ -76,6 +76,13 @@ class Restore(unittest.TestCase):
         self.assertEqual(len(row["core"]),64)
         self.assertFalse((self.root/"review"/receipt.name).exists())
 
+    def test_research_choices_survive_compaction_without_overriding_limits(self):
+        for role in self.ids:
+            msg=self.invoke(role)
+            for term in ("遇瓶颈可","不同原理","低成本","推翻假设","增减投入","放弃路线",
+                         "自主","预算","旧票","同模型同流","80%","失败分析","双平台"):
+                self.assertIn(term,msg)
+
     def test_fresh_each_time(self):
         p=self.root/"engine"/"preferences.json"
         for x,value in [("1","integration"),("2","user_impact"),("3","NEVER_INJECT")]:

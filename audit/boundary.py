@@ -354,7 +354,8 @@ def evidence(folder, role, profile, package, identity,comparison=None):
                 interval=None,user_gain=None,unseen_quality=None,same_scope_agreement=None,product_saving=None)
 
 
-TEAM="维护、只读交接的临时限制不延至研发。按授权和预算带队，独立工作能提速或减少关键不确定性就并行派工，回收即整合，不凑人数。"
+TEAM="维护、只读交接的临时限制不延至研发。按授权和预算带队，有独立收益就并行派工，回收即整合，不凑人数。"
+RESEARCH="遇瓶颈可比较不同原理的方案。先复用证据，必要时用低成本实验尝试推翻假设。据此增减投入或放弃路线。"
 
 
 def advice(role, facts):
@@ -406,8 +407,8 @@ def advice(role, facts):
             pair+="。新送评待核 "+gate
             if step=="验装2/2，同包同条件复用":
                 step="既有验装2/2。新送评先处理预检，勿重跑旧票"
-        goal=("核心研发优先。日常试用查插话、改口撤权与实收的首个分歧。独立重审路线，可保留、简化或重做，留好回退版。"
-              "低风险随用观察，关键风险提前验证，核心改动做回归。合批送评，候选预检后双验装。")
+        goal=("核心研发优先。试用查插话、改口撤权与实收的首个分歧。自主保留、简化或重做，留回退版。"
+              "低风险随用观察，关键风险提前验证，核心改动做回归。合批送评，候选预检双验装。")
     else:
         step=("沿用原领取与判据，独立核实收、时序与权限，盲题隔离" if state=="claimed" else
               "核本侧已验范围，复用同条件公开检查，保留独立盲测")
@@ -418,11 +419,11 @@ def advice(role, facts):
             step+=("遵守暂停、权限、预算和旧票。无新包不足以休眠。有价值且能独立推进就选一项，"
                    "如获准公开样本、统一回放、直接推送基线、计量或评分器。"
                    "新包到时优先核受理。受阻或无增益可停，随原交接留原因和重启条件，勿轮询")
-        goal=("独立重审路线。对照可行的简单方案，从试用找改变取舍的反例。换说法或来源核插话、撤权与实收。"
+        goal=("独立裁决，自主对照简单方案。试用找反例，换说法或来源核插话、撤权与实收。"
               "新旧题分报分母、错漏与退步，盲题隔离。")
-    goal+="通用性按需同包同流比两款获准本地模型，逐模型查退步，缺模型标未测。关键取舍随原交付记选择理由、备选去留及原因、效果和改判条件。"
+    goal+="通用性按需同包同流比两款获准本地模型，逐模型查退步，缺模型标未测。取舍有变随原交付记选择与备选去留理由、效果及改判条件。"
     window=facts["interval"]
-    cost=(TEAM+"自主选路，证据足够就停止补测。不降质。传差异，仅查画面时看图。"
+    cost=(TEAM+RESEARCH+"不降质，证据足够就停止补测。传差异，仅查画面时看图。"
           "研发另计，同模型分场景对逐条基线，并发1/2含失败重试核节省80%及错漏延迟。")
     if window:
         delta=window["old_input_delta"]
@@ -440,9 +441,9 @@ def advice(role, facts):
 
 def shorter(work,role):
     # A fresh session can hit the cache. Keep the task priority in both paths.
-    focus=("核心研发从试用查首个分歧，可保留、简化或重做。候选预检双验装" if role=="engine" else "独立判断，试用找反例，对照简单方案，盲题隔离")
-    return dict(work,quality=f"{focus}。通用性按需选两款获准模型逐模型核实收。仅变更随原交付记取舍依据、备选去留、效果及改判条件。",
-                cost=TEAM+"不降质，证据足够就停止补测。仅查画面时看图。")
+    focus=("核心研发先试用查首个分歧，自主保留、简化或重做。候选预检双验装" if role=="engine" else "独立裁决，自主试用找反例，对照简单方案，盲题隔离")
+    return dict(work,quality=f"{focus}。通用性按需选两款获准模型逐模型核实收。取舍有变随原交付记依据、备选去留、效果及改判条件。",
+                cost=TEAM+RESEARCH+"不降质，证据足够就停止补测。仅查画面时看图。")
 
 
 def emit(result,work=None):

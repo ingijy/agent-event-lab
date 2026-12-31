@@ -35,6 +35,12 @@ def record(p,data):
 
 
 class Work(unittest.TestCase):
+    def assert_research_brief(self,work):
+        self.assertTrue(native.has_work(dict(work=work)))
+        for term in ("遇瓶颈可", "不同原理", "低成本", "推翻假设", "增减投入", "放弃路线"):
+            self.assertIn(term,work["cost"])
+        self.assertIn("自主",work["quality"])
+
     def setUp(self):
         f=fx.Observer()
         self.addCleanup(f.doCleanups)
@@ -334,6 +340,7 @@ class Work(unittest.TestCase):
                     self.assertEqual(audit.sync_pin(out,role,"live"),audit.sync_pin(item,role,"live"))
                     self.assertNotIn(fx.LEAK,raw)
                     w=out["work"]
+                    self.assert_research_brief(w)
                     self.assertIn("勿重复",w["pair"])
                     for term in ("通用性",focus,"两款","逐模型","实收","试用",
                                  "核心" if role=="engine" else "反例",
@@ -397,6 +404,31 @@ class Work(unittest.TestCase):
         self.assertIn("按授权和预算带队",item["cost"])
         for key in ("unseen_quality","user_gain","same_scope_agreement","product_saving"):
             self.assertIsNone(facts[key])
+
+    def test_research_brief_on_both_stages_and_cache_without_extra_writes(self):
+        record(self.root/"target.json",{})
+        review=fx.Observer()
+        self.addCleanup(review.doCleanups)
+        review.setUp()
+        review.scope["roots"]={"review":fx.A}
+        for role,observer in (("engine",self.fx),("review",review)):
+            profile=self.profile if role=="engine" else dict(role=role,scope=observer.scope)
+            folder=self.root/role
+            record(folder/"local.json",profile)
+            client=fx.Fake()
+            view=observer.scan()
+            with patch.object(progress,"Client",return_value=client),patch.object(b,"update",return_value=view), \
+                    patch.object(b,"HERE",self.root/"versions"/REL),patch.object(b,"optional_reference",return_value=None):
+                for stage in ("verified","cached"):
+                    with redirect_stdout(io.StringIO()) as out:
+                        self.assertEqual(b.execute(self.root,"stage",role,"current",False),0)
+                    result=audit.decode(out.getvalue())
+                    self.assertEqual(result["status"],stage)
+                    self.assert_research_brief(result["work"])
+                    handover=audit.decode((folder/"handover.json").read_bytes())
+                    self.assert_research_brief(handover["work"])
+                    self.assertEqual(handover["status"],"hold")
+                    self.assertEqual(client.writes,1)
 
     def test_cached_check_yields_local_work_without_changing_pins(self):
         self.build_trial()
