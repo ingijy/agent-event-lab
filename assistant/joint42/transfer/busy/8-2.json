@@ -1,0 +1,530 @@
+{
+  "original": {
+    "slots": 2,
+    "setting": "恢复全部事项提醒",
+    "total": 65,
+    "functional_ok": true,
+    "timely": true,
+    "concurrent": true,
+    "before_stop": true,
+    "verified": true,
+    "inside_digest": {
+      "set": true,
+      "next": true,
+      "question": true,
+      "urgent": true,
+      "restore": false
+    },
+    "before_tail": [
+      "lead",
+      "set",
+      "echo",
+      "urgent",
+      "preview",
+      "next",
+      "answer",
+      "restore",
+      "after"
+    ],
+    "overlap_ms": 152.193,
+    "after_available_ms": 15.766,
+    "from_plan_ms": {
+      "set": 29.892,
+      "restore": 25.036,
+      "urgent": 16.196,
+      "answer": 222.632,
+      "lead": 221.542,
+      "next": 227.052,
+      "after": 224.377
+    },
+    "receipts_ok": true,
+    "controls_ok": true,
+    "exact": true,
+    "preview": [
+      "g0"
+    ],
+    "grants": {
+      "review": 5,
+      "denied": 1,
+      "preview": 5
+    },
+    "queue": {
+      "accepted": 65,
+      "consumed": 65,
+      "peak": 4,
+      "rejected": 0,
+      "max_admission_ms": 1,
+      "complete": true
+    },
+    "usage": {
+      "calls": 2,
+      "cancelled": 0,
+      "unknown": 0,
+      "known_input": 222,
+      "known_output": 9,
+      "total": 231
+    },
+    "errors": [],
+    "posts": {
+      "group": {
+        "target": 0,
+        "offer": 1.48,
+        "returned": 1.558,
+        "accepted": 1,
+        "late": 1.48
+      },
+      "lead": {
+        "target": 120,
+        "offer": 124.685,
+        "returned": 124.935,
+        "accepted": 25,
+        "late": 4.685
+      },
+      "set": {
+        "target": 2040,
+        "offer": 2054.461,
+        "returned": 2054.609,
+        "accepted": 27,
+        "late": 14.461
+      },
+      "next": {
+        "target": 2060,
+        "offer": 2070.109,
+        "returned": 2070.305,
+        "accepted": 28,
+        "late": 10.109
+      },
+      "question": {
+        "target": 2080,
+        "offer": 2085.249,
+        "returned": 2085.444,
+        "accepted": 29,
+        "late": 5.249
+      },
+      "urgent": {
+        "target": 2100,
+        "offer": 2100.772,
+        "returned": 2100.952,
+        "accepted": 30,
+        "late": 0.772
+      },
+      "restore": {
+        "target": 2340,
+        "offer": 2349.612,
+        "returned": 2349.721,
+        "accepted": 42,
+        "late": 9.612
+      },
+      "after": {
+        "target": 2360,
+        "offer": 2364.791,
+        "returned": 2365.018,
+        "accepted": 43,
+        "late": 4.791
+      },
+      "probe": {
+        "target": 2800,
+        "offer": 2816.485,
+        "returned": 2816.595,
+        "accepted": 65,
+        "late": 16.485
+      }
+    },
+    "calls": {
+      "digest": {
+        "accepted": 25,
+        "start": 2009.132,
+        "first_ms": 108,
+        "finish_reason": "stop",
+        "end": 2253.208
+      },
+      "chat": {
+        "accepted": 30,
+        "start": 2101.015,
+        "first_ms": 152,
+        "finish_reason": "stop",
+        "end": 2280.973
+      }
+    },
+    "writes": [
+      {
+        "tag": "lead",
+        "text": "事项 R1 · 归档松木色卡",
+        "origin": null,
+        "kind": "push",
+        "start": 326.143,
+        "done": 341.542,
+        "accepted": 25,
+        "admitted": 25
+      },
+      {
+        "tag": "set",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。",
+        "origin": [
+          "manual",
+          1
+        ],
+        "kind": "notice",
+        "start": 2054.749,
+        "done": 2069.892,
+        "accepted": 27,
+        "admitted": 27
+      },
+      {
+        "tag": "echo",
+        "text": "对话 · 将英文单词 lantern 转成大写，只回答转换结果。",
+        "origin": [
+          "manual",
+          2
+        ],
+        "kind": "chat",
+        "start": 2085.592,
+        "done": 2100.311,
+        "accepted": 29,
+        "admitted": 29
+      },
+      {
+        "tag": "urgent",
+        "text": "事项 R3 · 紧急 · 签收固封凭条",
+        "origin": null,
+        "kind": "push",
+        "start": 2101.348,
+        "done": 2116.196,
+        "accepted": 30,
+        "admitted": 30
+      },
+      {
+        "tag": "preview",
+        "text": "群聊 · 5 条可见样本中建议先看这一条，原文节选：「第4版 下班前校对包装清单」",
+        "origin": null,
+        "kind": "preview",
+        "start": 2253.556,
+        "done": 2256.325,
+        "accepted": 37,
+        "admitted": 37
+      },
+      {
+        "tag": "next",
+        "text": "事项 R2 · 归档杉木色卡",
+        "origin": null,
+        "kind": "push",
+        "start": 2271.914,
+        "done": 2287.052,
+        "accepted": 38,
+        "admitted": 38
+      },
+      {
+        "tag": "answer",
+        "text": "LANTERN",
+        "origin": [
+          "manual",
+          2
+        ],
+        "kind": "answer",
+        "start": 2287.298,
+        "done": 2302.632,
+        "accepted": 40,
+        "admitted": 38
+      },
+      {
+        "tag": "restore",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。",
+        "origin": [
+          "manual",
+          3
+        ],
+        "kind": "notice",
+        "start": 2349.914,
+        "done": 2365.036,
+        "accepted": 43,
+        "admitted": 42
+      },
+      {
+        "tag": "after",
+        "text": "事项 R4 · 归档桦木色卡",
+        "origin": null,
+        "kind": "push",
+        "start": 2568.939,
+        "done": 2584.377,
+        "accepted": 53,
+        "admitted": 53
+      }
+    ],
+    "summary": {
+      "received": 65,
+      "alerts": 4,
+      "answers": 1,
+      "calls": 2,
+      "conflicts": 0,
+      "unrecognized": 0,
+      "retried_personal": 0,
+      "visible": 9,
+      "by_kind": {
+        "push": 4,
+        "notice": 2,
+        "chat": 1,
+        "preview": 1,
+        "answer": 1
+      }
+    },
+    "elapsed_ms": 2817.113
+  },
+  "changed": {
+    "slots": 2,
+    "setting": "只提醒急事",
+    "total": 65,
+    "functional_ok": true,
+    "timely": true,
+    "concurrent": true,
+    "before_stop": true,
+    "verified": true,
+    "inside_digest": {
+      "set": true,
+      "next": true,
+      "question": true,
+      "urgent": true,
+      "restore": false
+    },
+    "before_tail": [
+      "lead",
+      "set",
+      "echo",
+      "urgent",
+      "preview",
+      "answer",
+      "restore",
+      "after"
+    ],
+    "overlap_ms": 223.785,
+    "after_available_ms": 17.81,
+    "from_plan_ms": {
+      "set": 19.371,
+      "restore": 28.665,
+      "urgent": 21.342,
+      "answer": 273.359,
+      "lead": 235.19,
+      "after": 228.312
+    },
+    "receipts_ok": true,
+    "controls_ok": true,
+    "exact": true,
+    "preview": [
+      "g0"
+    ],
+    "grants": {
+      "review": 5,
+      "denied": 1,
+      "preview": 5
+    },
+    "queue": {
+      "accepted": 65,
+      "consumed": 65,
+      "peak": 4,
+      "rejected": 0,
+      "max_admission_ms": 1,
+      "complete": true
+    },
+    "usage": {
+      "calls": 2,
+      "cancelled": 0,
+      "unknown": 0,
+      "known_input": 222,
+      "known_output": 9,
+      "total": 231
+    },
+    "errors": [],
+    "posts": {
+      "group": {
+        "target": 0,
+        "offer": 12.289,
+        "returned": 12.695,
+        "accepted": 1,
+        "late": 12.289
+      },
+      "lead": {
+        "target": 120,
+        "offer": 134.718,
+        "returned": 135.003,
+        "accepted": 25,
+        "late": 14.718
+      },
+      "set": {
+        "target": 2040,
+        "offer": 2043.581,
+        "returned": 2043.707,
+        "accepted": 27,
+        "late": 3.581
+      },
+      "next": {
+        "target": 2060,
+        "offer": 2074.735,
+        "returned": 2075.065,
+        "accepted": 28,
+        "late": 14.735
+      },
+      "question": {
+        "target": 2080,
+        "offer": 2090.435,
+        "returned": 2092.995,
+        "accepted": 29,
+        "late": 10.435
+      },
+      "urgent": {
+        "target": 2100,
+        "offer": 2107.979,
+        "returned": 2108.137,
+        "accepted": 30,
+        "late": 7.979
+      },
+      "restore": {
+        "target": 2340,
+        "offer": 2353.567,
+        "returned": 2353.634,
+        "accepted": 42,
+        "late": 13.567
+      },
+      "after": {
+        "target": 2360,
+        "offer": 2368.887,
+        "returned": 2369.066,
+        "accepted": 43,
+        "late": 8.887
+      },
+      "probe": {
+        "target": 2800,
+        "offer": 2806.444,
+        "returned": 2806.589,
+        "accepted": 65,
+        "late": 6.444
+      }
+    },
+    "calls": {
+      "digest": {
+        "accepted": 25,
+        "start": 2013.225,
+        "first_ms": 153,
+        "finish_reason": "stop",
+        "end": 2332.03
+      },
+      "chat": {
+        "accepted": 30,
+        "start": 2108.245,
+        "first_ms": 162,
+        "finish_reason": "stop",
+        "end": 2332.436
+      }
+    },
+    "writes": [
+      {
+        "tag": "lead",
+        "text": "事项 R1 · 归档松木色卡",
+        "origin": null,
+        "kind": "push",
+        "start": 340.132,
+        "done": 355.19,
+        "accepted": 25,
+        "admitted": 25
+      },
+      {
+        "tag": "set",
+        "text": "仅提醒急事和已收事项的更正。仅影响分派事项的主动提醒。可说“撤销事项设置”。",
+        "origin": [
+          "manual",
+          1
+        ],
+        "kind": "notice",
+        "start": 2044.255,
+        "done": 2059.371,
+        "accepted": 27,
+        "admitted": 27
+      },
+      {
+        "tag": "echo",
+        "text": "对话 · 将英文单词 lantern 转成大写，只回答转换结果。",
+        "origin": [
+          "manual",
+          2
+        ],
+        "kind": "chat",
+        "start": 2093.136,
+        "done": 2105.62,
+        "accepted": 29,
+        "admitted": 29
+      },
+      {
+        "tag": "urgent",
+        "text": "事项 R3 · 紧急 · 签收固封凭条",
+        "origin": null,
+        "kind": "push",
+        "start": 2108.445,
+        "done": 2121.342,
+        "accepted": 31,
+        "admitted": 30
+      },
+      {
+        "tag": "preview",
+        "text": "群聊 · 5 条可见样本中建议先看这一条，原文节选：「第4版 下班前校对包装清单」",
+        "origin": null,
+        "kind": "preview",
+        "start": 2332.235,
+        "done": 2337.86,
+        "accepted": 41,
+        "admitted": 41
+      },
+      {
+        "tag": "answer",
+        "text": "LANTERN",
+        "origin": [
+          "manual",
+          2
+        ],
+        "kind": "answer",
+        "start": 2338.601,
+        "done": 2353.359,
+        "accepted": 41,
+        "admitted": 41
+      },
+      {
+        "tag": "restore",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。可说“撤销事项设置”。",
+        "origin": [
+          "manual",
+          3
+        ],
+        "kind": "notice",
+        "start": 2353.77,
+        "done": 2368.665,
+        "accepted": 42,
+        "admitted": 42
+      },
+      {
+        "tag": "after",
+        "text": "事项 R4 · 归档桦木色卡",
+        "origin": null,
+        "kind": "push",
+        "start": 2572.918,
+        "done": 2588.312,
+        "accepted": 54,
+        "admitted": 53
+      }
+    ],
+    "summary": {
+      "received": 65,
+      "alerts": 3,
+      "answers": 1,
+      "calls": 2,
+      "conflicts": 0,
+      "unrecognized": 0,
+      "retried_personal": 0,
+      "visible": 8,
+      "by_kind": {
+        "push": 3,
+        "notice": 2,
+        "chat": 1,
+        "preview": 1,
+        "answer": 1
+      }
+    },
+    "elapsed_ms": 2808.445
+  }
+}

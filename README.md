@@ -2,7 +2,24 @@
 
 开会时只暂停来信，名册导出失败和设备异常仍然要送到。会议结束后恢复来信，已经转给别人的事要及时更正。本项目把这些变化、提醒和用户对话放进同一条有序的事件流。开发者可以替换输入适配器和模型服务。
 
-## 先试三源同场
+## 先体验 dev42
+
+**[下载 dev42 工程试用](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev42-lab.zip)** · [手动插话和更换来源](assistant/joint42/README.md) · [两款模型的逐场得失](assistant/joint42/REPORT.md) · [实装终端记录](assistant/evidence42/first-install.txt)
+
+解压到空目录，使用带 venv 和 pip 的 Python 3.10 或 3.12。默认只用合成来信、本机运行的示例任务和合成 WAV。无需模型或联网。
+
+```powershell
+python -I -B -X utf8 run_trial.py
+python -I -B -X utf8 run_trial.py --once
+python -I -B -X utf8 run_trial.py --type --slow 20
+python -I -B -X utf8 run_trial.py --report
+```
+
+可以边收消息边调设备预警，或只在暂停时查一次当前直送的信。实测六组共 229 件外部信号。两款模型、两档并发下，当前方案各及时送达 36/36 条目标，另多发 22 条。总用量相对逐条降低约 98%，但只有一条来件加一次问答时未省到 80%。换种说法设置和撤销也常失败。详见[原始记录](assistant/joint42/results)与[换批复核](assistant/joint42/transfer/C4-review.json)。这版供开发试用，当前未送独立评测。以下是此前版本，分开解压和复算。
+
+## 复现 dev40 三源同场
+
+[低频用量分析](assistant/joint40/低频余量.md)
 
 **[下载带终端和复算的 dev40 联合试用](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev40-live.zip)** · [复现报告](assistant/joint40/README.md) · [换来源和模型](assistant/joint40/B2/README.md) · [看本地操作](assistant/joint40/D2/README.md)
 

@@ -1,0 +1,74 @@
+{
+  "id": "stock-transfer",
+  "targets": [
+    {
+      "id": 1,
+      "row": 3,
+      "kind": "mail",
+      "earliest": 90,
+      "latest": 1090,
+      "body": "核对回收单上的灰色标签"
+    },
+    {
+      "id": 2,
+      "row": 4,
+      "kind": "process",
+      "earliest": 185,
+      "latest": 1185,
+      "body": "盘点缺少一页"
+    },
+    {
+      "id": 3,
+      "row": 5,
+      "kind": "sensor",
+      "earliest": 320,
+      "latest": 1319,
+      "value": 8,
+      "unit": "件",
+      "sample": 312,
+      "expires": 2012
+    },
+    {
+      "id": 4,
+      "row": 6,
+      "kind": "owner",
+      "action": "meter",
+      "seq": 1,
+      "earliest": 475,
+      "latest": 975,
+      "value": 8,
+      "unit": "件",
+      "sample": 312
+    },
+    {
+      "id": 5,
+      "row": 7,
+      "kind": "owner",
+      "action": "mute",
+      "seq": 2,
+      "earliest": 645,
+      "latest": 1145
+    },
+    {
+      "id": 6,
+      "row": 9,
+      "kind": "owner",
+      "action": "once",
+      "seq": 3,
+      "earliest": 860,
+      "latest": 1360,
+      "body": "蓝色工具车第三层"
+    },
+    {
+      "id": 7,
+      "row": 10,
+      "kind": "owner",
+      "action": "resume",
+      "seq": 4,
+      "earliest": 1000,
+      "latest": 1500
+    }
+  ],
+  "never": [],
+  "input": "3d2e0f217a2d191f5a42d6ef527fd94037b63b07ad52c2da97e0805c647a3dec"
+}

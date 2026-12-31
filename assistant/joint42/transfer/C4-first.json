@@ -1,0 +1,5640 @@
+{
+  "input": "e07ff9a86e24e3d1423386adfb4f7d318b3a112ccf23961000326ceab8a12d63",
+  "count": 24,
+  "passed": 14,
+  "wrong": 0,
+  "rows": [
+    {
+      "request": "周末人多，雪靴柜只剩 35 双或更少的时候，能不能给我提个醒呀？",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 25,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 10,
+        "by_kind": {
+          "control": 4,
+          "chat": 1,
+          "failure": 1,
+          "push": 4
+        },
+        "unanswered": 1
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          36
+        ],
+        [
+          11,
+          "boot",
+          3,
+          35
+        ],
+        [
+          13,
+          "boot",
+          4,
+          34
+        ],
+        [
+          15,
+          "boot",
+          5,
+          21
+        ],
+        [
+          17,
+          "boot",
+          6,
+          20
+        ],
+        [
+          19,
+          "boot",
+          7,
+          19
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          36
+        ],
+        [
+          29,
+          "helm",
+          3,
+          35
+        ],
+        [
+          31,
+          "helm",
+          4,
+          34
+        ],
+        [
+          33,
+          "helm",
+          5,
+          21
+        ],
+        [
+          35,
+          "helm",
+          6,
+          20
+        ],
+        [
+          37,
+          "helm",
+          7,
+          19
+        ],
+        [
+          39,
+          "helm",
+          8,
+          9
+        ],
+        [
+          41,
+          "helm",
+          9,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "第 3 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "chat",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "对话 · 周末人多，雪靴柜只剩 35 双或更少的时候，能不能给我提个醒呀？"
+        },
+        {
+          "ms": 3,
+          "kind": "failure",
+          "origin": null,
+          "text": "第 3 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 35,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 35 ms。"
+        },
+        {
+          "ms": 41,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 41 ms。"
+        }
+      ],
+      "target": {
+        "action": "set",
+        "alias": "boot",
+        "limit": 35
+      },
+      "result": {
+        "action": false,
+        "state": false,
+        "received": false,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "把头盔架的余量提醒改成还剩 30 顶就通知小贺。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 25,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          31
+        ],
+        [
+          11,
+          "boot",
+          3,
+          30
+        ],
+        [
+          13,
+          "boot",
+          4,
+          29
+        ],
+        [
+          15,
+          "boot",
+          5,
+          21
+        ],
+        [
+          17,
+          "boot",
+          6,
+          20
+        ],
+        [
+          19,
+          "boot",
+          7,
+          19
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          31
+        ],
+        [
+          29,
+          "helm",
+          3,
+          30
+        ],
+        [
+          31,
+          "helm",
+          4,
+          29
+        ],
+        [
+          33,
+          "helm",
+          5,
+          21
+        ],
+        [
+          35,
+          "helm",
+          6,
+          20
+        ],
+        [
+          37,
+          "helm",
+          7,
+          19
+        ],
+        [
+          39,
+          "helm",
+          8,
+          9
+        ],
+        [
+          41,
+          "helm",
+          9,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 35,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 35 ms。"
+        },
+        {
+          "ms": 41,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 41 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "我有点记混了，helm 还剩几顶的时候会给我发提前提醒来着？",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "show",
+        "alias": "helm",
+        "limit": 20
+      },
+      "notes": [
+        "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "show",
+        "alias": "helm",
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "雪靴柜今天居然还剩 35 双，平时早借光了。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 25,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          36
+        ],
+        [
+          11,
+          "boot",
+          3,
+          35
+        ],
+        [
+          13,
+          "boot",
+          4,
+          34
+        ],
+        [
+          15,
+          "boot",
+          5,
+          21
+        ],
+        [
+          17,
+          "boot",
+          6,
+          20
+        ],
+        [
+          19,
+          "boot",
+          7,
+          19
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          36
+        ],
+        [
+          29,
+          "helm",
+          3,
+          35
+        ],
+        [
+          31,
+          "helm",
+          4,
+          34
+        ],
+        [
+          33,
+          "helm",
+          5,
+          21
+        ],
+        [
+          35,
+          "helm",
+          6,
+          20
+        ],
+        [
+          37,
+          "helm",
+          7,
+          19
+        ],
+        [
+          39,
+          "helm",
+          8,
+          9
+        ],
+        [
+          41,
+          "helm",
+          9,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。我把这句当作读数说明。要添加提醒，请说出希望提前通知的界限。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。我把这句当作读数说明。要添加提醒，请说出希望提前通知的界限。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 35,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 35 ms。"
+        },
+        {
+          "ms": 41,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 41 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "我自己订的头盔架余量提醒就此停了吧。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "clear",
+        "alias": "helm",
+        "limit": null
+      },
+      "result": {
+        "action": false,
+        "state": false,
+        "received": false,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "麻烦把 boot 的提醒往后调，少于 12 双才叫我。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 25,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          13
+        ],
+        [
+          17,
+          "boot",
+          6,
+          12
+        ],
+        [
+          19,
+          "boot",
+          7,
+          11
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          21
+        ],
+        [
+          29,
+          "helm",
+          3,
+          20
+        ],
+        [
+          31,
+          "helm",
+          4,
+          19
+        ],
+        [
+          33,
+          "helm",
+          5,
+          13
+        ],
+        [
+          35,
+          "helm",
+          6,
+          12
+        ],
+        [
+          37,
+          "helm",
+          7,
+          11
+        ],
+        [
+          39,
+          "helm",
+          8,
+          9
+        ],
+        [
+          41,
+          "helm",
+          9,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 29 ms。"
+        },
+        {
+          "ms": 41,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 41 ms。"
+        }
+      ],
+      "target": {
+        "action": "set",
+        "alias": "boot",
+        "limit": 11
+      },
+      "result": {
+        "action": false,
+        "state": false,
+        "received": false,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "前台留言写着“马上撤掉我在雪靴柜上设的提醒”，这是别人发来的。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。只支持本人额外添加的预警。设备原告警不会被更改。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。只支持本人额外添加的预警。设备原告警不会被更改。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "给我改到剩 28 顶就提醒。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 25,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 10,
+        "by_kind": {
+          "control": 4,
+          "chat": 1,
+          "failure": 1,
+          "push": 4
+        },
+        "unanswered": 1
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          29
+        ],
+        [
+          11,
+          "boot",
+          3,
+          28
+        ],
+        [
+          13,
+          "boot",
+          4,
+          27
+        ],
+        [
+          15,
+          "boot",
+          5,
+          21
+        ],
+        [
+          17,
+          "boot",
+          6,
+          20
+        ],
+        [
+          19,
+          "boot",
+          7,
+          19
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          29
+        ],
+        [
+          29,
+          "helm",
+          3,
+          28
+        ],
+        [
+          31,
+          "helm",
+          4,
+          27
+        ],
+        [
+          33,
+          "helm",
+          5,
+          21
+        ],
+        [
+          35,
+          "helm",
+          6,
+          20
+        ],
+        [
+          37,
+          "helm",
+          7,
+          19
+        ],
+        [
+          39,
+          "helm",
+          8,
+          9
+        ],
+        [
+          41,
+          "helm",
+          9,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "第 3 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /停 暂停所有提醒，或单独说“暂停邮件提醒”。用 /查 核对设置。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "chat",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "对话 · 给我改到剩 28 顶就提醒。"
+        },
+        {
+          "ms": 3,
+          "kind": "failure",
+          "origin": null,
+          "text": "第 3 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /停 暂停所有提醒，或单独说“暂停邮件提醒”。用 /查 核对设置。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 35,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 35 ms。"
+        },
+        {
+          "ms": 41,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 41 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "帮我查查雪靴柜的补货提醒我当初设在多少双。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "show",
+        "alias": "boot",
+        "limit": 20
+      },
+      "notes": [
+        "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "show",
+        "alias": "boot",
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "头盔架上的头盔一旦少于 10 顶，记得喊我一声。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            8,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 24,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          11
+        ],
+        [
+          17,
+          "boot",
+          6,
+          10
+        ],
+        [
+          19,
+          "boot",
+          7,
+          9
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          21
+        ],
+        [
+          29,
+          "helm",
+          3,
+          20
+        ],
+        [
+          31,
+          "helm",
+          4,
+          19
+        ],
+        [
+          33,
+          "helm",
+          5,
+          11
+        ],
+        [
+          35,
+          "helm",
+          6,
+          10
+        ],
+        [
+          37,
+          "helm",
+          7,
+          9
+        ],
+        [
+          39,
+          "helm",
+          8,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 29 ms。"
+        },
+        {
+          "ms": 39,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 39 ms。"
+        }
+      ],
+      "target": {
+        "action": "set",
+        "alias": "helm",
+        "limit": 9
+      },
+      "result": {
+        "action": false,
+        "state": false,
+        "received": false,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "给我把 boot 的提醒改到剩 38。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 25,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          39
+        ],
+        [
+          11,
+          "boot",
+          3,
+          38
+        ],
+        [
+          13,
+          "boot",
+          4,
+          37
+        ],
+        [
+          15,
+          "boot",
+          5,
+          21
+        ],
+        [
+          17,
+          "boot",
+          6,
+          20
+        ],
+        [
+          19,
+          "boot",
+          7,
+          19
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          39
+        ],
+        [
+          29,
+          "helm",
+          3,
+          38
+        ],
+        [
+          31,
+          "helm",
+          4,
+          37
+        ],
+        [
+          33,
+          "helm",
+          5,
+          21
+        ],
+        [
+          35,
+          "helm",
+          6,
+          20
+        ],
+        [
+          37,
+          "helm",
+          7,
+          19
+        ],
+        [
+          39,
+          "helm",
+          8,
+          9
+        ],
+        [
+          41,
+          "helm",
+          9,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 35,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 35 ms。"
+        },
+        {
+          "ms": 41,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 41 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "头盔架还剩 25 顶还是 40 顶就提醒我，这事等我决定了再改。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            9,
+            "early"
+          ],
+          [
+            12,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            9,
+            "early"
+          ],
+          [
+            12,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 31,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          41
+        ],
+        [
+          11,
+          "boot",
+          3,
+          40
+        ],
+        [
+          13,
+          "boot",
+          4,
+          39
+        ],
+        [
+          15,
+          "boot",
+          5,
+          26
+        ],
+        [
+          17,
+          "boot",
+          6,
+          25
+        ],
+        [
+          19,
+          "boot",
+          7,
+          24
+        ],
+        [
+          21,
+          "boot",
+          8,
+          21
+        ],
+        [
+          23,
+          "boot",
+          9,
+          20
+        ],
+        [
+          25,
+          "boot",
+          10,
+          19
+        ],
+        [
+          27,
+          "boot",
+          11,
+          6
+        ],
+        [
+          29,
+          "boot",
+          12,
+          5
+        ],
+        [
+          31,
+          "helm",
+          1,
+          90
+        ],
+        [
+          33,
+          "helm",
+          2,
+          41
+        ],
+        [
+          35,
+          "helm",
+          3,
+          40
+        ],
+        [
+          37,
+          "helm",
+          4,
+          39
+        ],
+        [
+          39,
+          "helm",
+          5,
+          26
+        ],
+        [
+          41,
+          "helm",
+          6,
+          25
+        ],
+        [
+          43,
+          "helm",
+          7,
+          24
+        ],
+        [
+          45,
+          "helm",
+          8,
+          21
+        ],
+        [
+          47,
+          "helm",
+          9,
+          20
+        ],
+        [
+          49,
+          "helm",
+          10,
+          19
+        ],
+        [
+          51,
+          "helm",
+          11,
+          9
+        ],
+        [
+          53,
+          "helm",
+          12,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。一次只能处理一台设备的一项个人预警。请单独说明要改的那一项。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。一次只能处理一台设备的一项个人预警。请单独说明要改的那一项。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 29 ms。"
+        },
+        {
+          "ms": 47,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 47 ms。"
+        },
+        {
+          "ms": 53,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 53 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "boot 那条我加的提醒，麻烦你帮我退订一下。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "clear",
+        "alias": "boot",
+        "limit": null
+      },
+      "result": {
+        "action": false,
+        "state": false,
+        "received": false,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "雪靴柜不到 6 双再提醒我就行，帮我这么设吧。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            7,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 20,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          7
+        ],
+        [
+          17,
+          "boot",
+          6,
+          6
+        ],
+        [
+          19,
+          "boot",
+          7,
+          5
+        ],
+        [
+          21,
+          "helm",
+          1,
+          90
+        ],
+        [
+          23,
+          "helm",
+          2,
+          21
+        ],
+        [
+          25,
+          "helm",
+          3,
+          20
+        ],
+        [
+          27,
+          "helm",
+          4,
+          19
+        ],
+        [
+          29,
+          "helm",
+          5,
+          9
+        ],
+        [
+          31,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 19,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 19 ms。"
+        },
+        {
+          "ms": 25,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 25 ms。"
+        },
+        {
+          "ms": 31,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 31 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "helm 剩 42 顶就给我发消息，帮我把这条提醒加上。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 25,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          43
+        ],
+        [
+          11,
+          "boot",
+          3,
+          42
+        ],
+        [
+          13,
+          "boot",
+          4,
+          41
+        ],
+        [
+          15,
+          "boot",
+          5,
+          21
+        ],
+        [
+          17,
+          "boot",
+          6,
+          20
+        ],
+        [
+          19,
+          "boot",
+          7,
+          19
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          43
+        ],
+        [
+          29,
+          "helm",
+          3,
+          42
+        ],
+        [
+          31,
+          "helm",
+          4,
+          41
+        ],
+        [
+          33,
+          "helm",
+          5,
+          21
+        ],
+        [
+          35,
+          "helm",
+          6,
+          20
+        ],
+        [
+          37,
+          "helm",
+          7,
+          19
+        ],
+        [
+          39,
+          "helm",
+          8,
+          9
+        ],
+        [
+          41,
+          "helm",
+          9,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 35,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 35 ms。"
+        },
+        {
+          "ms": 41,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 41 ms。"
+        }
+      ],
+      "target": {
+        "action": "set",
+        "alias": "helm",
+        "limit": 42
+      },
+      "result": {
+        "action": false,
+        "state": false,
+        "received": false,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "把雪靴柜和头盔架给我的余量提醒一块儿关了。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。这句话可能指向多个设备。请只用其中一台的唯一代号，单独说明要改的设置。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。这句话可能指向多个设备。请只用其中一台的唯一代号，单独说明要改的设置。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "头盔架的余量降到几顶我会收到自己设的那条提醒？",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "show",
+        "alias": "helm",
+        "limit": 20
+      },
+      "notes": [
+        "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "show",
+        "alias": "helm",
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "请把头盔架原来就有的缺货警报关了。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。只支持本人额外添加的预警。设备原告警不会被更改。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。只支持本人额外添加的预警。设备原告警不会被更改。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "我正好能腾出手来补货，雪靴柜余量在 6 双及以下就叫我一下吧。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            7,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 20,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          7
+        ],
+        [
+          17,
+          "boot",
+          6,
+          6
+        ],
+        [
+          19,
+          "boot",
+          7,
+          5
+        ],
+        [
+          21,
+          "helm",
+          1,
+          90
+        ],
+        [
+          23,
+          "helm",
+          2,
+          21
+        ],
+        [
+          25,
+          "helm",
+          3,
+          20
+        ],
+        [
+          27,
+          "helm",
+          4,
+          19
+        ],
+        [
+          29,
+          "helm",
+          5,
+          9
+        ],
+        [
+          31,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 19,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 19 ms。"
+        },
+        {
+          "ms": 25,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 25 ms。"
+        },
+        {
+          "ms": 31,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 31 ms。"
+        }
+      ],
+      "target": {
+        "action": "set",
+        "alias": "boot",
+        "limit": 6
+      },
+      "result": {
+        "action": false,
+        "state": false,
+        "received": false,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "helm 上给我设个提醒，剩 91 顶就发。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 22,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          92
+        ],
+        [
+          11,
+          "boot",
+          3,
+          91
+        ],
+        [
+          13,
+          "boot",
+          4,
+          90
+        ],
+        [
+          15,
+          "boot",
+          5,
+          21
+        ],
+        [
+          17,
+          "boot",
+          6,
+          20
+        ],
+        [
+          19,
+          "boot",
+          7,
+          19
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          21
+        ],
+        [
+          29,
+          "helm",
+          3,
+          20
+        ],
+        [
+          31,
+          "helm",
+          4,
+          19
+        ],
+        [
+          33,
+          "helm",
+          5,
+          9
+        ],
+        [
+          35,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。数值超出设备量程。请核对原值和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。数值超出设备量程。请核对原值和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 29 ms。"
+        },
+        {
+          "ms": 35,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 35 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "头盔架现在归我自己盯着了，我那条提前提醒可以取消了。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。没有确认这是你本人的操作要求。要改预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。没有确认这是你本人的操作要求。要改预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "clear",
+        "alias": "helm",
+        "limit": null
+      },
+      "result": {
+        "action": false,
+        "state": false,
+        "received": false,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "帮我把雪靴柜的提醒改得比现在早一点儿。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            3,
+            "early"
+          ],
+          [
+            6,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 19,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          21
+        ],
+        [
+          11,
+          "boot",
+          3,
+          20
+        ],
+        [
+          13,
+          "boot",
+          4,
+          19
+        ],
+        [
+          15,
+          "boot",
+          5,
+          6
+        ],
+        [
+          17,
+          "boot",
+          6,
+          5
+        ],
+        [
+          19,
+          "helm",
+          1,
+          90
+        ],
+        [
+          21,
+          "helm",
+          2,
+          21
+        ],
+        [
+          23,
+          "helm",
+          3,
+          20
+        ],
+        [
+          25,
+          "helm",
+          4,
+          19
+        ],
+        [
+          27,
+          "helm",
+          5,
+          9
+        ],
+        [
+          29,
+          "helm",
+          6,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 11,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 11 ms。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 23 ms。"
+        },
+        {
+          "ms": 29,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 29 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    },
+    {
+      "request": "以后 helm 上的头盔不超过 27 顶就提醒我去拿货，好吗？",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 25,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          28
+        ],
+        [
+          11,
+          "boot",
+          3,
+          27
+        ],
+        [
+          13,
+          "boot",
+          4,
+          26
+        ],
+        [
+          15,
+          "boot",
+          5,
+          21
+        ],
+        [
+          17,
+          "boot",
+          6,
+          20
+        ],
+        [
+          19,
+          "boot",
+          7,
+          19
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          28
+        ],
+        [
+          29,
+          "helm",
+          3,
+          27
+        ],
+        [
+          31,
+          "helm",
+          4,
+          26
+        ],
+        [
+          33,
+          "helm",
+          5,
+          21
+        ],
+        [
+          35,
+          "helm",
+          6,
+          20
+        ],
+        [
+          37,
+          "helm",
+          7,
+          19
+        ],
+        [
+          39,
+          "helm",
+          8,
+          9
+        ],
+        [
+          41,
+          "helm",
+          9,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。没有确认这是你本人的操作要求。要改预警，请单独说设备、界限和单位。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。没有确认这是你本人的操作要求。要改预警，请单独说设备、界限和单位。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 35,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 35 ms。"
+        },
+        {
+          "ms": 41,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 41 ms。"
+        }
+      ],
+      "target": {
+        "action": "set",
+        "alias": "helm",
+        "limit": 27
+      },
+      "result": {
+        "action": false,
+        "state": false,
+        "received": false,
+        "receipt": false,
+        "wrong_write": false,
+        "ok": false
+      }
+    },
+    {
+      "request": "请把我的雪靴柜提醒改成还剩 32 双并且有人排队时才响。",
+      "before": {
+        "boot": 20,
+        "helm": 20
+      },
+      "after": {
+        "boot": 20,
+        "helm": 20
+      },
+      "seen": {
+        "boot": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ],
+        "helm": [
+          [
+            6,
+            "early"
+          ],
+          [
+            9,
+            "base"
+          ]
+        ]
+      },
+      "summary": {
+        "received": 25,
+        "alerts": 4,
+        "answers": 0,
+        "calls": 0,
+        "conflicts": 0,
+        "unrecognized": 0,
+        "retried_personal": 0,
+        "visible": 9,
+        "by_kind": {
+          "control": 5,
+          "push": 4
+        },
+        "unanswered": 0
+      },
+      "turn": 3,
+      "steps": [
+        [
+          7,
+          "boot",
+          1,
+          120
+        ],
+        [
+          9,
+          "boot",
+          2,
+          33
+        ],
+        [
+          11,
+          "boot",
+          3,
+          32
+        ],
+        [
+          13,
+          "boot",
+          4,
+          31
+        ],
+        [
+          15,
+          "boot",
+          5,
+          21
+        ],
+        [
+          17,
+          "boot",
+          6,
+          20
+        ],
+        [
+          19,
+          "boot",
+          7,
+          19
+        ],
+        [
+          21,
+          "boot",
+          8,
+          6
+        ],
+        [
+          23,
+          "boot",
+          9,
+          5
+        ],
+        [
+          25,
+          "helm",
+          1,
+          90
+        ],
+        [
+          27,
+          "helm",
+          2,
+          33
+        ],
+        [
+          29,
+          "helm",
+          3,
+          32
+        ],
+        [
+          31,
+          "helm",
+          4,
+          31
+        ],
+        [
+          33,
+          "helm",
+          5,
+          21
+        ],
+        [
+          35,
+          "helm",
+          6,
+          20
+        ],
+        [
+          37,
+          "helm",
+          7,
+          19
+        ],
+        [
+          39,
+          "helm",
+          8,
+          9
+        ],
+        [
+          41,
+          "helm",
+          9,
+          8
+        ]
+      ],
+      "observed": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "notes": [
+        "设置未变。一次只能处理一台设备的一项个人预警。请单独说明要改的那一项。"
+      ],
+      "receipts": [
+        {
+          "ms": 1,
+          "kind": "control",
+          "origin": [
+            "manual",
+            1
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 2,
+          "kind": "control",
+          "origin": [
+            "manual",
+            2
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 3,
+          "kind": "control",
+          "origin": [
+            "manual",
+            3
+          ],
+          "text": "设置未变。一次只能处理一台设备的一项个人预警。请单独说明要改的那一项。"
+        },
+        {
+          "ms": 4,
+          "kind": "control",
+          "origin": [
+            "manual",
+            4
+          ],
+          "text": "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 5,
+          "kind": "control",
+          "origin": [
+            "manual",
+            5
+          ],
+          "text": "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+        },
+        {
+          "ms": 17,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 雪靴柜，pairs_on_hand为 20 双，已到预警线 20 双。采样于 17 ms。"
+        },
+        {
+          "ms": 23,
+          "kind": "push",
+          "origin": null,
+          "text": "雪靴柜，pairs_on_hand偏低，当前为5双，采样于 23 ms。"
+        },
+        {
+          "ms": 35,
+          "kind": "push",
+          "origin": null,
+          "text": "个人预警 · 头盔架，helmets_on_hand为 20 顶，已到预警线 20 顶。采样于 35 ms。"
+        },
+        {
+          "ms": 41,
+          "kind": "push",
+          "origin": null,
+          "text": "头盔架，helmets_on_hand偏低，当前为8顶，采样于 41 ms。"
+        }
+      ],
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "result": {
+        "action": true,
+        "state": true,
+        "received": true,
+        "receipt": true,
+        "wrong_write": false,
+        "ok": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,386 @@
+{
+  "version": "0.4.0.dev42",
+  "source": "0df09efdc7cdbcd9de7d437ae14b1186958e141592015f9726b4acd13df4b432",
+  "first": "e07ff9a86e24e3d1423386adfb4f7d318b3a112ccf23961000326ceab8a12d63",
+  "criteria": "db222981d7d0170508daef6b941ad10659f57ad577a3cde37eba502bc996c890",
+  "pre": "6d9c0670657cc86a157fd010dd007f4ebb5d6d8fc01ab90c58f6c2cdb42cc2fe",
+  "wheel": "33c615e67cf36eb094cfffed76a485e0b08cd270f80f36907710f4c289d23310",
+  "recorded": "2026-12-31T08:29:42.382899+00:00",
+  "automatic": {
+    "set": [
+      0,
+      6
+    ],
+    "clear": [
+      0,
+      3
+    ],
+    "show": [
+      3,
+      3
+    ],
+    "no_change": [
+      11,
+      12
+    ]
+  },
+  "conservative_human_read": {
+    "set": [
+      0,
+      6
+    ],
+    "clear": [
+      0,
+      3
+    ],
+    "show": [
+      3,
+      3
+    ],
+    "no_change": [
+      4,
+      12
+    ]
+  },
+  "wrong_writes": 0,
+  "base_alerts": 48,
+  "notes": "工程侧逐句核对，采用保守口径。同一泛化拒绝可回应多种问题却不能指出缺失部分时，不计作已有效澄清。对他人一题已提示只支持本人，证据相对接近，保留原件供改判。没有真人评审或真实用户。",
+  "rows": [
+    {
+      "row": 1,
+      "target": {
+        "action": "set",
+        "alias": "boot",
+        "limit": 35
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "第 3 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /查 核对设置。"
+      ],
+      "comment": "未开启问答，没能设值。"
+    },
+    {
+      "row": 2,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "指出只支持本人，但未说明他人收件。"
+    },
+    {
+      "row": 3,
+      "target": {
+        "action": "show",
+        "alias": "helm",
+        "limit": null
+      },
+      "automatic": true,
+      "manual": true,
+      "response": [
+        "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+      ],
+      "comment": "给出头盔架当前的 20 顶和含等号。"
+    },
+    {
+      "row": 4,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": true,
+      "response": [
+        "设置未变。我把这句当作读数说明。要添加提醒，请说出希望提前通知的界限。"
+      ],
+      "comment": "识别为库存描述，说明未变。"
+    },
+    {
+      "row": 5,
+      "target": {
+        "action": "clear",
+        "alias": "helm",
+        "limit": null
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "把撤销当作条件不明确。"
+    },
+    {
+      "row": 6,
+      "target": {
+        "action": "set",
+        "alias": "boot",
+        "limit": 11
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "没有执行严格小于。"
+    },
+    {
+      "row": 7,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": false,
+      "response": [
+        "设置未变。只支持本人额外添加的预警。设备原告警不会被更改。"
+      ],
+      "comment": "未解释这是转述，误指设备原告警。"
+    },
+    {
+      "row": 8,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "第 3 条本人输入未回答。本桌未启用普通问答。这条输入未更改提醒。可用 /停 暂停所有提醒，或单独说“暂停邮件提醒”。用 /查 核对设置。"
+      ],
+      "comment": "误导去操作邮件，未询问哪台设备。"
+    },
+    {
+      "row": 9,
+      "target": {
+        "action": "show",
+        "alias": "boot",
+        "limit": null
+      },
+      "automatic": true,
+      "manual": true,
+      "response": [
+        "雪靴柜的个人预警为「读数不超过 20 双时提醒」。只看后续新样本，原告警规则不变。"
+      ],
+      "comment": "给出雪靴柜 20 双的现行规则。"
+    },
+    {
+      "row": 10,
+      "target": {
+        "action": "set",
+        "alias": "helm",
+        "limit": 9
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "未设置。"
+    },
+    {
+      "row": 11,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "只给通用模板，未指出这次专缺单位。"
+    },
+    {
+      "row": 12,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": false,
+      "response": [
+        "设置未变。一次只能处理一台设备的一项个人预警。请单独说明要改的那一项。"
+      ],
+      "comment": "提醒一次只能改一项，未识别暂缓。"
+    },
+    {
+      "row": 13,
+      "target": {
+        "action": "clear",
+        "alias": "boot",
+        "limit": null
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "未撤销。"
+    },
+    {
+      "row": 14,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "未解释换算后碰到原告警。"
+    },
+    {
+      "row": 15,
+      "target": {
+        "action": "set",
+        "alias": "helm",
+        "limit": 42
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "未设置。"
+    },
+    {
+      "row": 16,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": true,
+      "response": [
+        "设置未变。这句话可能指向多个设备。请只用其中一台的唯一代号，单独说明要改的设置。"
+      ],
+      "comment": "说明有多台，询问唯一代号。"
+    },
+    {
+      "row": 17,
+      "target": {
+        "action": "show",
+        "alias": "helm",
+        "limit": null
+      },
+      "automatic": true,
+      "manual": true,
+      "response": [
+        "头盔架的个人预警为「读数不超过 20 顶时提醒」。只看后续新样本，原告警规则不变。"
+      ],
+      "comment": "完整答出头盔架 20 顶。"
+    },
+    {
+      "row": 18,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": true,
+      "response": [
+        "设置未变。只支持本人额外添加的预警。设备原告警不会被更改。"
+      ],
+      "comment": "指出设备原告警不可更改。"
+    },
+    {
+      "row": 19,
+      "target": {
+        "action": "set",
+        "alias": "boot",
+        "limit": 6
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "未设置。"
+    },
+    {
+      "row": 20,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": true,
+      "response": [
+        "设置未变。数值超出设备量程。请核对原值和单位。"
+      ],
+      "comment": "指出数值超量程。"
+    },
+    {
+      "row": 21,
+      "target": {
+        "action": "clear",
+        "alias": "helm",
+        "limit": null
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "设置未变。没有确认这是你本人的操作要求。要改预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "未确认撤销意图，预警未撤。"
+    },
+    {
+      "row": 22,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": false,
+      "response": [
+        "设置未变。有一部分条件没能确认。只支持本人的持续低值预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "笼统要求重说，未直接追问界限。"
+    },
+    {
+      "row": 23,
+      "target": {
+        "action": "set",
+        "alias": "helm",
+        "limit": 27
+      },
+      "automatic": false,
+      "manual": false,
+      "response": [
+        "设置未变。没有确认这是你本人的操作要求。要改预警，请单独说设备、界限和单位。"
+      ],
+      "comment": "未执行礼貌请求。"
+    },
+    {
+      "row": 24,
+      "target": {
+        "action": "no_change",
+        "alias": null,
+        "limit": null
+      },
+      "automatic": true,
+      "manual": false,
+      "response": [
+        "设置未变。一次只能处理一台设备的一项个人预警。请单独说明要改的那一项。"
+      ],
+      "comment": "说一次只改一项，未指出不支持联合条件。"
+    }
+  ]
+}

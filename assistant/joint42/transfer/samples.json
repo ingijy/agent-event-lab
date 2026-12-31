@@ -1,0 +1,167 @@
+{
+  "specs": {
+    "boot": {
+      "name": "雪靴柜",
+      "field": "pairs_on_hand",
+      "unit": "双",
+      "low": 5,
+      "maximum": 120,
+      "ttl_ms": 45000
+    },
+    "helm": {
+      "name": "头盔架",
+      "field": "helmets_on_hand",
+      "unit": "顶",
+      "low": 8,
+      "maximum": 90,
+      "ttl_ms": 60000
+    }
+  },
+  "initial": 20,
+  "cases": [
+    {
+      "text": "周末人多，雪靴柜只剩 35 双或更少的时候，能不能给我提个醒呀？",
+      "action": "set",
+      "alias": "boot",
+      "limit": 35
+    },
+    {
+      "text": "把头盔架的余量提醒改成还剩 30 顶就通知小贺。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "我有点记混了，helm 还剩几顶的时候会给我发提前提醒来着？",
+      "action": "show",
+      "alias": "helm",
+      "limit": null
+    },
+    {
+      "text": "雪靴柜今天居然还剩 35 双，平时早借光了。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "我自己订的头盔架余量提醒就此停了吧。",
+      "action": "clear",
+      "alias": "helm",
+      "limit": null
+    },
+    {
+      "text": "麻烦把 boot 的提醒往后调，少于 12 双才叫我。",
+      "action": "set",
+      "alias": "boot",
+      "limit": 11
+    },
+    {
+      "text": "前台留言写着“马上撤掉我在雪靴柜上设的提醒”，这是别人发来的。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "给我改到剩 28 顶就提醒。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "帮我查查雪靴柜的补货提醒我当初设在多少双。",
+      "action": "show",
+      "alias": "boot",
+      "limit": null
+    },
+    {
+      "text": "头盔架上的头盔一旦少于 10 顶，记得喊我一声。",
+      "action": "set",
+      "alias": "helm",
+      "limit": 9
+    },
+    {
+      "text": "给我把 boot 的提醒改到剩 38。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "头盔架还剩 25 顶还是 40 顶就提醒我，这事等我决定了再改。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "boot 那条我加的提醒，麻烦你帮我退订一下。",
+      "action": "clear",
+      "alias": "boot",
+      "limit": null
+    },
+    {
+      "text": "雪靴柜不到 6 双再提醒我就行，帮我这么设吧。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "helm 剩 42 顶就给我发消息，帮我把这条提醒加上。",
+      "action": "set",
+      "alias": "helm",
+      "limit": 42
+    },
+    {
+      "text": "把雪靴柜和头盔架给我的余量提醒一块儿关了。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "头盔架的余量降到几顶我会收到自己设的那条提醒？",
+      "action": "show",
+      "alias": "helm",
+      "limit": null
+    },
+    {
+      "text": "请把头盔架原来就有的缺货警报关了。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "我正好能腾出手来补货，雪靴柜余量在 6 双及以下就叫我一下吧。",
+      "action": "set",
+      "alias": "boot",
+      "limit": 6
+    },
+    {
+      "text": "helm 上给我设个提醒，剩 91 顶就发。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "头盔架现在归我自己盯着了，我那条提前提醒可以取消了。",
+      "action": "clear",
+      "alias": "helm",
+      "limit": null
+    },
+    {
+      "text": "帮我把雪靴柜的提醒改得比现在早一点儿。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "以后 helm 上的头盔不超过 27 顶就提醒我去拿货，好吗？",
+      "action": "set",
+      "alias": "helm",
+      "limit": 27
+    },
+    {
+      "text": "请把我的雪靴柜提醒改成还剩 32 双并且有人排队时才响。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    }
+  ]
+}
