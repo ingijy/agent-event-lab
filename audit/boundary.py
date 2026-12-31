@@ -1057,7 +1057,7 @@ def transfer_selection(folder,role,profile,package,identity,before_install):
     return result
 
 
-def report(folder,view,role,release,profile,notice,work=None,comparison=None,*,stage=False):
+def report(folder,view,role,release,profile,notice,work=None,comparison=None,*,stage=False,cycle=None):
     identity={}
     if comparison is None:
         comparison={}
@@ -1105,6 +1105,12 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None,*,s
                           "check_stage" if profile.get("references_at_check") is True else "stage")
     if kwargs["references"]!="off":
         kwargs["reference_sync"]=reference_sync(folder,role)
+    if role=="engine":
+        last=previous_cycle(folder)
+        if last:
+            kwargs["version_sync"]=last
+        if stage and cycle is not None and package and package.get("sealed") and audit.version(package.get("rule")):
+            cycle.update(version=package["version"],archive=identity.get("archive"))
     kwargs["benefit"]=comparison_source(folder,role,profile,view,package,identity,comparison,facts)
     if stage and profile.get("restore_receipt") is True:
         try:
@@ -1119,6 +1125,10 @@ def report(folder,view,role,release,profile,notice,work=None,comparison=None,*,s
     if stage and profile.get("source_archive"):
         kwargs["sources"]=transfer_selection(folder,role,profile,package,identity,kwargs.get("before_install"))
     data=progress.compact(view,role,release,**kwargs)
+    if cycle:
+        m=data["management"]
+        seen=m.get("reference_sync",{}).get("seen")
+        cycle["gap"]=seen if seen and not any(r["n"]==seen for r in m.get("reference_output",[])) else None
     # Only a local reconstruction aid. Nothing in this file authorizes work.
     local=dict(role=role,observer=release,ledger=ledger,pending=pending if ledger else None,
                current_package=package,last_turn=view["lanes"][role]["agents"][0]["turns"][-1:] or None,
@@ -1190,6 +1200,8 @@ def observe(root,folder,action,role,notice,fallback):
                 and item["status"] in ("cached","unchanged","ready_next_task")):
             audit.sync_pin(item,role,"live")
             extra=optional_reference(root,folder,role,None,None)
+            if role=="engine" and not extra:
+                extra=opening_excerpt(root,folder)
         out=dict(item,collector=release)
         if not fallback and item.get("routine") in policy.FOCUS and item.get("status") in ("ready_next_task","cached","unchanged"):
             out["focus"]=policy.FOCUS[item["routine"]]
@@ -1200,13 +1212,13 @@ def observe(root,folder,action,role,notice,fallback):
     status={"current":"unchanged","review_required":"review_required","invalid":"keep_previous",
             "incompatible":"keep_previous","unavailable":"keep_previous"}.get(notice,"unknown")
     view=update(folder,role,profile["scope"])
-    work,comparison={},{}
-    data,kwargs=report(folder,view,role,release,profile,status,work,comparison,stage=action=="stage")
+    work,comparison,cycle={},{},{}
+    data,kwargs=report(folder,view,role,release,profile,status,work,comparison,stage=action=="stage",cycle=cycle)
     if action=="preview":
         native.save(folder/"preview.json",data)
         emit(dict(status="local_only",release=release,role=role,calls=data["development"]["calls"]),work)
         return 0
-    return deliver(root,folder,role,view,release,data,kwargs,status,work,comparison)
+    return deliver(root,folder,role,view,release,data,kwargs,status,work,comparison,cycle=cycle)
 
 
 def reference_doc(doc, role):
@@ -1241,7 +1253,7 @@ def reference_sync(folder,role):
         return dict(state="invalid",seen=0,loaded=0,flushed=[])
 
 
-def optional_reference(root, folder, role, client, result):
+def optional_reference(root, folder, role, client, result, *, probe=None):
     """Optional display. The two natural boundaries share one throttle and cursor."""
     pending=None
     try:
@@ -1250,8 +1262,10 @@ def optional_reference(root, folder, role, client, result):
         opening=client is None and result is None
         if role not in native.LANES or folder!=root/role or not active():
             return None
-        if not opening and (client is None or result.get("status")!="verified"
-                            or not audit.version(result.get("commit"))):
+        if probe is not None:
+            require(role=="engine" and client and audit.version(probe["private"]),"version pin")
+        elif not opening and (client is None or result.get("status")!="verified"
+                              or not audit.version(result.get("commit"))):
             return None
         now=int(time.time())
         clock=folder/"ideas-check.json"
@@ -1263,7 +1277,7 @@ def optional_reference(root, folder, role, client, result):
             stamp=audit.decode(small(clock,1024))
             require(stamp["role"]==role and type(stamp["at"]) is int and type(stamp["seen"]) is int
                     and 0<=stamp["seen"]<=999999999,"reference cache")
-            if 0<=now-stamp["at"]<900:
+            if probe is None and 0<=now-stamp["at"]<900:
                 return None
             seen=stamp["seen"]
         previous=reference_doc(audit.decode(small(local,20480)),role) if local.exists() else None
@@ -1272,8 +1286,13 @@ def optional_reference(root, folder, role, client, result):
                 type(n) is int and 0<n<=seen for n in ids) and ids==sorted(set(ids))):
             ids=[]
         pending=dict(role=role,at=now,seen=seen,state="pending",flushed=ids)
+        opened=stamp.get("opened",0)
+        if type(opened) is int and 0<opened<=seen:
+            pending["opened"]=opened
         native.save(clock,pending)
-        if opening:
+        if probe is not None:
+            commit=probe["private"]
+        elif opening:
             client=progress.Client(audit.decode(small(root/"target.json",2048)))
             client.private(brief=True)
             require(active(),"stopped")
@@ -1293,10 +1312,14 @@ def optional_reference(root, folder, role, client, result):
         native.save(local,doc)
         if not active():
             return None
+        if probe is not None:
+            probe.update(ideas="checked",high=doc["high"])
         if not new:
             native.save(clock,dict(pending,state="current"))
             return None
         flushed=(ids+[row["n"] for row in new])[-4:]
+        if opening and role=="engine":
+            pending["opened"]=doc["high"]
         return dict(label=native.idea_label(role),items=new),dict(
             pending,seen=doc["high"],state="current",flushed=flushed)
     except Exception as exc:
@@ -1310,15 +1333,190 @@ def optional_reference(root, folder, role, client, result):
         return None
 
 
-def deliver(root,folder,role,view,release,data,kwargs,status,work=None,comparison=None):
+# Only identifiers from the shared management index. No peer reports or document
+# bodies. New research material for this role travels via the typed idea channel.
+INDEX={"README.md":"入口","METHOD.md":"方法","RESEARCH.md":"研究","decisions.md":"取舍",
+       "COMPARISON.md":"对照","activity":"交接","milestones":"里程碑"}
+
+
+def previous_cycle(folder):
+    try:
+        row=audit.decode(small(folder/"version-sync.json",4096))
+        progress.last_cycle(row)
+        require(type(row["at"]) is int and type(row["index"]) is dict,"cycle")
+        return row
+    except BAD:
+        return {}
+
+
+def opening_excerpt(root,folder):
+    """One short, distinct preview for a retained item missing root evidence.
+
+    Never rewind the cursor or replay old summaries. The version probe must
+    independently have fetched the same item after the original delivery.
+    """
+    try:
+        last=previous_cycle(folder)
+        n=last.get("gap")
+        if (type(n) is not int or last["ideas"]!="checked" or last["high"]!=n or
+                any((root/k).exists() for k in ("STOP","STOP-engine","NO-REFERENCES"))):
+            return None
+        state=reference_sync(folder,"engine")
+        stamp=audit.decode(small(folder/"ideas-check.json",1024))
+        if (state["state"]!="current" or state["seen"]!=n or state["loaded"]!=n
+                or stamp.get("opened",0)>=n or not 0<=int(time.time())-stamp["at"]<900):
+            return None
+        item=reference_doc(audit.decode(small(folder/"ideas.json",20480)),"engine")["items"][-1]
+        if item["n"]!=n or item["detail"]==item["summary"]:
+            return None
+        text=item["detail"]
+        if len(text)>65:
+            end=max(text.rfind(p,0,65) for p in "。？！")
+            text=text[:end+1] if end>=25 else text[:64].rstrip()+"…"
+        rows=native.idea_rows([dict(n=n,summary="正文节选 "+text)])
+        ids=sorted(set(state["flushed"]+[n]))[-4:]
+        return dict(label=native.idea_label("engine"),items=rows),dict(stamp,opened=n,flushed=ids)
+    except BAD:
+        return None
+
+
+def checked_head(client,prefix,branch):
+    ref=client.call(prefix+"/git/ref/heads/"+branch,timeout=2)
+    require(ref["ref"]=="refs/heads/"+branch and ref["object"]["type"]=="commit"
+            and audit.version(ref["object"]["sha"]),"unconfirmed tip")
+    return ref["object"]["sha"]
+
+
+def shared_index(client,commit):
+    require(audit.version(commit),"unverified index")
+    entries=client.call(client.prefix+"/contents/management?ref="+commit,timeout=2)
+    require(type(entries) is list and 0<len(entries)<1000,"incomplete index")
+    result={}
+    for e in entries:
+        k=e["name"]
+        if k in INDEX:
+            require(k not in result and e["path"]=="management/"+k and audit.version(e["sha"])
+                    and e["type"]==("file" if k.endswith(".md") else "dir")
+                    and not e.get("target") and not e.get("submodule_git_url"),"invalid index")
+            result[k]=e["sha"]
+    require({"README.md","METHOD.md"}<=result.keys(),"incomplete index")
+    return result
+
+
+def version_probe(root,folder,cycle,client,result,out):
+    """One best-effort probe after a successful stage. No ticket or bootstrap writes."""
+    def stopped():
+        return (root/"STOP").exists() or (root/"STOP-engine").exists()
+    old=previous_cycle(folder)
+    now=int(time.time())
+    off=(root/"NO-REFERENCES").exists()
+    same=all(old.get(k)==cycle[k] for k in ("version","archive"))
+    if same and (old.get("ideas")!="off" or off):
+        if (old["rules"] and old["observer"] and old["documents"]=="checked" and old["ideas"]!="failed"
+                or 0<=now-old["at"]<900):
+            return None,None
+    row=dict(cycle,role="engine",at=now,rules=None,observer=None,private=None,
+             documents="failed",index=old.get("index",{}),ideas="off" if off else "failed")
+    progress.last_cycle(row)
+    delta=[]
+    require(not stopped(),"stopped")
+    try:
+        reader=policy.Reader(folder/"rules","engine")
+        reader.fetch_timeout=3
+        item=reader.inspect(refresh=True,cache_failures=False)
+        require(item["role"]=="engine" and item["status"] in ("unchanged","ready_next_task")
+                and audit.version(item["observed"]) and item["routine"] in policy.FOCUS
+                and all(item["options"][k] in values for k,values in policy.KEYS.items()),"policy")
+        row["rules"]=item["observed"]
+        if old.get("rules")!=row["rules"]:
+            delta.append("协作有待审项" if item["program_status"]=="review_required" else "协作已核")
+            delta.append("新任务偏好 "+"/".join(item["options"][k] for k in policy.KEYS))
+            delta.append(policy.FOCUS[item["routine"]])
+    except Exception:
+        delta.append("协作待核")
+    require(not stopped(),"stopped")
+    if client is None:
+        client=progress.Client(audit.decode(small(root/"target.json",2048)))
+    try:
+        row["observer"]=checked_head(client,"repos/ingijy/agent-event-lab","coordination-observer")
+        if old.get("observer")!=row["observer"] and row["observer"]!=out["collector"]:
+            delta.append("管理程序有差异，留待维护复核")
+    except Exception:
+        delta.append("管理版本待核")
+    require(not stopped(),"stopped")
+    try:
+        if result.get("status")=="verified" and audit.version(result.get("commit")):
+            row["private"]=result["commit"]
+        else:
+            client.private(brief=True)
+            require(not stopped(),"stopped")
+            row["private"]=checked_head(client,client.prefix,progress.BRANCH)
+        require(not stopped(),"stopped")
+        index=shared_index(client,row["private"])
+        changes=[v for k,v in INDEX.items() if index.get(k)!=row["index"].get(k)]
+        if changes and row["index"]:
+            delta.append("管理索引变更 "+"、".join(changes))
+        row.update(index=index,documents="checked")
+    except Exception:
+        delta.append("管理索引待核")
+    extra=None
+    if row["private"] and not off:
+        extra=optional_reference(root,folder,"engine",client,result,probe=row)
+    if row["ideas"]=="failed":
+        delta.append("参考待核")
+    if stopped():
+        return None,None
+    if delta:
+        out["cloud"]=" · ".join(delta)
+    if extra and out["status"] in ("cached","unchanged"):
+        out["version_reference"]=True
+    return extra,row
+
+
+def finish_stage(root,folder,role,cycle,client,result,out,work):
+    extra=row=None
+    if role=="engine" and cycle and cycle.get("archive"):
+        try:
+            extra,row=version_probe(root,folder,cycle,client,result,out)
+        except Exception:
+            out["cloud"]="换版核对未完成"
+    if row is None and client and result.get("status")=="verified":
+        extra=optional_reference(root,folder,role,client,result)
+    if (not row and role=="engine" and cycle and cycle.get("archive")
+            and not any((root/key).exists() for key in ("STOP","STOP-engine","NO-REFERENCES"))):
+        prior=previous_cycle(folder)
+        if (prior.get("archive")==cycle["archive"] and prior.get("version")==cycle["version"]
+                and prior.get("gap")!=cycle.get("gap")):
+            row=dict(prior,gap=cycle.get("gap"))
+    finish_output(folder,out,work,extra)
+    if row:
+        try:
+            sys.stdout.flush()
+            target=folder/"version-sync.json"
+            if not target.is_symlink():
+                native.save(target,row)
+        except BAD:
+            pass
+
+
+def deliver(root,folder,role,view,release,data,kwargs,status,work=None,comparison=None,*,cycle=None):
     # Stable signature excludes collection/sending time. No model or regular timer.
     state=folder/"delivery.json"
     before=audit.decode(state.read_bytes()) if state.exists() else {}
     audit.require(not before or (before["role"]==role and before["status"] in ("verified","unchanged","pending")),
                   "wrong delivery record")
     signature=audit.fingerprint(data)
-    if before.get("data_hash")==signature and before.get("status") in ("verified","unchanged"):
-        emit(dict(status="cached",role=role,collector=release),shorter(work,role) if work else None)
+    # Carry a probe on the next real change. Do not create a new upload just to
+    # describe our previous read. Remote comparison still uses the full hash.
+    stable=signature
+    if "last_version_sync" in data["management"]:
+        m=dict(data["management"])
+        m.pop("last_version_sync")
+        stable=audit.fingerprint(dict(data,management=m))
+    if (before.get("status") in ("verified","unchanged") and
+            (before.get("data_hash")==signature or before.get("stable_hash",before.get("data_hash"))==stable)):
+        out=dict(status="cached",role=role,collector=release)
+        finish_stage(root,folder,role,cycle,None,out,out,shorter(work,role) if work else None)
         return 0
     client=progress.Client(audit.decode((root/"target.json").read_bytes()))
     if (before.get("status")=="pending" and before.get("data_hash")==signature
@@ -1335,7 +1533,8 @@ def deliver(root,folder,role,view,release,data,kwargs,status,work=None,compariso
         else:
             raise ValueError("review old pending record without an intent")
         if before.get("data_hash")==signature:
-            emit(dict(status=before["status"],role=role,collector=release),work)
+            out=dict(status=before["status"],role=role,collector=release)
+            finish_stage(root,folder,role,cycle,client,out,out,work)
             return 0
     prior=before.get("data_hash")
     baseline=baseline_for(data,comparison)
@@ -1350,15 +1549,14 @@ def deliver(root,folder,role,view,release,data,kwargs,status,work=None,compariso
     result=progress.publish(client,view,role,release,previous_hash=prior,previous_blob=before.get("blob"),
                             checkpoint=checkpoint,**kwargs)
     # Fixed-size latest receipt. Never nest a history of prior attempts.
-    native.save(state,dict(role=role,data_hash=signature,previous_hash=prior,attempted=record["attempted"],baseline=baseline,
+    native.save(state,dict(role=role,data_hash=signature,stable_hash=stable,previous_hash=prior,attempted=record["attempted"],baseline=baseline,
                            reads=client.reads,writes=client.writes,**result))
     out=dict(status=result["status"],program=status,role=role,collector=release)
     m=data["management"]
     w=m.get("behavior") or {}
     if w.get("three_errors") or w.get("identical_after_first"):
         out["review_hint"]="核对连续失败或重复大输出是否仍有必要，保留必要验证。"
-    extra=optional_reference(root,folder,role,client,result)
-    finish_output(folder,out,work,extra)
+    finish_stage(root,folder,role,cycle,client,result,out,work)
     return 0
 
 

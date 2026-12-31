@@ -980,7 +980,23 @@ def wire(doc):
     return raw
 
 
-def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None, sources=None, maintenance=None, restored=None,
+def last_cycle(row):
+    """Only the preceding version probe. Never forward display data or local filenames."""
+    require(row["role"]=="engine" and re.fullmatch("[a-f0-9]{64}",row["archive"])
+            and re.fullmatch(r"\d{1,3}\.\d{1,3}\.\d{1,3}\.dev\d{1,5}",row["version"]),"version probe")
+    out=dict(archive=row["archive"][:16],version=row["version"])
+    for k in ("rules","observer","private"):
+        out[k]=version(row[k])
+    out["documents"]=option(row["documents"],("checked","failed"))
+    out["ideas"]=option(row["ideas"],("checked","failed","off"))
+    if out["ideas"]=="checked":
+        require(number(row["high"])<=999999999,"reference sequence")
+        out["high"]=row["high"]
+    require(out["private"] or (out["documents"]=="failed" and out["ideas"]!="checked"),"unpinned")
+    return out
+
+
+def compact(view, role, release, *, product=None, ledger=None, program="unknown", preference=None, sources=None, maintenance=None, restored=None, version_sync=None,
             capture=None, regression=None, benefit=None, receipt=None, summaries=None, choices=None, preflight=None, references=None, reference_sync=None, before_install=None, research=None):
     """Build a new fixed-key record, never append raw local dictionaries."""
     option(role,native.LANES)
@@ -1231,6 +1247,14 @@ def compact(view, role, release, *, product=None, ledger=None, program="unknown"
         management["rollout"]=rollout(payload,role,release)
         if not fits():
             del management["rollout"]
+    if role=="engine" and version_sync is not None:
+        last=last_cycle(version_sync)
+        if references=="off":
+            last.pop("high",None)
+            last["ideas"]="off"
+        management["last_version_sync"]=last
+        if not fits():
+            del management["last_version_sync"]
     return payload
 
 

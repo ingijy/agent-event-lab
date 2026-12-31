@@ -235,7 +235,8 @@ def observer_output(db,tid,lane,item,t,uid):
         if has_work(v):
             mark(db,tid,uid,"brief_"+op,t,value=json.dumps([v["collector"],pin]))
         ref=v.get("optional_reference")
-        if ((op=="check" or v["status"]=="verified") and type(ref) is dict
+        if ((op=="check" or v["status"]=="verified" or
+             (lane=="engine" and v.get("version_reference") is True)) and type(ref) is dict
                 and set(ref)=={"label","items"} and ref["label"]==idea_label(lane)):
             ids=[r["n"] for r in idea_rows(ref["items"])]
             if ids:

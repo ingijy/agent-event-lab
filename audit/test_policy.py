@@ -173,6 +173,9 @@ class Offline(unittest.TestCase):
     def test_offline_and_forced_failure_keep_previous_until_next_check(self):
         good = self.engine.inspect()
         with patch.object(self.engine, "fetch", side_effect=OSError("offline")):
+            probe = self.engine.inspect(True, cache_failures=False)
+            self.assertEqual(probe["status"], "keep_previous")
+            self.assertEqual(self.engine.inspect()["status"], "cached")
             held = self.engine.inspect(True)
         self.assertEqual((held["ready"], held["options"], held["status"]),
                          (good["ready"], good["options"], "keep_previous"))

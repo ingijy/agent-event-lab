@@ -68,6 +68,8 @@ def oid(value):
 
 
 class Reader:
+    fetch_timeout = 20
+
     def __init__(self, repo, role):
         if role not in ROLES:
             raise ValueError("role")
@@ -92,7 +94,7 @@ class Reader:
              "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false",
              "-c", "credential.helper=", "-c", "http.followRedirects=false",
              "-c", "fetch.fsckObjects=true", *args],
-            input=data or b"", capture_output=True, timeout=20,
+            input=data or b"", capture_output=True, timeout=self.fetch_timeout if args[0]=="fetch" else 20,
             env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "Never"})
         if quiet_diff and p.returncode in (0, 1):
             return bool(p.returncode)
@@ -223,7 +225,7 @@ class Reader:
             result["cache_error"] = True
         return result
 
-    def inspect(self, refresh=False):
+    def inspect(self, refresh=False, *, cache_failures=True):
         refs, result = self.local()
         cache = None if refresh else self.cached(refs, result)
         if cache is not None:
@@ -253,7 +255,8 @@ class Reader:
                 # A failed read cannot clear a previously outstanding review.
                 if self.program_status(refs["seen"]) == "review_required":
                     result["program_status"] = "review_required"
-            return self.remember(refs, dict(result, status="keep_previous", reason=phase))
+            failed=dict(result, status="keep_previous", reason=phase)
+            return self.remember(refs,failed) if cache_failures else failed
         refs.update(ready=ready, seen=tip)
         return self.remember(refs, dict(result, status="ready_next_task" if changed else "unchanged",
                                         ready=ready, options=options, routine=routine, behavior_changed=changed))
