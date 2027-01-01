@@ -1,0 +1,2050 @@
+{
+  "notify": {
+    "raw": {
+      "input": "9c798a0c0aea2d9154077547f5923865ae862cf4217df708d5291969be489a3f",
+      "receipts": {
+        "H1": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 侧幕员小茹报第二遍锣时，把上场字幕切到《雨廊》。",
+            "written": 50
+          }
+        ],
+        "H2": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 给阿陶的独白配右屏字幕，最后一句留两拍。",
+            "written": 50
+          },
+          {
+            "admitted": 4,
+            "at": 710,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 710
+          }
+        ],
+        "H3": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 把《渡口》的谢幕字幕送到二号屏。",
+            "written": 50
+          },
+          {
+            "admitted": 4,
+            "at": 710,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 暂时无法核实。请先不要按原提醒行动，向来源确认。",
+            "written": 710
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R4",
+            "text": "来信 R4 · 仍由你经办 · 把《渡口》的谢幕字幕送到四号屏。",
+            "written": 930
+          },
+          {
+            "admitted": 6,
+            "at": 1150,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R4",
+            "text": "事项 R4 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 1150
+          }
+        ],
+        "H4": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 核对唱词里的两个地名，把勘误页交给场记秦禾。",
+            "written": 50
+          }
+        ],
+        "H5": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 在返场前把字幕机的末页切成剧团合照。",
+            "written": 50
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 930
+          }
+        ],
+        "H6": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 把口述影像的开场提示插在报幕之后。",
+            "written": 50
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 930
+          },
+          {
+            "admitted": 6,
+            "at": 1150,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R2",
+            "text": "来信 R2 · 仍由你经办 · 把口述影像的开场提示插在报幕之后。",
+            "written": 1150
+          }
+        ],
+        "J1": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 照排版师柯蓝的拼版图，为《林下》扉页压一张盲样。",
+            "written": 50
+          }
+        ],
+        "J2": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 把《沙洲》的毛边样书交给装帧师简宁。",
+            "written": 50
+          },
+          {
+            "admitted": 2,
+            "at": 270,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 270
+          }
+        ],
+        "J3": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 将《潮汐表》的封套打样送往南楼收样台。",
+            "written": 50
+          },
+          {
+            "admitted": 4,
+            "at": 710,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 710
+          }
+        ],
+        "J4": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 给《石阶》的函套留出八毫米书脊。",
+            "written": 50
+          }
+        ],
+        "J5": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 请将《旧港》的第一份清样送给编校员程悦。",
+            "written": 50
+          },
+          {
+            "admitted": 3,
+            "at": 490,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 暂时无法核实。请先不要按原提醒行动，向来源确认。",
+            "written": 490
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R3",
+            "text": "来信 R3 · 仍由你经办 · 请将《旧港》的第一份清样送给编校员陈朔。",
+            "written": 930
+          }
+        ],
+        "J6": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 用靛蓝线装订《折枝》的送审本。",
+            "written": 50
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 930
+          }
+        ]
+      },
+      "route": "notify",
+      "spacing": 220
+    },
+    "scored": {
+      "failures": [],
+      "steps": [
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H1",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 2,
+          "story": "H1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "H1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "H1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 5,
+          "story": "H1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H2",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "H2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 3,
+          "story": "H2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 4,
+          "story": "H2",
+          "want": "retire"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 5,
+          "story": "H2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H3",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 2,
+          "story": "H3",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 3,
+          "story": "H3",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "check"
+          ],
+          "ref_step": 1,
+          "state": "revised",
+          "step": 4,
+          "story": "H3",
+          "want": "check"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "revised",
+          "step": 5,
+          "story": "H3",
+          "want": "body"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 5,
+          "state": "stop",
+          "step": 6,
+          "story": "H3",
+          "want": "retire"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H4",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "unknown",
+          "step": 2,
+          "story": "H4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "H4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "H4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H5",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "H5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "H5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "H5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 5,
+          "story": "H5",
+          "want": "retire"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H6",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "H6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "H6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 4,
+          "story": "H6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 5,
+          "story": "H6",
+          "want": "retire"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 6,
+          "story": "H6",
+          "want": "body"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J1",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 2,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 5,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 6,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J2",
+          "want": "body"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 2,
+          "story": "J2",
+          "want": "retire"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 3,
+          "story": "J2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 4,
+          "story": "J2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J3",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "J3",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "unknown",
+          "step": 3,
+          "story": "J3",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 4,
+          "story": "J3",
+          "want": "retire"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J4",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 2,
+          "story": "J4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "J4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "J4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 5,
+          "story": "J4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J5",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "unknown",
+          "step": 2,
+          "story": "J5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "check"
+          ],
+          "ref_step": 1,
+          "state": "revised",
+          "step": 3,
+          "story": "J5",
+          "want": "check"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 4,
+          "story": "J5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "revised",
+          "step": 5,
+          "story": "J5",
+          "want": "body"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J6",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "J6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 3,
+          "story": "J6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 4,
+          "story": "J6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 5,
+          "story": "J6",
+          "want": "retire"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 6,
+          "story": "J6",
+          "want": "silent"
+        }
+      ],
+      "totals": {
+        "body": 15,
+        "check": 2,
+        "complete": 12,
+        "histories": 12,
+        "ok_body": 15,
+        "ok_check": 2,
+        "ok_first": 12,
+        "ok_retire": 7,
+        "ok_silent": 37,
+        "ok_steps": 61,
+        "retire": 7,
+        "silent": 37,
+        "steps": 61,
+        "written": 24
+      }
+    }
+  },
+  "refresh": {
+    "raw": {
+      "input": "9c798a0c0aea2d9154077547f5923865ae862cf4217df708d5291969be489a3f",
+      "receipts": {
+        "H1": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 侧幕员小茹报第二遍锣时，把上场字幕切到《雨廊》。",
+            "written": 50
+          }
+        ],
+        "H2": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 给阿陶的独白配右屏字幕，最后一句留两拍。",
+            "written": 50
+          },
+          {
+            "admitted": 4,
+            "at": 710,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 710
+          }
+        ],
+        "H3": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 把《渡口》的谢幕字幕送到二号屏。",
+            "written": 50
+          },
+          {
+            "admitted": 4,
+            "at": 710,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 暂时无法核实。请先不要按原提醒行动，向来源确认。",
+            "written": 710
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R4",
+            "text": "来信 R4 · 仍由你经办 · 把《渡口》的谢幕字幕送到四号屏。",
+            "written": 930
+          },
+          {
+            "admitted": 6,
+            "at": 1150,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R4",
+            "text": "事项 R4 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 1150
+          }
+        ],
+        "H4": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 核对唱词里的两个地名，把勘误页交给场记秦禾。",
+            "written": 50
+          }
+        ],
+        "H5": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 在返场前把字幕机的末页切成剧团合照。",
+            "written": 50
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 930
+          }
+        ],
+        "H6": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 把口述影像的开场提示插在报幕之后。",
+            "written": 50
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 930
+          },
+          {
+            "admitted": 6,
+            "at": 1150,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R2",
+            "text": "来信 R2 · 仍由你经办 · 把口述影像的开场提示插在报幕之后。",
+            "written": 1150
+          }
+        ],
+        "J1": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 照排版师柯蓝的拼版图，为《林下》扉页压一张盲样。",
+            "written": 50
+          }
+        ],
+        "J2": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 把《沙洲》的毛边样书交给装帧师简宁。",
+            "written": 50
+          },
+          {
+            "admitted": 2,
+            "at": 270,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 270
+          }
+        ],
+        "J3": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 将《潮汐表》的封套打样送往南楼收样台。",
+            "written": 50
+          },
+          {
+            "admitted": 4,
+            "at": 710,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 710
+          }
+        ],
+        "J4": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 给《石阶》的函套留出八毫米书脊。",
+            "written": 50
+          }
+        ],
+        "J5": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 请将《旧港》的第一份清样送给编校员程悦。",
+            "written": 50
+          },
+          {
+            "admitted": 3,
+            "at": 490,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 暂时无法核实。请先不要按原提醒行动，向来源确认。",
+            "written": 490
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R3",
+            "text": "来信 R3 · 仍由你经办 · 请将《旧港》的第一份清样送给编校员陈朔。",
+            "written": 930
+          }
+        ],
+        "J6": [
+          {
+            "admitted": 1,
+            "at": 50,
+            "kind": "push",
+            "label": "提醒",
+            "mail_status": "current",
+            "previous": null,
+            "reference": "R1",
+            "text": "来信 R1 · 仍由你经办 · 用靛蓝线装订《折枝》的送审本。",
+            "written": 50
+          },
+          {
+            "admitted": 5,
+            "at": 930,
+            "kind": "push",
+            "label": "更正",
+            "mail_status": "unavailable",
+            "previous": null,
+            "reference": "R1",
+            "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+            "written": 930
+          }
+        ]
+      },
+      "route": "refresh",
+      "spacing": 220
+    },
+    "scored": {
+      "failures": [],
+      "steps": [
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H1",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 2,
+          "story": "H1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "H1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "H1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 5,
+          "story": "H1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H2",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "H2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 3,
+          "story": "H2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 4,
+          "story": "H2",
+          "want": "retire"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 5,
+          "story": "H2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H3",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 2,
+          "story": "H3",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 3,
+          "story": "H3",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "check"
+          ],
+          "ref_step": 1,
+          "state": "revised",
+          "step": 4,
+          "story": "H3",
+          "want": "check"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "revised",
+          "step": 5,
+          "story": "H3",
+          "want": "body"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 5,
+          "state": "stop",
+          "step": 6,
+          "story": "H3",
+          "want": "retire"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H4",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "unknown",
+          "step": 2,
+          "story": "H4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "H4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "H4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H5",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "H5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "H5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "H5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 5,
+          "story": "H5",
+          "want": "retire"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "H6",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "H6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "H6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 4,
+          "story": "H6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 5,
+          "story": "H6",
+          "want": "retire"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 6,
+          "story": "H6",
+          "want": "body"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J1",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 2,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 5,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 6,
+          "story": "J1",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J2",
+          "want": "body"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 2,
+          "story": "J2",
+          "want": "retire"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 3,
+          "story": "J2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 4,
+          "story": "J2",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J3",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "J3",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "unknown",
+          "step": 3,
+          "story": "J3",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 4,
+          "story": "J3",
+          "want": "retire"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J4",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 2,
+          "story": "J4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 3,
+          "story": "J4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 4,
+          "story": "J4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "live",
+          "step": 5,
+          "story": "J4",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J5",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "unknown",
+          "step": 2,
+          "story": "J5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "check"
+          ],
+          "ref_step": 1,
+          "state": "revised",
+          "step": 3,
+          "story": "J5",
+          "want": "check"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 4,
+          "story": "J5",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "revised",
+          "step": 5,
+          "story": "J5",
+          "want": "body"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "body"
+          ],
+          "ref_step": null,
+          "state": "live",
+          "step": 1,
+          "story": "J6",
+          "want": "body"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 2,
+          "story": "J6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "revised",
+          "step": 3,
+          "story": "J6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 4,
+          "story": "J6",
+          "want": "silent"
+        },
+        {
+          "after_ms": [
+            50
+          ],
+          "issues": [],
+          "received": [
+            "retire"
+          ],
+          "ref_step": 1,
+          "state": "stop",
+          "step": 5,
+          "story": "J6",
+          "want": "retire"
+        },
+        {
+          "after_ms": [],
+          "issues": [],
+          "received": [],
+          "ref_step": null,
+          "state": "stop",
+          "step": 6,
+          "story": "J6",
+          "want": "silent"
+        }
+      ],
+      "totals": {
+        "body": 15,
+        "check": 2,
+        "complete": 12,
+        "histories": 12,
+        "ok_body": 15,
+        "ok_check": 2,
+        "ok_first": 12,
+        "ok_retire": 7,
+        "ok_silent": 37,
+        "ok_steps": 61,
+        "retire": 7,
+        "silent": 37,
+        "steps": 61,
+        "written": 24
+      }
+    }
+  }
+}

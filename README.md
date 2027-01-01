@@ -2,6 +2,26 @@
 
 开会时只暂停来信，名册导出失败和设备异常仍然要送到。会议结束后恢复来信，已经转给别人的事要及时更正。本项目把这些变化、提醒和用户对话放进同一条有序的事件流。开发者可以替换输入适配器和模型服务。
 
+## 先试 dev52 修订一
+
+**[下载 Windows 离线包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev52r1.zip)** · [安装与操作](assistant/dev52r1/README.md) · [逐条收件](assistant/dev52r1/linked/README.md) · [接入开发](assistant/dev52r1/先读我.md) · [比较报告](assistant/dev52r1/comparison/REPORT.md)
+
+你收到一张要补材料的工单。别人接手后，你看到了“请停止”。稍后同一张工单重新交给你，助手应该提醒你继续办。如果你从未收到停办通知，原来的要求仍有效，重复通知只会再打扰你一次。新版会同时核对工单进度、当班名单和你实际收到过的更正。
+
+解压到新的可写目录，打开 PowerShell，在含 `start.py` 的文件夹运行。请用带 venv 和 pip 的 Python 3.10 或 3.12。首次自动离线安装，合成演示无需模型或账号。
+
+```powershell
+python -I -B -X utf8 start.py --handover
+python -I -B -X utf8 start.py --trial
+```
+
+第一条回放停办和交回。第二条可以在办公消息、本机状态和外部信标连续到来时插话。需要逐项复核时运行 `python -I -B -X utf8 start.py --verify`。本轮使用终端收件和标准回放。安装版本为 `0.4.0.dev52`，修订一修正三处验收入口引用。首包未通过两次安装后的完整验收，不再推荐。
+
+### 试用时注意
+
+- 在提供明确岗位和权限的 6 段新合成记录中，上个安装件和最初的简单表都没有完整办成一段。新安装件和能记住已送达停办的简单表各办成 6 段。暂停和缺少更正权限时屏幕仍可能保留旧指令。这里没有证明能从普通正文猜对责任人。
+- 同一模型、同一批信号下，把同时运行的请求上限分别设成 1 和 2。每档在 8 场中的总用量都比逐条判断低 98.35%，单封回单场景只降了 67.66%。每档只有 2/8 场同时满足用量和质量条件。每档 57 条需要提醒的都及时送达，97 条实际推送中还有 40 条多余。另看磨豆机的 12 条旧请求，单听原话办成 1 条，脚本再按真实菜单选一次才办成 9 条。
+
 ## 先试 dev51
 
 **[下载 Windows 离线试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev51.zip)** · [安装与试用](assistant/dev51/README.md) · [本人实收](assistant/dev51/receipts/README.md) · [同版对照与失败](assistant/dev51/comparison/REPORT.md) · [接入来源](assistant/dev51/framework/经办与知会.md)

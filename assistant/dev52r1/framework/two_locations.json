@@ -1,0 +1,32 @@
+{
+  "person": "lin",
+  "lead_ms": 0,
+  "feeds": {
+    "press": {"columns": {"version": "rev", "value": "cycles", "participants": "owners"}},
+    "orders": {
+      "columns": {"version": "rev", "text": "description", "state": "phase", "participants": "assignees", "copies": "informed"},
+      "states": {"pending": "open", "signed": "done", "withdrawn": "cancelled"}
+    }
+  },
+  "watches": {
+    "press": {"comparison": ">", "bound": 90, "caption": "冲压次数（次）"}
+  },
+  "readings": [
+    ["press", "east", "东机 · 冲压次数（次）"],
+    ["press", "west", "西机 · 冲压次数（次）"]
+  ],
+  "batches": [
+    [
+      {"source": "press", "key": "east", "row": {"rev": 1, "cycles": 37, "owners": ["lin"]}},
+      {"source": "press", "key": "west", "row": {"rev": 1, "cycles": 52, "owners": ["lin"]}},
+      {"source": "orders", "key": "tag", "row": {"rev": 1, "description": "请复核模具铅封。", "phase": "pending", "assignees": ["hui"], "informed": ["lin"]}}
+    ],
+    [
+      {"source": "press", "key": "west", "row": {"rev": 2, "cycles": 63, "owners": ["lin"]}},
+      {"source": "orders", "key": "tag", "row": {"rev": 2, "description": "请复核模具铅封。", "phase": "pending", "assignees": ["lin"], "informed": []}}
+    ],
+    [
+      {"source": "orders", "key": "tag", "row": {"rev": 3, "description": "模具铅封已签收。", "phase": "signed", "assignees": ["lin"], "informed": []}}
+    ]
+  ]
+}

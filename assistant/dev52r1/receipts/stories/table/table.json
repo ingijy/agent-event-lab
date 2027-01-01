@@ -1,0 +1,341 @@
+{
+  "input": "56efe630f2e42cd1e432024051096e719d695cacecb90d90b575f9e52b555b4b",
+  "receipts": {
+    "C7A01": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 把海浪纹边框排成两圈蓝色菱形。",
+        "written": 0
+      }
+    ],
+    "C7A02": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 把船帆图的白色三角片尖角朝上排。",
+        "written": 0
+      }
+    ],
+    "C7A03": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 在星芒图案正中嵌一片金色圆片。",
+        "written": 0
+      },
+      {
+        "at": 660,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R2",
+        "text": "R2 在星芒图案正中嵌四片银色扇形片。",
+        "written": 660
+      },
+      {
+        "at": 1100,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R2",
+        "reference": "R3",
+        "text": "代替 R2。R3 在星芒图案正中嵌一片金色圆片。",
+        "written": 1100
+      }
+    ],
+    "C7A04": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 给鱼鳞纹左侧补一列青色半圆片。",
+        "written": 0
+      },
+      {
+        "at": 220,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 已失效，请勿再按原提醒处理。",
+        "written": 220
+      },
+      {
+        "at": 880,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R2",
+        "text": "R2 给鱼鳞纹左侧补一列青色半圆片。",
+        "written": 880
+      }
+    ],
+    "C7A05": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 用黑色方片给飞鸟剪影勾一层边。",
+        "written": 0
+      },
+      {
+        "at": 220,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "请先核实 R1 的最新情况。",
+        "written": 220
+      },
+      {
+        "at": 660,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R2",
+        "text": "R2 用白色方片给飞鸟剪影勾两层边。",
+        "written": 660
+      },
+      {
+        "at": 880,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R2",
+        "text": "R2 已失效，请勿再按原提醒处理。",
+        "written": 880
+      },
+      {
+        "at": 1100,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R3",
+        "text": "R3 用白色方片给飞鸟剪影勾一层边。",
+        "written": 1100
+      }
+    ],
+    "C7A06": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 把棋盘纹的左上角拼成浅灰色。",
+        "written": 0
+      },
+      {
+        "at": 220,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R1",
+        "reference": "R2",
+        "text": "代替 R1。R2 把棋盘纹的左上角拼成深灰色。",
+        "written": 220
+      }
+    ],
+    "C7B01": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 核对甲组双打的每局比分。",
+        "written": 0
+      },
+      {
+        "at": 220,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 已失效，请勿再按原提醒处理。",
+        "written": 220
+      }
+    ],
+    "C7B02": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 统计女单决赛双方的发球失误次数。",
+        "written": 0
+      }
+    ],
+    "C7B03": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 标出混双半决赛最长回合的总拍数。",
+        "written": 0
+      },
+      {
+        "at": 440,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "请先核实 R1 的最新情况。",
+        "written": 440
+      },
+      {
+        "at": 1100,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R2",
+        "text": "R2 标出混双半决赛最长回合的总拍数。",
+        "written": 1100
+      }
+    ],
+    "C7B04": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 复核乙组循环赛的净胜局数。",
+        "written": 0
+      },
+      {
+        "at": 880,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 已失效，请勿再按原提醒处理。",
+        "written": 880
+      }
+    ],
+    "C7B05": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 按场次汇总男双八强赛的杀球得分。",
+        "written": 0
+      },
+      {
+        "at": 220,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R1",
+        "reference": "R2",
+        "text": "代替 R1。R2 按组合汇总男双八强赛的杀球得分。",
+        "written": 220
+      },
+      {
+        "at": 440,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R2",
+        "reference": "R3",
+        "text": "代替 R2。R3 按组合汇总男双八强赛的网前得分。",
+        "written": 440
+      },
+      {
+        "at": 660,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R3",
+        "reference": "R4",
+        "text": "代替 R3。R4 按场次汇总男双八强赛的杀球得分。",
+        "written": 660
+      }
+    ],
+    "C7B06": [
+      {
+        "at": 0,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "R1 分别统计男单决赛两人的出界次数。",
+        "written": 0
+      },
+      {
+        "at": 440,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R1",
+        "reference": "R2",
+        "text": "代替 R1。R2 分别统计男单决赛两人的下网次数。",
+        "written": 440
+      },
+      {
+        "at": 660,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R2",
+        "text": "R2 已失效，请勿再按原提醒处理。",
+        "written": 660
+      },
+      {
+        "at": 1100,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R3",
+        "text": "R3 分别统计男单决赛两人的非受迫失误次数。",
+        "written": 1100
+      }
+    ]
+  },
+  "route": "table",
+  "spacing": 220
+}

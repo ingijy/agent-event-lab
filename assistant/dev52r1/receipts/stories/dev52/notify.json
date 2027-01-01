@@ -1,0 +1,372 @@
+{
+  "input": "56efe630f2e42cd1e432024051096e719d695cacecb90d90b575f9e52b555b4b",
+  "receipts": {
+    "C7A01": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 把海浪纹边框排成两圈蓝色菱形。",
+        "written": 50
+      }
+    ],
+    "C7A02": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 把船帆图的白色三角片尖角朝上排。",
+        "written": 50
+      }
+    ],
+    "C7A03": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 在星芒图案正中嵌一片金色圆片。",
+        "written": 50
+      },
+      {
+        "admitted": 4,
+        "at": 710,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R3",
+        "text": "来信 R3 · 仍由你经办 · 在星芒图案正中嵌四片银色扇形片。",
+        "written": 710
+      },
+      {
+        "admitted": 6,
+        "at": 1150,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R3",
+        "reference": "R4",
+        "text": "来信 R4 · 替代 R3，请勿再按旧要求处理。仍由你经办 · 在星芒图案正中嵌一片金色圆片。",
+        "written": 1150
+      }
+    ],
+    "C7A04": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 给鱼鳞纹左侧补一列青色半圆片。",
+        "written": 50
+      },
+      {
+        "admitted": 2,
+        "at": 270,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+        "written": 270
+      },
+      {
+        "admitted": 5,
+        "at": 930,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R3",
+        "text": "来信 R3 · 仍由你经办 · 给鱼鳞纹左侧补一列青色半圆片。",
+        "written": 930
+      }
+    ],
+    "C7A05": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 用黑色方片给飞鸟剪影勾一层边。",
+        "written": 50
+      },
+      {
+        "admitted": 2,
+        "at": 270,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "事项 R1 暂时无法核实。请先不要按原提醒行动，向来源确认。",
+        "written": 270
+      },
+      {
+        "admitted": 4,
+        "at": 710,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R2",
+        "text": "来信 R2 · 仍由你经办 · 用白色方片给飞鸟剪影勾两层边。",
+        "written": 710
+      },
+      {
+        "admitted": 5,
+        "at": 930,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R2",
+        "text": "事项 R2 的原提醒已失效，先前的安排不再适用于你。",
+        "written": 930
+      },
+      {
+        "admitted": 6,
+        "at": 1150,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R3",
+        "text": "来信 R3 · 仍由你经办 · 用白色方片给飞鸟剪影勾一层边。",
+        "written": 1150
+      }
+    ],
+    "C7A06": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 把棋盘纹的左上角拼成浅灰色。",
+        "written": 50
+      },
+      {
+        "admitted": 2,
+        "at": 270,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R1",
+        "reference": "R2",
+        "text": "来信 R2 · 替代 R1，请勿再按旧要求处理。仍由你经办 · 把棋盘纹的左上角拼成深灰色。",
+        "written": 270
+      }
+    ],
+    "C7B01": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 核对甲组双打的每局比分。",
+        "written": 50
+      },
+      {
+        "admitted": 2,
+        "at": 270,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+        "written": 270
+      }
+    ],
+    "C7B02": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 统计女单决赛双方的发球失误次数。",
+        "written": 50
+      }
+    ],
+    "C7B03": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 标出混双半决赛最长回合的总拍数。",
+        "written": 50
+      },
+      {
+        "admitted": 3,
+        "at": 490,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "事项 R1 暂时无法核实。请先不要按原提醒行动，向来源确认。",
+        "written": 490
+      },
+      {
+        "admitted": 6,
+        "at": 1150,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R3",
+        "text": "来信 R3 · 仍由你经办 · 标出混双半决赛最长回合的总拍数。",
+        "written": 1150
+      }
+    ],
+    "C7B04": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 复核乙组循环赛的净胜局数。",
+        "written": 50
+      },
+      {
+        "admitted": 5,
+        "at": 930,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R1",
+        "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+        "written": 930
+      }
+    ],
+    "C7B05": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 按场次汇总男双八强赛的杀球得分。",
+        "written": 50
+      },
+      {
+        "admitted": 2,
+        "at": 270,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R1",
+        "reference": "R2",
+        "text": "来信 R2 · 替代 R1，请勿再按旧要求处理。仍由你经办 · 按组合汇总男双八强赛的杀球得分。",
+        "written": 270
+      },
+      {
+        "admitted": 3,
+        "at": 490,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R2",
+        "reference": "R3",
+        "text": "来信 R3 · 替代 R2，请勿再按旧要求处理。仍由你经办 · 按组合汇总男双八强赛的网前得分。",
+        "written": 490
+      },
+      {
+        "admitted": 4,
+        "at": 710,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R3",
+        "reference": "R4",
+        "text": "来信 R4 · 替代 R3，请勿再按旧要求处理。仍由你经办 · 按场次汇总男双八强赛的杀球得分。",
+        "written": 710
+      }
+    ],
+    "C7B06": [
+      {
+        "admitted": 1,
+        "at": 50,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R1",
+        "text": "来信 R1 · 仍由你经办 · 分别统计男单决赛两人的出界次数。",
+        "written": 50
+      },
+      {
+        "admitted": 3,
+        "at": 490,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": "R1",
+        "reference": "R3",
+        "text": "来信 R3 · 替代 R1，请勿再按旧要求处理。仍由你经办 · 分别统计男单决赛两人的下网次数。",
+        "written": 490
+      },
+      {
+        "admitted": 4,
+        "at": 710,
+        "kind": "push",
+        "label": "更正",
+        "mail_status": "unavailable",
+        "previous": null,
+        "reference": "R3",
+        "text": "事项 R3 的原提醒已失效，先前的安排不再适用于你。",
+        "written": 710
+      },
+      {
+        "admitted": 6,
+        "at": 1150,
+        "kind": "push",
+        "label": "提醒",
+        "mail_status": "current",
+        "previous": null,
+        "reference": "R4",
+        "text": "来信 R4 · 仍由你经办 · 分别统计男单决赛两人的非受迫失误次数。",
+        "written": 1150
+      }
+    ]
+  },
+  "route": "notify",
+  "spacing": 220
+}

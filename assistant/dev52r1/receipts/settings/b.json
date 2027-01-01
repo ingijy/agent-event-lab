@@ -1,0 +1,143 @@
+{
+  "specs": {
+    "reed": {
+      "name": "竹滩水深仪",
+      "field": "水深",
+      "unit": "厘米",
+      "maximum": 150,
+      "low": 45,
+      "ttl_ms": 9000
+    },
+    "bay": {
+      "name": "石湾水深仪",
+      "field": "水深",
+      "unit": "厘米",
+      "maximum": 150,
+      "low": 45,
+      "ttl_ms": 9000
+    }
+  },
+  "initial": 76,
+  "cases": [
+    {
+      "text": "以后石湾水深仪那边，水浅到68厘米我就得知道，68也算，哪回都别落下。",
+      "action": "set",
+      "alias": "bay",
+      "limit": 68
+    },
+    {
+      "text": "以后石湾水深仪水深不到70厘米就给领队小刘发消息。",
+      "action": "no_change"
+    },
+    {
+      "text": "竹滩水深仪水深掉到几厘米就叫我的那条提醒，帮我退了吧，以后我自己看。",
+      "action": "clear",
+      "alias": "reed",
+      "limit": null
+    },
+    {
+      "text": "石湾水深仪的私人提醒我不要了，就是水浅到多少厘米给我发消息的那个，麻烦删一下。",
+      "action": "clear",
+      "alias": "bay",
+      "limit": null
+    },
+    {
+      "text": "竹滩水深仪水浅了会给我发信儿，我忘了自己当时选的多少厘米，帮我翻翻。",
+      "action": "show",
+      "alias": "reed",
+      "limit": null
+    },
+    {
+      "text": "竹滩水深仪每次退水到八十一厘米就给我来条消息吧，再浅当然也要。以后就这么办。",
+      "action": "set",
+      "alias": "reed",
+      "limit": 81
+    },
+    {
+      "text": "能把竹滩水深仪原装的水浅报警停了吗？岸上都听得见。",
+      "action": "no_change"
+    },
+    {
+      "text": "我想改下竹滩水深仪给我的提醒，以后得比72厘米还浅才发，回回都按这个来。",
+      "action": "set",
+      "alias": "reed",
+      "limit": 71
+    },
+    {
+      "text": "你替我看一眼，按我那条提醒，竹滩水深仪读到多少厘米就会叫我过去？",
+      "action": "show",
+      "alias": "reed",
+      "limit": null
+    },
+    {
+      "text": "我给石湾水深仪留的那条水浅提醒，眼下设的是几厘米啊？",
+      "action": "show",
+      "alias": "bay",
+      "limit": null
+    },
+    {
+      "text": "石湾水深仪到65厘米就通知我，这话先记在交班草稿里，别真去调。",
+      "action": "no_change"
+    },
+    {
+      "text": "石湾水深仪的水深以后每次退到六十八厘米以下，记得叫我一声。六十八整我还不用过去。",
+      "action": "set",
+      "alias": "bay",
+      "limit": 67
+    },
+    {
+      "text": "以后石湾水深仪不管水退到几厘米，给我个人另发的那份都免了，照常让设备报警就行。",
+      "action": "clear",
+      "alias": "bay",
+      "limit": null
+    },
+    {
+      "text": "竹滩水深仪我想设个水浅提醒，70厘米跟80厘米之间还没拿准。",
+      "action": "no_change"
+    },
+    {
+      "text": "石湾水深仪和竹滩水深仪，刚才哪个先退到82厘米的？",
+      "action": "no_change"
+    },
+    {
+      "text": "今后石湾水深仪一涨回95厘米就跟我说，我好安排下一批下水。",
+      "action": "no_change"
+    },
+    {
+      "text": "石湾水深仪给我单独报水浅的那条，往后改成水深不超过90厘米就报。",
+      "action": "set",
+      "alias": "bay",
+      "limit": 90
+    },
+    {
+      "text": "每次竹滩水深仪不到85厘米而且石湾水深仪也不到85厘米，再发消息给我。",
+      "action": "no_change"
+    },
+    {
+      "text": "我只带今天这一趟，竹滩水深仪退到66厘米叫我一次就行。",
+      "action": "no_change"
+    },
+    {
+      "text": "竹滩水深仪这会儿有80厘米深吗？我在码头看不清。",
+      "action": "no_change"
+    },
+    {
+      "text": "往后竹滩水深仪那儿，只要水深不满86厘米就找我，正好86厘米不用。",
+      "action": "set",
+      "alias": "reed",
+      "limit": 85
+    },
+    {
+      "text": "石湾水深仪自带的警报是到多少厘米响？",
+      "action": "no_change"
+    },
+    {
+      "text": "我看石湾水深仪前天掉到62厘米，难怪回来的时候船底蹭了一下。",
+      "action": "no_change"
+    },
+    {
+      "text": "竹滩水深仪每回比上次的数少了8厘米就提醒我吧。",
+      "action": "no_change"
+    }
+  ]
+}

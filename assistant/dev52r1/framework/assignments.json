@@ -1,0 +1,73 @@
+{
+  "person": "ning",
+  "lead_ms": 0,
+  "feeds": {
+    "desk": {},
+    "dispatch": {}
+  },
+  "watches": {},
+  "batches": [
+    [
+      {
+        "source": "desk",
+        "key": "kit",
+        "row": {
+          "version": 1,
+          "participants": [
+            "ning"
+          ],
+          "text": "下楼接集装样机"
+        }
+      },
+      {
+        "source": "dispatch",
+        "key": "kit",
+        "row": {
+          "version": 1,
+          "participants": [
+            "ning"
+          ],
+          "text": "给安装员预留推车"
+        }
+      }
+    ],
+    [
+      {
+        "source": "desk",
+        "key": "kit",
+        "row": {
+          "version": 2,
+          "participants": [
+            "xu"
+          ],
+          "text": "样机已改送分站"
+        }
+      },
+      {
+        "source": "dispatch",
+        "key": "card",
+        "row": {
+          "version": 1,
+          "participants": [
+            "ning"
+          ],
+          "text": "组装备用卡架"
+        }
+      }
+    ],
+    [
+      {
+        "source": "dispatch",
+        "key": "card",
+        "row": {
+          "version": 2,
+          "participants": [
+            "ning"
+          ],
+          "text": "组装备用卡架",
+          "state": "done"
+        }
+      }
+    ]
+  ]
+}

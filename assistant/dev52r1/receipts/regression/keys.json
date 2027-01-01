@@ -1,0 +1,87 @@
+{
+  "H1": [
+    "live",
+    "live",
+    "live",
+    "live",
+    "live"
+  ],
+  "H2": [
+    "live",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "H3": [
+    "live",
+    "revised",
+    "revised",
+    "revised",
+    "revised",
+    "stop"
+  ],
+  "H4": [
+    "live",
+    "unknown",
+    "live",
+    "live"
+  ],
+  "H5": [
+    "live",
+    "stop",
+    "live",
+    "live",
+    "stop"
+  ],
+  "H6": [
+    "live",
+    "stop",
+    "live",
+    "stop",
+    "stop",
+    "live"
+  ],
+  "J1": [
+    "live",
+    "live",
+    "live",
+    "live",
+    "live",
+    "live"
+  ],
+  "J2": [
+    "live",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "J3": [
+    "live",
+    "stop",
+    "unknown",
+    "stop"
+  ],
+  "J4": [
+    "live",
+    "revised",
+    "live",
+    "live",
+    "live"
+  ],
+  "J5": [
+    "live",
+    "unknown",
+    "revised",
+    "revised",
+    "revised"
+  ],
+  "J6": [
+    "live",
+    "stop",
+    "revised",
+    "stop",
+    "stop",
+    "stop"
+  ]
+}

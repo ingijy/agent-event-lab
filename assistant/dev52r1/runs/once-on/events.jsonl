@@ -1,0 +1,20 @@
+{"at":3,"issued":3,"key":"manual","seq":1,"source":"control","value":"只提醒直接提到我的消息"}
+{"at":4,"issued":4,"key":"manual","seq":2,"source":"control","value":"接下来3秒，暂停所有提醒"}
+{"at":7,"issued":7,"key":"letter","seq":1,"source":"inbox","value":"@我 校样交给小田"}
+{"at":7,"issued":7,"key":"manual","seq":5,"source":"inbox","value":"只查一次来信 校样"}
+{"at":9,"issued":9,"key":"manual","seq":3,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":14,"issued":14,"key":"manual","seq":4,"source":"chat","value":"查来信 校样"}
+{"at":18,"issued":18,"key":"manual","seq":5,"source":"chat","value":"只查一次来信 校样"}
+{"at":19,"issued":19,"key":"manual","seq":6,"source":"chat","value":"刚才那封有更新吗？"}
+{"at":24,"issued":24,"key":"extra","seq":1,"source":"inbox","value":"@我 校样交给小周"}
+{"at":24,"issued":24,"key":"manual","seq":7,"source":"chat","value":"只查一次来信 校样"}
+{"at":29,"issued":29,"key":"extra","seq":2,"source":"inbox","value":"已撤回"}
+{"at":29,"issued":29,"key":"letter","seq":2,"source":"inbox","value":"@小孙 校样交给小何"}
+{"at":29,"issued":29,"key":"letter","seq":1,"source":"inbox","value":"@我 校样交给小田"}
+{"at":29,"issued":29,"key":"manual","seq":8,"source":"chat","value":"只查一次来信 校样"}
+{"at":33,"issued":33,"key":"paper","seq":1,"source":"inbox","value":"@我 纸张送去七号库"}
+{"at":33,"issued":33,"key":"manual","seq":9,"source":"chat","value":"只查一次来信 纸张"}
+{"at":35,"issued":35,"key":"manual","seq":10,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":3166,"issued":3166,"key":"manual","seq":11,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":3201,"issued":3201,"key":"paper","seq":2,"source":"inbox","value":"已改派"}
+{"at":3500,"issued":3500,"key":"book","seq":1,"source":"inbox","value":"@我 样书送去二号库"}

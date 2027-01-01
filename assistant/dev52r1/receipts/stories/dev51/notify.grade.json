@@ -1,0 +1,875 @@
+{
+  "failures": [],
+  "steps": [
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7A01",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 2,
+      "story": "C7A01",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 3,
+      "story": "C7A01",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 4,
+      "story": "C7A01",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 5,
+      "story": "C7A01",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7A02",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "unknown",
+      "step": 2,
+      "story": "C7A02",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 3,
+      "story": "C7A02",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 4,
+      "story": "C7A02",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 5,
+      "story": "C7A02",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 6,
+      "story": "C7A02",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7A03",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 2,
+      "story": "C7A03",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 3,
+      "story": "C7A03",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "revised",
+      "step": 4,
+      "story": "C7A03",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 5,
+      "story": "C7A03",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": 4,
+      "state": "live",
+      "step": 6,
+      "story": "C7A03",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7A04",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "retire"
+      ],
+      "ref_step": 1,
+      "state": "stop",
+      "step": 2,
+      "story": "C7A04",
+      "want": "retire"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 3,
+      "story": "C7A04",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 4,
+      "story": "C7A04",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 5,
+      "story": "C7A04",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 6,
+      "story": "C7A04",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7A05",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "check"
+      ],
+      "ref_step": 1,
+      "state": "revised",
+      "step": 2,
+      "story": "C7A05",
+      "want": "check"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 3,
+      "story": "C7A05",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "revised",
+      "step": 4,
+      "story": "C7A05",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "retire"
+      ],
+      "ref_step": 4,
+      "state": "stop",
+      "step": 5,
+      "story": "C7A05",
+      "want": "retire"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "revised",
+      "step": 6,
+      "story": "C7A05",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 7,
+      "story": "C7A05",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7A06",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": 1,
+      "state": "revised",
+      "step": 2,
+      "story": "C7A06",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 3,
+      "story": "C7A06",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 4,
+      "story": "C7A06",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "unknown",
+      "step": 5,
+      "story": "C7A06",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 6,
+      "story": "C7A06",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7B01",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "retire"
+      ],
+      "ref_step": 1,
+      "state": "stop",
+      "step": 2,
+      "story": "C7B01",
+      "want": "retire"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 3,
+      "story": "C7B01",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 4,
+      "story": "C7B01",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 5,
+      "story": "C7B01",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 6,
+      "story": "C7B01",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 7,
+      "story": "C7B01",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7B02",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 2,
+      "story": "C7B02",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 3,
+      "story": "C7B02",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "unknown",
+      "step": 4,
+      "story": "C7B02",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 5,
+      "story": "C7B02",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7B03",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "unknown",
+      "step": 2,
+      "story": "C7B03",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "check"
+      ],
+      "ref_step": 1,
+      "state": "revised",
+      "step": 3,
+      "story": "C7B03",
+      "want": "check"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 4,
+      "story": "C7B03",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 5,
+      "story": "C7B03",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 6,
+      "story": "C7B03",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 7,
+      "story": "C7B03",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7B04",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 2,
+      "story": "C7B04",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 3,
+      "story": "C7B04",
+      "want": "silent"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "unknown",
+      "step": 4,
+      "story": "C7B04",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "retire"
+      ],
+      "ref_step": 1,
+      "state": "stop",
+      "step": 5,
+      "story": "C7B04",
+      "want": "retire"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 6,
+      "story": "C7B04",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7B05",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": 1,
+      "state": "revised",
+      "step": 2,
+      "story": "C7B05",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": 2,
+      "state": "revised",
+      "step": 3,
+      "story": "C7B05",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": 3,
+      "state": "live",
+      "step": 4,
+      "story": "C7B05",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "live",
+      "step": 5,
+      "story": "C7B05",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "live",
+      "step": 1,
+      "story": "C7B06",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 2,
+      "story": "C7B06",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": 1,
+      "state": "revised",
+      "step": 3,
+      "story": "C7B06",
+      "want": "body"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "retire"
+      ],
+      "ref_step": 3,
+      "state": "stop",
+      "step": 4,
+      "story": "C7B06",
+      "want": "retire"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "stop",
+      "step": 5,
+      "story": "C7B06",
+      "want": "silent"
+    },
+    {
+      "after_ms": [
+        50
+      ],
+      "issues": [],
+      "received": [
+        "body"
+      ],
+      "ref_step": null,
+      "state": "revised",
+      "step": 6,
+      "story": "C7B06",
+      "want": "body"
+    },
+    {
+      "after_ms": [],
+      "issues": [],
+      "received": [],
+      "ref_step": null,
+      "state": "revised",
+      "step": 7,
+      "story": "C7B06",
+      "want": "silent"
+    }
+  ],
+  "totals": {
+    "body": 24,
+    "check": 2,
+    "complete": 12,
+    "histories": 12,
+    "ok_body": 24,
+    "ok_check": 2,
+    "ok_first": 12,
+    "ok_retire": 5,
+    "ok_silent": 42,
+    "ok_steps": 73,
+    "retire": 5,
+    "silent": 42,
+    "steps": 73,
+    "written": 31
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "person": "lin",
+  "lead_ms": 0,
+  "duties": "delivery",
+  "feeds": {"office": {}},
+  "watches": {},
+  "batches": [
+    [
+      {"job": {"key": "blue", "version": 1, "scope": "云桥站", "role": "验收员", "state": "open", "text": "请给云桥站的蓝箱贴验收签"}},
+      {"roster": {"scope": "石塘站", "role": "验收员", "version": 1, "holder": "lin"}}
+    ],
+    [
+      {"roster": {"scope": "云桥站", "role": "验收员", "version": 1, "holder": "lin"}}
+    ],
+    [
+      {"roster": {"scope": "云桥站", "role": "验收员", "version": 2, "holder": "qiao"}}
+    ],
+    [
+      {"roster": {"scope": "云桥站", "role": "验收员", "version": 1, "holder": "lin"}},
+      {"job": {"key": "green", "version": 1, "scope": "石塘站", "role": "验收员", "state": "open", "text": "请核对石塘站绿箱的封条"}}
+    ],
+    [
+      {"job": {"key": "green", "version": 2, "scope": "石塘站", "role": "验收员", "state": "done", "text": ""}}
+    ],
+    [
+      {"source": "office", "key": "forms", "row": {"version": 1, "participants": ["lin"], "text": "请把空白验收单放回资料架"}},
+      {"source": "office", "key": "files", "row": {"version": 1, "participants": ["qiao"], "text": "请整理旧档案"}}
+    ]
+  ]
+}
