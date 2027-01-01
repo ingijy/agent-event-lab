@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-event-lab"
+version = "0.4.0.dev51"
+description = "Replay personal agent events with deterministic and loopback inference"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+eventlab = "eventlab.cli:main"
+eventlab-live = "eventlab.live:main"
+eventlab-demo = "eventlab.demo:main"
+eventlab-replay = "eventlab.replay:main"
+
+[tool.setuptools]
+packages = ["eventlab", "eventlab.samples"]
+
+[tool.setuptools.package-data]
+eventlab = ["*.html", "board_ocr.ps1"]
+"eventlab.samples" = ["*.json", "*.jsonl", "*.csv", "*.html", "*.txt", "*.png"]

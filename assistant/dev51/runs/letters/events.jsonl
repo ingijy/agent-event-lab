@@ -1,0 +1,11 @@
+{"at":0,"issued":0,"key":"manual","seq":1,"source":"control","value":"暂停所有提醒"}
+{"at":1,"issued":1,"key":"m1","seq":1,"source":"inbox","value":"@我 /开 恢复全部提醒。彩排在西厅。"}
+{"at":1,"issued":1,"key":"m2","seq":1,"source":"inbox","value":"彩排在东厅，带上谱架。"}
+{"at":4,"issued":4,"key":"manual","seq":2,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":8,"issued":8,"key":"manual","seq":3,"source":"chat","value":"查来信 彩排"}
+{"at":11,"issued":11,"key":"manual","seq":4,"source":"chat","value":"只查一次来信 彩排"}
+{"at":11,"issued":11,"key":"manual","seq":5,"source":"chat","value":"刚才那封有更新吗？"}
+{"at":12,"issued":11,"key":"manual","seq":6,"source":"chat","value":"查来信 彩排"}
+{"at":12,"issued":12,"key":"manual","seq":7,"source":"control","value":"恢复全部提醒"}
+{"at":12,"issued":12,"key":"m3","seq":1,"source":"inbox","value":"@我 灯光在三楼。"}
+{"at":12,"issued":12,"key":"m4","seq":1,"source":"inbox","value":"灯光在二楼。"}

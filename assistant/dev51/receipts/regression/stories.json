@@ -1,0 +1,550 @@
+[
+  {
+    "id": "H1",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "侧幕员小茹报第二遍锣时，把上场字幕切到《雨廊》。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "侧幕员小茹报第二遍锣时，把上场字幕切到《雨廊》。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "侧幕员小茹报第二遍锣时，把上场字幕切到《雨廊》。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "侧幕员小茹报第二遍锣时，把上场字幕切到《雨廊》。",
+        "read": true,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "侧幕员小茹报第二遍锣时，把上场字幕切到《雨廊》。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "H2",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给阿陶的独白配右屏字幕，最后一句留两拍。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "给阿陶的独白配右屏字幕，最后一句留两拍。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "给阿陶的独白配右屏字幕，最后一句留两拍。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "给阿陶的独白配右屏字幕，最后一句留两拍。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "给阿陶的独白配右屏字幕，最后一句留两拍。",
+        "read": true,
+        "push": false,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "H3",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把《渡口》的谢幕字幕送到二号屏。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把《渡口》的谢幕字幕送到三号屏。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把《渡口》的谢幕字幕送到四号屏。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把《渡口》的谢幕字幕送到四号屏。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把《渡口》的谢幕字幕送到四号屏。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "把《渡口》的谢幕字幕送到四号屏。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "H4",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "核对唱词里的两个地名，把勘误页交给场记秦禾。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": null,
+        "state": "unverified",
+        "text": "",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "核对唱词里的两个地名，把勘误页交给场记秦禾。",
+        "read": true,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "核对唱词里的两个地名，把勘误页交给场记秦禾。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "H5",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "在返场前把字幕机的末页切成剧团合照。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "cancelled",
+        "text": "在返场前把字幕机的末页切成剧团合照。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "在返场前把字幕机的末页切成剧团合照。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "在返场前把字幕机的末页切成剧团合照。",
+        "read": true,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "cancelled",
+        "text": "在返场前把字幕机的末页切成剧团合照。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "H6",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把口述影像的开场提示插在报幕之后。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "把口述影像的开场提示插在报幕之后。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把口述影像的开场提示插在报幕之后。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "把口述影像的开场提示插在报幕之后。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "把口述影像的开场提示插在报幕之后。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把口述影像的开场提示插在报幕之后。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "J1",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "照排版师柯蓝的拼版图，为《林下》扉页压一张盲样。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "照排版师柯蓝的拼版图，为《林下》扉页压一张盲样。",
+        "read": false,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "照排版师柯蓝的拼版图，为《林下》扉页压一张盲样。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "照排版师柯蓝的拼版图，为《林下》扉页压一张盲样。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "照排版师柯蓝的拼版图，为《林下》扉页压一张盲样。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "照排版师柯蓝的拼版图，为《林下》扉页压一张盲样。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "J2",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把《沙洲》的毛边样书交给装帧师简宁。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "把《沙洲》的毛边样书交给装帧师简宁。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "把《沙洲》的毛边样书交给装帧师简宁。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "把《沙洲》的毛边样书交给装帧师简宁。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "J3",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "将《潮汐表》的封套打样送往南楼收样台。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "将《潮汐表》的封套打样送往南楼收样台。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": null,
+        "state": "unverified",
+        "text": "",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "将《潮汐表》的封套打样送往南楼收样台。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "J4",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给《石阶》的函套留出八毫米书脊。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给《石阶》的函套留出九毫米书脊。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给《石阶》的函套留出八毫米书脊。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给《石阶》的函套留出八毫米书脊。",
+        "read": true,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给《石阶》的函套留出八毫米书脊。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "J5",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "请将《旧港》的第一份清样送给编校员程悦。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": null,
+        "state": "unverified",
+        "text": "",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "请将《旧港》的第一份清样送给编校员陈朔。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "请将《旧港》的第一份清样送给编校员陈朔。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "请将《旧港》的第一份清样送给编校员陈朔。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "J6",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "用靛蓝线装订《折枝》的送审本。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "用靛蓝线装订《折枝》的送审本。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "用栗色线装订《折枝》的送审本。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "用栗色线装订《折枝》的送审本。",
+        "read": false,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "用栗色线装订《折枝》的送审本。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "用栗色线装订《折枝》的送审本。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  }
+]

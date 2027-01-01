@@ -1,0 +1,16 @@
+{"at":0,"generation":1,"key":"rec","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":0,"value":null}
+{"at":10,"generation":1,"key":"rec","operation":"sample","sample_ms":10,"seq":1,"source":"device","submitted":10,"value":11}
+{"at":20,"generation":1,"key":"rec","operation":"close","sample_ms":null,"seq":0,"source":"device","submitted":20,"value":null}
+{"at":30,"issued":30,"key":"manual","seq":4,"source":"chat","value":"主录音机现在还剩多少？"}
+{"at":100,"generation":2,"key":"rec","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":100,"value":null}
+{"at":110,"generation":1,"key":"rec","operation":"sample","sample_ms":18,"seq":8,"source":"device","submitted":110,"value":1}
+{"at":120,"issued":120,"key":"manual","seq":7,"source":"chat","value":"主录音机现在还剩多少？"}
+{"at":180,"generation":2,"key":"rec","operation":"sample","sample_ms":180,"seq":1,"source":"device","submitted":180,"value":16}
+{"at":195,"generation":1,"key":"rec","operation":"sample","sample_ms":19,"seq":9,"source":"device","submitted":195,"value":2}
+{"at":210,"issued":210,"key":"manual","seq":10,"source":"chat","value":"主录音机现在还剩多少？"}
+{"at":280,"generation":2,"key":"rec","operation":"sample","sample_ms":280,"seq":3,"source":"device","submitted":280,"value":4}
+{"at":290,"generation":2,"key":"rec","operation":"sample","sample_ms":200,"seq":2,"source":"device","submitted":290,"value":23}
+{"at":340,"generation":2,"key":"rec","operation":"sample","sample_ms":340,"seq":4,"source":"device","submitted":340,"value":4}
+{"at":380,"issued":380,"key":"manual","seq":14,"source":"chat","value":"主录音机现在还剩多少？"}
+{"at":440,"generation":2,"key":"rec","operation":"sample","sample_ms":440,"seq":5,"source":"device","submitted":440,"value":21}
+{"at":500,"generation":2,"key":"rec","operation":"sample","sample_ms":500,"seq":6,"source":"device","submitted":500,"value":4}

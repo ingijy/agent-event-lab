@@ -1,0 +1,13 @@
+{"at":0,"generation":1,"key":"bat","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":0,"value":null}
+{"at":5,"issued":5,"key":"manual","seq":2,"source":"control","value":"只提醒直接提到我的消息"}
+{"at":10,"issued":10,"key":"manual","seq":3,"source":"control","value":"接下来1秒暂停所有提醒"}
+{"at":20,"issued":20,"key":"manual","seq":4,"source":"control","value":"解除临时暂停"}
+{"at":50,"generation":1,"key":"bat","operation":"sample","sample_ms":50,"seq":1,"source":"device","submitted":50,"value":1}
+{"at":100,"issued":100,"key":"manual","seq":6,"source":"control","value":"暂停所有提醒"}
+{"at":150,"issued":150,"key":"manual","seq":7,"source":"control","value":"解除临时暂停"}
+{"at":190,"generation":1,"key":"bat","operation":"sample","sample_ms":190,"seq":2,"source":"device","submitted":190,"value":20}
+{"at":300,"generation":1,"key":"bat","operation":"sample","sample_ms":300,"seq":4,"source":"device","submitted":300,"value":2}
+{"at":370,"issued":370,"key":"manual","seq":11,"source":"control","value":"恢复全部提醒"}
+{"at":450,"generation":1,"key":"bat","operation":"sample","sample_ms":450,"seq":5,"source":"device","submitted":450,"value":20}
+{"at":510,"generation":1,"key":"bat","operation":"sample","sample_ms":510,"seq":6,"source":"device","submitted":510,"value":2}
+{"at":580,"issued":580,"key":"manual","seq":14,"source":"chat","value":"备用电池现在还剩多少？"}

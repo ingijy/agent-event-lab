@@ -2,7 +2,43 @@
 
 开会时只暂停来信，名册导出失败和设备异常仍然要送到。会议结束后恢复来信，已经转给别人的事要及时更正。本项目把这些变化、提醒和用户对话放进同一条有序的事件流。开发者可以替换输入适配器和模型服务。
 
-## 先试 dev50
+## 先试 dev51
+
+**[下载 Windows 离线试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev51.zip)** · [安装与试用](assistant/dev51/README.md) · [本人实收](assistant/dev51/receipts/README.md) · [同版对照与失败](assistant/dev51/comparison/REPORT.md) · [接入来源](assistant/dev51/framework/经办与知会.md)
+
+解压到新的可写目录，用带 venv 和 pip 的 Python 3.10 或 3.12。在有 `start.py` 的目录打开 PowerShell。第一次运行会离线安装，以下操作使用合成消息，无需账号或模型。
+
+```powershell
+python -I -B -X utf8 start.py --duties
+python -I -B -X utf8 start.py --warning
+```
+
+第一条演示任务改派后又交回。你先收到一条补片要求，随后助手更正原号。任务交回来时只有查阅权，助手保持安静。恢复推送许可时，即便正文和上次相同，你也会再收到这件新任务。来源提供了经办人、进度和许可。单凭普通邮件正文，助手仍会多打扰人。
+
+第二条让你亲自改预警线。逐行输入，观察终端的提醒。
+
+```text
+预警 m <= 19 米
+/读数 19
+/读数 80
+预警 m 撤销
+/读数 19
+/读数 5
+退出
+```
+
+第一次到 19 米有提醒。撤销后，19 米保持安静，原有的 5 米低余量告警仍然生效。换成 `--trial` 可以试办公来信、本机检查和音频信标连续到来时插话，换成 `--verify` 可在本地完整复验。
+
+### 哪些事仍需自己看
+
+- 新的两个合成业务中，每段都按实际写给本人的全部消息判定。旧安装件完成 4/12，首次内部构建 6/12，交付安装件与简单表各 12/12。该对照只含一个事项和明确的经办关系。两种接入方式结果相同，只计一次。
+- 换设备和说法，24 条明确的个人设置没有一条凭原话办成。理想脚本按正确选项继续，默认方式办成 3/24，实验菜单 6/24。问了却没有合适选项的情况从 1 次增加到 4 次，实验菜单默认关闭。
+- 本机 8B 模型八场对照，每档 344 个外部信号和 25 次本人操作。并发上限 1、2 时，逐条各 69,805 Token，当前各 1,154。各有 57/57 件重要提醒按时送到，97 次推送里各有 40 次多余，前台答对 23/25。单封场景只省 67.66%，同时达成成本和质量要求各 2/8 场。并发 2 的组件实验发生过中断，报告分列补测和未取得的计量。
+- 这些是工程侧合成试用。独立评测与正式参赛验收另计。
+
+试用包 SHA-256 为 `78337451680d606e7a792a8f74868c030fe37286d2452d94525dd44a497b9816`。[安装件、源码和测试](assistant/dev51/) · [复算方法](assistant/dev51/comparison/README.md) · [贡献与来源](assistant/dev51/来源与贡献.md) · [旧版校验](assistant/SHA256SUMS)
+
+## 历史试用 dev50
 
 **[下载 Windows 离线试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev50.zip)** · [上手说明](assistant/dev50/README.md) · [导览台录像](assistant/dev50/trial/导览台.mp4) · [本机回放](assistant/dev50/值班回放.html) · [同版实测](assistant/dev50/comparison/REPORT.md)
 

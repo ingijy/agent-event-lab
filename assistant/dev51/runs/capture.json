@@ -1,0 +1,22 @@
+{
+  "mode": "installed",
+  "version": "0.4.0.dev51",
+  "wheel_sha256": "669ebabfa7445b9f7f829cb03b3cb696aeaa67a6390070b0ca519d7b7991183f",
+  "checker": "3cb319e68eb4668dc15533203c1508669ce7eead7f927e83e76567fdea6f77b5",
+  "collector": "51d59f80c29449fbdad1bf61995523aa96bda846224a914c344ea88189ab42bf",
+  "python": "3.10.11",
+  "started_utc": "2027-01-01T08:31:14.891905+00:00",
+  "previous_start": "8fa64eb619c7eaf4de5042b5fc52505d5ba671c23fea48d59a566a4fc30285ee",
+  "resume_collector": "79f607c32cd850468f053a033c37fb1b17fd6444460d06c1a382d8be58f73520",
+  "files": {
+    "tests/keyboard.py": "ee501084ac9a9d98f33f828c18e0aacc2753154d22b42e7971ad86190198b247",
+    "tests/read_keyboard.py": "1296290339580ee659e05cd679b30cc4621ed7c2f6ec44538c87d666bb17fa41",
+    "tests/append_once.py": "e5781dc15dd85ab6bcecd4f2311dcdc107c7f62b956c402ad302d2363337d4b5",
+    "tests/append_live.py": "8ea889a429439130a5a35b835421235f27fcbc76ed387f68d3363be5052aaaa9",
+    "examples/follow_inbox.py": "7eab8a77fee1dc91da7de11699ed230c867e239111e6f62635ef76a22e782c07",
+    "envelope/desk.py": "4f3f02338dea3eb3cde4bded3b7509b09c32633a479e7aaa7dd7638826bec4c9",
+    "runs/keys/keyboard.json": "edfb4fefd262e4029fde6cc4608aa9511926d36946b33683ad28dd69d3c0ddc7",
+    "runs/keys/summary.json": "7c829221957e4f4967a74ce5f976ffeced3d184498d1b2d93f24f4638c64f53f"
+  },
+  "finished_utc": "2027-01-01T08:31:21.461284+00:00"
+}
