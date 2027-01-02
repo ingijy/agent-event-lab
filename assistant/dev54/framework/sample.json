@@ -1,0 +1,162 @@
+{
+  "person": "lan",
+  "lead_ms": 60000,
+  "feeds": {
+    "paper": {
+      "columns": {
+        "version": "number",
+        "state": "release"
+      },
+      "states": {
+        "待核": "open",
+        "已核": "done",
+        "撤回": "cancelled"
+      }
+    },
+    "roster": {
+      "columns": {
+        "version": "index",
+        "text": "note",
+        "participants": "sign",
+        "completed_by": "signed",
+        "requires": "links"
+      }
+    },
+    "energy": {
+      "columns": {
+        "version": "sample",
+        "value": "percent"
+      }
+    }
+  },
+  "watches": {
+    "energy": {
+      "comparison": "<",
+      "bound": 15,
+      "caption": "巡检仪电量（%）"
+    }
+  },
+  "batches": [
+    [
+      {
+        "source": "paper",
+        "key": "v",
+        "row": {
+          "number": 1,
+          "release": "待核"
+        }
+      },
+      {
+        "source": "roster",
+        "key": "v",
+        "row": {
+          "index": 1,
+          "note": "请在东门核对借用单",
+          "sign": [
+            "lan",
+            "bo"
+          ],
+          "signed": [
+            "bo"
+          ],
+          "links": [
+            [
+              "paper",
+              "v"
+            ]
+          ]
+        }
+      },
+      {
+        "source": "energy",
+        "key": "v",
+        "row": {
+          "sample": 1,
+          "percent": 50
+        }
+      }
+    ],
+    [
+      {
+        "source": "paper",
+        "key": "v",
+        "row": {
+          "number": 2,
+          "release": "已核"
+        }
+      }
+    ],
+    [
+      {
+        "source": "roster",
+        "key": "v",
+        "row": {
+          "index": 2,
+          "note": "改由西门接收",
+          "sign": [
+            "lan",
+            "bo"
+          ],
+          "signed": [
+            "lan"
+          ],
+          "links": [
+            [
+              "paper",
+              "v"
+            ]
+          ]
+        }
+      },
+      {
+        "source": "energy",
+        "key": "v",
+        "row": {
+          "sample": 2,
+          "percent": 11
+        }
+      }
+    ],
+    [
+      {
+        "source": "roster",
+        "key": "v",
+        "row": {
+          "index": 3,
+          "note": "请在南门核对新的借用单",
+          "sign": [
+            "bo",
+            "lan"
+          ],
+          "signed": [
+            "bo"
+          ],
+          "links": [
+            [
+              "paper",
+              "v"
+            ]
+          ]
+        }
+      },
+      {
+        "source": "energy",
+        "key": "v",
+        "row": {
+          "sample": 3,
+          "percent": 70
+        }
+      }
+    ],
+    [
+      {
+        "source": "paper",
+        "key": "v",
+        "row": {
+          "number": 3,
+          "release": "撤回"
+        }
+      }
+    ]
+  ]
+}

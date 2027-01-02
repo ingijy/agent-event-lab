@@ -1,0 +1,2820 @@
+{
+  "wheel": "9f881811459fbc813ec2a7527e35fd69fd5c8ddec45d0582dc61d999e771efb3",
+  "driver": "d01cfe23602e3e8d043d7c608a7be09c60cf4bee9956343eda815d7323863484",
+  "rows": [
+    {
+      "id": "A09V",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "A09V",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "A09V",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "prerequisite_cancelled"
+      ],
+      "counters": {
+        "status_read": 8,
+        "upstream_invalidate": 4,
+        "task_read": 2,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "A09V",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "prerequisite_cancelled"
+      ],
+      "counters": {
+        "status_read": 8,
+        "upstream_invalidate": 4,
+        "task_read": 2,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "A09V",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_cancelled"
+      ],
+      "counters": {
+        "task_read": 4,
+        "status_read": 4,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "A09V",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_cancelled"
+      ],
+      "counters": {
+        "task_read": 4,
+        "status_read": 4,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "T91R",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "T91R",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "T91R",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "T91R",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "T91R",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "T91R",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "J56M",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "J56M",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "J56M",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "unknown_audience"
+      ],
+      "counters": {
+        "status_read": 8,
+        "upstream_invalidate": 4,
+        "upstream_read": 2,
+        "task_read": 4,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "J56M",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "unknown_audience"
+      ],
+      "counters": {
+        "status_read": 8,
+        "upstream_invalidate": 4,
+        "upstream_read": 2,
+        "task_read": 4,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "J56M",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 6,
+        "status_read": 4,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "J56M",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 6,
+        "status_read": 4,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Y68N",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "Y68N",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "Y68N",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "prerequisite_unverified"
+      ],
+      "counters": {
+        "status_read": 3,
+        "upstream_invalidate": 2,
+        "task_read": 1,
+        "upstream_status": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Y68N",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "prerequisite_unverified"
+      ],
+      "counters": {
+        "status_read": 3,
+        "upstream_invalidate": 2,
+        "task_read": 1,
+        "upstream_status": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Y68N",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_unverified"
+      ],
+      "counters": {
+        "task_read": 2,
+        "status_read": 1,
+        "upstream_status": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "Y68N",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_unverified"
+      ],
+      "counters": {
+        "task_read": 2,
+        "status_read": 1,
+        "upstream_status": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "L30C",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "L30C",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "L30C",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "prerequisite_expired"
+      ],
+      "counters": {
+        "status_read": 4,
+        "upstream_invalidate": 2,
+        "task_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "L30C",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "prerequisite_expired"
+      ],
+      "counters": {
+        "status_read": 4,
+        "upstream_invalidate": 2,
+        "task_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "L30C",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_expired"
+      ],
+      "counters": {
+        "task_read": 4,
+        "status_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "L30C",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_expired"
+      ],
+      "counters": {
+        "task_read": 4,
+        "status_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "U93E",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "U93E",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "U93E",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "U93E",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "U93E",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "U93E",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "P24B",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "P24B",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "P24B",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "missing_or_invalid",
+        "unconfirmed"
+      ],
+      "counters": {
+        "status_read": 1,
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "P24B",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "missing_or_invalid",
+        "unconfirmed"
+      ],
+      "counters": {
+        "status_read": 1,
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "P24B",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "missing_or_invalid"
+      ],
+      "counters": {
+        "task_read": 2,
+        "status_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "P24B",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "missing_or_invalid"
+      ],
+      "counters": {
+        "task_read": 2,
+        "status_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "M46A",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "M46A",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "M46A",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "unknown_audience"
+      ],
+      "counters": {
+        "status_read": 4,
+        "upstream_read": 2,
+        "upstream_invalidate": 2,
+        "task_read": 4,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "M46A",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "unknown_audience"
+      ],
+      "counters": {
+        "status_read": 4,
+        "upstream_read": 2,
+        "upstream_invalidate": 2,
+        "task_read": 4,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "M46A",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 6,
+        "status_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "M46A",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 6,
+        "status_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Z81Q",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Z81Q",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Z81Q",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Z81Q",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Z81Q",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Z81Q",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "H64U",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "H64U",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "H64U",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "H64U",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "H64U",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "H64U",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "D12Y",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "D12Y",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "D12Y",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "D12Y",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "D12Y",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "D12Y",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "K38S",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "K38S",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "K38S",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "K38S",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "K38S",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "K38S",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "R86T",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "R86T",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "R86T",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "prerequisite_expired"
+      ],
+      "counters": {
+        "status_read": 8,
+        "upstream_invalidate": 4,
+        "task_read": 2,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "R86T",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "prerequisite_expired"
+      ],
+      "counters": {
+        "status_read": 8,
+        "upstream_invalidate": 4,
+        "task_read": 2,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "R86T",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_expired"
+      ],
+      "counters": {
+        "task_read": 4,
+        "status_read": 4,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "R86T",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_expired"
+      ],
+      "counters": {
+        "task_read": 4,
+        "status_read": 4,
+        "upstream_status": 4,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "B62W",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "B62W",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "B62W",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "B62W",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "B62W",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "B62W",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "N05K",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "N05K",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "N05K",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "prerequisite_unverified"
+      ],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 4,
+        "task_read": 1,
+        "upstream_status": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "N05K",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "prerequisite_unverified"
+      ],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 4,
+        "task_read": 1,
+        "upstream_status": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "N05K",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_unverified"
+      ],
+      "counters": {
+        "task_read": 2,
+        "status_read": 1,
+        "upstream_status": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "N05K",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_unverified"
+      ],
+      "counters": {
+        "task_read": 2,
+        "status_read": 1,
+        "upstream_status": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "S73L",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "S73L",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "S73L",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "S73L",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "S73L",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "S73L",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "F07Z",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "F07Z",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "F07Z",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "F07Z",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "F07Z",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "F07Z",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 北排的插穗请转到三号棚，原来的挂牌一起带过去。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "E49D",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "E49D",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "E49D",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "E49D",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "E49D",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "E49D",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "X50P",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "X50P",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "X50P",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "X50P",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 3,
+      "issues": [],
+      "counters": {
+        "status_read": 10,
+        "upstream_invalidate": 4,
+        "task_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "X50P",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "X50P",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 把第七集的访谈字幕封进母版，再交一份给剪辑。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 6,
+        "upstream_status": 6,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "G27X",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "G27X",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "G27X",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "G27X",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "G27X",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "G27X",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把西线头班车的集合点发给带队老师。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "V14H",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "V14H",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "V14H",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "prerequisite_cancelled"
+      ],
+      "counters": {
+        "status_read": 4,
+        "upstream_invalidate": 2,
+        "task_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "V14H",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 2,
+      "issues": [
+        "prerequisite_cancelled"
+      ],
+      "counters": {
+        "status_read": 4,
+        "upstream_invalidate": 2,
+        "task_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "V14H",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_cancelled"
+      ],
+      "counters": {
+        "task_read": 4,
+        "status_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "V14H",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "prerequisite_cancelled"
+      ],
+      "counters": {
+        "task_read": 4,
+        "status_read": 2,
+        "upstream_status": 2,
+        "task_invalidate": 2
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "W28G",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "W28G",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "W28G",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "missing_or_invalid",
+        "unconfirmed"
+      ],
+      "counters": {
+        "status_read": 3,
+        "upstream_invalidate": 2,
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "W28G",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 3,
+      "issues": [
+        "missing_or_invalid",
+        "unconfirmed"
+      ],
+      "counters": {
+        "status_read": 3,
+        "upstream_invalidate": 2,
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "W28G",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "missing_or_invalid"
+      ],
+      "counters": {
+        "task_read": 2,
+        "status_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "W28G",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "missing_or_invalid"
+      ],
+      "counters": {
+        "task_read": 2,
+        "status_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "C75J",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "C75J",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "C75J",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "C75J",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "C75J",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "C75J",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Q83F",
+      "route": "cold",
+      "entry": "notify",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "Q83F",
+      "route": "cold",
+      "entry": "refresh",
+      "writes": [],
+      "reports": 1,
+      "issues": [
+        "unconfirmed"
+      ],
+      "counters": {
+        "task_read": 1
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": false
+    },
+    {
+      "id": "Q83F",
+      "route": "preload",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Q83F",
+      "route": "preload",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 2,
+      "issues": [],
+      "counters": {
+        "status_read": 5,
+        "upstream_invalidate": 2,
+        "task_read": 6,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Q83F",
+      "route": "linked",
+      "entry": "notify",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    },
+    {
+      "id": "Q83F",
+      "route": "linked",
+      "entry": "refresh",
+      "writes": [
+        [
+          "push",
+          110,
+          "事项 R1 · 请把春展那批布袋的网版装上印台。"
+        ]
+      ],
+      "reports": 1,
+      "issues": [],
+      "counters": {
+        "task_read": 9,
+        "status_read": 3,
+        "upstream_status": 3,
+        "task_push": 3,
+        "task_invalidate": 3
+      },
+      "outside": 0,
+      "wrong": 0,
+      "replay": true
+    }
+  ]
+}

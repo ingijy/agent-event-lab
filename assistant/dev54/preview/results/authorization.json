@@ -1,0 +1,81 @@
+{
+  "driver": "28e5199ce0f430fb926de260e879a18301f6852eef23eb608772041f0e4aa03f",
+  "wheel": "9f881811459fbc813ec2a7527e35fd69fd5c8ddec45d0582dc61d999e771efb3",
+  "results": [
+    {
+      "version": "0.4.0.dev54",
+      "pairs": 31,
+      "counts": {
+        "comparable": 31,
+        "exercised": 31,
+        "expected_numbers": 120,
+        "scalar_ok": 31,
+        "batch_ok": 31,
+        "equal": 31
+      },
+      "example": {
+        "revoked": [
+          "a",
+          "c"
+        ],
+        "eligible": [
+          "b",
+          "d"
+        ],
+        "scalar": {
+          "first": {
+            "a": "R1",
+            "b": "R2",
+            "c": "R3",
+            "d": "R4",
+            "e": "R5",
+            "f": "R6",
+            "g": "R7"
+          },
+          "again": {
+            "b": "R9",
+            "d": "R11"
+          },
+          "stopped": {
+            "300": [
+              "R2",
+              "R4"
+            ],
+            "720": [
+              "R9",
+              "R11"
+            ]
+          },
+          "problem": null
+        },
+        "batch": {
+          "first": {
+            "a": "R1",
+            "b": "R2",
+            "c": "R3",
+            "d": "R4",
+            "e": "R5",
+            "f": "R6",
+            "g": "R7"
+          },
+          "again": {
+            "b": "R9",
+            "d": "R11"
+          },
+          "stopped": {
+            "300": [
+              "R2",
+              "R4"
+            ],
+            "720": [
+              "R9",
+              "R11"
+            ]
+          },
+          "problem": null
+        }
+      },
+      "first_failure": null
+    }
+  ]
+}

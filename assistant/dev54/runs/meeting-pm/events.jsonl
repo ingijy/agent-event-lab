@@ -1,0 +1,33 @@
+{"at":0,"issued":0,"key":"am","seq":71,"source":"inbox","value":"@我 印样验收，09:00"}
+{"at":0,"issued":0,"key":"pm","seq":28,"source":"inbox","value":"@我 印样验收，15:00"}
+{"at":10,"issued":10,"key":"gate","seq":7,"source":"screen","value":"南门"}
+{"at":10,"issued":10,"key":"case","seq":1,"source":"probe","value":"26"}
+{"at":65,"issued":65,"key":"pm","seq":35,"source":"inbox","value":"该场次已撤回"}
+{"at":70,"issued":70,"key":"manual","seq":1,"source":"chat","value":"集合地点在哪？"}
+{"at":115,"issued":115,"key":"manual","seq":2,"source":"chat","value":"查来信 印样验收"}
+{"at":130,"issued":130,"key":"manual","seq":3,"source":"control","value":"只提醒设备异常"}
+{"at":140,"issued":140,"key":"manual","seq":4,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":150,"issued":150,"key":"gate","seq":8,"source":"screen","value":"北门"}
+{"at":150,"issued":150,"key":"case","seq":2,"source":"probe","value":"32"}
+{"at":190,"issued":190,"key":"case","seq":3,"source":"probe","value":"33"}
+{"at":230,"issued":230,"key":"case","seq":4,"source":"probe","value":"34"}
+{"at":270,"issued":270,"key":"case","seq":5,"source":"probe","value":"34"}
+{"at":310,"issued":310,"key":"case","seq":6,"source":"probe","value":"34"}
+{"at":350,"issued":350,"key":"case","seq":7,"source":"probe","value":"34"}
+{"at":390,"issued":390,"key":"case","seq":8,"source":"probe","value":"34"}
+{"at":430,"issued":430,"key":"case","seq":9,"source":"probe","value":"34"}
+{"at":470,"issued":470,"key":"case","seq":10,"source":"probe","value":"34"}
+{"at":510,"issued":510,"key":"case","seq":11,"source":"probe","value":"28"}
+{"at":540,"issued":540,"key":"manual","seq":5,"source":"control","value":"只提醒地点变更"}
+{"at":550,"issued":550,"key":"manual","seq":6,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":560,"issued":560,"key":"gate","seq":9,"source":"screen","value":"西门"}
+{"at":560,"issued":560,"key":"case","seq":12,"source":"probe","value":"32"}
+{"at":600,"issued":600,"key":"case","seq":13,"source":"probe","value":"33"}
+{"at":640,"issued":640,"key":"case","seq":14,"source":"probe","value":"34"}
+{"at":680,"issued":680,"key":"case","seq":15,"source":"probe","value":"34"}
+{"at":720,"issued":720,"key":"case","seq":16,"source":"probe","value":"34"}
+{"at":760,"issued":760,"key":"case","seq":17,"source":"probe","value":"34"}
+{"at":800,"issued":800,"key":"case","seq":18,"source":"probe","value":"34"}
+{"at":840,"issued":840,"key":"case","seq":19,"source":"probe","value":"34"}
+{"at":880,"issued":880,"key":"case","seq":20,"source":"probe","value":"34"}
+{"at":920,"issued":920,"key":"manual","seq":7,"source":"chat","value":"探头温度正常吗？"}

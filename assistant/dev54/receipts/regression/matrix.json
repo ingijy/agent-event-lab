@@ -1,0 +1,22 @@
+{
+  "examples": [],
+  "failures": [],
+  "input": "2122022eab15bee847f7968c45570494f2f11b8a78ed85a7c085b0f69c46fc3e",
+  "observations": "6738aceccfceac0f9b504670a23994418dd62831e62e96ec23d9b6a2f303d20d",
+  "totals": {
+    "body": 849,
+    "check": 88,
+    "complete": 625,
+    "histories": 625,
+    "ok_body": 849,
+    "ok_check": 88,
+    "ok_first": 625,
+    "ok_retire": 585,
+    "ok_silent": 978,
+    "ok_steps": 2500,
+    "retire": 585,
+    "silent": 978,
+    "steps": 2500,
+    "written": 1522
+  }
+}

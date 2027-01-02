@@ -1,0 +1,2237 @@
+{
+  "trace": {
+    "sdk": "0.4.0.dev54",
+    "read_ms": 50,
+    "write_ms": 120,
+    "window_ms": 400,
+    "limit_ms": 750,
+    "urgent_offset_ms": 200,
+    "restore_offset_ms": 220,
+    "turns": [
+      {
+        "seq": 1,
+        "text": "暂停事项提醒",
+        "offer_ms": 2745.37,
+        "accepted_ms": 2745,
+        "return_ms": 2745.468
+      },
+      {
+        "seq": 2,
+        "text": "恢复全部事项提醒",
+        "offer_ms": 4159.122,
+        "accepted_ms": 4159,
+        "return_ms": 4159.228
+      }
+    ],
+    "updates": [
+      {
+        "step": "open",
+        "source": "shop",
+        "change_ms": 1.391,
+        "planned_ms": null,
+        "keys": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h",
+          "i",
+          "j"
+        ],
+        "offer_ms": 1.403,
+        "return_ms": 1240.795,
+        "results": [
+          {
+            "key": "a",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "b",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "c",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "d",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "e",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "f",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "g",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "h",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "i",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "j",
+            "status": "active",
+            "issue": ""
+          }
+        ]
+      },
+      {
+        "step": "stop",
+        "source": "shop",
+        "change_ms": 2869.383,
+        "planned_ms": null,
+        "keys": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "i",
+          "j"
+        ],
+        "offer_ms": 2869.387,
+        "return_ms": 3898.414,
+        "results": [
+          {
+            "key": "a",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "key": "b",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "key": "c",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "key": "d",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "key": "e",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "key": "f",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "key": "g",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "key": "i",
+            "status": "inactive",
+            "issue": ""
+          },
+          {
+            "key": "j",
+            "status": "inactive",
+            "issue": ""
+          }
+        ]
+      },
+      {
+        "step": "rush",
+        "source": "dock",
+        "change_ms": 4360.55,
+        "planned_ms": 4359,
+        "keys": [
+          "d"
+        ],
+        "offer_ms": 4360.561,
+        "return_ms": 4486.356,
+        "results": [
+          {
+            "key": "d",
+            "status": "active",
+            "issue": ""
+          }
+        ]
+      },
+      {
+        "step": "restore",
+        "source": "shop",
+        "change_ms": 4391.441,
+        "planned_ms": 4379,
+        "keys": [
+          "a",
+          "b"
+        ],
+        "offer_ms": 4391.458,
+        "return_ms": 4725.529,
+        "results": [
+          {
+            "key": "a",
+            "status": "active",
+            "issue": ""
+          },
+          {
+            "key": "b",
+            "status": "active",
+            "issue": ""
+          }
+        ]
+      }
+    ],
+    "writes": [
+      {
+        "index": 0,
+        "at": 948,
+        "start_ms": 948.814,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R1 · 复核木板厚度",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R1"
+        ],
+        "ids": [
+          "R1"
+        ],
+        "done_ms": 1071.45
+      },
+      {
+        "index": 1,
+        "at": 1133,
+        "start_ms": 1133.206,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R2 · 领取银色扎带",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R2"
+        ],
+        "ids": [
+          "R2"
+        ],
+        "done_ms": 1255.966
+      },
+      {
+        "index": 2,
+        "at": 1317,
+        "start_ms": 1317.975,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R3 · 分拣展架零件",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R3"
+        ],
+        "ids": [
+          "R3"
+        ],
+        "done_ms": 1442.838
+      },
+      {
+        "index": 3,
+        "at": 1504,
+        "start_ms": 1504.712,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R4 · 交接护角材料",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R4"
+        ],
+        "ids": [
+          "R4"
+        ],
+        "done_ms": 1628.773
+      },
+      {
+        "index": 4,
+        "at": 1690,
+        "start_ms": 1690.868,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R5 · 打包折页样本",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R5"
+        ],
+        "ids": [
+          "R5"
+        ],
+        "done_ms": 1815.211
+      },
+      {
+        "index": 5,
+        "at": 1876,
+        "start_ms": 1876.811,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R6 · 记录备品数量",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R6"
+        ],
+        "ids": [
+          "R6"
+        ],
+        "done_ms": 1999.705
+      },
+      {
+        "index": 6,
+        "at": 2062,
+        "start_ms": 2062.159,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R7 · 整理仓位卡片",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R7"
+        ],
+        "ids": [
+          "R7"
+        ],
+        "done_ms": 2187.1
+      },
+      {
+        "index": 7,
+        "at": 2248,
+        "start_ms": 2248.697,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R8 · 清点工具套装",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R8"
+        ],
+        "ids": [
+          "R8"
+        ],
+        "done_ms": 2373.537
+      },
+      {
+        "index": 8,
+        "at": 2435,
+        "start_ms": 2435.677,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R9 · 签收海报样张",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R9"
+        ],
+        "ids": [
+          "R9"
+        ],
+        "done_ms": 2558.724
+      },
+      {
+        "index": 9,
+        "at": 2620,
+        "start_ms": 2620.678,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R10 · 检查标签色号",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R10"
+        ],
+        "ids": [
+          "R10"
+        ],
+        "done_ms": 2745.198
+      },
+      {
+        "index": 10,
+        "at": 2745,
+        "start_ms": 2745.781,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+        "origin": [
+          "manual",
+          1
+        ],
+        "status": null,
+        "refs": [],
+        "ids": [],
+        "done_ms": 2869.205
+      },
+      {
+        "index": 11,
+        "at": 4159,
+        "start_ms": 4159.517,
+        "kind": "notice",
+        "label": "事项设置",
+        "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+        "origin": [
+          "manual",
+          2
+        ],
+        "status": null,
+        "refs": [],
+        "ids": [],
+        "done_ms": 4281.45
+      },
+      {
+        "index": 12,
+        "at": 4470,
+        "start_ms": 4470.942,
+        "kind": "push",
+        "label": "更正",
+        "text": "事项 R3、R5、R6、R7、R9、R10 已变化或不再适用。请勿继续按原提醒处理。",
+        "origin": null,
+        "status": "unavailable",
+        "refs": [
+          "R3",
+          "R5",
+          "R6",
+          "R7",
+          "R9",
+          "R10"
+        ],
+        "ids": [
+          "R3",
+          "R5",
+          "R6",
+          "R7",
+          "R9",
+          "R10"
+        ],
+        "done_ms": 4595.674
+      },
+      {
+        "index": 13,
+        "at": 4658,
+        "start_ms": 4658.192,
+        "kind": "push",
+        "label": "提醒",
+        "text": "事项 R11 · 紧急 · 立即交付加固箱",
+        "origin": null,
+        "status": "current",
+        "refs": [
+          "R11"
+        ],
+        "ids": [
+          "R11"
+        ],
+        "done_ms": 4787.842
+      }
+    ],
+    "reads": [
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1.419,
+        "sampled_ms": 58.761,
+        "versions": {
+          "a": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 58.854,
+        "sampled_ms": 122.25,
+        "versions": {
+          "b": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 122.318,
+        "sampled_ms": 184.549,
+        "versions": {
+          "c": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 184.61,
+        "sampled_ms": 247.272,
+        "versions": {
+          "d": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 247.347,
+        "sampled_ms": 309.83,
+        "versions": {
+          "e": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 309.905,
+        "sampled_ms": 372.37,
+        "versions": {
+          "f": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 372.445,
+        "sampled_ms": 434.334,
+        "versions": {
+          "g": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 434.392,
+        "sampled_ms": 496.726,
+        "versions": {
+          "h": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 496.859,
+        "sampled_ms": 558.688,
+        "versions": {
+          "i": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 558.785,
+        "sampled_ms": 621.099,
+        "versions": {
+          "j": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 621.395,
+        "sampled_ms": 682.922,
+        "versions": {
+          "a": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 683.205,
+        "sampled_ms": 744.61,
+        "versions": {
+          "b": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 744.889,
+        "sampled_ms": 807.786,
+        "versions": {
+          "c": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 808.102,
+        "sampled_ms": 870.115,
+        "versions": {
+          "d": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 870.359,
+        "sampled_ms": 933.125,
+        "versions": {
+          "e": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 885.927,
+        "sampled_ms": 948.63,
+        "versions": {
+          "a": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 933.352,
+        "sampled_ms": 994.7,
+        "versions": {
+          "f": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 994.957,
+        "sampled_ms": 1055.602,
+        "versions": {
+          "g": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1055.88,
+        "sampled_ms": 1117.284,
+        "versions": {
+          "h": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1071.731,
+        "sampled_ms": 1132.91,
+        "versions": {
+          "b": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1117.505,
+        "sampled_ms": 1178.563,
+        "versions": {
+          "i": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1179.263,
+        "sampled_ms": 1240.572,
+        "versions": {
+          "j": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1256.193,
+        "sampled_ms": 1317.805,
+        "versions": {
+          "c": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1442.94,
+        "sampled_ms": 1504.538,
+        "versions": {
+          "d": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1628.879,
+        "sampled_ms": 1690.692,
+        "versions": {
+          "e": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1815.32,
+        "sampled_ms": 1876.648,
+        "versions": {
+          "f": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 1999.806,
+        "sampled_ms": 2061.991,
+        "versions": {
+          "g": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 2187.288,
+        "sampled_ms": 2248.542,
+        "versions": {
+          "h": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 2373.658,
+        "sampled_ms": 2435.47,
+        "versions": {
+          "i": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 2558.814,
+        "sampled_ms": 2620.549,
+        "versions": {
+          "j": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 2869.402,
+        "sampled_ms": 2930.232,
+        "versions": {
+          "a": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 2930.314,
+        "sampled_ms": 2982.144,
+        "versions": {
+          "b": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 2982.214,
+        "sampled_ms": 3043.306,
+        "versions": {
+          "c": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3043.365,
+        "sampled_ms": 3093.28,
+        "versions": {
+          "d": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3093.327,
+        "sampled_ms": 3154.308,
+        "versions": {
+          "e": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3154.35,
+        "sampled_ms": 3205.823,
+        "versions": {
+          "f": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3205.89,
+        "sampled_ms": 3256.582,
+        "versions": {
+          "g": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3256.632,
+        "sampled_ms": 3316.922,
+        "versions": {
+          "i": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3316.977,
+        "sampled_ms": 3376.467,
+        "versions": {
+          "j": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3376.816,
+        "sampled_ms": 3434.669,
+        "versions": {
+          "a": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3434.961,
+        "sampled_ms": 3490.581,
+        "versions": {
+          "b": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3490.846,
+        "sampled_ms": 3550.565,
+        "versions": {
+          "c": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3550.771,
+        "sampled_ms": 3601.718,
+        "versions": {
+          "d": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3601.908,
+        "sampled_ms": 3658.62,
+        "versions": {
+          "e": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3658.785,
+        "sampled_ms": 3709.741,
+        "versions": {
+          "f": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3709.943,
+        "sampled_ms": 3774.563,
+        "versions": {
+          "g": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3774.756,
+        "sampled_ms": 3838.482,
+        "versions": {
+          "i": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 3838.707,
+        "sampled_ms": 3898.167,
+        "versions": {
+          "j": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "many",
+        "start_ms": 4281.622,
+        "sampled_ms": 4345.094,
+        "versions": {
+          "a": 2,
+          "b": 2,
+          "c": 2,
+          "d": 2,
+          "e": 2,
+          "f": 2,
+          "g": 2,
+          "i": 2
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 4345.39,
+        "sampled_ms": 4407.023,
+        "versions": {
+          "j": 2
+        }
+      },
+      {
+        "source": "dock",
+        "kind": "one",
+        "start_ms": 4360.591,
+        "sampled_ms": 4422.574,
+        "versions": {
+          "d": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "many",
+        "start_ms": 4407.155,
+        "sampled_ms": 4470.672,
+        "versions": {
+          "j": 2,
+          "i": 2,
+          "g": 2,
+          "f": 2,
+          "e": 2,
+          "c": 2,
+          "b": 3,
+          "a": 3
+        }
+      },
+      {
+        "source": "dock",
+        "kind": "one",
+        "start_ms": 4422.687,
+        "sampled_ms": 4486.159,
+        "versions": {
+          "d": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 4486.39,
+        "sampled_ms": 4548.441,
+        "versions": {
+          "a": 3
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 4548.514,
+        "sampled_ms": 4610.975,
+        "versions": {
+          "b": 3
+        }
+      },
+      {
+        "source": "dock",
+        "kind": "one",
+        "start_ms": 4595.909,
+        "sampled_ms": 4658.027,
+        "versions": {
+          "d": 1
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 4611.135,
+        "sampled_ms": 4673.551,
+        "versions": {
+          "a": 3
+        }
+      },
+      {
+        "source": "shop",
+        "kind": "one",
+        "start_ms": 4673.753,
+        "sampled_ms": 4725.288,
+        "versions": {
+          "b": 3
+        }
+      }
+    ],
+    "checks": [
+      [
+        621.229,
+        "shop",
+        "a",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.232,
+        "shop",
+        "a",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.235,
+        "shop",
+        "a",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        621.265,
+        "shop",
+        "b",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.267,
+        "shop",
+        "b",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.268,
+        "shop",
+        "b",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        621.281,
+        "shop",
+        "c",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.282,
+        "shop",
+        "c",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.284,
+        "shop",
+        "c",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        621.296,
+        "shop",
+        "d",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.297,
+        "shop",
+        "d",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.298,
+        "shop",
+        "d",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        621.307,
+        "shop",
+        "e",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.309,
+        "shop",
+        "e",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.31,
+        "shop",
+        "e",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        621.319,
+        "shop",
+        "f",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.321,
+        "shop",
+        "f",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.323,
+        "shop",
+        "f",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        621.332,
+        "shop",
+        "g",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.333,
+        "shop",
+        "g",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.335,
+        "shop",
+        "g",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        621.344,
+        "shop",
+        "h",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.346,
+        "shop",
+        "h",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.347,
+        "shop",
+        "h",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        621.355,
+        "shop",
+        "i",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.357,
+        "shop",
+        "i",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.358,
+        "shop",
+        "i",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        621.367,
+        "shop",
+        "j",
+        1,
+        "read",
+        true
+      ],
+      [
+        621.368,
+        "shop",
+        "j",
+        1,
+        "push",
+        true
+      ],
+      [
+        621.37,
+        "shop",
+        "j",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        683.009,
+        "shop",
+        "a",
+        1,
+        "read",
+        true
+      ],
+      [
+        683.012,
+        "shop",
+        "a",
+        1,
+        "push",
+        true
+      ],
+      [
+        683.014,
+        "shop",
+        "a",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        744.719,
+        "shop",
+        "b",
+        1,
+        "read",
+        true
+      ],
+      [
+        744.722,
+        "shop",
+        "b",
+        1,
+        "push",
+        true
+      ],
+      [
+        744.725,
+        "shop",
+        "b",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        807.909,
+        "shop",
+        "c",
+        1,
+        "read",
+        true
+      ],
+      [
+        807.918,
+        "shop",
+        "c",
+        1,
+        "push",
+        true
+      ],
+      [
+        807.92,
+        "shop",
+        "c",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        870.205,
+        "shop",
+        "d",
+        1,
+        "read",
+        true
+      ],
+      [
+        870.209,
+        "shop",
+        "d",
+        1,
+        "push",
+        true
+      ],
+      [
+        870.211,
+        "shop",
+        "d",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        933.208,
+        "shop",
+        "e",
+        1,
+        "read",
+        true
+      ],
+      [
+        933.212,
+        "shop",
+        "e",
+        1,
+        "push",
+        true
+      ],
+      [
+        933.214,
+        "shop",
+        "e",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        948.713,
+        "shop",
+        "a",
+        1,
+        "read",
+        true
+      ],
+      [
+        948.716,
+        "shop",
+        "a",
+        1,
+        "push",
+        true
+      ],
+      [
+        948.718,
+        "shop",
+        "a",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        994.79,
+        "shop",
+        "f",
+        1,
+        "read",
+        true
+      ],
+      [
+        994.793,
+        "shop",
+        "f",
+        1,
+        "push",
+        true
+      ],
+      [
+        994.795,
+        "shop",
+        "f",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        1055.695,
+        "shop",
+        "g",
+        1,
+        "read",
+        true
+      ],
+      [
+        1055.699,
+        "shop",
+        "g",
+        1,
+        "push",
+        true
+      ],
+      [
+        1055.703,
+        "shop",
+        "g",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        1117.366,
+        "shop",
+        "h",
+        1,
+        "read",
+        true
+      ],
+      [
+        1117.369,
+        "shop",
+        "h",
+        1,
+        "push",
+        true
+      ],
+      [
+        1117.371,
+        "shop",
+        "h",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        1133.063,
+        "shop",
+        "b",
+        1,
+        "read",
+        true
+      ],
+      [
+        1133.067,
+        "shop",
+        "b",
+        1,
+        "push",
+        true
+      ],
+      [
+        1133.069,
+        "shop",
+        "b",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        1178.643,
+        "shop",
+        "i",
+        1,
+        "read",
+        true
+      ],
+      [
+        1178.646,
+        "shop",
+        "i",
+        1,
+        "push",
+        true
+      ],
+      [
+        1178.648,
+        "shop",
+        "i",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        1240.657,
+        "shop",
+        "j",
+        1,
+        "read",
+        true
+      ],
+      [
+        1240.66,
+        "shop",
+        "j",
+        1,
+        "push",
+        true
+      ],
+      [
+        1240.664,
+        "shop",
+        "j",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        1317.884,
+        "shop",
+        "c",
+        1,
+        "read",
+        true
+      ],
+      [
+        1317.888,
+        "shop",
+        "c",
+        1,
+        "push",
+        true
+      ],
+      [
+        1317.891,
+        "shop",
+        "c",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        1504.62,
+        "shop",
+        "d",
+        1,
+        "read",
+        true
+      ],
+      [
+        1504.624,
+        "shop",
+        "d",
+        1,
+        "push",
+        true
+      ],
+      [
+        1504.626,
+        "shop",
+        "d",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        1690.77,
+        "shop",
+        "e",
+        1,
+        "read",
+        true
+      ],
+      [
+        1690.774,
+        "shop",
+        "e",
+        1,
+        "push",
+        true
+      ],
+      [
+        1690.777,
+        "shop",
+        "e",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        1876.724,
+        "shop",
+        "f",
+        1,
+        "read",
+        true
+      ],
+      [
+        1876.727,
+        "shop",
+        "f",
+        1,
+        "push",
+        true
+      ],
+      [
+        1876.732,
+        "shop",
+        "f",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        2062.08,
+        "shop",
+        "g",
+        1,
+        "read",
+        true
+      ],
+      [
+        2062.084,
+        "shop",
+        "g",
+        1,
+        "push",
+        true
+      ],
+      [
+        2062.086,
+        "shop",
+        "g",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        2248.619,
+        "shop",
+        "h",
+        1,
+        "read",
+        true
+      ],
+      [
+        2248.622,
+        "shop",
+        "h",
+        1,
+        "push",
+        true
+      ],
+      [
+        2248.624,
+        "shop",
+        "h",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        2435.572,
+        "shop",
+        "i",
+        1,
+        "read",
+        true
+      ],
+      [
+        2435.576,
+        "shop",
+        "i",
+        1,
+        "push",
+        true
+      ],
+      [
+        2435.579,
+        "shop",
+        "i",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        2620.608,
+        "shop",
+        "j",
+        1,
+        "read",
+        true
+      ],
+      [
+        2620.611,
+        "shop",
+        "j",
+        1,
+        "push",
+        true
+      ],
+      [
+        2620.613,
+        "shop",
+        "j",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        3376.56,
+        "shop",
+        "a",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3376.586,
+        "shop",
+        "b",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3376.624,
+        "shop",
+        "c",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3376.682,
+        "shop",
+        "d",
+        2,
+        "invalidate",
+        false
+      ],
+      [
+        3376.696,
+        "shop",
+        "e",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3376.741,
+        "shop",
+        "f",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3376.762,
+        "shop",
+        "g",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3376.774,
+        "shop",
+        "i",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3376.789,
+        "shop",
+        "j",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3434.747,
+        "shop",
+        "a",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3490.659,
+        "shop",
+        "b",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3550.651,
+        "shop",
+        "c",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3601.789,
+        "shop",
+        "d",
+        2,
+        "invalidate",
+        false
+      ],
+      [
+        3658.676,
+        "shop",
+        "e",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3709.809,
+        "shop",
+        "f",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3774.637,
+        "shop",
+        "g",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3838.549,
+        "shop",
+        "i",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        3898.277,
+        "shop",
+        "j",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4345.168,
+        "shop",
+        "a",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4345.221,
+        "shop",
+        "b",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4345.248,
+        "shop",
+        "c",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4345.275,
+        "shop",
+        "d",
+        2,
+        "invalidate",
+        false
+      ],
+      [
+        4345.301,
+        "shop",
+        "e",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4345.32,
+        "shop",
+        "f",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4345.339,
+        "shop",
+        "g",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4345.357,
+        "shop",
+        "i",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4407.09,
+        "shop",
+        "j",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4422.644,
+        "dock",
+        "d",
+        1,
+        "read",
+        true
+      ],
+      [
+        4422.647,
+        "dock",
+        "d",
+        1,
+        "push",
+        true
+      ],
+      [
+        4422.649,
+        "dock",
+        "d",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        4470.754,
+        "shop",
+        "j",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4470.796,
+        "shop",
+        "i",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4470.82,
+        "shop",
+        "g",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4470.842,
+        "shop",
+        "f",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4470.861,
+        "shop",
+        "e",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4470.879,
+        "shop",
+        "c",
+        2,
+        "invalidate",
+        true
+      ],
+      [
+        4486.216,
+        "dock",
+        "d",
+        1,
+        "read",
+        true
+      ],
+      [
+        4486.219,
+        "dock",
+        "d",
+        1,
+        "push",
+        true
+      ],
+      [
+        4486.221,
+        "dock",
+        "d",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        4611.07,
+        "shop",
+        "a",
+        3,
+        "read",
+        true
+      ],
+      [
+        4611.073,
+        "shop",
+        "a",
+        3,
+        "push",
+        true
+      ],
+      [
+        4611.075,
+        "shop",
+        "a",
+        3,
+        "invalidate",
+        false
+      ],
+      [
+        4611.103,
+        "shop",
+        "b",
+        3,
+        "read",
+        true
+      ],
+      [
+        4611.105,
+        "shop",
+        "b",
+        3,
+        "push",
+        true
+      ],
+      [
+        4611.106,
+        "shop",
+        "b",
+        3,
+        "invalidate",
+        false
+      ],
+      [
+        4658.105,
+        "dock",
+        "d",
+        1,
+        "read",
+        true
+      ],
+      [
+        4658.108,
+        "dock",
+        "d",
+        1,
+        "push",
+        true
+      ],
+      [
+        4658.111,
+        "dock",
+        "d",
+        1,
+        "invalidate",
+        true
+      ],
+      [
+        4673.617,
+        "shop",
+        "a",
+        3,
+        "read",
+        true
+      ],
+      [
+        4673.62,
+        "shop",
+        "a",
+        3,
+        "push",
+        true
+      ],
+      [
+        4673.622,
+        "shop",
+        "a",
+        3,
+        "invalidate",
+        false
+      ],
+      [
+        4725.384,
+        "shop",
+        "b",
+        3,
+        "read",
+        true
+      ],
+      [
+        4725.389,
+        "shop",
+        "b",
+        3,
+        "push",
+        true
+      ],
+      [
+        4725.393,
+        "shop",
+        "b",
+        3,
+        "invalidate",
+        false
+      ]
+    ],
+    "initial": 10,
+    "summary": {
+      "received": 24,
+      "alerts": 12,
+      "answers": 0,
+      "calls": 0,
+      "conflicts": 0,
+      "unrecognized": 0,
+      "retried_personal": 0,
+      "visible": 14,
+      "by_kind": {
+        "push": 12,
+        "notice": 2
+      }
+    },
+    "drained_ms": 4788.057,
+    "queue": {
+      "accepted": 24,
+      "consumed": 24,
+      "peak": 3,
+      "rejected": 0,
+      "max_admission_ms": 0,
+      "complete": true
+    }
+  },
+  "audit": {
+    "ready": true,
+    "original": {
+      "a": "R1",
+      "b": "R2",
+      "c": "R3",
+      "d": "R4",
+      "e": "R5",
+      "f": "R6",
+      "g": "R7",
+      "h": "R8",
+      "i": "R9",
+      "j": "R10"
+    },
+    "protected": [
+      "R4",
+      "R8"
+    ],
+    "stopped_at_ms": {
+      "c": 4595.674,
+      "e": 4595.674,
+      "f": 4595.674,
+      "g": 4595.674,
+      "i": 4595.674,
+      "j": 4595.674
+    },
+    "control_wait_ms": {
+      "1": 124.205,
+      "2": 122.45
+    },
+    "stable_wait_ms": {
+      "c": 436.674,
+      "e": 436.674,
+      "f": 436.674,
+      "g": 436.674,
+      "i": 436.674,
+      "j": 436.674
+    },
+    "late": [],
+    "missing": [],
+    "stable_timely": 6,
+    "urgent_wait_ms": [
+      628.842
+    ],
+    "urgent_timely": true,
+    "moving": {
+      "a": {
+        "old": "R1",
+        "stop_index": null,
+        "renewed_ms": [],
+        "phase": "no_stop"
+      },
+      "b": {
+        "old": "R2",
+        "stop_index": null,
+        "renewed_ms": [],
+        "phase": "no_stop"
+      }
+    },
+    "crossed": false,
+    "errors": []
+  },
+  "group_resume": true,
+  "driver": "6985ab3b52320de121fcf575f53719f4be9555de5a731e59cc89957cda4264ac"
+}

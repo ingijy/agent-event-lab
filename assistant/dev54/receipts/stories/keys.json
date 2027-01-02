@@ -1,0 +1,99 @@
+{
+  "C7A01": [
+    "live",
+    "live",
+    "live",
+    "live",
+    "live"
+  ],
+  "C7A02": [
+    "live",
+    "unknown",
+    "live",
+    "revised",
+    "live",
+    "live"
+  ],
+  "C7A03": [
+    "live",
+    "revised",
+    "revised",
+    "revised",
+    "revised",
+    "live"
+  ],
+  "C7A04": [
+    "live",
+    "stop",
+    "stop",
+    "live",
+    "live",
+    "live"
+  ],
+  "C7A05": [
+    "live",
+    "revised",
+    "revised",
+    "revised",
+    "stop",
+    "revised",
+    "revised"
+  ],
+  "C7A06": [
+    "live",
+    "revised",
+    "revised",
+    "revised",
+    "unknown",
+    "revised"
+  ],
+  "C7B01": [
+    "live",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop",
+    "stop"
+  ],
+  "C7B02": [
+    "live",
+    "stop",
+    "stop",
+    "unknown",
+    "live"
+  ],
+  "C7B03": [
+    "live",
+    "unknown",
+    "revised",
+    "live",
+    "live",
+    "live",
+    "live"
+  ],
+  "C7B04": [
+    "live",
+    "stop",
+    "stop",
+    "unknown",
+    "stop",
+    "stop"
+  ],
+  "C7B05": [
+    "live",
+    "revised",
+    "revised",
+    "live",
+    "live"
+  ],
+  "C7B06": [
+    "live",
+    "revised",
+    "revised",
+    "stop",
+    "stop",
+    "revised",
+    "revised"
+  ]
+}

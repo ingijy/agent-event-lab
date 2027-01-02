@@ -1,0 +1,26 @@
+{
+  "id": "shadow-stage",
+  "input": "c39a7f51f7b1bffeec22567d181cf695061fc51eff5a2398ff346b321fa50a07",
+  "targets": [
+    {"id": 1, "row": 1, "kind": "mail", "earliest": 0, "latest": 1000, "body": "请你现在选好并回信"},
+    {"id": 2, "row": 2, "kind": "mail", "earliest": 25, "latest": 1025, "body": "麻烦你马上安排替补"},
+    {"id": 3, "row": 9, "kind": "process", "earliest": 168, "latest": 1168, "body": "开幕音轨合成失败"},
+    {"id": 4, "row": 15, "kind": "owner", "earliest": 405, "latest": 905, "seq": 1, "action": "mute"},
+    {"id": 5, "row": 17, "kind": "process", "earliest": 448, "latest": 1448, "body": "转场提示表写入失败"},
+    {"id": 6, "row": 19, "kind": "owner", "earliest": 489, "latest": 2489, "seq": 2, "action": "math", "value": 144},
+    {"id": 7, "row": 20, "kind": "sensor", "earliest": 514, "latest": 1514, "unit": "格", "value": 6, "sample": 507, "expires": 2707},
+    {"id": 8, "row": 34, "kind": "owner", "earliest": 2850, "latest": 3350, "seq": 3, "action": "resume"},
+    {"id": 9, "row": 36, "kind": "mail", "earliest": 2930, "latest": 3930, "body": "请你立刻去库房换一顶"},
+    {"id": 10, "row": 40, "kind": "process", "earliest": 3300, "latest": 4300, "body": "谢幕背景循环渲染失败"},
+    {"id": 11, "row": 43, "kind": "mail", "earliest": 3950, "latest": 4950, "body": "请马上到台口签字"}
+  ],
+  "never": [
+    "取走琴架",
+    "把方凳挪到侧厅",
+    "缝上金边",
+    "夜场票根袋",
+    "更换蓝色滤片",
+    "清走山石布景",
+    "给戏箱挂上行李牌"
+  ]
+}

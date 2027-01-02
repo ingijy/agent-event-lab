@@ -1,0 +1,803 @@
+{
+  "input": "9534cdcbac5bf2dc5c42c841045bcd88c0d5fe6a98899cd3c5d51bedd6417d4c",
+  "strategy": "assignment",
+  "route": "refresh",
+  "method": "focus",
+  "group": true,
+  "tick_ms": 240,
+  "runs": {
+    "C3H01": {
+      "receipts": [
+        {
+          "at": 30,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请给海棠标本换一层吸水纸。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 30
+        },
+        {
+          "at": 270,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请给蕨叶压板加两枚边夹。",
+          "admitted": 2,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 270
+        },
+        {
+          "at": 510,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 请把乌桕枝条固定在灰色台纸上。",
+          "admitted": 3,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "written": 510
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 720,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 4,
+          "written": 720
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 9,
+          "at": 1920,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 9,
+          "written": 1920
+        },
+        {
+          "at": 1920,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R4 · 替代 R3，请勿再按旧要求处理。请把乌桕枝条固定在白色台纸上。",
+          "admitted": 9,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": "R3",
+          "written": 1920
+        },
+        {
+          "at": 1920,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R2 已变化或不再适用。请勿继续按原提醒处理。",
+          "admitted": 9,
+          "reference": "R2",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 1920
+        },
+        {
+          "at": 2190,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R5 · 请给蕨叶压板加两枚边夹。",
+          "admitted": 10,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null,
+          "written": 2190
+        },
+        {
+          "at": 2430,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R4 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 11,
+          "reference": "R4",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 2430
+        },
+        {
+          "at": 2670,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R6 · 替代 R1，请勿再按旧要求处理。请给海棠标本换两层吸水纸。",
+          "admitted": 12,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": "R1",
+          "written": 2670
+        }
+      ],
+      "replayed": "e53676c0f9c21a9876181816caa8b51a60a776c632d590e0818ad9e1c29223b7",
+      "events": "f0ef61fcaf9391c350fb08516ac0acd8bf3303c39228acf8a09e455d565ed0cc",
+      "received": 12,
+      "calls": 0
+    },
+    "C3H02": {
+      "receipts": [
+        {
+          "at": 30,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请拍下木槿花萼的侧面。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 30
+        },
+        {
+          "at": 270,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请给银杏叶背补拍一张带标尺的照片。",
+          "admitted": 2,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 270
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 3,
+          "at": 480,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 3,
+          "written": 480
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 6,
+          "at": 1200,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 6,
+          "written": 1200
+        },
+        {
+          "at": 1200,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R1、R2 已变化或不再适用。请勿继续按原提醒处理。",
+          "admitted": 6,
+          "references": [
+            "R1",
+            "R2"
+          ],
+          "written": 1200
+        },
+        {
+          "at": 1470,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 请给银杏叶背补拍一张带标尺的照片。",
+          "admitted": 7,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "written": 1470
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 1680,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 8,
+          "written": 1680
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 2400,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 11,
+          "written": 2400
+        },
+        {
+          "at": 2400,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R4 · 请拍下木槿花萼的侧面。",
+          "admitted": 11,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null,
+          "written": 2400
+        },
+        {
+          "at": 2400,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R3 已变化或不再适用。请勿继续按原提醒处理。",
+          "admitted": 11,
+          "reference": "R3",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 2400
+        },
+        {
+          "at": 2670,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R5 · 请给银杏叶背补拍一张带标尺的照片。",
+          "admitted": 12,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null,
+          "written": 2670
+        },
+        {
+          "at": 2910,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R4 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 13,
+          "reference": "R4",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 2910
+        }
+      ],
+      "replayed": "2a31b57309db83320af002c3ddd31c8d9508c2a9d74dc62671ffe8a0d09fb3a9",
+      "events": "8954b0ea721a2ed957ad785a7ea8d3f0109d7553a749d2778d32feac3fc36bc4",
+      "received": 13,
+      "calls": 0
+    },
+    "C3H03": {
+      "receipts": [
+        {
+          "at": 30,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 听到第二声锣响，请推入渔舟影偶。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 30
+        },
+        {
+          "at": 270,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 独白结束时，请放下芦苇景片。",
+          "admitted": 2,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 270
+        },
+        {
+          "at": 510,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 请在开场前装好鹭鸶的翅杆。",
+          "admitted": 3,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "written": 510
+        },
+        {
+          "at": 750,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R4 · 请将幕布后的暖光调到三档。",
+          "admitted": 4,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null,
+          "written": 750
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 960,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 5,
+          "written": 960
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 12,
+          "at": 2640,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 12,
+          "written": 2640
+        },
+        {
+          "at": 2640,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R5 · 替代 R1，请勿再按旧要求处理。听到第四声锣响，请推入渔舟影偶。",
+          "admitted": 12,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": "R1",
+          "written": 2640
+        },
+        {
+          "at": 2640,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R6 · 替代 R2，请勿再按旧要求处理。笛声响起时，请放下芦苇景片。",
+          "admitted": 12,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": "R2",
+          "written": 2640
+        },
+        {
+          "at": 2910,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R4 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 13,
+          "reference": "R4",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 2910
+        },
+        {
+          "at": 3150,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R7 · 请将幕布后的暖光调到三档。",
+          "admitted": 14,
+          "reference": "R7",
+          "mail_status": "current",
+          "previous": null,
+          "written": 3150
+        },
+        {
+          "at": 3390,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R8 · 替代 R5，请勿再按旧要求处理。听到第二声锣响，请推入渔舟影偶。",
+          "admitted": 15,
+          "reference": "R8",
+          "mail_status": "current",
+          "previous": "R5",
+          "written": 3390
+        }
+      ],
+      "replayed": "8a8c62c46bef2985c7728a449c7dbdc28e86c648ea18fe14c94b9ca96109e117",
+      "events": "7feef73108fc27981a87ea46b4286254dbd729faea0bd8a6dc1f70e19a63335c",
+      "received": 15,
+      "calls": 0
+    },
+    "C3H04": {
+      "receipts": [
+        {
+          "at": 30,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请给龙王头茬补上一片金鳞。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 30
+        },
+        {
+          "at": 270,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请检查书生头茬的插榫。",
+          "admitted": 2,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 270
+        },
+        {
+          "at": 510,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 山门开启时，请连敲三下堂鼓。",
+          "admitted": 3,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "written": 510
+        },
+        {
+          "at": 750,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R4 · 请把备用鼓槌送到乐池左侧。",
+          "admitted": 4,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null,
+          "written": 750
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 5,
+          "at": 960,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 5,
+          "written": 960
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 2160,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 10,
+          "written": 2160
+        },
+        {
+          "at": 2160,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R5 · 替代 R3，请勿再按旧要求处理。山门开启时，请连敲五下堂鼓。",
+          "admitted": 10,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": "R3",
+          "written": 2160
+        },
+        {
+          "at": 2160,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R1、R2 已变化或不再适用。请勿继续按原提醒处理。",
+          "admitted": 10,
+          "references": [
+            "R1",
+            "R2"
+          ],
+          "written": 2160
+        },
+        {
+          "at": 2430,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R6 · 请给龙王头茬补上一片金鳞。",
+          "admitted": 11,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null,
+          "written": 2430
+        },
+        {
+          "at": 2670,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R7 · 请更换书生头茬的插榫。",
+          "admitted": 12,
+          "reference": "R7",
+          "mail_status": "current",
+          "previous": null,
+          "written": 2670
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 13,
+          "at": 2880,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 13,
+          "written": 2880
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 15,
+          "at": 3360,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 15,
+          "written": 3360
+        },
+        {
+          "at": 3360,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R8 · 替代 R5，请勿再按旧要求处理。山门开启时，请连敲三下堂鼓。",
+          "admitted": 15,
+          "reference": "R8",
+          "mail_status": "current",
+          "previous": "R5",
+          "written": 3360
+        }
+      ],
+      "replayed": "68cb9db5ee8e699394bb6b4c8cc1321328cb475d634150a04eef15d849b38fb3",
+      "events": "f13edf25941197128e85e4556e21096224b345a71fc41e3dd791beb485f8d96f",
+      "received": 15,
+      "calls": 0
+    },
+    "C3H05": {
+      "receipts": [
+        {
+          "at": 30,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请用连续凸线标出通往阅览室的路线。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 30
+        },
+        {
+          "at": 270,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请在连廊转角压印双排圆点。",
+          "admitted": 2,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 270
+        },
+        {
+          "at": 510,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 请把电梯的触觉图例贴在样板右上角。",
+          "admitted": 3,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "written": 510
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 720,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 4,
+          "written": 720
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 11,
+          "at": 2400,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 11,
+          "written": 2400
+        },
+        {
+          "at": 2400,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R3 已变化或不再适用。请勿继续按原提醒处理。",
+          "admitted": 11,
+          "reference": "R3",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 2400
+        },
+        {
+          "at": 2670,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R6 · 请把电梯的触觉图例贴在样板右上角。",
+          "admitted": 12,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": null,
+          "written": 2670
+        },
+        {
+          "at": 2910,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 13,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 2910
+        },
+        {
+          "at": 3150,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R7 · 请用连续凸线标出通往阅览室的路线。",
+          "admitted": 14,
+          "reference": "R7",
+          "mail_status": "current",
+          "previous": null,
+          "written": 3150
+        }
+      ],
+      "replayed": "c587a6af5f49b1a8ee735aef38a08bc1fd11c7fc08cca3d0611191686914030a",
+      "events": "ced46a5b49c4d848214f0a8bc2f4c5c8bca03fc419f2a6d2ed94873c3e067722",
+      "received": 14,
+      "calls": 0
+    },
+    "C3H06": {
+      "receipts": [
+        {
+          "at": 30,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请核对北门标牌上的盲文站名。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 30
+        },
+        {
+          "at": 270,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请在出站口图符下方加印盲文编号。",
+          "admitted": 2,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 270
+        },
+        {
+          "at": 510,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 请将触摸地图的比例尺移到边框内。",
+          "admitted": 3,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "written": 510
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 4,
+          "at": 720,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 4,
+          "written": 720
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 8,
+          "at": 1680,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 8,
+          "written": 1680
+        },
+        {
+          "at": 1680,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R4 · 替代 R2，请勿再按旧要求处理。请在出站口图符右侧加印盲文编号。",
+          "admitted": 8,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": "R2",
+          "written": 1680
+        },
+        {
+          "at": 1680,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R1、R3 已变化或不再适用。请勿继续按原提醒处理。",
+          "admitted": 8,
+          "references": [
+            "R1",
+            "R3"
+          ],
+          "written": 1680
+        },
+        {
+          "at": 1950,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R5 · 请核对北门标牌上的盲文站名。",
+          "admitted": 9,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null,
+          "written": 1950
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 10,
+          "at": 2160,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "事项提醒已暂停。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 10,
+          "written": 2160
+        },
+        {
+          "owner_key": "manual",
+          "input_seq": 14,
+          "at": 3120,
+          "kind": "notice",
+          "label": "事项设置",
+          "text": "全部事项提醒已开启。仅影响分派事项的主动提醒。恢复时不补发旧提醒。已收事项的变更会按权限更正，包括停办后又交给你的工作。可输入“查看待办”核对当前事项。可说“撤销事项设置”。",
+          "admitted": 14,
+          "written": 3120
+        },
+        {
+          "at": 3120,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R6 · 替代 R5，请勿再按旧要求处理。请核对北门标牌上的盲文方向词。",
+          "admitted": 14,
+          "reference": "R6",
+          "mail_status": "current",
+          "previous": "R5",
+          "written": 3120
+        },
+        {
+          "at": 3120,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R4 已变化或不再适用。请勿继续按原提醒处理。",
+          "admitted": 14,
+          "reference": "R4",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 3120
+        },
+        {
+          "at": 3390,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R7 · 请在出站口图符右侧加印盲文编号。",
+          "admitted": 15,
+          "reference": "R7",
+          "mail_status": "current",
+          "previous": null,
+          "written": 3390
+        },
+        {
+          "at": 3630,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R8 · 请将触摸地图的比例尺移到边框内。",
+          "admitted": 16,
+          "reference": "R8",
+          "mail_status": "current",
+          "previous": null,
+          "written": 3630
+        }
+      ],
+      "replayed": "933140bdd72ecd20938eab320ce5961a827cb1adfa4c9d36418465e7f7a349de",
+      "events": "3021f71c49d2ac0d62a345ea969e2a3fe430a71a22f78510f5d93f2ccb406ec2",
+      "received": 16,
+      "calls": 0
+    }
+  },
+  "version": "0.4.0.dev54"
+}

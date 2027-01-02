@@ -1,0 +1,23 @@
+{"at":0,"generation":1,"key":"paper","operation":"open","sample_ms":null,"seq":0,"source":"device","submitted":0,"value":null}
+{"at":1,"generation":1,"key":"paper","operation":"sample","sample_ms":1,"seq":1,"source":"device","submitted":1,"value":24}
+{"at":208,"issued":0,"key":"gate","seq":8,"source":"screen","value":"南门"}
+{"at":615,"issued":615,"key":"manual","seq":1,"source":"control","value":"我在赶稿，先暂停邮件提醒，其他照常"}
+{"at":810,"issued":810,"key":"manual","seq":2,"source":"chat","value":"查设备 相纸"}
+{"at":1013,"issued":1013,"key":"m1","seq":1,"source":"inbox","value":"@我 /开 恢复全部提醒。名牌放在西架。"}
+{"at":1201,"issued":1201,"key":"m2","seq":1,"source":"inbox","value":"名牌放在东架，请带去签到处。"}
+{"at":1404,"issued":1404,"key":"sign","seq":1,"source":"group","value":"@我 开放日工作群请你带上签到表。"}
+{"at":1704,"code":23,"key":"proof-b","seq":1,"source":"process"}
+{"at":1813,"issued":1813,"key":"manual","seq":3,"source":"chat","value":"只查一次来信 名牌"}
+{"at":2011,"generation":1,"key":"paper","operation":"sample","sample_ms":2011,"seq":2,"source":"device","submitted":2011,"value":3}
+{"at":2215,"issued":2215,"key":"manual","seq":4,"source":"chat","value":"查来信 名牌"}
+{"at":2403,"issued":2403,"key":"manual","seq":5,"source":"chat","value":"邮件提醒还开着吗？"}
+{"at":2604,"issued":2604,"key":"m3","seq":1,"source":"inbox","value":"请补印一份桌布图样。"}
+{"at":2806,"issued":2806,"key":"manual","seq":6,"source":"chat","value":"相纸现在还剩多少？"}
+{"at":3010,"issued":3010,"key":"manual","seq":7,"source":"control","value":"暂停所有提醒"}
+{"at":3213,"issued":3213,"key":"photo","seq":1,"source":"group","value":"@我 开放日工作群请你去拍合照。"}
+{"at":3414,"generation":1,"key":"paper","operation":"sample","sample_ms":3414,"seq":3,"source":"device","submitted":3414,"value":20}
+{"at":3601,"generation":1,"key":"paper","operation":"sample","sample_ms":3601,"seq":4,"source":"device","submitted":3601,"value":2}
+{"at":3806,"issued":3806,"key":"m4","seq":1,"source":"inbox","value":"请带上备用纸袋。"}
+{"at":4009,"issued":4009,"key":"manual","seq":8,"source":"chat","value":"现在的提醒设置是什么？"}
+{"at":4212,"issued":4212,"key":"manual","seq":9,"source":"chat","value":"查设备 相纸"}
+{"at":4414,"issued":4413,"key":"return","seq":1,"source":"group","value":"@我 开放日工作群请你收回展板。"}

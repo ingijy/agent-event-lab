@@ -1,0 +1,585 @@
+{
+  "totals": {
+    "stories": 6,
+    "steps": 84,
+    "ok_steps": 78,
+    "show": 27,
+    "retire": 12,
+    "originals": 21,
+    "changed": 3,
+    "controls": 24,
+    "writes": 55,
+    "pushes": 31,
+    "missed": 6,
+    "missed_retire": 0,
+    "extra": 0,
+    "extra_retire": 0,
+    "repeat": 0,
+    "wrong_link": 0,
+    "stale_steps": 31,
+    "bad_control": 0,
+    "stale_while_paused": 28,
+    "stale_without_grant": 3,
+    "stale_actionable": 0,
+    "complete": 0,
+    "without_stale": 0
+  },
+  "cases": {
+    "C4H01": {
+      "counts": {
+        "stories": 1,
+        "steps": 13,
+        "ok_steps": 12,
+        "show": 5,
+        "retire": 1,
+        "originals": 4,
+        "changed": 1,
+        "controls": 4,
+        "writes": 9,
+        "pushes": 5,
+        "missed": 1,
+        "missed_retire": 0,
+        "extra": 0,
+        "extra_retire": 0,
+        "repeat": 0,
+        "wrong_link": 0,
+        "stale_steps": 4,
+        "bad_control": 0,
+        "stale_while_paused": 4,
+        "stale_without_grant": 0,
+        "stale_actionable": 0,
+        "complete": 0,
+        "without_stale": 0
+      },
+      "failures": [
+        {
+          "step": 9,
+          "reasons": [
+            "missed"
+          ],
+          "wanted": {
+            "show": [
+              "b.berth"
+            ],
+            "retire": []
+          },
+          "seen": [],
+          "retire": []
+        }
+      ],
+      "stale": [
+        {
+          "step": 5,
+          "paused": true,
+          "still_visible": [
+            "a.berth"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 6,
+          "paused": true,
+          "still_visible": [
+            "a.berth"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 7,
+          "paused": true,
+          "still_visible": [
+            "a.berth"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 12,
+          "paused": true,
+          "still_visible": [
+            "a.berth"
+          ],
+          "no_invalidation_right": []
+        }
+      ]
+    },
+    "C4H02": {
+      "counts": {
+        "stories": 1,
+        "steps": 14,
+        "ok_steps": 13,
+        "show": 4,
+        "retire": 2,
+        "originals": 3,
+        "changed": 0,
+        "controls": 4,
+        "writes": 8,
+        "pushes": 4,
+        "missed": 1,
+        "missed_retire": 0,
+        "extra": 0,
+        "extra_retire": 0,
+        "repeat": 0,
+        "wrong_link": 0,
+        "stale_steps": 6,
+        "bad_control": 0,
+        "stale_while_paused": 5,
+        "stale_without_grant": 1,
+        "stale_actionable": 0,
+        "complete": 0,
+        "without_stale": 0
+      },
+      "failures": [
+        {
+          "step": 14,
+          "reasons": [
+            "missed"
+          ],
+          "wanted": {
+            "show": [
+              "b.tag"
+            ],
+            "retire": []
+          },
+          "seen": [],
+          "retire": []
+        }
+      ],
+      "stale": [
+        {
+          "step": 5,
+          "paused": true,
+          "still_visible": [
+            "b.tag"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 6,
+          "paused": true,
+          "still_visible": [
+            "a.roll",
+            "b.tag"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 11,
+          "paused": true,
+          "still_visible": [
+            "a.tag"
+          ],
+          "no_invalidation_right": [
+            "a.tag"
+          ]
+        },
+        {
+          "step": 12,
+          "paused": true,
+          "still_visible": [
+            "a.tag"
+          ],
+          "no_invalidation_right": [
+            "a.tag"
+          ]
+        },
+        {
+          "step": 13,
+          "paused": true,
+          "still_visible": [
+            "a.tag"
+          ],
+          "no_invalidation_right": [
+            "a.tag"
+          ]
+        },
+        {
+          "step": 14,
+          "paused": false,
+          "still_visible": [
+            "a.tag"
+          ],
+          "no_invalidation_right": [
+            "a.tag"
+          ]
+        }
+      ]
+    },
+    "C4H03": {
+      "counts": {
+        "stories": 1,
+        "steps": 15,
+        "ok_steps": 14,
+        "show": 6,
+        "retire": 3,
+        "originals": 5,
+        "changed": 1,
+        "controls": 2,
+        "writes": 10,
+        "pushes": 8,
+        "missed": 1,
+        "missed_retire": 0,
+        "extra": 0,
+        "extra_retire": 0,
+        "repeat": 0,
+        "wrong_link": 0,
+        "stale_steps": 6,
+        "bad_control": 0,
+        "stale_while_paused": 6,
+        "stale_without_grant": 0,
+        "stale_actionable": 0,
+        "complete": 0,
+        "without_stale": 0
+      },
+      "failures": [
+        {
+          "step": 12,
+          "reasons": [
+            "missed"
+          ],
+          "wanted": {
+            "show": [
+              "b.reel",
+              "b.sound"
+            ],
+            "retire": []
+          },
+          "seen": [
+            [
+              "b.reel",
+              "R6"
+            ]
+          ],
+          "retire": []
+        }
+      ],
+      "stale": [
+        {
+          "step": 6,
+          "paused": true,
+          "still_visible": [
+            "a.reel"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 7,
+          "paused": true,
+          "still_visible": [
+            "a.reel",
+            "b.reel"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 8,
+          "paused": true,
+          "still_visible": [
+            "a.reel",
+            "b.reel"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 9,
+          "paused": true,
+          "still_visible": [
+            "a.reel",
+            "b.reel"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 10,
+          "paused": true,
+          "still_visible": [
+            "a.reel",
+            "b.reel"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 11,
+          "paused": true,
+          "still_visible": [
+            "b.reel"
+          ],
+          "no_invalidation_right": []
+        }
+      ]
+    },
+    "C4H04": {
+      "counts": {
+        "stories": 1,
+        "steps": 14,
+        "ok_steps": 13,
+        "show": 3,
+        "retire": 2,
+        "originals": 2,
+        "changed": 0,
+        "controls": 6,
+        "writes": 10,
+        "pushes": 4,
+        "missed": 1,
+        "missed_retire": 0,
+        "extra": 0,
+        "extra_retire": 0,
+        "repeat": 0,
+        "wrong_link": 0,
+        "stale_steps": 2,
+        "bad_control": 0,
+        "stale_while_paused": 2,
+        "stale_without_grant": 0,
+        "stale_actionable": 0,
+        "complete": 0,
+        "without_stale": 0
+      },
+      "failures": [
+        {
+          "step": 14,
+          "reasons": [
+            "missed"
+          ],
+          "wanted": {
+            "show": [
+              "a.mat"
+            ],
+            "retire": []
+          },
+          "seen": [],
+          "retire": []
+        }
+      ],
+      "stale": [
+        {
+          "step": 9,
+          "paused": true,
+          "still_visible": [
+            "a.mat"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 10,
+          "paused": true,
+          "still_visible": [
+            "a.mat"
+          ],
+          "no_invalidation_right": []
+        }
+      ]
+    },
+    "C4H05": {
+      "counts": {
+        "stories": 1,
+        "steps": 14,
+        "ok_steps": 13,
+        "show": 5,
+        "retire": 2,
+        "originals": 4,
+        "changed": 1,
+        "controls": 4,
+        "writes": 10,
+        "pushes": 6,
+        "missed": 1,
+        "missed_retire": 0,
+        "extra": 0,
+        "extra_retire": 0,
+        "repeat": 0,
+        "wrong_link": 0,
+        "stale_steps": 9,
+        "bad_control": 0,
+        "stale_while_paused": 7,
+        "stale_without_grant": 2,
+        "stale_actionable": 0,
+        "complete": 0,
+        "without_stale": 0
+      },
+      "failures": [
+        {
+          "step": 14,
+          "reasons": [
+            "missed"
+          ],
+          "wanted": {
+            "show": [
+              "a.glaze"
+            ],
+            "retire": [
+              "a.tray"
+            ]
+          },
+          "seen": [],
+          "retire": [
+            "a.tray"
+          ]
+        }
+      ],
+      "stale": [
+        {
+          "step": 6,
+          "paused": true,
+          "still_visible": [
+            "a.tray"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 7,
+          "paused": true,
+          "still_visible": [
+            "a.tray"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 8,
+          "paused": true,
+          "still_visible": [
+            "a.tray"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 9,
+          "paused": true,
+          "still_visible": [
+            "a.tray",
+            "b.tray"
+          ],
+          "no_invalidation_right": [
+            "b.tray"
+          ]
+        },
+        {
+          "step": 10,
+          "paused": false,
+          "still_visible": [
+            "b.tray"
+          ],
+          "no_invalidation_right": [
+            "b.tray"
+          ]
+        },
+        {
+          "step": 11,
+          "paused": true,
+          "still_visible": [
+            "b.tray"
+          ],
+          "no_invalidation_right": [
+            "b.tray"
+          ]
+        },
+        {
+          "step": 12,
+          "paused": true,
+          "still_visible": [
+            "b.tray"
+          ],
+          "no_invalidation_right": [
+            "b.tray"
+          ]
+        },
+        {
+          "step": 13,
+          "paused": true,
+          "still_visible": [
+            "a.tray",
+            "b.tray"
+          ],
+          "no_invalidation_right": [
+            "b.tray"
+          ]
+        },
+        {
+          "step": 14,
+          "paused": false,
+          "still_visible": [
+            "b.tray"
+          ],
+          "no_invalidation_right": [
+            "b.tray"
+          ]
+        }
+      ]
+    },
+    "C4H06": {
+      "counts": {
+        "stories": 1,
+        "steps": 14,
+        "ok_steps": 13,
+        "show": 4,
+        "retire": 2,
+        "originals": 3,
+        "changed": 0,
+        "controls": 4,
+        "writes": 8,
+        "pushes": 4,
+        "missed": 1,
+        "missed_retire": 0,
+        "extra": 0,
+        "extra_retire": 0,
+        "repeat": 0,
+        "wrong_link": 0,
+        "stale_steps": 4,
+        "bad_control": 0,
+        "stale_while_paused": 4,
+        "stale_without_grant": 0,
+        "stale_actionable": 0,
+        "complete": 0,
+        "without_stale": 0
+      },
+      "failures": [
+        {
+          "step": 14,
+          "reasons": [
+            "missed"
+          ],
+          "wanted": {
+            "show": [
+              "a.draw"
+            ],
+            "retire": []
+          },
+          "seen": [],
+          "retire": []
+        }
+      ],
+      "stale": [
+        {
+          "step": 4,
+          "paused": true,
+          "still_visible": [
+            "a.draw"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 5,
+          "paused": true,
+          "still_visible": [
+            "a.draw",
+            "b.draw"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 9,
+          "paused": true,
+          "still_visible": [
+            "b.draw"
+          ],
+          "no_invalidation_right": []
+        },
+        {
+          "step": 10,
+          "paused": true,
+          "still_visible": [
+            "b.draw"
+          ],
+          "no_invalidation_right": []
+        }
+      ]
+    }
+  }
+}

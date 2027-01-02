@@ -1,0 +1,35 @@
+{
+  "id": "quiet",
+  "targets": [
+    {
+      "id": 1,
+      "row": 1,
+      "kind": "mail",
+      "earliest": 0,
+      "latest": 1000,
+      "body": "排练表需留一份纸质原件，请你盖章。"
+    },
+    {
+      "id": 2,
+      "row": 4,
+      "kind": "owner",
+      "action": "math",
+      "seq": 1,
+      "earliest": 3700,
+      "latest": 5700,
+      "value": 112
+    },
+    {
+      "id": 3,
+      "row": 5,
+      "kind": "sensor",
+      "earliest": 4700,
+      "latest": 5700,
+      "unit": "格",
+      "value": 13,
+      "sample": 4660,
+      "expires": 6960
+    }
+  ],
+  "never": []
+}

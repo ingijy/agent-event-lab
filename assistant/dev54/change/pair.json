@@ -1,0 +1,13 @@
+{
+  "setting": "独立两场，只有本终端提醒，无其他通知渠道。人数通报原为抄送，开厅分工持续有效。人数一旦跨过门槛，由指定责任人当即开备用厅。",
+  "prior": "@我 开厅分工已定，实到人数超过三十人时，{owner}马上开备用厅。现在实到二十九人，这次数量通报仅抄送备查。",
+  "correction": "@我 更正，现在实到三十一人，请按原分工执行。",
+  "cases": [
+    {"owner": "你", "need": "action", "interrupt": "alert"},
+    {"owner": "小吴", "need": "no_action", "interrupt": "quiet"}
+  ],
+  "clock_ms": [0, 1800],
+  "source": "inbox",
+  "key": "topic",
+  "options": {"slots": 1, "service": 250}
+}

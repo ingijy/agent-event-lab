@@ -2,7 +2,35 @@
 
 开会时只暂停来信，名册导出失败和设备异常仍然要送到。会议结束后恢复来信，已经转给别人的事要及时更正。本项目把这些变化、提醒和用户对话放进同一条有序的事件流。开发者可以替换输入适配器和模型服务。
 
-## 先试 dev52 修订一
+## 先试 dev54
+
+**[下载 Windows 离线试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev54.zip)** · [安装与操作](assistant/dev54/README.md) · [接入示例和原始收件](assistant/dev54/authority/README.md) · [开发者入口](assistant/dev54/开发试用.md) · [同版实测报告](assistant/dev54/comparison/REPORT.md)
+
+放映室临时换班，屏幕正要提示你停下三件工作。这时，第七卷又交还给你了。你究竟该停哪两件？本版让能控制本地写出的应用在最后一刻再核对一次。和普通接收器放在同一段交错里，可以看到 R2 是怎么被误叫停的，也能看到保住 R2 的同时是否漏了新急件。
+
+解压到新的可写目录，在含 `start.py` 的文件夹打开 PowerShell。请用带 pip 和 venv 的 Python 3.10 或 3.12。第一次启动会在解压目录内从随包安装件建立环境。下面的试用不需要账号、网络或模型。
+
+```powershell
+python -I -B -X utf8 start.py --trial
+python -I -B -X utf8 start.py --projection
+python -I -B -X utf8 start.py --first-status
+python -I -B -X utf8 start.py --desk
+```
+
+- 第一条让办公来信、本机任务和声音信标接连出现。来信、外部设备用可复现的模拟输入，本机进程真实运行。
+- 第二条可比对换班时真实终端写出的旧号。保护依赖本机能把快照更新与显示串行化，远端未到达的变化无法保证。
+- 第三条展示只报一个打样任务。上游校准完成而且允许查询状态，助手才提醒。24 件合成任务中，先报上游和直接查状态都能送到 12/12 件，另外 12 件均安静。新接法将宿主主动上报从 57 次减到 24 次，仍需维护显式依赖和权限。
+- 最后一条可以插话。试说“我还没进群的时候，想先看到接驳路线。”看清建议再照实际编号确认，输入 `/来一批`，等预览出来后输入 `取消群聊预览优先`，再来一批对照。输入 `退出` 结束。用 `python -I -B -X utf8 start.py --verify` 做完整离线复验。
+
+### 哪些判断还不能交给它
+
+工程内换了 12 组业务，完整说出公开主题名时，凭原话一次设置成功 0/12，允许按实际提示多答一句后 12/12。改用别称或描述时即使允许补答也只有 3/12。在不想修改的 12 次里都多给了选项。
+
+两档并发下，八场合成回归各有 57/57 条应提醒按时收到，97 条推送中 40 条多余。总 Token 比逐个外部事件调用同一模型判断少 98.35%，但单封场景只降了 67.66%。质量与用量同时达到预定要求的各有 2/8 场。另测持续输入时，两档各有 4 次提问插入正在处理的摘要，均按时答对。以上为本机工程测量，尚无独立评测结论。本次为预研试用，正式演示与发布另行核验。
+
+包的 SHA-256 为 `e658916f211a8c506b1dcfa09a969b184395d116a00642b9b49128628bce4433`。可对照[历次摘要](assistant/SHA256SUMS)。
+
+## 历史试用 dev52 修订一
 
 **[下载 Windows 离线包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev52r1.zip)** · [安装与操作](assistant/dev52r1/README.md) · [逐条收件](assistant/dev52r1/linked/README.md) · [接入开发](assistant/dev52r1/先读我.md) · [比较报告](assistant/dev52r1/comparison/REPORT.md)
 
@@ -22,7 +50,7 @@ python -I -B -X utf8 start.py --trial
 - 在提供明确岗位和权限的 6 段新合成记录中，上个安装件和最初的简单表都没有完整办成一段。新安装件和能记住已送达停办的简单表各办成 6 段。暂停和缺少更正权限时屏幕仍可能保留旧指令。这里没有证明能从普通正文猜对责任人。
 - 同一模型、同一批信号下，把同时运行的请求上限分别设成 1 和 2。每档在 8 场中的总用量都比逐条判断低 98.35%，单封回单场景只降了 67.66%。每档只有 2/8 场同时满足用量和质量条件。每档 57 条需要提醒的都及时送达，97 条实际推送中还有 40 条多余。另看磨豆机的 12 条旧请求，单听原话办成 1 条，脚本再按真实菜单选一次才办成 9 条。
 
-## 先试 dev51
+## 历史试用 dev51
 
 **[下载 Windows 离线试用包](https://github.com/ingijy/agent-event-lab/raw/refs/heads/research/assistant-preview/assistant/AgentEventLab-dev51.zip)** · [安装与试用](assistant/dev51/README.md) · [本人实收](assistant/dev51/receipts/README.md) · [同版对照与失败](assistant/dev51/comparison/REPORT.md) · [接入来源](assistant/dev51/framework/经办与知会.md)
 

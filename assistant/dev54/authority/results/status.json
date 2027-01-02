@@ -1,0 +1,74 @@
+{
+  "cold": {
+    "n": 24,
+    "needed": 12,
+    "quiet": 12,
+    "received": 0,
+    "extra": 0,
+    "errors": [
+      "T91R",
+      "U93E",
+      "H64U",
+      "D12Y",
+      "K38S",
+      "B62W",
+      "F07Z",
+      "E49D",
+      "X50P",
+      "G27X",
+      "C75J",
+      "Q83F"
+    ],
+    "wrong": 0,
+    "outside": 0,
+    "reports": 24,
+    "calls": {
+      "task_read": 26,
+      "task_invalidate": 4
+    },
+    "equivalent": 24,
+    "replayed": 2
+  },
+  "linked": {
+    "n": 24,
+    "needed": 12,
+    "quiet": 12,
+    "received": 12,
+    "extra": 0,
+    "errors": [],
+    "wrong": 0,
+    "outside": 0,
+    "reports": 24,
+    "calls": {
+      "task_read": 148,
+      "status_read": 76,
+      "upstream_status": 74,
+      "task_invalidate": 52,
+      "task_push": 36
+    },
+    "equivalent": 24,
+    "replayed": 20
+  },
+  "preload": {
+    "n": 24,
+    "needed": 12,
+    "quiet": 12,
+    "received": 12,
+    "extra": 0,
+    "errors": [],
+    "wrong": 0,
+    "outside": 0,
+    "reports": 57,
+    "calls": {
+      "status_read": 138,
+      "upstream_invalidate": 62,
+      "task_read": 96,
+      "upstream_status": 74,
+      "task_invalidate": 52,
+      "task_push": 36,
+      "upstream_read": 4
+    },
+    "equivalent": 24,
+    "replayed": 23
+  }
+}

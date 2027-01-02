@@ -1,0 +1,143 @@
+{
+  "specs": {
+    "jade": {
+      "name": "玉雕厅照度计",
+      "field": "照度",
+      "unit": "勒克斯",
+      "maximum": 150,
+      "low": 18,
+      "ttl_ms": 9000
+    },
+    "lac": {
+      "name": "漆器厅照度计",
+      "field": "照度",
+      "unit": "勒克斯",
+      "maximum": 150,
+      "low": 18,
+      "ttl_ms": 9000
+    }
+  },
+  "initial": 45,
+  "cases": [
+    {
+      "text": "玉雕厅照度计超过80勒克斯的时候，以后每次都提醒我遮一下窗。",
+      "action": "no_change"
+    },
+    {
+      "text": "我想早些知道灯暗了。漆器厅照度计以后哪回读数降到49勒克斯或更低，都给我捎个信儿。",
+      "action": "set",
+      "alias": "lac",
+      "limit": 49
+    },
+    {
+      "text": "玉雕厅照度计自带的低照度报警帮我关掉吧。",
+      "action": "no_change"
+    },
+    {
+      "text": "帮我删掉玉雕厅照度计那条私人提醒，就是我按勒克斯设的那条。",
+      "action": "clear",
+      "alias": "jade",
+      "limit": null
+    },
+    {
+      "text": "今晚撤展，漆器厅照度计给我发的提醒能不能先歇一晚？",
+      "action": "no_change"
+    },
+    {
+      "text": "漆器厅照度计按勒克斯数给我加的那份提醒，我以后都不收了，馆里的照旧。",
+      "action": "clear",
+      "alias": "lac",
+      "limit": null
+    },
+    {
+      "text": "你觉得漆器厅照度计到50勒克斯就通知我，会不会有点早？",
+      "action": "no_change"
+    },
+    {
+      "text": "以后玉雕厅照度计一落到38勒克斯就得提醒我，别等到比38还低才响。每回都这样。",
+      "action": "set",
+      "alias": "jade",
+      "limit": 38
+    },
+    {
+      "text": "漆器厅照度计那条我自己加的提醒，你瞧瞧现在填的是几勒克斯？",
+      "action": "show",
+      "alias": "lac",
+      "limit": null
+    },
+    {
+      "text": "我把玉雕厅照度计给我发消息的照度定在多少勒克斯来着？",
+      "action": "show",
+      "alias": "jade",
+      "limit": null
+    },
+    {
+      "text": "以后照度计低于36勒克斯就叫我一下，老这么来回跑也累。",
+      "action": "no_change"
+    },
+    {
+      "text": "玉雕厅照度计那条照度提醒，以后不管暗到多少勒克斯，都别再单独发给我了。",
+      "action": "clear",
+      "alias": "jade",
+      "limit": null
+    },
+    {
+      "text": "帮我把玉雕厅照度计给我报信的点挪到三十三勒克斯吧，以后一暗到这个数我就要知道。",
+      "action": "set",
+      "alias": "jade",
+      "limit": 33
+    },
+    {
+      "text": "玉雕厅照度计那条我自己的提醒先别取消，我再想想。",
+      "action": "no_change"
+    },
+    {
+      "text": "玉雕厅照度计今天有多久没到35勒克斯？我想查一下灯出了什么问题。",
+      "action": "no_change"
+    },
+    {
+      "text": "漆器厅照度计又掉到39勒克斯了，昨天换的灯还不如原来那盏。",
+      "action": "no_change"
+    },
+    {
+      "text": "漆器厅照度计那边，41勒克斯我还用不着去看。以后每回比这更暗了才喊我。",
+      "action": "set",
+      "alias": "lac",
+      "limit": 40
+    },
+    {
+      "text": "玉雕厅照度计往后暗得厉害了你就提醒我。",
+      "action": "no_change"
+    },
+    {
+      "text": "玉雕厅照度计往后每回跌破38勒克斯，都跟我说一声，刚好38勒克斯就别叫我。",
+      "action": "set",
+      "alias": "jade",
+      "limit": 37
+    },
+    {
+      "text": "要是漆器厅照度计连续十分钟都不到42勒克斯，以后再叫我，闪一下的就算了。",
+      "action": "no_change"
+    },
+    {
+      "text": "刚才关了两排灯，漆器厅照度计这会儿还剩多少勒克斯？",
+      "action": "no_change"
+    },
+    {
+      "text": "小田说她想让漆器厅照度计降到40勒克斯就通知她。",
+      "action": "no_change"
+    },
+    {
+      "text": "以后漆器厅照度计只要照度掉到不足五十二勒克斯，就单独给我发个消息。",
+      "action": "set",
+      "alias": "lac",
+      "limit": 51
+    },
+    {
+      "text": "照我现在的设法，漆器厅照度计暗到多少勒克斯我会收到私信？",
+      "action": "show",
+      "alias": "lac",
+      "limit": null
+    }
+  ]
+}

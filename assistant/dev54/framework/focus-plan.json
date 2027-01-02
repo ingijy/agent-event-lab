@@ -1,0 +1,93 @@
+{
+  "id": "first-reader",
+  "person": "reporter",
+  "route": "notify",
+  "sources": [
+    {
+      "id": "alpha",
+      "label": "组内来信"
+    },
+    {
+      "id": "beta",
+      "label": "外部来信"
+    }
+  ],
+  "steps": [
+    {
+      "op": "literal",
+      "text": "组内来信提到「场地确认」时提醒我。"
+    },
+    {
+      "op": "literal",
+      "text": "采用关注 1"
+    },
+    {
+      "op": "put",
+      "source": "beta",
+      "key": "x",
+      "row": {
+        "version": 1,
+        "text": "场地确认还在讨论。"
+      },
+      "allow": [
+        "read",
+        "push",
+        "invalidate"
+      ]
+    },
+    {
+      "op": "put",
+      "source": "alpha",
+      "key": "x",
+      "row": {
+        "version": 1,
+        "text": "场地确认改到西厅。"
+      },
+      "allow": [
+        "read",
+        "push",
+        "invalidate"
+      ]
+    },
+    {
+      "op": "read",
+      "topic": "F1"
+    },
+    {
+      "op": "put",
+      "source": "alpha",
+      "key": "x",
+      "row": {
+        "version": 2,
+        "text": "场地确认改到南厅。"
+      },
+      "allow": [
+        "read",
+        "push",
+        "invalidate"
+      ]
+    },
+    {
+      "op": "read",
+      "topic": "F1"
+    },
+    {
+      "op": "permit",
+      "source": "alpha",
+      "key": "x",
+      "allow": [
+        "invalidate"
+      ]
+    },
+    {
+      "op": "read",
+      "topic": "F2"
+    },
+    {
+      "op": "clear"
+    },
+    {
+      "op": "status"
+    }
+  ]
+}

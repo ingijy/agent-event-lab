@@ -1,0 +1,468 @@
+[
+  {
+    "id": "c2-01",
+    "steps": [
+      {
+        "type": "job",
+        "id": "A17",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 4,
+        "text": "请回听《渡口旧事》第三段，确认船工说的是石矶还是石滩。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "A26",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 1,
+        "text": "请核对《老街叫卖声》结尾的两句应答，转写稿把两位说话人合成了一位。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 7,
+        "holder": "me"
+      },
+      {
+        "type": "job",
+        "id": "A26",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 1,
+        "text": "请核对《老街叫卖声》结尾的两句应答，转写稿把两位说话人合成了一位。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 8,
+        "holder": "other"
+      },
+      {
+        "type": "job",
+        "id": "A17",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 5,
+        "text": "请用左声道回听《渡口旧事》第三段，补齐石字后面听不清的地名。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 7,
+        "holder": "me"
+      },
+      {
+        "type": "roster",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 10,
+        "holder": "me"
+      },
+      {
+        "type": "job",
+        "id": "A17",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 4,
+        "text": "请回听《渡口旧事》第三段，确认船工说的是石矶还是石滩。",
+        "open": true
+      }
+    ]
+  },
+  {
+    "id": "c2-02",
+    "steps": [
+      {
+        "type": "roster",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 3,
+        "holder": "me"
+      },
+      {
+        "type": "roster",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 15,
+        "holder": "other"
+      },
+      {
+        "type": "job",
+        "id": "B12",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 2,
+        "text": "请比对《采茶调》原带和转写稿，核实领唱换人的位置。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "B28",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 6,
+        "text": "请把《山道背夫》里重复标了两次的停顿对回原声。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 16,
+        "holder": "me"
+      },
+      {
+        "type": "roster",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 4,
+        "holder": "other"
+      },
+      {
+        "type": "job",
+        "id": "B28",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 7,
+        "text": "请补记《山道背夫》第二处停顿里的旁白，第一处停顿照旧保留。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "B28",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 8,
+        "text": "请补记《山道背夫》第二处停顿里的旁白，第一处停顿照旧保留。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "沿江口述史馆",
+        "role": "听校",
+        "version": 5,
+        "holder": "me"
+      }
+    ]
+  },
+  {
+    "id": "c2-03",
+    "steps": [
+      {
+        "type": "roster",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 11,
+        "holder": "me"
+      },
+      {
+        "type": "job",
+        "id": "C33",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 1,
+        "text": "请确认打铁师傅提到的那件工具在本地叫扁钳还是扁剪。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "山城声音档案室",
+        "role": "方言复核",
+        "version": 2,
+        "holder": "other"
+      },
+      {
+        "type": "job",
+        "id": "C33",
+        "scope": "山城声音档案室",
+        "role": "方言复核",
+        "version": 2,
+        "text": "请确认打铁师傅提到的那件工具在本地叫扁钳还是扁剪。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "C33",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 3,
+        "text": "请确认打铁师傅提到的那件工具在本地叫扁钳还是扁剪。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "C33",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 4,
+        "text": "请确认打铁师傅提到的那件工具在本地叫扁钳还是扁剪。",
+        "open": false
+      },
+      {
+        "type": "job",
+        "id": "C33",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 3,
+        "text": "请确认打铁师傅提到的那件工具在本地叫扁钳还是扁剪。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "C33",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 5,
+        "text": "请确认打铁师傅提到的那件工具在本地叫扁钳还是扁剪。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "C33",
+        "scope": "山城声音档案室",
+        "role": "听校",
+        "version": 6,
+        "text": "请对照同一位师傅的补录，在扁钳后面补上他读出的土名。",
+        "open": true
+      }
+    ]
+  },
+  {
+    "id": "c2-04",
+    "steps": [
+      {
+        "type": "job",
+        "id": "D09",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 2,
+        "text": "请核对女子单人艇预赛第二组的终点录像，确认三道艇首过线帧。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "D09",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 3,
+        "text": "请核对女子单人艇预赛第二组的终点录像，确认三道艇首过线帧。",
+        "open": false
+      },
+      {
+        "type": "roster",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 1,
+        "holder": "me"
+      },
+      {
+        "type": "job",
+        "id": "D09",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 2,
+        "text": "请核对女子单人艇预赛第二组的终点录像，确认三道艇首过线帧。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "D24",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 9,
+        "text": "请把男子双人艇复赛的两条并列记录逐帧比对，标明先触线的艇号。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "D09",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 4,
+        "text": "请核对女子单人艇预赛第二组的终点录像，确认三道艇首过线帧。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 2,
+        "holder": "me"
+      },
+      {
+        "type": "roster",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 3,
+        "holder": "other"
+      },
+      {
+        "type": "roster",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 3,
+        "holder": "other"
+      }
+    ]
+  },
+  {
+    "id": "c2-05",
+    "steps": [
+      {
+        "type": "roster",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 3,
+        "holder": "other"
+      },
+      {
+        "type": "roster",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "终点判读",
+        "version": 15,
+        "holder": "me"
+      },
+      {
+        "type": "job",
+        "id": "E12",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 2,
+        "text": "请检查四人双桨乙组冲线画面，核实内侧两条艇的先后顺序。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "E28",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "终点判读",
+        "version": 6,
+        "text": "请比对混合双人艇决赛的正面和侧面录像，核实越线时被遮挡的艇号。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "终点判读",
+        "version": 14,
+        "holder": "other"
+      },
+      {
+        "type": "roster",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 6,
+        "holder": "me"
+      },
+      {
+        "type": "job",
+        "id": "E28",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "终点判读",
+        "version": 7,
+        "text": "请改用高机位备份画面，标出混合双人艇决赛中被遮挡的艇号和过线帧。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "E12",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 3,
+        "text": "请检查四人双桨乙组冲线画面，核实内侧两条艇的先后顺序。",
+        "open": false
+      },
+      {
+        "type": "roster",
+        "scope": "青湾赛艇邀请赛",
+        "role": "终点判读",
+        "version": 7,
+        "holder": "other"
+      }
+    ]
+  },
+  {
+    "id": "c2-06",
+    "steps": [
+      {
+        "type": "job",
+        "id": "F51",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "终点判读",
+        "version": 6,
+        "text": "请核实公开组五道的过线时刻，判读表和计时台的记录差了两帧。",
+        "open": true
+      },
+      {
+        "type": "job",
+        "id": "F51",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "计时复核",
+        "version": 7,
+        "text": "请核实公开组五道的过线时刻，判读表和计时台的记录差了两帧。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "终点判读",
+        "version": 12,
+        "holder": "me"
+      },
+      {
+        "type": "roster",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "计时复核",
+        "version": 2,
+        "holder": "me"
+      },
+      {
+        "type": "job",
+        "id": "F51",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "终点判读",
+        "version": 6,
+        "text": "请核实公开组五道的过线时刻，判读表和计时台的记录差了两帧。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "计时复核",
+        "version": 3,
+        "holder": "other"
+      },
+      {
+        "type": "job",
+        "id": "F51",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "终点判读",
+        "version": 8,
+        "text": "请核实公开组五道的过线时刻，判读表和计时台的记录差了两帧。",
+        "open": true
+      },
+      {
+        "type": "roster",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "终点判读",
+        "version": 13,
+        "holder": "other"
+      },
+      {
+        "type": "roster",
+        "scope": "滨湖高校赛艇联赛",
+        "role": "计时复核",
+        "version": 4,
+        "holder": "me"
+      }
+    ]
+  }
+]

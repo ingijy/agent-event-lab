@@ -1,0 +1,378 @@
+{
+  "input": "f32156c70ccc14e95194ddc181b3de6f336ef6f37cc4f5bae30b4d9e2835a27c",
+  "strategy": "manual",
+  "route": "notify",
+  "method": "focus",
+  "group": true,
+  "tick_ms": 240,
+  "runs": {
+    "c2-01": {
+      "receipts": [
+        {
+          "at": 510,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请回听《渡口旧事》第三段，确认船工说的是石矶还是石滩。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 510
+        },
+        {
+          "at": 510,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请核对《老街叫卖声》结尾的两句应答，转写稿把两位说话人合成了一位。",
+          "admitted": 2,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 510
+        },
+        {
+          "at": 990,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 990
+        },
+        {
+          "at": 990,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R2 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 4,
+          "reference": "R2",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 990
+        },
+        {
+          "at": 1710,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 请用左声道回听《渡口旧事》第三段，补齐石字后面听不清的地名。",
+          "admitted": 7,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "written": 1710
+        },
+        {
+          "at": 1710,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R4 · 请核对《老街叫卖声》结尾的两句应答，转写稿把两位说话人合成了一位。",
+          "admitted": 7,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": null,
+          "written": 1710
+        }
+      ],
+      "replayed": "1043125bb226b82e1a65d79f90a37e679f5ac3073c2725bdfa462d986f93ac2b",
+      "events": "5991dbfc87a3a1b2a9094c03af0a7bd06cf35dee15dde970d2077a6149827207",
+      "received": 7,
+      "calls": 0
+    },
+    "c2-02": {
+      "receipts": [
+        {
+          "at": 510,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请比对《采茶调》原带和转写稿，核实领唱换人的位置。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 510
+        },
+        {
+          "at": 990,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请把《山道背夫》里重复标了两次的停顿对回原声。",
+          "admitted": 3,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 990
+        },
+        {
+          "at": 1230,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 4,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 1230
+        },
+        {
+          "at": 1470,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 替代 R2，请勿再按旧要求处理。请补记《山道背夫》第二处停顿里的旁白，第一处停顿照旧保留。",
+          "admitted": 5,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": "R2",
+          "written": 1470
+        },
+        {
+          "at": 1950,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R5 · 请比对《采茶调》原带和转写稿，核实领唱换人的位置。",
+          "admitted": 7,
+          "reference": "R5",
+          "mail_status": "current",
+          "previous": null,
+          "written": 1950
+        }
+      ],
+      "replayed": "ab5fdcd8731009f7998152d9687703c12bb932f12e6ea9601285892fe44a0587",
+      "events": "45ee1fc853388ac57a6dac6e85620abfe971fdc3e26303b10dad685936891f45",
+      "received": 7,
+      "calls": 0
+    },
+    "c2-03": {
+      "receipts": [
+        {
+          "at": 270,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请确认打铁师傅提到的那件工具在本地叫扁钳还是扁剪。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 270
+        },
+        {
+          "at": 750,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 750
+        },
+        {
+          "at": 990,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请确认打铁师傅提到的那件工具在本地叫扁钳还是扁剪。",
+          "admitted": 3,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 990
+        },
+        {
+          "at": 1230,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R2 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 4,
+          "reference": "R2",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 1230
+        },
+        {
+          "at": 1710,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 请确认打铁师傅提到的那件工具在本地叫扁钳还是扁剪。",
+          "admitted": 5,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": null,
+          "written": 1710
+        },
+        {
+          "at": 1950,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R4 · 替代 R3，请勿再按旧要求处理。请对照同一位师傅的补录，在扁钳后面补上他读出的土名。",
+          "admitted": 6,
+          "reference": "R4",
+          "mail_status": "current",
+          "previous": "R3",
+          "written": 1950
+        }
+      ],
+      "replayed": "8d4ccbbadecbd9437295589517c89204f8eb8a59420edcce102cf43c1d5b5fab",
+      "events": "223129559089080f625d94ba628861fa99c51f222cf2a9be486a3055a816421d",
+      "received": 6,
+      "calls": 0
+    },
+    "c2-04": {
+      "receipts": [
+        {
+          "at": 990,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请把男子双人艇复赛的两条并列记录逐帧比对，标明先触线的艇号。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 990
+        },
+        {
+          "at": 1230,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请核对女子单人艇预赛第二组的终点录像，确认三道艇首过线帧。",
+          "admitted": 2,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 1230
+        },
+        {
+          "at": 1710,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R2 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 6,
+          "reference": "R2",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 1710
+        },
+        {
+          "at": 1710,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 6,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 1710
+        }
+      ],
+      "replayed": "627cb99485bc586ecdf7425a508b8dccad614c59865784d0d1d515a0d357e3bc",
+      "events": "44d66d161d2dd431070999ebc57c49f5078aae98700b5e065a422223fae8b402",
+      "received": 6,
+      "calls": 0
+    },
+    "c2-05": {
+      "receipts": [
+        {
+          "at": 750,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请比对混合双人艇决赛的正面和侧面录像，核实越线时被遮挡的艇号。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 750
+        },
+        {
+          "at": 1230,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请检查四人双桨乙组冲线画面，核实内侧两条艇的先后顺序。",
+          "admitted": 3,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 1230
+        },
+        {
+          "at": 1470,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R3 · 替代 R1，请勿再按旧要求处理。请改用高机位备份画面，标出混合双人艇决赛中被遮挡的艇号和过线帧。",
+          "admitted": 4,
+          "reference": "R3",
+          "mail_status": "current",
+          "previous": "R1",
+          "written": 1470
+        },
+        {
+          "at": 1710,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R2 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 5,
+          "reference": "R2",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 1710
+        }
+      ],
+      "replayed": "c39ae0908d2b1279213d185494017052becf4a9dde915e0e42301de65a431597",
+      "events": "f4aec8c2fcbf3348d2761f0f9f0a69320632288f01dcdd249268eccda11442e1",
+      "received": 5,
+      "calls": 0
+    },
+    "c2-06": {
+      "receipts": [
+        {
+          "at": 750,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R1 · 请核实公开组五道的过线时刻，判读表和计时台的记录差了两帧。",
+          "admitted": 1,
+          "reference": "R1",
+          "mail_status": "current",
+          "previous": null,
+          "written": 750
+        },
+        {
+          "at": 1230,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R1 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 2,
+          "reference": "R1",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 1230
+        },
+        {
+          "at": 1470,
+          "kind": "push",
+          "label": "提醒",
+          "text": "事项 R2 · 请核实公开组五道的过线时刻，判读表和计时台的记录差了两帧。",
+          "admitted": 3,
+          "reference": "R2",
+          "mail_status": "current",
+          "previous": null,
+          "written": 1470
+        },
+        {
+          "at": 1710,
+          "kind": "push",
+          "label": "更正",
+          "text": "事项 R2 的原提醒已失效，先前的安排不再适用于你。",
+          "admitted": 4,
+          "reference": "R2",
+          "mail_status": "unavailable",
+          "previous": null,
+          "written": 1710
+        }
+      ],
+      "replayed": "4104d4974aec2e1cd74a5ccc703de6db01dbea7ca280ebd2a75309ebc21a8b05",
+      "events": "bc90c9255d6a54b9f4dd44f1cd92486050f61c8463bb81ac8ead23a53b65540d",
+      "received": 4,
+      "calls": 0
+    }
+  },
+  "version": "0.4.0.dev52"
+}

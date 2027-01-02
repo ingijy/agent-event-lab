@@ -1,0 +1,308 @@
+{
+  "wheel": "9f881811459fbc813ec2a7527e35fd69fd5c8ddec45d0582dc61d999e771efb3",
+  "driver": "4dcb432f454ad1d2e17d6e97b5cfb091f8c20b3346d95b8711d57248a67a01ba",
+  "desk": "0769235cd93999a2afa0614f32fc0d8019859d12c66587466b4fdc1134f9df0d",
+  "output": {
+    "inputs": [
+      {
+        "ms": 547,
+        "after": 6,
+        "text": "我还没进群的时候，想先看到接驳路线。"
+      },
+      {
+        "ms": 563,
+        "after": 9,
+        "text": "先看 2"
+      },
+      {
+        "ms": 563,
+        "after": 10,
+        "text": "/来一批"
+      },
+      {
+        "ms": 2563,
+        "after": 25,
+        "text": "取消群聊预览优先"
+      },
+      {
+        "ms": 2563,
+        "after": 26,
+        "text": "/来一批"
+      },
+      {
+        "ms": 5500,
+        "after": 43,
+        "text": "退出"
+      }
+    ],
+    "lines": [
+      {
+        "ms": 266,
+        "stream": "stdout",
+        "text": "安装版本 0.4.0.dev54 · 已解码 12 次信标采样，本机已运行一次合成名册校验。"
+      },
+      {
+        "ms": 297,
+        "stream": "stdout",
+        "text": "标准邮件 · 已核对 24 份合成原件，含重投共 31 次。投递顺序摘要 347edd1e2217226e6187f3e44bfa7657066a81890c4991a8af8a2c1a6df82990"
+      },
+      {
+        "ms": 547,
+        "stream": "stdout",
+        "text": "导览台 · 31 次标准邮件，5 次展讯，一次名册校验和 12 笔信标。只将本人输入交给键盘。"
+      },
+      {
+        "ms": 547,
+        "stream": "stdout",
+        "text": "本场离线。普通提问用“问 ”开头，需在手动场用 --model 显式连接本机问答。"
+      },
+      {
+        "ms": 547,
+        "stream": "stdout",
+        "text": "工作群话题有接驳路线和讲解顺序。说说想在群外先看到什么。核对选项后再输入 /来一批。"
+      },
+      {
+        "ms": 547,
+        "stream": "stdout",
+        "text": "可试 展讯有「换展」就通知我 ｜ 暂停邮件提醒 ｜ 请在低于六十三格时提醒我 ｜ 退出"
+      },
+      {
+        "ms": 547,
+        "stream": "stdout",
+        "text": "本场展讯支持直接关注和取消。输入“关注设置”核对，board 代表展讯。"
+      },
+      {
+        "ms": 547,
+        "stream": "stdout",
+        "text": "单查默认关闭，需用 --allow-once 开启。"
+      },
+      {
+        "ms": 563,
+        "stream": "stdout",
+        "text": "     6 ms  群聊预览  设置未变。当前按时间节选。看到了可能相关的公开主题，不确定你是否要改群聊预览。保留现状不用回复。若想让群聊预览优先保留「接驳路线」一条，不增发提醒，请在 45 秒内用下一句确认。 可输入 先看 2。"
+      },
+      {
+        "ms": 563,
+        "stream": "stdout",
+        "text": "     6 ms  偏好  群聊预览会为含「接驳路线」的近期节选优先留一处。只在本机选取，不额外推送。输入 取消群聊预览优先 可清除。"
+      },
+      {
+        "ms": 563,
+        "stream": "stdout",
+        "text": "  群消息第 1 批 · 留意单独提醒和两秒后的节选。"
+      },
+      {
+        "ms": 563,
+        "stream": "stdout",
+        "text": "     7 ms  提醒  @我 有人在服务台等你，请过去签收证件。"
+      },
+      {
+        "ms": 578,
+        "stream": "stdout",
+        "text": "    25 ms  提醒  来信 R1 · 请你接收东门送来的导览器。"
+      },
+      {
+        "ms": 594,
+        "stream": "stdout",
+        "text": "    41 ms  提醒  来信 R2 · 请你核对无障碍路线图的展厅编号。"
+      },
+      {
+        "ms": 656,
+        "stream": "stdout",
+        "text": "  展讯送入一条，按本次关注和权限核对。"
+      },
+      {
+        "ms": 1047,
+        "stream": "stdout",
+        "text": "  信标 1 · 67 格"
+      },
+      {
+        "ms": 1219,
+        "stream": "stdout",
+        "text": "   664 ms  提醒  来信 R3 · 请你给访客卡加上橙色标记。"
+      },
+      {
+        "ms": 1438,
+        "stream": "stdout",
+        "text": "  信标 2 · 61 格"
+      },
+      {
+        "ms": 1563,
+        "stream": "stdout",
+        "text": "  1006 ms  提醒  监测告警 R4 · 紧急 · 名册校验失败，应有三页，只收到两页。 · 退出码 7"
+      },
+      {
+        "ms": 1844,
+        "stream": "stdout",
+        "text": "  信标 3 · 8 格"
+      },
+      {
+        "ms": 1844,
+        "stream": "stdout",
+        "text": "  1289 ms  提醒  导览台，信标强度偏低，当前为8格，采样于 1280 ms。"
+      },
+      {
+        "ms": 2250,
+        "stream": "stdout",
+        "text": "  信标 4 · 54 格"
+      },
+      {
+        "ms": 2360,
+        "stream": "stdout",
+        "text": "  展讯送入一条，按本次关注和权限核对。"
+      },
+      {
+        "ms": 2453,
+        "stream": "stdout",
+        "text": "  展讯送入一条，按本次关注和权限核对。"
+      },
+      {
+        "ms": 2563,
+        "stream": "stdout",
+        "text": "  2017 ms  预览  群聊预览。第 1 条为含「接驳路线」的最新节选。其余按原顺序节选，未判断待办。「接驳路线改到西门，车辆已就位。」；「红绳在接待台」；「留言簿已换新」；「雨伞架已经擦干」；「白板笔已经领到」；「出口贴好指示牌了」；「现场用水已到」；「讲台的插座恢复供电」"
+      },
+      {
+        "ms": 2563,
+        "stream": "stdout",
+        "text": "  2018 ms  偏好  已清除群聊预览优先词。其他提醒设置未变。"
+      },
+      {
+        "ms": 2563,
+        "stream": "stdout",
+        "text": "  群消息第 2 批 · 留意单独提醒和两秒后的节选。"
+      },
+      {
+        "ms": 2563,
+        "stream": "stdout",
+        "text": "  2019 ms  提醒  @我 有人在服务台等你，请过去签收证件。"
+      },
+      {
+        "ms": 2578,
+        "stream": "stdout",
+        "text": "  展讯送入一条，按本次关注和权限核对。"
+      },
+      {
+        "ms": 2641,
+        "stream": "stdout",
+        "text": "  信标 5 · 59 格"
+      },
+      {
+        "ms": 2688,
+        "stream": "stdout",
+        "text": "  2141 ms  提醒  来信 R5 · 请你确认接待台挂钟的位置。"
+      },
+      {
+        "ms": 3047,
+        "stream": "stdout",
+        "text": "  信标 6 · 48 格"
+      },
+      {
+        "ms": 3188,
+        "stream": "stdout",
+        "text": "  展讯送入一条，按本次关注和权限核对。"
+      },
+      {
+        "ms": 3438,
+        "stream": "stdout",
+        "text": "  信标 7 · 11 格"
+      },
+      {
+        "ms": 3438,
+        "stream": "stdout",
+        "text": "  2887 ms  提醒  导览台，信标强度偏低，当前为11格，采样于 2880 ms。"
+      },
+      {
+        "ms": 3844,
+        "stream": "stdout",
+        "text": "  信标 8 · 63 格"
+      },
+      {
+        "ms": 4188,
+        "stream": "stdout",
+        "text": "  3629 ms  提醒  来信 R6 · 请你接待西门新到的参观团。"
+      },
+      {
+        "ms": 4235,
+        "stream": "stdout",
+        "text": "  信标 9 · 60 格"
+      },
+      {
+        "ms": 4578,
+        "stream": "stdout",
+        "text": "  4031 ms  预览  群聊原文节选，未排序：「寄存柜还有空位」；「红绳在接待台」；「留言簿已换新」；「雨伞架已经擦干」；「白板笔已经领到」；「出口贴好指示牌了」；「现场用水已到」；「讲台的插座恢复供电」"
+      },
+      {
+        "ms": 4641,
+        "stream": "stdout",
+        "text": "  信标 10 · 57 格"
+      },
+      {
+        "ms": 5047,
+        "stream": "stdout",
+        "text": "  信标 11 · 64 格"
+      },
+      {
+        "ms": 5438,
+        "stream": "stdout",
+        "text": "  信标 12 · 58 格"
+      },
+      {
+        "ms": 5500,
+        "stream": "stdout",
+        "text": "本场来源已送完，仍可查设置。输入“退出”结束。"
+      },
+      {
+        "ms": 5500,
+        "stream": "stdout",
+        "text": "会话收妥 82 次输入，终端确认 10 条主动提醒。"
+      }
+    ],
+    "errors": [],
+    "returncode": 0,
+    "checks": {
+      "background": true,
+      "sources_done": true,
+      "no_private_text": true,
+      "offline": true,
+      "closed": true,
+      "keyboard": true,
+      "ready": true,
+      "unique_offer": true,
+      "set_ack": true,
+      "clear_ack": true,
+      "ordered": true,
+      "priority": true,
+      "cleared": true,
+      "before_exit": true,
+      "separate_pushes": true
+    },
+    "evidence_lines": {
+      "roster": [
+        19
+      ],
+      "low_8": [
+        21
+      ],
+      "low_11": [
+        35
+      ],
+      "mail": [
+        17,
+        31,
+        37
+      ],
+      "done": [
+        43
+      ],
+      "previews": [
+        25,
+        39
+      ],
+      "direct": [
+        12,
+        28
+      ]
+    },
+    "passed": true
+  }
+}

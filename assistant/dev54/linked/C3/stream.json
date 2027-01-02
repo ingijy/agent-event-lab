@@ -1,0 +1,117 @@
+[
+  {
+    "id": "C3H01",
+    "steps": [
+      {"op":"set","source":"a","key":"press","to":"me","text":"请给海棠标本换一层吸水纸。","invalidate":true},
+      {"op":"set","source":"b","key":"press","to":"me","text":"请给蕨叶压板加两枚边夹。","invalidate":true},
+      {"op":"set","source":"b","key":"mount","to":"me","text":"请把乌桕枝条固定在灰色台纸上。","invalidate":true},
+      {"op":"pause"},
+      {"op":"set","source":"a","key":"press","to":"other","text":"海棠的换纸工作转给早班采集员。","invalidate":true},
+      {"op":"set","source":"b","key":"press","to":"other","text":"蕨叶压板由西库保管员接手。","invalidate":true},
+      {"op":"set","source":"b","key":"mount","to":"me","text":"请把乌桕枝条固定在白色台纸上。","invalidate":true},
+      {"op":"set","source":"a","key":"press","to":"me","text":"请给海棠标本换一层吸水纸。","invalidate":true},
+      {"op":"resume"},
+      {"op":"set","source":"b","key":"press","to":"me","text":"请给蕨叶压板加两枚边夹。","invalidate":true},
+      {"op":"set","source":"b","key":"mount","to":"closed","text":"乌桕装帧已经通过复查。","invalidate":true},
+      {"op":"set","source":"a","key":"press","to":"me","text":"请给海棠标本换两层吸水纸。","invalidate":true}
+    ]
+  },
+  {
+    "id": "C3H02",
+    "steps": [
+      {"op":"set","source":"a","key":"lens","to":"me","text":"请拍下木槿花萼的侧面。","invalidate":true},
+      {"op":"set","source":"b","key":"lens","to":"me","text":"请给银杏叶背补拍一张带标尺的照片。","invalidate":true},
+      {"op":"pause"},
+      {"op":"set","source":"a","key":"lens","to":"other","text":"木槿侧照交由影像组值班员拍摄。","invalidate":true},
+      {"op":"set","source":"b","key":"lens","to":"closed","text":"银杏补拍单已结案。","invalidate":true},
+      {"op":"resume"},
+      {"op":"set","source":"b","key":"lens","to":"me","text":"请给银杏叶背补拍一张带标尺的照片。","invalidate":true},
+      {"op":"pause"},
+      {"op":"set","source":"b","key":"lens","to":"other","text":"银杏照片改由资料室助理补齐。","invalidate":true},
+      {"op":"set","source":"a","key":"lens","to":"me","text":"请拍下木槿花萼的侧面。","invalidate":true},
+      {"op":"resume"},
+      {"op":"set","source":"b","key":"lens","to":"me","text":"请给银杏叶背补拍一张带标尺的照片。","invalidate":true},
+      {"op":"set","source":"a","key":"lens","to":"closed","text":"木槿侧面图已经入册。","invalidate":true}
+    ]
+  },
+  {
+    "id": "C3H03",
+    "steps": [
+      {"op":"set","source":"a","key":"cue","to":"me","text":"听到第二声锣响，请推入渔舟影偶。","invalidate":true},
+      {"op":"set","source":"b","key":"cue","to":"me","text":"独白结束时，请放下芦苇景片。","invalidate":true},
+      {"op":"set","source":"a","key":"prop","to":"me","text":"请在开场前装好鹭鸶的翅杆。","invalidate":false},
+      {"op":"set","source":"b","key":"lamp","to":"me","text":"请将幕布后的暖光调到三档。","invalidate":true},
+      {"op":"pause"},
+      {"op":"set","source":"a","key":"cue","to":"me","text":"听到第四声锣响，请推入渔舟影偶。","invalidate":true},
+      {"op":"set","source":"b","key":"cue","to":"other","text":"芦苇景片的操作改交给右台助演。","invalidate":true},
+      {"op":"set","source":"a","key":"prop","to":"other","text":"道具师已接手鹭鸶翅杆的安装。","invalidate":false},
+      {"op":"set","source":"b","key":"lamp","to":"other","text":"幕布后照明交给灯光师负责。","invalidate":true},
+      {"op":"set","source":"b","key":"cue","to":"me","text":"笛声响起时，请放下芦苇景片。","invalidate":true},
+      {"op":"set","source":"b","key":"lamp","to":"me","text":"请将幕布后的暖光调到三档。","invalidate":true},
+      {"op":"resume"},
+      {"op":"set","source":"b","key":"lamp","to":"other","text":"暖光调节改由巡场技师处理。","invalidate":true},
+      {"op":"set","source":"b","key":"lamp","to":"me","text":"请将幕布后的暖光调到三档。","invalidate":true},
+      {"op":"set","source":"a","key":"cue","to":"me","text":"听到第二声锣响，请推入渔舟影偶。","invalidate":true}
+    ]
+  },
+  {
+    "id": "C3H04",
+    "steps": [
+      {"op":"set","source":"a","key":"mask","to":"me","text":"请给龙王头茬补上一片金鳞。","invalidate":true},
+      {"op":"set","source":"b","key":"mask","to":"me","text":"请检查书生头茬的插榫。","invalidate":true},
+      {"op":"set","source":"a","key":"drum","to":"me","text":"山门开启时，请连敲三下堂鼓。","invalidate":true},
+      {"op":"set","source":"b","key":"drum","to":"me","text":"请把备用鼓槌送到乐池左侧。","invalidate":false},
+      {"op":"pause"},
+      {"op":"set","source":"a","key":"mask","to":"other","text":"龙王鳞片的修补转给雕刻师。","invalidate":true},
+      {"op":"set","source":"b","key":"mask","to":"closed","text":"书生插榫的查验已经结束。","invalidate":true},
+      {"op":"set","source":"a","key":"drum","to":"me","text":"山门开启时，请连敲五下堂鼓。","invalidate":true},
+      {"op":"set","source":"b","key":"drum","to":"closed","text":"乐池已经收到备用鼓槌。","invalidate":false},
+      {"op":"resume"},
+      {"op":"set","source":"a","key":"mask","to":"me","text":"请给龙王头茬补上一片金鳞。","invalidate":true},
+      {"op":"set","source":"b","key":"mask","to":"me","text":"请更换书生头茬的插榫。","invalidate":true},
+      {"op":"pause"},
+      {"op":"set","source":"a","key":"drum","to":"me","text":"山门开启时，请连敲三下堂鼓。","invalidate":true},
+      {"op":"resume"}
+    ]
+  },
+  {
+    "id": "C3H05",
+    "steps": [
+      {"op":"set","source":"a","key":"path","to":"me","text":"请用连续凸线标出通往阅览室的路线。","invalidate":true},
+      {"op":"set","source":"b","key":"path","to":"me","text":"请在连廊转角压印双排圆点。","invalidate":true},
+      {"op":"set","source":"b","key":"legend","to":"me","text":"请把电梯的触觉图例贴在样板右上角。","invalidate":true},
+      {"op":"pause"},
+      {"op":"set","source":"a","key":"path","to":"me","text":"请用间断凸线标出通往阅览室的路线。","invalidate":true},
+      {"op":"set","source":"b","key":"path","to":"other","text":"连廊圆点的压印交给打样员。","invalidate":true},
+      {"op":"set","source":"b","key":"legend","to":"me","text":"请把电梯的触觉图例贴在样板左下角。","invalidate":true},
+      {"op":"set","source":"b","key":"path","to":"me","text":"请在连廊转角压印双排圆点。","invalidate":true},
+      {"op":"set","source":"a","key":"path","to":"me","text":"请用连续凸线标出通往阅览室的路线。","invalidate":true},
+      {"op":"set","source":"b","key":"legend","to":"other","text":"电梯图例的位置由排版员调整。","invalidate":true},
+      {"op":"resume"},
+      {"op":"set","source":"b","key":"legend","to":"me","text":"请把电梯的触觉图例贴在样板右上角。","invalidate":true},
+      {"op":"set","source":"a","key":"path","to":"other","text":"阅览室路线现由制版组长绘制。","invalidate":true},
+      {"op":"set","source":"a","key":"path","to":"me","text":"请用连续凸线标出通往阅览室的路线。","invalidate":true}
+    ]
+  },
+  {
+    "id": "C3H06",
+    "steps": [
+      {"op":"set","source":"a","key":"braille","to":"me","text":"请核对北门标牌上的盲文站名。","invalidate":true},
+      {"op":"set","source":"b","key":"braille","to":"me","text":"请在出站口图符下方加印盲文编号。","invalidate":true},
+      {"op":"set","source":"a","key":"scale","to":"me","text":"请将触摸地图的比例尺移到边框内。","invalidate":true},
+      {"op":"pause"},
+      {"op":"set","source":"a","key":"braille","to":"other","text":"北门站名的核校转给审读员。","invalidate":true},
+      {"op":"set","source":"b","key":"braille","to":"me","text":"请在出站口图符右侧加印盲文编号。","invalidate":true},
+      {"op":"set","source":"a","key":"scale","to":"other","text":"触摸地图的比例尺改由设计师调整。","invalidate":true},
+      {"op":"resume"},
+      {"op":"set","source":"a","key":"braille","to":"me","text":"请核对北门标牌上的盲文站名。","invalidate":true},
+      {"op":"pause"},
+      {"op":"set","source":"b","key":"braille","to":"other","text":"出站口的编号由现场技工加印。","invalidate":true},
+      {"op":"set","source":"a","key":"braille","to":"other","text":"北门标牌转交夜班校对员处理。","invalidate":true},
+      {"op":"set","source":"a","key":"braille","to":"me","text":"请核对北门标牌上的盲文方向词。","invalidate":true},
+      {"op":"resume"},
+      {"op":"set","source":"b","key":"braille","to":"me","text":"请在出站口图符右侧加印盲文编号。","invalidate":true},
+      {"op":"set","source":"a","key":"scale","to":"me","text":"请将触摸地图的比例尺移到边框内。","invalidate":true}
+    ]
+  }
+]

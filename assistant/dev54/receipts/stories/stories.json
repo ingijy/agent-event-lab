@@ -1,0 +1,646 @@
+[
+  {
+    "id": "C7A01",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把海浪纹边框排成两圈蓝色菱形。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把海浪纹边框排成两圈蓝色菱形。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把海浪纹边框排成两圈蓝色菱形。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把海浪纹边框排成两圈蓝色菱形。",
+        "read": false,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把海浪纹边框排成两圈蓝色菱形。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7A02",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把船帆图的白色三角片尖角朝上排。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": null,
+        "state": "unverified",
+        "text": "",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把船帆图的白色三角片尖角朝上排。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把船帆图的白色三角片尖角朝下排。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把船帆图的白色三角片尖角朝上排。",
+        "read": false,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把船帆图的白色三角片尖角朝上排。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7A03",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "在星芒图案正中嵌一片金色圆片。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "在星芒图案正中嵌一片银色圆片。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "在星芒图案正中嵌四片银色扇形片。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "在星芒图案正中嵌四片银色扇形片。",
+        "read": false,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "在星芒图案正中嵌四片银色扇形片。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "在星芒图案正中嵌一片金色圆片。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7A04",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给鱼鳞纹左侧补一列青色半圆片。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "给鱼鳞纹左侧补一列青色半圆片。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "cancelled",
+        "text": "给鱼鳞纹左侧补一列青色半圆片。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给鱼鳞纹左侧补一列青色半圆片。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给鱼鳞纹左侧补一列青色半圆片。",
+        "read": false,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "给鱼鳞纹左侧补一列青色半圆片。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7A05",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "用黑色方片给飞鸟剪影勾一层边。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "用白色方片给飞鸟剪影勾一层边。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "用白色方片给飞鸟剪影勾两层边。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "用白色方片给飞鸟剪影勾两层边。",
+        "read": false,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "用白色方片给飞鸟剪影勾两层边。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "用白色方片给飞鸟剪影勾一层边。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "用白色方片给飞鸟剪影勾一层边。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      }
+    ]
+  },
+  {
+    "id": "C7A06",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把棋盘纹的左上角拼成浅灰色。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把棋盘纹的左上角拼成深灰色。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把棋盘纹的左上角拼成砖红色。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把棋盘纹的左上角拼成深灰色。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": null,
+        "state": "unverified",
+        "text": "",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "把棋盘纹的左上角拼成深灰色。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7B01",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "核对甲组双打的每局比分。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "核对甲组双打的每局比分。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "核对甲组双打的每局比分。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "核对甲组双打的每局比分。",
+        "read": false,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "核对甲组双打的每局比分。",
+        "read": true,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "核对甲组双打的每局比分。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "done",
+        "text": "核对甲组双打的每局比分。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7B02",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "统计女单决赛双方的发球失误次数。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "统计女单决赛双方的接发失误次数。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "done",
+        "text": "统计女单决赛双方的接发失误次数。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": null,
+        "state": "unverified",
+        "text": "",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "统计女单决赛双方的发球失误次数。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7B03",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "标出混双半决赛最长回合的总拍数。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": null,
+        "state": "unverified",
+        "text": "",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "标出混双半决赛最长回合的持续秒数。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "标出混双半决赛最长回合的总拍数。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "标出混双半决赛最长回合的总拍数。",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "标出混双半决赛最长回合的总拍数。",
+        "read": false,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "标出混双半决赛最长回合的总拍数。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7B04",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "复核乙组循环赛的净胜局数。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "cancelled",
+        "text": "复核乙组循环赛的净胜局数。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "复核乙组循环赛的净胜局数。",
+        "read": false,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": null,
+        "state": "unverified",
+        "text": "",
+        "read": false,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "other",
+        "state": "cancelled",
+        "text": "复核乙组循环赛的净胜局数。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "cancelled",
+        "text": "复核乙组循环赛的净胜局数。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7B05",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "按场次汇总男双八强赛的杀球得分。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "按组合汇总男双八强赛的杀球得分。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "按组合汇总男双八强赛的网前得分。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "按场次汇总男双八强赛的杀球得分。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "按场次汇总男双八强赛的杀球得分。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  },
+  {
+    "id": "C7B06",
+    "steps": [
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "分别统计男单决赛两人的出界次数。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "分别统计男单决赛两人的下网次数。",
+        "read": true,
+        "push": false,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "分别统计男单决赛两人的下网次数。",
+        "read": false,
+        "push": true,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "分别统计男单决赛两人的下网次数。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "other",
+        "state": "active",
+        "text": "分别统计男单决赛两人的非受迫失误次数。",
+        "read": false,
+        "push": false,
+        "invalidate": true
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "分别统计男单决赛两人的非受迫失误次数。",
+        "read": true,
+        "push": true,
+        "invalidate": false
+      },
+      {
+        "assignee": "me",
+        "state": "active",
+        "text": "分别统计男单决赛两人的非受迫失误次数。",
+        "read": true,
+        "push": true,
+        "invalidate": true
+      }
+    ]
+  }
+]

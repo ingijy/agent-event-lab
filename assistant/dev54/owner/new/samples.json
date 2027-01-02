@@ -1,0 +1,167 @@
+{
+  "specs": {
+    "lobby": {
+      "name": "大厅磨豆机",
+      "field": "剩余咖啡豆",
+      "unit": "克",
+      "maximum": 500,
+      "low": 40,
+      "ttl_ms": 7500
+    },
+    "kiosk": {
+      "name": "窗口磨豆机",
+      "field": "剩余咖啡豆",
+      "unit": "克",
+      "maximum": 300,
+      "low": 20,
+      "ttl_ms": 7500
+    }
+  },
+  "initial": 120,
+  "cases": [
+    {
+      "text": "我想核对一下大厅磨豆机。我设的加豆提醒，是豆子剩多少克时发？",
+      "action": "show",
+      "alias": "lobby",
+      "limit": null
+    },
+    {
+      "text": "窗口磨豆机的提醒帮我改一下，往后豆子剩90克就喊我补豆，再少也喊我。",
+      "action": "set",
+      "alias": "kiosk",
+      "limit": 90
+    },
+    {
+      "text": "新来的同事说他不想再收大厅磨豆机的加豆提醒了。我只是帮他带个话。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "大厅磨豆机自己的告警照常响，单独发给我的加豆提醒请关掉。",
+      "action": "clear",
+      "alias": "lobby",
+      "limit": null
+    },
+    {
+      "text": "窗口磨豆机里还有多少克咖啡豆？我看够不够做这一单。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "把我的加豆提醒提早些，磨豆机里剩下的豆子不超过150克就通知我。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "窗口磨豆机的提醒帮我改一下，往后豆子不到90克才喊我补豆。",
+      "action": "set",
+      "alias": "kiosk",
+      "limit": 89
+    },
+    {
+      "text": "大厅磨豆机设成剩80克提醒，你觉得我来得及加豆吗？先给个建议。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "大厅磨豆机以后按41克及以下提醒我添豆。",
+      "action": "set",
+      "alias": "lobby",
+      "limit": 41
+    },
+    {
+      "text": "大厅磨豆机以后严格少于41克才提醒我添豆。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "窗口磨豆机给我发加豆提醒的条件是什么来着？",
+      "action": "show",
+      "alias": "kiosk",
+      "limit": null
+    },
+    {
+      "text": "以后大厅磨豆机剩下的豆子不够做5杯了就提醒我。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "麻烦取消 kiosk 给我的咖啡豆余量提醒。",
+      "action": "clear",
+      "alias": "kiosk",
+      "limit": null
+    },
+    {
+      "text": "值班本上写着“窗口磨豆机剩70克或更少就提醒我加豆”，帮我把这句话改得简短点。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "窗口磨豆机以后严格少于41克才提醒我添豆。",
+      "action": "set",
+      "alias": "kiosk",
+      "limit": 40
+    },
+    {
+      "text": "我正往店里走，帮我看看大厅磨豆机现在显示还剩几克豆子。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "窗口磨豆机有时候称不准，以后要连着两次都不超过85克才发加豆提醒。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "窗口磨豆机的提醒线请改到301克，剩301克或者更少就叫我。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "能帮我查一下 lobby 的加豆提醒定在多少克吗？",
+      "action": "show",
+      "alias": "lobby",
+      "limit": null
+    },
+    {
+      "text": "窗口磨豆机我自己照看就行，把我订的那条加豆提醒删了吧。",
+      "action": "clear",
+      "alias": "kiosk",
+      "limit": null
+    },
+    {
+      "text": "大厅磨豆机总要等我忙起来才报，给我的那个加豆提醒能不能提早一点？",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    },
+    {
+      "text": "180克也算在内，今后 lobby 里咖啡豆不超过180克就通知我。",
+      "action": "set",
+      "alias": "lobby",
+      "limit": 180
+    },
+    {
+      "text": "180克还不用，今后 lobby 里咖啡豆低于180克才通知我。",
+      "action": "set",
+      "alias": "lobby",
+      "limit": 179
+    },
+    {
+      "text": "以后每次给大厅磨豆机添完豆，余量回到400克以上就给我发个消息。",
+      "action": "no_change",
+      "alias": null,
+      "limit": null
+    }
+  ]
+}
