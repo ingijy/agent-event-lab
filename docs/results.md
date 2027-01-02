@@ -1,3 +1,11 @@
+# 实验与复现
+
+**当前发布快照**　[dev54 原始记录](https://github.com/ingijy/agent-event-lab/tree/40501cea226ca47c4d28084f8d41add09286e658/assistant/dev54/comparison/results) · [配对复算与预期输出](../benchmarks/README.md)
+
+在 Linux、Python 3.12 的独立空目录解压两包，核验清单中的整包 SHA-256，运行三源试用并从已有输出复算。未重新调用模型。比较器故障注入中，单场多发数加一会显示对应变化，单路输入指纹改变会中止比较。
+
+## 历史复现 · dev39
+
 [Agent Event Lab](../README.md)　 /　 实验与复现
 
 # 选择你想验证的结论

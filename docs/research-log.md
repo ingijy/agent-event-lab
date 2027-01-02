@@ -1,3 +1,26 @@
+# 研发历程
+
+[首页](../README.md) · [历代工程包与原始记录](https://github.com/ingijy/agent-event-lab/tree/40501cea226ca47c4d28084f8d41add09286e658/assistant) · [提交历史](https://github.com/ingijy/agent-event-lab/commits/40501cea226ca47c4d28084f8d41add09286e658/)
+
+## 2027-01-03 · 版本与证据复核
+
+| 技术问题 | 观察与决定 |
+|---|---|
+| dev40–51 如何把来源和用户对话放在一起？ | [各版演示和限制](https://github.com/ingijy/agent-event-lab/blob/40501cea226ca47c4d28084f8d41add09286e658/README.md) 保留不同试验，不能按版本号拼接得分。 |
+| dev52 何时需要重新提醒？ | [转交与恢复](https://github.com/ingijy/agent-event-lab/blob/40501cea226ca47c4d28084f8d41add09286e658/assistant/dev52r1/linked/README.md) 中，六段专项从 dev51 的 0/6 到 6/6，简单表也达到 6/6。首包验收入口有误，使用修订一。 |
+| dev54 能否减少宿主主动报送？ | [显式依赖专项](https://github.com/ingijy/agent-event-lab/blob/40501cea226ca47c4d28084f8d41add09286e658/assistant/dev54/authority/README.md) 中同版两种接法均送对 12/12，另 12 件静默。主动报送 57 → 24，仍有快照读取成本。不能据此推断文本理解进步。 |
+| 主策略是否改善？ | [两版配对复算](../benchmarks/README.md) 的核心质量与用量持平。下一步优先解决多余提醒和自然语言改口。 |
+
+## 调度与评测方法 · 研究记录
+
+以下是离线探索摘要，尚未集成到 dev54，未随此版本发布独立复验包，不计入首页实测。
+
+- **如何分配模型调用**　固定等批在 14 项按时序到达的任务中将逻辑请求从 14 降到 5。明确项均为 12/12，但两项歧义的安全处理由 1/2 降至 0/2。优先比较已到达任务的合批，保留逐条回退。
+- **如何测量压缩**　另一组八题上短指令把请求与回答合计从 13,301 降到 11,225 字节。两项明确、六项证据不足。需分别验证正确回答与合理弃权，字节差不作 Token 或账单。
+- **如何避免偷看未来**　逐步回放只给当前到达、未派发且未过期的任务。请求内容、顺序或上下文改变时，缺少对应捕获就标为未知。虚拟派发时间不能替代实际送达。
+
+---
+
 [Agent Event Lab](../README.md)　 /　 研发历程
 
 # 从发出一条消息，到更正一条旧指示

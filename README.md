@@ -1,46 +1,60 @@
 # Agent Event Lab
 
-个人 AI 助手发出一条提醒后，事情还会变。**它能记得你收到过什么，及时告诉你哪条已经作废吗？**
+**低并发模型下的事件驱动 Personal Agent 框架与高频信号处理**
 
-[下载源码](https://github.com/ingijy/agent-event-lab/archive/refs/heads/main.zip)　·　[研发历程](docs/research-log.md)　·　[系统架构](docs/architecture.md)　·　[实验与复现](docs/results.md)　·　[下一步](docs/roadmap.md)
+[试用 dev54](https://github.com/ingijy/agent-event-lab/raw/40501cea226ca47c4d28084f8d41add09286e658/assistant/AgentEventLab-dev54.zip) · [架构](docs/architecture.md) · [版本对照](benchmarks/README.md) · [研发历程](docs/research-log.md) · [路线图](docs/roadmap.md)
 
-![剧团字幕交接记录。暂停期间 R1 改派，R2 撤回，R3 撤去查阅权，R4 仍有效。恢复时 dev38 漏了三条更正，dev39 逐条更正并保留 R4。](docs/receipts.svg)
+个人助手同时接收办公消息、本机进程状态和外部设备信号。当模型只能并行处理一两个请求时，哪些变化可以直接处理，哪些需要模型判断？用户临时修改要求后，队列里的提醒又该如何更新？
 
-剧团的字幕校对员收到四条指示，排练时暂停了提醒。日场和晚场恰好有同名唱段，连各自系统里的件号都相同。等校对员回来，只给他一张最新清单，他怎么知道手里哪几条旧指示不能继续照做？
+本项目提供可替换来源与模型的 Python 原型，以及按实际收件记录计分的回放工具。**当前为工程预研，仅建议使用合成数据。**
 
-[这次回放](evidence/字幕预设.md)中，助手按**本人实际收到的编号**更正了三条旧指示。三条来自同一次交接。换到古籍校勘，用户答复后再改口的三个请求仍全部失败。[逐条核对结果与退步](evidence/README.md)
+## 运行路径
 
-## 在本机看一次更正
-
-下载并解压，在有 `pyproject.toml` 的目录打开终端。使用 Python 3.10 以上版本，以下操作仅用标准库、合成输入和本地文件，无需安装或密钥。
-
-```sh
-python -m framework.start
+```mermaid
+flowchart TD
+  A[消息 · 进程 · 外部信标] --> B[统一事件流]
+  B --> C[核对身份、权限和状态变化]
+  U[用户对话与设置] --> C
+  C --> D[本地过滤、合并与路由]
+  D --> E[提醒与更正]
+  D --> F[模型队列 · 问答与摘要]
+  F --> E
+  E --> G[接收回执与回放评分]
 ```
 
-这段短演示自动走完两件事。蓝盒标签核对完成，白袋编号的查阅权被撤回。你会看到 **R1、R2 各收到一条更正**。最后再查 R2，助手只提示无法核实，不再显示白袋正文。
+[接入开发](https://github.com/ingijy/agent-event-lab/blob/40501cea226ca47c4d28084f8d41add09286e658/assistant/dev54/开发试用.md) · [状态读取与写出检查](https://github.com/ingijy/agent-event-lab/blob/40501cea226ca47c4d28084f8d41add09286e658/assistant/dev54/authority/README.md) · [完整实验报告](https://github.com/ingijy/agent-event-lab/blob/40501cea226ca47c4d28084f8d41add09286e658/assistant/dev54/comparison/REPORT.md)
 
-想亲自试试？[暂停后再恢复](framework/恢复提醒.md)　·　[接入两台模拟设备](framework/two_points.md)　·　[查看演示源码](framework/start.py)
+## 快速开始
 
-## 消息变多，模型忙不过来时
+将 [dev54 离线包](https://github.com/ingijy/agent-event-lab/raw/40501cea226ca47c4d28084f8d41add09286e658/assistant/AgentEventLab-dev54.zip) 解压到空目录，在含 `start.py` 的目录运行。推荐 Python 3.12，需 pip 和 venv。首次从包内安装，无需模型、密钥或网络。[校验值](https://github.com/ingijy/agent-event-lab/blob/40501cea226ca47c4d28084f8d41add09286e658/assistant/SHA256SUMS)
 
 ```sh
-python -m eventlab gallery
-python -m eventlab compare
+python -I -B -X utf8 start.py --trial
+python -I -B -S -X utf8 comparison/verify_live.py
 ```
 
-打开生成的 `eventlab.html`，拖动地点更正的时刻，再试着把一条求助放进 5,000 条消息里。第二条命令在相同输入上比较十种策略与对照。这里模拟处理时序，模型用量另看实测。
+第一条运行三源演示，办公来信和外部信标为模拟输入，本机进程实际运行。第二条从历史模型输出复算指标。想交互修改关注规则，可运行 `python -I -B -X utf8 start.py --desk`。
 
-| 从哪个问题开始 | 证据 |
-| --- | --- |
-| 提醒数刚好对上，为什么还漏了 8 次求助？ | [值班回放 · 77 秒](https://github.com/ingijy/agent-event-lab/blob/72990700a428913ac52cb4f30364dabbe1b4cf58/duty/返修台值班-实测回放.mp4) |
-| 少调用模型，在日常低频场景也能省八成吗？ | [dev36 修订一 · 分场账单](https://github.com/ingijy/agent-event-lab/blob/380a07ce78b42f26b270cda157fd1c314051b183/assistant/dev36r1/measurements/by-scene.md) |
-| 模型忙时急件都送到了，四场为什么都没通过？ | [dev39 · 满载实验](evidence/README.md) |
+> **版本说明**　[dev54 源码及记录](https://github.com/ingijy/agent-event-lab/tree/40501cea226ca47c4d28084f8d41add09286e658/assistant/dev54) 固定在工程分支的已发布快照。当前主分支根目录仍保留 [dev39 源码与复现实验](docs/results.md)，直接克隆后运行根目录脚本得到的是历史版。
 
-**当前为 dev39 工程预览。** 接收器确认写出只能证明本机收到了消息。已知部分受限告警阈值仍会显示，请只用合成数据，勿接入保密设置或用于实际值班。[离线复算与缺失档案](docs/results.md)
+## 在同一批输入上，进步了吗？
+
+**dev52 修订一 → dev54，核心指标持平。** 八场公开合成回放，Llama 3.1 8B，并发 1 和 2 分别计算。下列结果在两版、两档均相同。
+
+| 每档八场 | 简单规则 | 当前策略 focus |
+|---|---:|---:|
+| 按时收到 / 应收到 | 34 / 57 | 57 / 57 |
+| 多余推送 | 18 | 40 |
+| 前台操作按时正确 | 23 / 25 | 23 / 25 |
+| 任务 Token | 1,154 | 1,154 |
+| 质量与成本同时达标 | 2 / 8 | 2 / 8 |
+
+同等用量下，focus 多按时送达 23 条，也多发了 22 条。两种策略都只用模型处理对话。相对逐条调用的 69,805 Token，任务总量下降 98.35%（预热另计），单封场景仅下降 67.66%。本地写出不代表用户已读。每档每路线跑一次，尚无独立泛化结论。
+
+[复算两版差异](benchmarks/README.md) · [局部改进与反例](docs/research-log.md) · [下一步验证](docs/roadmap.md)
 
 ---
 
-[核心源码](eventlab/)　·　[测试](tests/)　·　[实验约定](PROTOCOL.md)　·　[分工与来源](https://github.com/ingijy/agent-event-lab/blob/380a07ce78b42f26b270cda157fd1c314051b183/assistant/dev36r1/来源与贡献.md)
+[AIHT 2027 · 5.1](https://modelscope.cn/active/AIHT2027) · [Linger 调度参考](https://github.com/simplexai-labs/linger/blob/main/docs/model-scheduling.md) · [早期实验约定](PROTOCOL.md)
 
-独立研究项目，方向参考 [AIHT 2027 课题 5.1](https://yinchao-ms-aiht2027.ms.show/5.1.html) 和 [Linger 调度设计](https://github.com/simplexai-labs/linger/blob/main/docs/model-scheduling.md)。负责人确定目标和取舍，工程 AI 参与实现、实验、复核与文档整理。尚无正式赛事评测结论。
+独立预研。负责人提出问题、确定验收与取舍，AI 协助实现、实验、复核与文档。暂未获得赛事验收。
